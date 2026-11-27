@@ -46,7 +46,7 @@ void main() {
           await tester.pumpWidget(const SizedBox());
           SharedPreferencesAsyncPlatform.instance = prefs;
         });
-        await tester.pumpWidget(const OpenDoodlerApp(showDemo: true));
+        await tester.pumpWidget(const MBSketchApp(showDemo: true));
         final dynamic window = tester.state(find.byType(EditorWindow));
         final EditorCubit editor = window.editor;
         Future<void> settle() async {

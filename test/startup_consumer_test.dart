@@ -62,7 +62,7 @@ void main() {
         return messenger.delegate.send('flutter/assets', message);
       });
       try {
-        await tester.pumpWidget(const OpenDoodlerApp());
+        await tester.pumpWidget(const MBSketchApp());
         final dynamic window = tester.state(find.byType(EditorWindow));
         final editor = window.editor, art = window.art, audio = window.audio;
         expect(find.byType(StartupView), findsOneWidget);
@@ -180,7 +180,7 @@ void main() {
         return messenger.delegate.send('flutter/assets', message);
       });
       try {
-        await tester.pumpWidget(const OpenDoodlerApp());
+        await tester.pumpWidget(const MBSketchApp());
         final dynamic window = tester.state(find.byType(EditorWindow));
         final art = window.art,
             editor = window.editor,
@@ -255,7 +255,7 @@ void main() {
         return messenger.delegate.send('flutter/assets', message);
       });
       try {
-        await tester.pumpWidget(const OpenDoodlerApp(showDemo: true));
+        await tester.pumpWidget(const MBSketchApp(showDemo: true));
         final dynamic window = tester.state(find.byType(EditorWindow));
         await pumpUntil(tester, () => svgMessage != null);
         expect(window.startup.state.stage, StartupStage.editor);
@@ -330,7 +330,7 @@ void main() {
         return messenger.delegate.send('flutter/assets', message);
       });
       try {
-        await tester.pumpWidget(const OpenDoodlerApp(showDemo: true));
+        await tester.pumpWidget(const MBSketchApp(showDemo: true));
         final dynamic window = tester.state(find.byType(EditorWindow));
         await pumpUntil(
           tester,

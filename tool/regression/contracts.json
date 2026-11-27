@@ -1051,6 +1051,42 @@
         "For an actual historical QA build, supply an unchanged source checkout matching the pinned text editor hash via --source and a fresh external --output. Do not use the active project as the output directory.",
         "Build macOS Release from an empty helper cache and run the native tracking contract executable. Confirm the configured OpenCV cache has WITH_OBSENSOR=OFF and all required tracking helpers and notices are bundled."
       ]
+    },
+    {
+      "id": "product-identity-and-legacy-storage",
+      "behavior": "The active Flutter application uses MBSketch naming and invalid-document feedback. Source attribution and AGPL notices remain available through Open-source licenses in English and Arabic, while About branding focuses on MBSketch. Recovery and recent-project preferences retain their existing keys and document payloads, including unknown fields. Existing project formats remain importable. Rendering, export timing and document order are unchanged.",
+      "tests": [
+        "test/project_identity_compatibility_test.dart",
+        "test/app_info_test.dart",
+        "test/startup_demo_recovery_test.dart",
+        "test/platform_export_native_test.dart"
+      ],
+      "fixtures": [
+        "assets/releases/history.json"
+      ],
+      "nativeTests": [],
+      "manualChecks": [
+        "In native macOS, open About and Open-source licenses in English/light and Arabic/dark; verify attribution remains accessible and no narrow-window overflow occurs. Start the application demo, preview and export it, and verify legacy saved projects/recovery can still be read without changing their data."
+      ]
+    },
+    {
+      "id": "widget-real-io-frame-scheduling",
+      "behavior": "Widget regression drivers yield real I/O separately from pumping the fake Flutter clock. Fake-zone operation completion and errors are observed with bounded pumping, avoiding runAsync/pump deadlocks and teardown cascades. Existing preview state, drawing order, Undo/Redo and pixel assertions remain enforced.",
+      "tests": [
+        "test/async_test_driver_test.dart",
+        "test/appearance_board_surround_test.dart",
+        "test/playback_reconciliation_widget_test.dart",
+        "test/drawing_order_visual_test.dart",
+        "test/drawing_order_consumer_test.dart"
+      ],
+      "fixtures": [
+        "test/support/async_test_driver.dart",
+        "test/library_sidebar_workflow_test.dart"
+      ],
+      "nativeTests": [],
+      "manualChecks": [
+        "Run the affected real-consumer widget tests sequentially and the full native-export-enabled suite. Preserve all existing pixel comparisons and operation assertions; do not increase timeouts or skip scenarios to accommodate a stalled fake/real-clock boundary."
+      ]
     }
   ]
 }

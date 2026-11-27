@@ -1,3 +1,5 @@
+import 'support/async_test_driver.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
@@ -75,7 +77,7 @@ void main() {
           AudioplayersPlatformInterface.instance = previousAudio;
           GlobalAudioplayersPlatformInterface.instance = previousGlobal;
         });
-        await tester.pumpWidget(const OpenDoodlerApp());
+        await tester.pumpWidget(const MBSketchApp());
         final dynamic window = tester.state(find.byType(EditorWindow));
         final EditorCubit editor = window.editor;
         final PlaybackScopeCubit scope = window.playbackScope;
@@ -84,19 +86,15 @@ void main() {
         final renderer = window.renderer;
         final ticker = window.ticker;
         Future<void> settle() async {
-          await tester.runAsync(() async {
-            for (var i = 0; i < 200; i++) {
-              await Future<void>.delayed(const Duration(milliseconds: 10));
-              // Only startup needs clock advancement; preserve the operation's
-              // existing drain/gesture/playback timing once the UI is ready.
-              await tester.pump(
-                window.ready == true
-                    ? Duration.zero
-                    : const Duration(milliseconds: 10),
-              );
-              if (i >= 10 && window.ready == true && !editor.state.busy) break;
-            }
-          });
+          for (var i = 0; i < 200; i++) {
+            await pumpRealIoFrame(
+              tester,
+              frameDuration: window.ready == true
+                  ? Duration.zero
+                  : const Duration(milliseconds: 10),
+            );
+            if (i >= 10 && window.ready == true && !editor.state.busy) break;
+          }
           await tester.pump();
         }
 
@@ -112,9 +110,7 @@ void main() {
           final pending = window.startPreview() as Future<void>;
           await tester.pump(const Duration(milliseconds: 100));
           await tester.pump(const Duration(milliseconds: 100));
-          await tester.runAsync(
-            () async => await pending.timeout(const Duration(seconds: 3)),
-          );
+          await pumpPendingOperation(tester, pending);
           await tester.pump();
           expect(window.playing, true);
           window.togglePlay();
@@ -223,9 +219,7 @@ void main() {
         await tester.pump();
         await tester.pumpWidget(const SizedBox());
         audio.gate!.complete();
-        await tester.runAsync(() async {
-          await pending;
-        });
+        await pumpPendingOperation(tester, pending);
         await tester.pump();
         expect(tester.takeException(), isNull);
       },

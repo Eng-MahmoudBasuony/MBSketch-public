@@ -1,0 +1,49 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/infrastructure/project_store.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  test(
+    'invalid document identifies MBSketch without changing format validation',
+    () {
+      expect(
+        () => DoodleProject.decode('{}'),
+        throwsA(
+          isA<FormatException>().having(
+            (e) => e.message,
+            'message',
+            'This is not an MBSketch project.',
+          ),
+        ),
+      );
+    },
+  );
+  test('product naming keeps existing recovery and recent-project storage readable', () async {
+    final previous = SharedPreferencesAsyncPlatform.instance;
+    final original = DoodleProject(
+      title: 'مشروع محفوظ',
+      sourceJson: {
+        'FutureField': {'preserved': true},
+      },
+    );
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.withData({
+          'opendoodler.recovery': original.encode(),
+          'opendoodler.recent': '[${original.encode()}]',
+        });
+    try {
+      final store = ProjectStore();
+      expect((await store.recovery())!.toJson(), original.toJson());
+      expect((await store.recent()).single.toJson(), original.toJson());
+      final updated = original.copyWith(title: 'Updated / مُعدّل');
+      await store.autosave(updated);
+      expect((await ProjectStore().recovery())!.toJson(), updated.toJson());
+      expect((await store.recent()).single.toJson(), original.toJson());
+    } finally {
+      SharedPreferencesAsyncPlatform.instance = previous;
+    }
+  });
+}

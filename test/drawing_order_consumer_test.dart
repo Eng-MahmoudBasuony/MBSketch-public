@@ -1,3 +1,5 @@
+import 'support/async_test_driver.dart';
+
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -223,7 +225,10 @@ void main() {
       expect(f.editor.state.project, same(document));
       textFocus?.unfocus();
       await f.settle();
-      await tester.runAsync(() async => await f.window.previewDrawingOrder());
+      await pumpPendingOperation(
+        tester,
+        f.window.previewDrawingOrder() as Future<void>,
+      );
       await f.settle();
       expect(f.window.preview, true);
       expect(drawingOrderNativeCommand(tester, 'Undo').onSelected, isNotNull);
@@ -381,7 +386,7 @@ void main() {
         }
         platform.gate!.complete();
         platform.gate = null;
-        await tester.runAsync(() async => await future);
+        await pumpPendingOperation(tester, future);
         await f.settle();
         if (action != 'close') expect(f.window.preview, false);
       },
@@ -396,7 +401,10 @@ void main() {
         f.window.beginDrawingOrder(DrawingOrderScope.scene);
         f.window.drawingOrder.choose(f.editor.state.scene.graphics.last.id);
         await f.settle();
-        await tester.runAsync(() async => await f.window.previewDrawingOrder());
+        await pumpPendingOperation(
+          tester,
+          f.window.previewDrawingOrder() as Future<void>,
+        );
         await f.settle();
         expect(f.window.preview, true);
         if (action == 'keyboardUndo') {

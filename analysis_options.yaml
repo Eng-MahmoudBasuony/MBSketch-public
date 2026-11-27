@@ -14,6 +14,8 @@ analyzer:
     - build/**
     - artifacts/**
     - output/**
+    # Historical QA snapshots are evidence, not current application sources.
+    - docs/refactoring/measurements/**
     - test/**/failures/**
     # Archived review proposals are evidence, not compilable application source.
     - artifacts/review/**

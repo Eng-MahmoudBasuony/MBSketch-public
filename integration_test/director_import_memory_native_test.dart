@@ -253,7 +253,7 @@ void main() {
         await phase('before-startup');
         final startup = Stopwatch()..start();
         await tester.pumpWidget(
-          const OpenDoodlerApp(initialStartupSoundEnabled: false),
+          const MBSketchApp(initialStartupSoundEnabled: false),
         );
         final dynamic window = tester.state(find.byType(EditorWindow));
         await until(() => window.ready as bool);

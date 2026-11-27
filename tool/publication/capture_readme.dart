@@ -17,7 +17,7 @@ Future<void> main() async {
   runApp(
     RepaintBoundary(
       key: key,
-      child: const OpenDoodlerApp(
+      child: const MBSketchApp(
         showDemo: true,
         initialAppearance: AppearanceState(mode: ThemeMode.dark),
         initialStartupSoundEnabled: false,

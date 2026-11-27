@@ -4,7 +4,7 @@ import 'timeline.dart';
 import '../domain/export_clock.dart';
 export '../domain/export_clock.dart' show referenceRound;
 
-/// OpenDoodler's export samples each scene separately at 30 fps, using .NET
+/// Export samples each scene separately at 30 fps, using .NET
 /// midpoint-to-even rounding, then holds its last sampled state for 0.5 seconds.
 class ExportSample {
   const ExportSample(

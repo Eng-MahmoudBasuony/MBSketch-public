@@ -573,7 +573,7 @@ class DoodleProject {
   /// Decode an already parsed document without another JSON string round trip.
   factory DoodleProject.fromJson(Map<String, dynamic> j) {
     if (j['Scenes'] is! List) {
-      throw const FormatException('This is not an OpenDoodler project.');
+      throw const FormatException('This is not an MBSketch project.');
     }
     if (number(j['FlutterSchema'], 1) > 1) {
       throw const FormatException('This project requires a newer version.');

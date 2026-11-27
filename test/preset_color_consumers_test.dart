@@ -68,7 +68,7 @@ void main() {
               await tester.pumpWidget(
                 RepaintBoundary(
                   key: boundary,
-                  child: const OpenDoodlerApp(showDemo: true),
+                  child: const MBSketchApp(showDemo: true),
                 ),
               );
               final dynamic window = tester.state(find.byType(EditorWindow));

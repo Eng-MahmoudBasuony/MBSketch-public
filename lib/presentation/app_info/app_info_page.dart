@@ -151,13 +151,17 @@ class AppInfoPage extends StatelessWidget {
                     context: context,
                     applicationName: 'MBSketch',
                     applicationVersion: '${current.version}+${current.build}',
+                    applicationLegalese: t(
+                      'Based on the OpenDoodler project, with additional MBSketch development. Licensed under AGPL-3.0; upstream rights and notices are retained.',
+                      'بالاستناد إلى مشروع OpenDoodler مع تطويرات MBSketch الإضافية. مرخّص بموجب AGPL-3.0، مع الاحتفاظ بحقوق وإشعارات المصدر الأصلي.',
+                    ),
                   ),
                 ),
                 const SizedBox(height: 16),
                 Text(
                   t(
-                    'Built with Flutter. Based on the OpenDoodler project, with additional MBSketch development.',
-                    'مبني باستخدام Flutter، بالاستناد إلى مشروع OpenDoodler مع تطويرات MBSketch الإضافية.',
+                    'Built with Flutter. Source notices are available in Open-source licenses.',
+                    'مبني باستخدام Flutter. إشعارات المصدر متاحة ضمن تراخيص المصادر المفتوحة.',
                   ),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),

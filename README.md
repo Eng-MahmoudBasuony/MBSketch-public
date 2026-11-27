@@ -5,14 +5,13 @@
 Cross-platform whiteboard animation editor built with Flutter.
 
 **Platforms:** macOS · Windows · Linux · Android · iOS · Web<br>
-**Current version:** `0.8.172+237`<br>
-**Reference:** [Rsverma/OpenDoodler](https://github.com/Rsverma/OpenDoodler)
+**Current version:** `0.8.173+238`
 
 <p dir="rtl" align="right">
-MBSketch هو محرر Whiteboard Animation مكتوب بـFlutter، يدعم العربي والإنجليزي وRTL، ويرسم SVG والنصوص كـVector مع حركة يد وكاميرا وصوت وتصدير عادي أو شفاف. المشروع Flutter port مستقل مبني بالرجوع إلى OpenDoodler المكتوب بـC#/WPF، مع UI وهوية وإضافات خاصة بـMBSketch.
+MBSketch هو محرر Whiteboard Animation مكتوب بـFlutter، يدعم العربي والإنجليزي وRTL، ويرسم SVG والنصوص كـVector مع حركة يد وكاميرا وصوت وتصدير عادي أو شفاف. المشروع له واجهة وهوية وإضافات خاصة بـMBSketch؛ تفاصيل المصدر والتراخيص موضحة في قسم الإسنادات بالأسفل.
 </p>
 
-> This is an active port. Tests prove covered behavior, not complete pixel or performance parity with WPF. See [port history](docs/PORT_STATUS.md) and [remaining parity work](docs/REMAINING_PARITY.md).
+> Actively developed. Tests establish the behavior they cover; platform and rendering limitations are documented below.
 
 ![MBSketch editor](docs/images/editor-en.png)
 
@@ -324,7 +323,7 @@ The renderer outputs straight RGBA pixels. The checkerboard is editor-only; tran
 
 `EditorCubit` keeps up to 100 undo states. Async plan rebuilds use a generation token, so a slow old result cannot overwrite a newer edit.
 
-Saved graphics use a compact name/id index and one stored JSON value per graphic. `LibraryCubit` requests only the first 20 matching entries, then fetches further pages on demand. Existing `opendoodler.library` data migrates after each item is durable and remains untouched as a recovery source; scene copies and project files are independent.
+Saved graphics use a compact name/id index and one stored JSON value per graphic. `LibraryCubit` requests only the first 20 matching entries, then fetches further pages on demand. Existing legacy library data migrates after each item is durable and remains untouched as a recovery source; scene copies and project files are independent.
 
 ```text
 Pointer or menu action
@@ -399,7 +398,7 @@ PNG archives and browser staging enforce a 256MB memory guard. Long projects are
 `ProjectStore` uses `file_picker` for open/save and `SharedPreferencesAsync` for recovery, recent projects, templates and the saved-graphics library.
 
 - Primary extension: `.mbsketch`.
-- Legacy inputs include `.obap` and `.opendoodler`.
+- Older project formats remain importable for backward compatibility.
 - Imported fonts, custom hands and audio can be embedded as Base64.
 - Linked assets are resolved from their original path or next to the project file.
 - Missing assets produce warnings instead of silent deletion.
@@ -468,7 +467,7 @@ The suite includes unit, Cubit, Widget/RTL, pixel, PCM audio, export integration
 
 The live backlog is [REMAINING_PARITY.md](docs/REMAINING_PARITY.md). Do not describe the port as fully identical until those items are closed with real comparative evidence.
 
-## Identity, assets and licenses
+## Identity, attribution, assets and licenses
 
 | Key | Value |
 | --- | --- |
@@ -477,6 +476,10 @@ The live backlog is [REMAINING_PARITY.md](docs/REMAINING_PARITY.md). Do not desc
 | Organization | `com.mbsketch` |
 | Application ID | `com.mbsketch.app` |
 | Project extension | `.mbsketch` |
+
+MBSketch is an independent Flutter port based on the OpenDoodler reference project.
+Upstream source and asset attribution are retained in [Third-party notices](docs/THIRD_PARTY.md)
+and the [reference manifest](docs/reference_manifest.json), alongside MBSketch-specific changes.
 
 Source provenance and hashes are in `docs/reference_manifest.json`. The main license is in `LICENSE`; font licenses are under `assets/fonts`; third-party notices are in `docs/THIRD_PARTY.md` and `docs/third_party`.
 

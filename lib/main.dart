@@ -23,7 +23,7 @@ Future<void> main() async {
   final artwork = StartupArtworkAssets();
   await artwork.load();
   runApp(
-    OpenDoodlerApp(
+    MBSketchApp(
       showDemo: const bool.fromEnvironment('DEMO'),
       initialAppearance: await appearance,
       initialStartupSoundEnabled: await sound,

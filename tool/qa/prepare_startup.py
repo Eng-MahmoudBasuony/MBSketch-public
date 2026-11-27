@@ -161,7 +161,7 @@ Future<void> main() async {
   final artwork = StartupArtworkAssets();
   await artwork.load();
 @DIAGNOSTIC_START@
-  runApp(OpenDoodlerApp(
+  runApp(MBSketchApp(
     initialAppearance: await appearance,
     initialStartupSoundEnabled: await sound,
     startupArtwork: artwork,

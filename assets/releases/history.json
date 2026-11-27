@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.8.173",
+    "build": 238,
+    "en": [
+      "Use MBSketch naming for the application entry point, invalid-project feedback and export temporary folders. Keep source attribution accessible in Open-source licenses, with existing project data and legacy preference keys preserved."
+    ],
+    "ar": [
+      "توحيد اسم MBSketch في نقطة تشغيل التطبيق ورسالة المشروع غير الصالح ومجلدات التصدير المؤقتة. إبقاء إسناد المصدر متاحًا ضمن تراخيص المصادر المفتوحة، مع الحفاظ على بيانات المشاريع ومفاتيح الإعدادات القديمة."
+    ]
+  },
+  {
     "version": "0.8.172",
     "build": 237,
     "en": [

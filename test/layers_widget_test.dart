@@ -33,7 +33,7 @@ void main() {
     await tester.pumpWidget(
       RepaintBoundary(
         key: boundaryKey,
-        child: const OpenDoodlerApp(showDemo: true),
+        child: const MBSketchApp(showDemo: true),
       ),
     );
     await tester.runAsync(() async {

@@ -44,7 +44,7 @@ void main() {
         null,
       ),
     );
-    await tester.pumpWidget(const OpenDoodlerApp());
+    await tester.pumpWidget(const MBSketchApp());
     await tester.runAsync(() async {
       for (
         var i = 0;

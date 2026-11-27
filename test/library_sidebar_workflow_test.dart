@@ -1,3 +1,5 @@
+import 'support/async_test_driver.dart';
+
 import 'dart:convert';
 
 import 'package:audioplayers_platform_interface/audioplayers_platform_interface.dart';
@@ -158,10 +160,10 @@ class LibrarySidebarFixture {
     });
     await tester.pumpWidget(
       captureKey == null
-          ? const OpenDoodlerApp(showDemo: true)
+          ? const MBSketchApp(showDemo: true)
           : RepaintBoundary(
               key: captureKey,
-              child: const OpenDoodlerApp(showDemo: true),
+              child: const MBSketchApp(showDemo: true),
             ),
     );
     final dynamic window = tester.state(find.byType(EditorWindow));
@@ -175,34 +177,30 @@ class LibrarySidebarFixture {
     return fixture;
   }
 
-  Future<void> until(bool Function() condition) async => tester.runAsync(
-    () async {
-      for (var i = 0; i < 300 && !condition(); i++) {
-        await Future<void>.delayed(const Duration(milliseconds: 10));
-        await tester
-            .pump(const Duration(milliseconds: 10))
-            .timeout(const Duration(seconds: 3));
-      }
-      expect(condition(), isTrue, reason: 'Library fixture boundary timed out');
-    },
-  );
+  Future<void> until(bool Function() condition) async {
+    for (var i = 0; i < 300 && !condition(); i++) {
+      await pumpRealIoFrame(tester);
+    }
+    expect(condition(), isTrue, reason: 'Library fixture boundary timed out');
+  }
+
   Future<void> settle() async {
-    await tester.runAsync(() async {
-      for (var i = 0; i < 10; i++) {
-        await Future<void>.delayed(const Duration(milliseconds: 10));
-        await tester.pump(const Duration(milliseconds: 40));
-      }
-    });
+    for (var i = 0; i < 10; i++) {
+      await pumpRealIoFrame(
+        tester,
+        frameDuration: const Duration(milliseconds: 40),
+      );
+    }
   }
 
   Future<void> tap(Finder finder) async {
-    await tester.runAsync(() => tester.tap(finder));
+    await tester.tap(finder);
     await settle();
   }
 
   Future<void> tab(String name) => tap(find.byTooltip(label(name)));
   Future<void> query(String value) async {
-    await tester.runAsync(() => tester.enterText(search, value));
+    await tester.enterText(search, value);
     await settle();
     if (window.libraryTab == 1) {
       await until(

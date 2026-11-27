@@ -64,6 +64,20 @@ void main() {
         ),
       );
       expect((brandImage.image as AssetImage).assetName, BrandAssets.wordmark);
+      expect(find.textContaining('OpenDoodler'), findsNothing);
+      final licenses = find.text(
+        ar ? 'تراخيص المصادر المفتوحة' : 'Open-source licenses',
+      );
+      await tester.ensureVisible(licenses);
+      await tester.pumpAndSettle();
+      await tester.tap(licenses);
+      await tester.pumpAndSettle();
+      expect(find.byType(LicensePage), findsOneWidget);
+      expect(find.textContaining('OpenDoodler'), findsOneWidget);
+      expect(find.textContaining('AGPL-3.0'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      Navigator.of(tester.element(find.byType(LicensePage))).pop();
+      await tester.pumpAndSettle();
       final link = find.text(ar ? 'ما الجديد' : 'What’s New');
       await tester.ensureVisible(link);
       await tester.tap(link);

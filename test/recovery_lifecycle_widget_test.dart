@@ -143,7 +143,7 @@ void main() {
       await tester.pumpWidget(const SizedBox());
       SharedPreferencesAsyncPlatform.instance = previous;
     });
-    await tester.pumpWidget(const OpenDoodlerApp());
+    await tester.pumpWidget(const MBSketchApp());
     final dynamic window = tester.state(find.byType(EditorWindow));
     await tester.runAsync(() async {
       for (var i = 0; i < 250 && !(window.ready as bool); i++) {

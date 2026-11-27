@@ -43,7 +43,7 @@ void main() {
             SharedPreferencesAsyncPlatform.instance = preferences;
           });
           await tester.pumpWidget(
-            const OpenDoodlerApp(
+            const MBSketchApp(
               showDemo: true,
               initialAppearance: AppearanceState(
                 palette: AppearancePalette.classic,
@@ -104,7 +104,7 @@ void main() {
           );
           await settleDialog();
           await expectLater(
-            find.byType(OpenDoodlerApp),
+            find.byType(MBSketchApp),
             matchesGoldenFile('goldens/text-create-$language-$theme.png'),
           );
           await tester.tap(find.text(language == 'ar' ? 'إلغاء' : 'Cancel'));
@@ -154,7 +154,7 @@ void main() {
           );
           await settleDialog();
           await expectLater(
-            find.byType(OpenDoodlerApp),
+            find.byType(MBSketchApp),
             matchesGoldenFile('goldens/text-edit-$language-$theme.png'),
           );
           await tester.tap(

@@ -59,7 +59,7 @@ void main() {
       rootBundle.clear();
       try {
         await tester.pumpWidget(
-          OpenDoodlerApp(showDemo: scenario != 'default launcher'),
+          MBSketchApp(showDemo: scenario != 'default launcher'),
         );
         final dynamic window = tester.state(find.byType(EditorWindow));
         await waitFor(
@@ -136,7 +136,7 @@ void main() {
         return messenger.delegate.send('flutter/assets', message);
       });
       try {
-        await tester.pumpWidget(const OpenDoodlerApp(showDemo: true));
+        await tester.pumpWidget(const MBSketchApp(showDemo: true));
         final dynamic window = tester.state(find.byType(EditorWindow));
         await waitFor(tester, () => find.text('Retry').evaluate().isNotEmpty);
         expect(window.ready, false);

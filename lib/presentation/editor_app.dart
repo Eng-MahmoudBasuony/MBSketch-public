@@ -148,8 +148,8 @@ import '../infrastructure/export_service.dart';
 import '../infrastructure/file_picker_memory.dart';
 import '../infrastructure/video_encoder.dart';
 
-class OpenDoodlerApp extends StatefulWidget {
-  const OpenDoodlerApp({
+class MBSketchApp extends StatefulWidget {
+  const MBSketchApp({
     super.key,
     this.showDemo = false,
     this.initialAppearance = const AppearanceState(),
@@ -162,10 +162,10 @@ class OpenDoodlerApp extends StatefulWidget {
   final StartupArtworkAssets? startupArtwork;
   final bool initialStartupSoundEnabled;
   @override
-  State<OpenDoodlerApp> createState() => _OpenDoodlerAppState();
+  State<MBSketchApp> createState() => _MBSketchAppState();
 }
 
-class _OpenDoodlerAppState extends State<OpenDoodlerApp> {
+class _MBSketchAppState extends State<MBSketchApp> {
   late final appearance = AppearanceCubit(
     PreferencesAppearanceStore(),
     initialState: widget.initialAppearance,

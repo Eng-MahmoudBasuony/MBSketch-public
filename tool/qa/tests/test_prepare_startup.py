@@ -36,7 +36,7 @@ class StartupPreparationTest(unittest.TestCase):
                         self.assertIn('StartupSoundPreferences.key: '+('false' if mute else 'true'), main)
                         stages = ['await installCombinedQaPaths', 'SharedPreferencesAsyncPlatform.instance =',
                             'final appearance = PreferencesAppearanceStore().read();',
-                            'await artwork.load();', 'runApp(OpenDoodlerApp(']
+                            'await artwork.load();', 'runApp(MBSketchApp(']
                         offsets = [main.index(stage) for stage in stages]
                         self.assertEqual(offsets,sorted(offsets))
                         self.assertIn('initialAppearance: await appearance',main)

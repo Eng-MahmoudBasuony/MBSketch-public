@@ -76,7 +76,7 @@ void main() {
         }),
         () async {
           final seed = await PreferencesAppearanceStore().read();
-          await tester.pumpWidget(OpenDoodlerApp(initialAppearance: seed));
+          await tester.pumpWidget(MBSketchApp(initialAppearance: seed));
           final dynamic window = tester.state(find.byType(EditorWindow));
           final context = tester.element(find.byType(EditorWindow));
           final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
@@ -138,7 +138,7 @@ void main() {
     (tester) async {
       await withBlockedStartup(tester, _FailingAppearanceWrites(), () async {
         await tester.pumpWidget(
-          const OpenDoodlerApp(
+          const MBSketchApp(
             initialAppearance: AppearanceState(mode: ThemeMode.dark),
           ),
         );

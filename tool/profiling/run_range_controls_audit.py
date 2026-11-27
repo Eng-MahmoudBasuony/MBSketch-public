@@ -21,8 +21,8 @@ def instrument(checkout):
     if 'w11BuildCounts' in text or text.count('  Widget timeline(EditorState s) {') != 1:
         raise ValueError('Unexpected or already instrumented source')
     # Counters are QA-only and identical at the owner boundary in both versions.
-    text = text.replace('class OpenDoodlerApp extends StatefulWidget {',
-        "final w11BuildCounts = <String,int>{};\nvoid w11Build(String name) => w11BuildCounts.update(name,(n)=>n+1,ifAbsent:()=>1);\n\nclass OpenDoodlerApp extends StatefulWidget {",1)
+    text = text.replace('class MBSketchApp extends StatefulWidget {',
+        "final w11BuildCounts = <String,int>{};\nvoid w11Build(String name) => w11BuildCounts.update(name,(n)=>n+1,ifAbsent:()=>1);\n\nclass MBSketchApp extends StatefulWidget {",1)
     text = text.replace('  Widget timeline(EditorState s) {',
                         "  Widget timeline(EditorState s) {\n    w11Build('rangeOwner');",1)
     path.write_text(text)

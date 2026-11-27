@@ -99,7 +99,7 @@ void main() {
               'opendoodler.recent': jsonEncode([project.toJson()]),
               'mbsketch.language': config.locale,
             });
-        await tester.pumpWidget(const OpenDoodlerApp());
+        await tester.pumpWidget(const MBSketchApp());
         Future<void> settle() async {
           await tester.runAsync(() async {
             for (var i = 0; i < 10; i++) {

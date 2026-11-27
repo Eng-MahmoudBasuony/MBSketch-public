@@ -14,7 +14,7 @@ void main() {
     await PreferencesLanguageStore().write('ar');
     await tester.binding.setSurfaceSize(const Size(390, 844));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    await tester.pumpWidget(const OpenDoodlerApp());
+    await tester.pumpWidget(const MBSketchApp());
     await tester.runAsync(() async {
       for (
         var i = 0;

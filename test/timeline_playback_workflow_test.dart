@@ -88,7 +88,7 @@ void main() {
             });
         final shot = GlobalKey();
         await tester.pumpWidget(
-          RepaintBoundary(key: shot, child: const OpenDoodlerApp()),
+          RepaintBoundary(key: shot, child: const MBSketchApp()),
         );
         Future<void> settle() async {
           await tester.runAsync(() async {

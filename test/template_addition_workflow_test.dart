@@ -195,7 +195,7 @@ Future<LibrarySidebarFixture> openTemplateFixture(
     tester.view.resetPhysicalSize();
     tester.view.resetDevicePixelRatio();
   });
-  await tester.pumpWidget(const OpenDoodlerApp(showDemo: true));
+  await tester.pumpWidget(const MBSketchApp(showDemo: true));
   final f = LibrarySidebarFixture(
     tester,
     tester.state(find.byType(EditorWindow)),

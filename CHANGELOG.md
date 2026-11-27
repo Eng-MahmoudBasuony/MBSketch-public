@@ -1,3 +1,7 @@
+# 0.8.173
+
+- Use MBSketch naming for the application entry point, invalid-project feedback and export temporary folders. Keep source attribution accessible in Open-source licenses, with existing project data and legacy preference keys preserved.
+
 # 0.8.172
 
 - Keep connectors independently editable and timed in newly generated reference scenes. Prepare complete arrow-free subjects, add native relationships through the shared routing engine, review the connected result, and resume saved preparation with bounded automatic corrections.

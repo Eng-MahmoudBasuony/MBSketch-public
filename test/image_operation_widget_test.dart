@@ -125,7 +125,7 @@ void main() {
       tester.view.resetPhysicalSize();
       tester.view.resetDevicePixelRatio();
     });
-    await tester.pumpWidget(const OpenDoodlerApp(showDemo: true));
+    await tester.pumpWidget(const MBSketchApp(showDemo: true));
     final dynamic window = tester.state(find.byType(EditorWindow));
     await tester.runAsync(
       () =>

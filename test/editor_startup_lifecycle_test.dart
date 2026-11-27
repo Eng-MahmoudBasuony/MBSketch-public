@@ -45,7 +45,7 @@ void main() {
         return messenger.delegate.send('flutter/assets', message);
       });
       try {
-        await tester.pumpWidget(const OpenDoodlerApp());
+        await tester.pumpWidget(const MBSketchApp());
         for (var i = 0; i < 20 && !requested; i++) {
           await tester.pump(const Duration(milliseconds: 10));
           await tester.runAsync(

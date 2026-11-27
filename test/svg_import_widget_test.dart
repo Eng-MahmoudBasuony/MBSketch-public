@@ -68,7 +68,7 @@ void main() {
               .setMockMethodCallHandler(picker.methodChannel, null);
         });
         await tester.pumpWidget(
-          const OpenDoodlerApp(
+          const MBSketchApp(
             showDemo: true,
             initialAppearance: AppearanceState(
               palette: AppearancePalette.classic,
@@ -132,7 +132,7 @@ void main() {
         });
         await tester.pumpAndSettle();
         await expectLater(
-          find.byType(OpenDoodlerApp),
+          find.byType(MBSketchApp),
           matchesGoldenFile('goldens/svg-import-${config.locale}.png'),
         );
         editor.undo();
@@ -207,7 +207,7 @@ void main() {
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
             .setMockMethodCallHandler(picker.methodChannel, null);
       });
-      await tester.pumpWidget(const OpenDoodlerApp(showDemo: true));
+      await tester.pumpWidget(const MBSketchApp(showDemo: true));
       final dynamic window = tester.state(find.byType(EditorWindow));
       final EditorCubit editor = window.editor;
       final LibraryCubit library = window.libraryCubit;

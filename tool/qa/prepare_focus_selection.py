@@ -130,7 +130,7 @@ Future<void> main() => runCombinedQaWithoutCodex((host) async {
   final project = DoodleProject.decode(await rootBundle.loadString('qa_inputs/multi-focus.mbsketch'));
   await ProjectStore().writeRecentProjects([project, DoodleProject(title: 'Empty QA project')]);
   await File('${paths.support}/multi-focus.mbsketch').writeAsString(project.encode());
-  runApp(const OpenDoodlerApp());
+  runApp(const MBSketchApp());
   var ticks = 0;
   Timer.periodic(const Duration(milliseconds: 200), (timer) {
     dynamic window;
