@@ -17,6 +17,8 @@ void main() {
       ]);
       expect(result.exitCode, 0, reason: '${result.stdout}\n${result.stderr}');
     },
+    // The native bundle utility uses POSIX file locks; it is not a Windows tool.
+    skip: Platform.isWindows,
   );
   test(
     'historical QA preparation requires an explicit source before writes',
