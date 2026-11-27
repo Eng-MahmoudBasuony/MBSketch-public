@@ -181,12 +181,13 @@ Map<String, Object> buildPaintReveal(Map<String, Object> input) {
     final i = n * 4;
     if (pixels[i + 3] == 0) {
       labels[n] = -1;
-    } else if (.2126 * pixels[i] +
-            .7152 * pixels[i + 1] +
-            .0722 * pixels[i + 2] +
-            255 -
-            pixels[i + 3] >=
-        145) {
+    } else if (input['allPaintIsInk'] != true &&
+        .2126 * pixels[i] +
+                .7152 * pixels[i + 1] +
+                .0722 * pixels[i + 2] +
+                255 -
+                pixels[i + 3] >=
+            145) {
       labels[n] = -2; // intact highlight/surface, ink follows its own path
     } else if (labels[n] < 0) {
       labels[n] = ((n % width) / width * PaintReveal.steps).floor();

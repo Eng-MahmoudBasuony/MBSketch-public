@@ -24,6 +24,9 @@
 ![MBSketch desktop editor](docs/images/editor-en.png)
 <p align="center"><em>Actual macOS editor capture with editable artwork and timeline.</em></p>
 
+![Actual default Dash and Flutter drawing animation](docs/images/default-demo.gif)
+<p align="center"><em>Preview from an actual 1080p export. The original vectors remain separate editable layers.</em></p>
+
 <div dir="rtl">
 
 **MBSketch** محرر لعمل فيديوهات الرسم على السبورة، بواجهة تدعم العربية والإنجليزية. أضف الرسومات والنصوص، رتّب العناصر والمشاهد، واضبط حركة اليد والكاميرا والصوت، ثم صدّر الفيديو أو إطارات شفافة لاستخدامها في المونتاج.
@@ -44,6 +47,7 @@
 - **Bilingual workspace.** Arabic/English interface, RTL/LTR text, responsive layouts and light/dark themes.
 - **Optional AI workflows.** Script and reference-assisted design require a compatible provider/account and consume its allowance. No credentials or subscription are included.
 - **Experimental tools.** Video annotation, tracking and narration synchronization are available for supported native configurations.
+- **Editable Flutter starter.** The default demo and the first built-in scene template contain separate Dash and Flutter logo layers; both original vector assets are also available in the graphics library.
 - **Videos without an added personal logo.** Preview and export do not automatically add an owner signature, including when opening older watermark settings. The optional logo setting applies only to saved snapshots.
 
 ## A look inside
@@ -114,7 +118,7 @@ Node/npm are needed only when rebuilding the vendored web encoder with `tool/web
 | MOV | ProRes 4444 + PCM | Yes | Native encoder path; useful for compositing |
 | PNG ZIP | Lossless frames | Yes | Image sequence without audio |
 
-The preview and exports share Dart geometry and timeline calculations. PNG archives and browser staging have a **256 MB memory guard**. Native final video delivery currently loads the encoded file into memory; very large ProRes exports can require substantial RAM.
+The preview and exports share Dart geometry and timeline calculations. PNG archives and browser staging have a **256 MB memory guard**. Native video delivery uses an owned encoded file and copies it to the selected destination without loading the complete encoded file into Dart memory. Rendering and encoding still require memory; this does not remove codec or large-frame resource costs.
 
 See [video sizes, frame rates and ProRes](docs/VIDEO_FORMATS.md) for delivery settings.
 
@@ -147,6 +151,8 @@ Existing pixel references are preserved during ordinary fixes. Changes to render
 ## Documentation
 
 - [Architecture and rendering engine](docs/ARCHITECTURE.md)
+- [Quality review and regression register](docs/publication/quality-review.md)
+- [Measured native export delivery](docs/publication/export-delivery-validation.md)
 - [Video formats and transparent export](docs/VIDEO_FORMATS.md)
 - [Regression protection](docs/quality/regression-protection.md)
 - [Release workflow](docs/RELEASING.md)
@@ -158,7 +164,7 @@ Existing pixel references are preserved during ordinary fixes. Changes to render
 - Exact pixel parity with the original reference implementation has not been established; rasterization and font metrics can differ across rendering backends.
 - Full Windows/Linux and physical mobile-device coverage remains open.
 - Long-export cancellation, Final Cut compositing and large-project resource behavior need representative validation on the intended machine.
-- The editor composition still has responsibility boundaries that can be extracted incrementally. Improvements must preserve document data, Undo/Redo and shared preview/export behavior.
+- Export encoding/delivery is coordinated by a separately owned session. Other editor composition boundaries can be extracted incrementally when there is a concrete benefit, preserving document data, Undo/Redo and shared preview/export behavior.
 
 See the [compatibility backlog](docs/REMAINING_PARITY.md). Experimental and unverified behavior is documented without claiming production readiness for every target.
 

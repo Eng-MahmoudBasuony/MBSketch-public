@@ -11,3 +11,5 @@
 - whisper.cpp v1.8.7: Apple Silicon static speech helpers, MIT. Pinned source, build recipe and executable hashes are retained in `assets/native_tools/whisper/provenance.json` and `tool/build_whisper_macos.py`; upstream license is bundled as `assets/native_tools/whisper/LICENSE`. The optional `large-v3-turbo-q5_0` model download derives from OpenAI Whisper (MIT), with its notice retained in `assets/native_tools/whisper/MODEL-LICENSE`. Model weights are not bundled in Git or the application.
 
 This development checkout is not a completed third-party source redistribution bundle. Prepare corresponding native/wasm source and notices before distributing compiled applications. Flutter package licenses are also available through the Flutter license registry.
+
+- Flutter logomark and Google Material Icons Dash: unchanged official vector artwork used as editable sample content. [Sources, hashes, licenses and trademark guidance](third_party/flutter-artwork.md).

@@ -2,6 +2,11 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../features/export_session/domain/export_artifact.dart';
+import '../features/export_session/domain/export_delivery_result.dart';
+import 'export_artifact_delivery.dart';
+import 'export_cancellation.dart';
+
 enum PickerLocation { image, svg, audio, font, export, script }
 
 /// Remembers only the parent folder for each picker category. File contents and
@@ -72,6 +77,66 @@ class FilePickerMemory {
       await rememberPath(PickerLocation.export, result.toFilePath());
     }
     return result;
+  }
+
+  /// Native videos remain files through delivery. Web/PNG artifacts retain the
+  /// existing byte-based picker path and browser memory guards.
+  Future<ExportDeliveryResult> saveArtifact({
+    required String fileName,
+    required ExportArtifact artifact,
+    required String mimeType,
+    String? format,
+    ExportCancellation? cancellation,
+  }) async {
+    cancellation?.check();
+    final initialDirectory = await directory(PickerLocation.export);
+    cancellation?.check();
+    final path = artifact.filePath;
+    final ExportDeliveryResult result;
+    final Uri? location;
+    if (path != null) {
+      final delivered = await deliverNativeFile(
+        sourcePath: path,
+        fileName: fileName,
+        mimeType: mimeType,
+        initialDirectory: initialDirectory,
+        cancellation: cancellation,
+      );
+      result = delivered.result;
+      location = delivered.location;
+    } else {
+      final bytes = artifact.bytes;
+      if (bytes == null) throw StateError('Export artifact is disposed.');
+      location = await FilePicker.saveFile(
+        fileName: fileName,
+        bytes: bytes,
+        mimeType: mimeType,
+        initialDirectory: initialDirectory,
+      );
+      result = kIsWeb
+          ? const ExportDeliveryResult.downloadStarted()
+          : location == null
+          ? const ExportDeliveryResult.cancelled()
+          : const ExportDeliveryResult.saved();
+    }
+    if (result.kind == ExportDeliveryKind.cancelled) return result;
+    Object? preferenceError;
+    try {
+      if (location != null && location.isScheme('file')) {
+        await rememberPath(PickerLocation.export, location.toFilePath());
+      }
+      if (format != null) await rememberExportFormat(format);
+    } catch (error) {
+      // The destination/browser handoff already succeeded. Preference failures
+      // are a separate warning and cannot turn that outcome into a failed save.
+      preferenceError = error;
+    }
+    return result.kind == ExportDeliveryKind.downloadStarted
+        ? ExportDeliveryResult.downloadStarted(preferenceError: preferenceError)
+        : ExportDeliveryResult.saved(
+            cleanupError: result.cleanupError,
+            preferenceError: preferenceError,
+          );
   }
 
   Future<String?> lastExportFormat() => _preferences.getString(_formatKey);

@@ -8,12 +8,28 @@ import 'editor_cubit.dart';
 const sceneSettingsConflict =
     'Scene settings changed. Reopen this dialog to review the latest values.';
 
+enum SceneSettingsStatus { editing, applied, cancelled }
+
 class SceneSettingsState {
-  const SceneSettingsState({required this.scene, this.error});
+  const SceneSettingsState({
+    required this.scene,
+    this.error,
+    this.status = SceneSettingsStatus.editing,
+  });
   final Scene scene;
   final String? error;
-  SceneSettingsState copyWith({Scene? scene, String? error}) =>
-      SceneSettingsState(scene: scene ?? this.scene, error: error);
+  final SceneSettingsStatus status;
+  bool get applied => status == SceneSettingsStatus.applied;
+  bool get finished => status != SceneSettingsStatus.editing;
+  SceneSettingsState copyWith({
+    Scene? scene,
+    String? error,
+    SceneSettingsStatus? status,
+  }) => SceneSettingsState(
+    scene: scene ?? this.scene,
+    error: error,
+    status: status ?? this.status,
+  );
 }
 
 /// Owns a local settings draft; the borrowed editor owns document history.
@@ -28,11 +44,19 @@ class SceneSettingsCubit extends Cubit<SceneSettingsState> {
   final int epoch;
 
   void update(Scene value) {
-    if (!isClosed && value.id == source.id) emit(state.copyWith(scene: value));
+    if (!isClosed && !state.finished && value.id == source.id) {
+      emit(state.copyWith(scene: value));
+    }
+  }
+
+  bool cancel() {
+    if (isClosed || state.finished) return false;
+    emit(state.copyWith(status: SceneSettingsStatus.cancelled));
+    return true;
   }
 
   bool apply() {
-    if (isClosed) return false;
+    if (isClosed || state.finished) return false;
     if (editor.isClosed ||
         editor.documentEpoch != epoch ||
         editor.state.scene.id != source.id) {
@@ -74,6 +98,7 @@ class SceneSettingsCubit extends Cubit<SceneSettingsState> {
         transition == current.transitionOverride &&
         _camerasEqual(cameras, current.cameras) &&
         hold == current.holdDuration) {
+      emit(state.copyWith(status: SceneSettingsStatus.applied));
       return true;
     }
     editor.replaceScene(
@@ -84,6 +109,7 @@ class SceneSettingsCubit extends Cubit<SceneSettingsState> {
         holdDuration: hold,
       ),
     );
+    emit(state.copyWith(status: SceneSettingsStatus.applied));
     return true;
   }
 }

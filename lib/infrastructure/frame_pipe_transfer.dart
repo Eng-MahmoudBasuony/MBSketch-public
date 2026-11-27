@@ -206,6 +206,70 @@ Future<void> transferEncodedFrames({
   }
 }
 
+/// Abort can arrive before the writer descriptor exists, while FFmpeg's FIFO
+/// reader is still blocked in open(). A nonblocking writer open/close supplies
+/// EOF without retaining an artificial reader or waiting on a Dart I/O worker.
+/// The caller still joins actual encoder completion before unlinking the pipe.
+Future<void> unblockCancelledEncoderPipe(
+  String pipe,
+  Future<void> encoderCompletion,
+) async {
+  var finished = false;
+  unawaited(
+    encoderCompletion.then<void>(
+      (_) {
+        finished = true;
+      },
+      onError: (Object _, StackTrace _) {
+        finished = true;
+      },
+    ),
+  );
+  await Future<void>.value();
+  if (finished) return;
+  if (!(Platform.isMacOS ||
+      Platform.isIOS ||
+      Platform.isLinux ||
+      Platform.isAndroid)) {
+    throw UnsupportedError('Video frame pipes require a POSIX host.');
+  }
+  if (pipe.isEmpty || pipe.contains('\u0000')) {
+    throw const FileSystemException('Invalid video frame pipe.');
+  }
+  final stat = await FileStat.stat(pipe);
+  if (finished) return;
+  if (stat.type != FileSystemEntityType.pipe) {
+    throw FileSystemException('Invalid video frame pipe.', pipe);
+  }
+  final encoded = utf8.encode(pipe);
+  final path = _PipeSystem.allocate(encoded.length + 1);
+  try {
+    path.asTypedList(encoded.length + 1)
+      ..setRange(0, encoded.length, encoded)
+      ..[encoded.length] = 0;
+    while (!finished) {
+      final descriptor = _PipeSystem.open(
+        path,
+        _writeOnlyFlag |
+            (Platform.isMacOS || Platform.isIOS
+                ? _darwinNonBlockingFlag
+                : _linuxNonBlockingFlag),
+      );
+      if (descriptor >= 0) {
+        _PipeSystem.close(descriptor);
+        return;
+      }
+      final error = _PipeSystem.error;
+      if (error != _noReaderError && error != _interruptedError) {
+        _PipeSystem.throwIo(pipe, error);
+      }
+      await Future<void>.delayed(_pipeRetryInterval);
+    }
+  } finally {
+    _PipeSystem.release(path);
+  }
+}
+
 /// The only native dependency here is the operating system's existing C ABI.
 /// No helper executable, dynamic asset, trust change or global signal handler.
 class _PipeSystem {

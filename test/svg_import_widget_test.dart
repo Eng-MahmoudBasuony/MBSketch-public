@@ -1,3 +1,4 @@
+import 'support/legacy_demo_project.dart';
 import 'support/async_test_driver.dart';
 
 import 'dart:async';
@@ -12,6 +13,7 @@ import 'package:mbsketch/application/editor_cubit.dart';
 import 'package:mbsketch/application/appearance_cubit.dart';
 import 'package:mbsketch/application/library_cubit.dart';
 import 'package:mbsketch/presentation/editor_app.dart';
+import 'package:mbsketch/presentation/layers/layer_header.dart';
 import 'package:mbsketch/domain/project.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
@@ -20,6 +22,8 @@ const importSvgFixture =
     '<svg width="500" height="200"><rect width="500" height="200" fill="black"/></svg>';
 
 void main() {
+  // Keep the historical Flutter host while specifying desktop layer targets.
+  // Global platform changes alter unrelated dialogs and native integration.
   setUp(() => rootBundle.clear());
   setUpAll(() async {
     for (final font in [
@@ -70,10 +74,14 @@ void main() {
               .setMockMethodCallHandler(picker.methodChannel, null);
         });
         await tester.pumpWidget(
-          const MBSketchApp(
-            showDemo: true,
-            initialAppearance: AppearanceState(
-              palette: AppearancePalette.classic,
+          const LayerInteractionTheme(
+            platform: TargetPlatform.macOS,
+            child: MBSketchApp(
+              demoProjectBuilder: legacyDemoProject,
+              showDemo: true,
+              initialAppearance: AppearanceState(
+                palette: AppearancePalette.classic,
+              ),
             ),
           ),
         );
@@ -219,7 +227,15 @@ void main() {
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
             .setMockMethodCallHandler(picker.methodChannel, null);
       });
-      await tester.pumpWidget(const MBSketchApp(showDemo: true));
+      await tester.pumpWidget(
+        const LayerInteractionTheme(
+          platform: TargetPlatform.macOS,
+          child: MBSketchApp(
+            demoProjectBuilder: legacyDemoProject,
+            showDemo: true,
+          ),
+        ),
+      );
       final dynamic window = tester.state(find.byType(EditorWindow));
       final EditorCubit editor = window.editor;
       final LibraryCubit library = window.libraryCubit;

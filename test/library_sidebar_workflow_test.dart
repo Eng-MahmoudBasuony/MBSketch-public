@@ -1,3 +1,4 @@
+import 'support/legacy_demo_project.dart';
 import 'support/async_test_driver.dart';
 
 import 'dart:convert';
@@ -160,10 +161,16 @@ class LibrarySidebarFixture {
     });
     await tester.pumpWidget(
       captureKey == null
-          ? const MBSketchApp(showDemo: true)
+          ? const MBSketchApp(
+              demoProjectBuilder: legacyDemoProject,
+              showDemo: true,
+            )
           : RepaintBoundary(
               key: captureKey,
-              child: const MBSketchApp(showDemo: true),
+              child: const MBSketchApp(
+                demoProjectBuilder: legacyDemoProject,
+                showDemo: true,
+              ),
             ),
     );
     final dynamic window = tester.state(find.byType(EditorWindow));

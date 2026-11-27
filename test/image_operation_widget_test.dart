@@ -1,3 +1,4 @@
+import 'support/legacy_demo_project.dart';
 import 'support/async_test_driver.dart';
 
 import 'dart:async';
@@ -129,7 +130,9 @@ void main() {
       tester.view.resetPhysicalSize();
       tester.view.resetDevicePixelRatio();
     });
-    await tester.pumpWidget(const MBSketchApp(showDemo: true));
+    await tester.pumpWidget(
+      const MBSketchApp(demoProjectBuilder: legacyDemoProject, showDemo: true),
+    );
     final dynamic window = tester.state(find.byType(EditorWindow));
     await _until(tester, () => window.ready as bool, advanceStartupClock: true);
     return window;

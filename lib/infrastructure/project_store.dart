@@ -35,6 +35,18 @@ class ProjectStore implements LibraryRepository, PagedLibraryRepository {
   static const _libraryItemPrefix = 'mbsketch.library.item.v1.';
   static const _libraryRenameJournalKey = 'mbsketch.library.rename.v1';
   Future<void> _libraryPending = Future.value();
+  Future<void> _recentPending = Future.value();
+
+  // Include bookmark creation in the mutation: a slower older save must not
+  // publish its recent snapshot after a newer save or manual list change.
+  Future<T> _recentOperation<T>(Future<T> Function() action) {
+    final result = _recentPending.then((_) => action());
+    _recentPending = result.then<void>(
+      (_) {},
+      onError: (Object _, StackTrace _) {},
+    );
+    return result;
+  }
 
   Future<T> _libraryOperation<T>(Future<T> Function() action) {
     final result = _libraryPending.then((_) async {
@@ -132,7 +144,10 @@ class ProjectStore implements LibraryRepository, PagedLibraryRepository {
     );
   }
 
-  Future<void> remember(DoodleProject project, {String? path}) async {
+  Future<void> remember(
+    DoodleProject project, {
+    String? path,
+  }) => _recentOperation(() async {
     if (path != null) {
       await prefs.setString('mbsketch.project.path.${project.id}', path);
       // A missing bookmark must not turn a successful save into a failed save.
@@ -152,15 +167,18 @@ class ProjectStore implements LibraryRepository, PagedLibraryRepository {
             ...previous.where((p) => p.id != project.id),
           ].take(_recentLimit);
     await _writeRecent(values);
-  }
+  });
 
   /// List management never removes saved files, bookmarks or recovery data.
   Future<void> writeRecentProjects(
     List<DoodleProject> projects, {
     bool reorder = false,
-  }) async {
-    if (reorder) await prefs.setBool('mbsketch.recent.manualOrder', true);
-    await _writeRecent(projects);
+  }) {
+    final snapshot = List<DoodleProject>.of(projects);
+    return _recentOperation(() async {
+      if (reorder) await prefs.setBool('mbsketch.recent.manualOrder', true);
+      await _writeRecent(snapshot);
+    });
   }
 
   Future<String?> recentProjectPath(String id) =>

@@ -1,5 +1,17 @@
 [
   {
+    "name": "Dash",
+    "asset": "assets/library/flutter-dash.svg",
+    "category": "Graphics",
+    "reveal": "contour-paint-v2"
+  },
+  {
+    "name": "Flutter logo",
+    "asset": "assets/library/flutter-logomark.svg",
+    "category": "Graphics",
+    "reveal": "contour-paint-v2"
+  },
+  {
     "name": "Rectangle",
     "asset": "assets/library/shape-Rectangle.svg",
     "category": "Shapes"

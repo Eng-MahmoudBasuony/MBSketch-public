@@ -1,3 +1,5 @@
+import '../application/default_demo_project.dart';
+import '../features/export_session/presentation/export_error_text.dart';
 import '../application/scene_settings_cubit.dart';
 import '../features/reference_studio/animation/artwork_separation_dialog.dart';
 import '../features/design_profiles/domain/project_design_profiles.dart';
@@ -146,6 +148,7 @@ import '../engine/graphic_transform.dart';
 import '../infrastructure/project_store.dart';
 import '../infrastructure/audio_playback.dart';
 import '../infrastructure/export_service.dart';
+import '../features/export_session/application/export_session_cubit.dart';
 import '../infrastructure/file_picker_memory.dart';
 import '../infrastructure/video_encoder.dart';
 
@@ -153,11 +156,13 @@ class MBSketchApp extends StatefulWidget {
   const MBSketchApp({
     super.key,
     this.showDemo = false,
+    this.demoProjectBuilder,
     this.initialAppearance = const AppearanceState(),
     this.startupArtwork,
     this.initialStartupSoundEnabled = true,
   });
   final bool showDemo;
+  final Future<DoodleProject> Function()? demoProjectBuilder;
   // The entrypoint preloads preferences before runApp to avoid a theme flash.
   final AppearanceState initialAppearance;
   final StartupArtworkAssets? startupArtwork;
@@ -242,6 +247,7 @@ class _MBSketchAppState extends State<MBSketchApp> {
           home: Builder(
             builder: (target) => EditorWindow(
               showDemo: widget.showDemo,
+              demoProjectBuilder: widget.demoProjectBuilder,
               onWorkspaceChanged: (value) {
                 if (mounted && workspace != value) {
                   setState(() => workspace = value);
@@ -275,11 +281,13 @@ class EditorWindow extends StatefulWidget {
     this.startupArtwork,
     this.initialStartupSoundEnabled = true,
     this.showDemo = false,
+    this.demoProjectBuilder,
     this.onWorkspaceChanged,
   });
   final ValueChanged<bool>? onWorkspaceChanged;
   final void Function(ThemeMode) onTheme;
   final bool showDemo;
+  final Future<DoodleProject> Function()? demoProjectBuilder;
   final ThemeMode themeMode;
   final AppearancePalette palette;
   final ValueChanged<AppearancePalette>? onPalette;
@@ -683,44 +691,12 @@ class _EditorWindowState extends State<EditorWindow>
     }
   }
 
-  Future<DoodleProject> demo() async {
-    final svg = await rootBundle.loadString(
-      'assets/library/peep-43.svg',
-      cache: false,
-    );
-    return DoodleProject(
-      title: 'MBSketch — First scene',
-      scenes: [
-        Scene(
-          graphics: [
-            Graphic(
-              name: 'Your Title Here',
-              text: 'Your Title Here',
-              x: 260,
-              y: 60,
-              width: 430,
-              height: 56,
-              fontSize: 40,
-              duration: 1,
-            ),
-            Graphic(
-              name: 'Character',
-              svg: svg,
-              x: 380,
-              y: 180,
-              width: 220,
-              height: 300,
-              delay: 1.5,
-              duration: 1.5,
-            ),
-          ],
-        ),
-      ],
-    );
-  }
+  Future<DoodleProject> demo() =>
+      (widget.demoProjectBuilder ?? createDefaultDemoProject)();
 
   @override
   void dispose() {
+    final exportClosing = _activeExportSession?.close();
     stopCameraPreview();
     cameraClock.dispose();
     cameraDraft?.close();
@@ -756,7 +732,24 @@ class _EditorWindowState extends State<EditorWindow>
     unawaited(startupAudio.dispose());
     drawing.close();
     editor.close();
-    art.dispose();
+    if (exportClosing == null) {
+      art.dispose();
+    } else {
+      unawaited(
+        exportClosing.whenComplete(art.dispose).catchError((
+          Object error,
+          StackTrace stack,
+        ) {
+          FlutterError.reportError(
+            FlutterErrorDetails(
+              exception: error,
+              stack: stack,
+              library: 'export session disposal',
+            ),
+          );
+        }),
+      );
+    }
     super.dispose();
   }
 
@@ -793,10 +786,15 @@ class _EditorWindowState extends State<EditorWindow>
   }
 
   Future<bool> mayClose() async {
-    if (projectSave.state.saving) return false;
+    if (!mounted || editor.isClosed || projectSave.state.saving) return false;
+    final epoch = editor.documentEpoch;
+    bool current() =>
+        mounted && !editor.isClosed && editor.documentEpoch == epoch;
     if (!launched || !editor.dirty) return true;
-    final result = await showDialog<String>(
+    final navigator = Navigator.of(context, rootNavigator: true);
+    final route = DialogRoute<String>(
       context: context,
+      themes: InheritedTheme.capture(from: context, to: navigator.context),
       builder: (ctx) => AlertDialog(
         title: const LText('Unsaved changes'),
         content: const LText('Save your project before closing?'),
@@ -816,9 +814,16 @@ class _EditorWindowState extends State<EditorWindow>
         ],
       ),
     );
+    final popped = navigator.push(route);
+    // TransitionRoute.completed also settles if its Navigator is disposed,
+    // unlike the popped Future alone. Keep the owner's dialog lifetime bounded.
+    final result = await Future.any<String?>([popped, route.completed]);
+    await route.completed;
+    if (!current()) return false;
     if (result == 'discard') return true;
     if (result == 'save') {
-      return await save() && !editor.dirty;
+      final saved = await save();
+      return current() && saved && !editor.dirty;
     }
     return false;
   }
@@ -890,39 +895,68 @@ class _EditorWindowState extends State<EditorWindow>
   }
 
   Future<bool> save({bool asCopy = false}) async {
-    if (projectSave.state.saving) return false;
+    if (!mounted || projectSave.isClosed || projectSave.state.saving) {
+      return false;
+    }
+    final epoch = editor.documentEpoch;
+    final session = projectSave.session;
+    final operation = projectSave.operation + 1;
+    final notice = 'project-save:$session:$operation';
+    bool current() =>
+        mounted &&
+        !editor.isClosed &&
+        editor.documentEpoch == epoch &&
+        !projectSave.isClosed &&
+        projectSave.session == session &&
+        projectSave.operation == operation;
     final snapshot = editor.state.project;
     final updating = projectSave.state.canUpdate && !asCopy;
     try {
-      message(
-        'Saving project…',
-        kind: FeedbackKind.progress,
-        id: 'project-save',
+      message('Saving project…', kind: FeedbackKind.progress, id: notice);
+      final receipt = await projectSave.saveWithReceipt(
+        snapshot,
+        asCopy: asCopy,
       );
-      if (!await projectSave.save(snapshot, asCopy: asCopy)) {
-        if (mounted) AppFeedback.dismiss(context, 'project-save');
+      if (!current() || !projectSave.isCurrent(receipt)) {
+        if (mounted) AppFeedback.dismiss(context, notice);
+        return false;
+      }
+      if (!receipt.saved) {
+        if (mounted) AppFeedback.dismiss(context, notice);
         return false;
       }
       editor.saved(snapshot);
       message(
         updating ? 'Project updated' : 'Project saved',
         kind: FeedbackKind.success,
-        id: 'project-save',
+        id: notice,
       );
       try {
-        await store.remember(snapshot, path: projectSave.state.path);
-        if (!await recentProjects.load()) {
+        await store.remember(snapshot, path: receipt.path);
+        if (!await recentProjects.load() && current()) {
           message(
             'Project saved, but the recent projects list could not be updated.',
           );
         }
       } catch (_) {
+        if (!current()) {
+          if (mounted) AppFeedback.dismiss(context, notice);
+          return false;
+        }
         message(
           'Project saved, but the recent projects list could not be updated.',
         );
       }
+      if (!current()) {
+        if (mounted) AppFeedback.dismiss(context, notice);
+        return false;
+      }
       return true;
     } catch (e) {
+      if (!current()) {
+        if (mounted) AppFeedback.dismiss(context, notice);
+        return false;
+      }
       message(
         e is PlatformException && e.message != null
             ? e.message!
@@ -930,7 +964,7 @@ class _EditorWindowState extends State<EditorWindow>
             ? e.message
             : 'Could not update the project. Reopen the file or save a new copy.',
         kind: FeedbackKind.error,
-        id: 'project-save',
+        id: notice,
       );
       return false;
     }
@@ -1325,7 +1359,7 @@ class _EditorWindowState extends State<EditorWindow>
 
   Future<void> addAsset(Map<String, dynamic> item) async {
     final source = await rootBundle.loadString(item['asset']);
-    final g = Graphic(name: item['name'], svg: source);
+    final g = Graphic(name: item['name'], svg: prepareBuiltInArtwork(source, item));
     editor.add(g);
   }
 
@@ -1357,12 +1391,35 @@ class _EditorWindowState extends State<EditorWindow>
     }
   }
 
-  Future<void> export() async {
+  Future<void>? _exportFlow;
+
+  Future<void> export() {
+    if (!mounted || !ready || editor.isClosed) return Future<void>.value();
+    final pending = _exportFlow;
+    if (pending != null) return pending;
+    // Install the lifetime before any picker, preparation or encoder callback
+    // can run. Every caller shares the complete chooser/preparation/batch flow.
+    final epoch = editor.documentEpoch;
+    return _exportFlow = Future<void>(() => _runExportFlow(epoch))
+        .catchError((Object error, StackTrace stack) {
+          if (mounted && !editor.isClosed && editor.documentEpoch == epoch) {
+            Error.throwWithStackTrace(error, stack);
+          }
+        })
+        .whenComplete(() {
+          _exportFlow = null;
+        });
+  }
+
+  Future<void> _runExportFlow(int epoch) async {
+    bool current() =>
+        mounted && !editor.isClosed && editor.documentEpoch == epoch;
+    if (!mounted || !current()) return;
     final source = editor.state.project;
     var plan = editor.state.plan;
     if (plan != null && !identical(plan.project, source)) {
       plan = await ProjectPlan.build(source, art);
-      if (!mounted) return;
+      if (!mounted || !current()) return;
     }
     if (plan == null || plan.duration <= 0) {
       message('Add a graphic before exporting.');
@@ -1371,7 +1428,7 @@ class _EditorWindowState extends State<EditorWindow>
     final sourceDuration =
         exportFrameCount(plan) / source.settings.videoRate.fps;
     final lastFormat = await pickerMemory.lastExportFormat();
-    if (!mounted) return;
+    if (!mounted || !current()) return;
     var generalFormat = lastFormat;
     OutputVariant? output;
     bool batch = false;
@@ -1379,8 +1436,10 @@ class _EditorWindowState extends State<EditorWindow>
     final deliverySession = PlatformExportCubit();
     String? format;
     try {
-      format = await showDialog<String>(
+      final navigator = Navigator.of(context, rootNavigator: true);
+      final chooser = DialogRoute<String>(
         context: context,
+        themes: InheritedTheme.capture(from: context, to: navigator.context),
         builder: (_) => BlocProvider.value(
           value: deliverySession,
           child: StatefulBuilder(
@@ -1481,10 +1540,13 @@ class _EditorWindowState extends State<EditorWindow>
           ),
         ),
       );
+      final popped = navigator.push(chooser);
+      format = await Future.any<String?>([popped, chooser.completed]);
+      await chooser.completed;
     } finally {
       await deliverySession.close();
     }
-    if (format == null || !mounted) return;
+    if (format == null || !current()) return;
     final snapshot = editor.state.project;
     if (format == 'platform') {
       try {
@@ -1501,7 +1563,7 @@ class _EditorWindowState extends State<EditorWindow>
             delivery.project(snapshot),
             art,
           );
-          if (!mounted ||
+          if (!current() ||
               !await _exportPreparedPlan(
                 selectedPlan,
                 'mp4',
@@ -1531,97 +1593,110 @@ class _EditorWindowState extends State<EditorWindow>
               ).copyWith(title: '${snapshot.title} - ${variant.name}');
         selectedPlan = await ProjectPlan.build(project, art);
       } on OutputValidationFailure catch (e) {
-        if (!mounted) return;
+        if (!mounted || !current()) return;
         message(context.tr(e.message), kind: FeedbackKind.error);
         return;
       }
-      if (!mounted) return;
+      if (!mounted || !current()) return;
       if (!await _exportPreparedPlan(selectedPlan, format)) return;
     }
   }
+
+  ExportSessionCubit? _activeExportSession;
 
   Future<bool> _exportPreparedPlan(
     ProjectPlan plan,
     String format, {
     Mp4Encoding? encoding,
   }) async {
+    if (!mounted || _activeExportSession != null) return false;
     stop();
-    setState(() => exporting = true);
-    final service = ExportService();
-    final progress = ValueNotifier<double>(0);
-    final progressClock = Stopwatch()..start();
-    void reportProgress(double value) {
-      if (value >= 1 || progressClock.elapsedMilliseconds >= 100) {
-        progress.value = value;
-        progressClock.reset();
-      }
-    }
-
-    final dialog = showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      builder: (ctx) => PopScope(
-        canPop: false,
-        child: AlertDialog(
-          title: const LText('Exporting video'),
-          content: ValueListenableBuilder<double>(
-            valueListenable: progress,
-            builder: (ctx, p, _) => ExportProgressContent(progress: p),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => service.cancelled = true,
-              child: const LText('Cancel export'),
-            ),
-          ],
-        ),
-      ),
-    );
-    Uint8List? bytes;
-    Object? error;
-    try {
-      bytes = switch (format) {
-        'mp4' => await service.mp4(
-          plan,
-          renderer,
-          reportProgress,
-          encoding: encoding,
-        ),
-        'mov' => await service.proRes(plan, renderer, reportProgress),
-        _ => await service.pngSequence(plan, renderer, reportProgress),
-      };
-    } catch (e) {
-      error = e;
-    }
-    if (mounted) Navigator.of(context, rootNavigator: true).pop();
-    await dialog;
-    progress.dispose();
-    if (mounted) setState(() => exporting = false);
-    if (error is ExportCancelled) {
-      message('Export cancelled');
-      return false;
-    }
-    if (error != null) {
-      message('$error', kind: FeedbackKind.error);
-      return false;
-    }
-    if (bytes != null) {
-      final result = await pickerMemory.saveFile(
+    final session = ExportSessionCubit(
+      encode: (cancellation, progress) => ExportService(
+        cancellation: cancellation,
+      ).artifact(plan, renderer, progress, format: format, encoding: encoding),
+      deliver: (artifact, cancellation) => pickerMemory.saveArtifact(
         fileName: '${plan.project.title}.$format',
-        bytes: bytes,
+        artifact: artifact,
         mimeType: format == 'mp4'
             ? 'video/mp4'
             : format == 'mov'
             ? 'video/quicktime'
             : 'application/zip',
-      );
-      if (result != null) {
-        await pickerMemory.rememberExportFormat(format);
-        message('Export saved', kind: FeedbackKind.success);
-        return true;
-      }
+        format: format,
+        cancellation: cancellation,
+      ),
+    );
+    _activeExportSession = session;
+    setState(() => exporting = true);
+    final navigator = Navigator.of(context, rootNavigator: true);
+    final route = DialogRoute<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => BlocBuilder<ExportSessionCubit, ExportSessionState>(
+        bloc: session,
+        builder: (_, state) => PopScope(
+          canPop: false,
+          child: AlertDialog(
+            title: LText(
+              state.phase == ExportSessionPhase.delivering
+                  ? 'Saving export'
+                  : 'Exporting video',
+            ),
+            content: ExportProgressContent(progress: state.progress),
+            actions: [
+              TextButton(
+                onPressed:
+                    state.phase == ExportSessionPhase.encoding &&
+                        !state.cancelRequested
+                    ? session.cancel
+                    : null,
+                child: const LText('Cancel export'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    final shown = navigator.push(route);
+    try {
+      await session.run();
+    } finally {
+      await session.close();
+      if (route.isActive) route.navigator?.removeRoute(route);
+      await shown;
+      await route.completed;
+      if (identical(_activeExportSession, session)) _activeExportSession = null;
+      if (mounted) setState(() => exporting = false);
     }
-    return false;
+    final state = session.state;
+    if (state.succeeded) {
+      message(
+        state.delivery?.kind == ExportDeliveryKind.downloadStarted
+            ? 'Export download started'
+            : 'Export saved',
+        kind: FeedbackKind.success,
+      );
+    } else if (state.phase == ExportSessionPhase.cancelled) {
+      if (state.cancelRequested || state.error is ExportCancelled) {
+        message('Export cancelled');
+      }
+    } else if (state.error != null) {
+      message(exportErrorText(state.error!), kind: FeedbackKind.error);
+    }
+    if (state.cleanupError != null) {
+      message(
+        'Temporary export files could not be removed.',
+        kind: FeedbackKind.warning,
+      );
+    }
+    if (state.delivery?.preferenceError != null) {
+      message(
+        'Export preferences could not be saved.',
+        kind: FeedbackKind.warning,
+      );
+    }
+    return state.succeeded;
   }
 
   @override
@@ -3937,13 +4012,19 @@ class _EditorWindowState extends State<EditorWindow>
           ),
           actions: [
             TextButton(
-              onPressed: () => Navigator.pop(ctx),
+              onPressed: state.finished
+                  ? null
+                  : () {
+                      if (draft.cancel()) Navigator.pop(ctx);
+                    },
               child: const LText('Cancel'),
             ),
             FilledButton(
-              onPressed: () {
-                if (draft.apply()) Navigator.pop(ctx);
-              },
+              onPressed: state.finished
+                  ? null
+                  : () {
+                      if (draft.apply()) Navigator.pop(ctx);
+                    },
               child: const LText('Apply'),
             ),
           ],

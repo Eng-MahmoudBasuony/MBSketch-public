@@ -36,6 +36,7 @@ class SvgContours {
     void Function(List<double> lengths)? onStrokeLengths,
     void Function(List<ui.Path?> clips)? onStrokeClips,
     bool resolveSettledBounds = true,
+    bool paintedOnly = false,
     String? settledPaintSource,
   }) {
     if (onBounds != null && resolveSettledBounds) {
@@ -45,6 +46,7 @@ class SvgContours {
         parse(
           settled,
           resolveSettledBounds: false,
+          paintedOnly: paintedOnly,
           onBounds: (_, bounds) {
             painted = painted?.expandToInclude(bounds) ?? bounds;
           },
@@ -52,6 +54,7 @@ class SvgContours {
         final original = parse(
           source,
           resolveSettledBounds: false,
+          paintedOnly: paintedOnly,
           onStrokeLengths: onStrokeLengths,
           onStrokeClips: onStrokeClips,
           onBounds: (bounds, _) {
@@ -358,7 +361,13 @@ class SvgContours {
             'SVG $tag is not available as drawable path geometry; convert it to outlines for matching stroke animation.',
           );
       }
-      if (p != null && visible) {
+      final hasPaint =
+          ((style['fill'] ?? 'black') != 'none' &&
+              (double.tryParse(style['fill-opacity'] ?? '1') ?? 1) > 0) ||
+          ((style['stroke'] ?? 'none') != 'none' &&
+              (double.tryParse(style['stroke-opacity'] ?? '1') ?? 1) > 0 &&
+              (double.tryParse(style['stroke-width'] ?? '1') ?? 1) > 0);
+      if (p != null && visible && (!paintedOnly || hasPaint)) {
         p.fillType = style['fill-rule'] == 'evenodd'
             ? ui.PathFillType.evenOdd
             : ui.PathFillType.nonZero;

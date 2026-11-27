@@ -60,39 +60,47 @@ void main() {
                     ),
                     store,
                   );
-            final bytes = mov
-                ? await ExportService().proRes(exportPlan, renderer, (_) {})
-                : await ExportService().mp4(exportPlan, renderer, (_) {});
-            final file = File('${temp.path}/blank.${mov ? 'mov' : 'mp4'}');
-            await file.writeAsBytes(bytes);
-            final decoded = await Process.run('ffmpeg', [
-              '-v',
-              'error',
-              '-i',
-              file.path,
-              '-frames:v',
-              '1',
-              '-pix_fmt',
-              'rgba',
-              '-f',
-              'rawvideo',
-              'pipe:1',
-            ], stdoutEncoding: null);
-            expect(decoded.exitCode, 0, reason: '${decoded.stderr}');
-            final frame = decoded.stdout as List<int>;
-            expect(frame.length, width * (width * 9 ~/ 16) * 4);
-            // Transparent MOV stays empty; opaque MP4 stays uniformly black.
-            // Any personal mark adds visible pixels somewhere in this frame.
-            for (var i = 0; i < frame.length; i += 4) {
-              if (mov) {
-                if (frame[i + 3] != 0) {
-                  fail('Unexpected visible MOV pixel ${i ~/ 4}');
-                }
-              } else {
-                if (frame[i] > 3 || frame[i + 1] > 3 || frame[i + 2] > 3) {
-                  fail('Unexpected non-black MP4 pixel ${i ~/ 4}');
+            final artifact = await ExportService().artifact(
+              exportPlan,
+              renderer,
+              (_) {},
+              format: mov ? 'mov' : 'mp4',
+            );
+            expect(artifact.bytes, isNull);
+            final file = File(artifact.filePath!);
+            try {
+              final decoded = await Process.run('ffmpeg', [
+                '-v',
+                'error',
+                '-i',
+                file.path,
+                '-frames:v',
+                '1',
+                '-pix_fmt',
+                'rgba',
+                '-f',
+                'rawvideo',
+                'pipe:1',
+              ], stdoutEncoding: null);
+              expect(decoded.exitCode, 0, reason: '${decoded.stderr}');
+              final frame = decoded.stdout as List<int>;
+              expect(frame.length, width * (width * 9 ~/ 16) * 4);
+              // Transparent MOV stays empty; opaque MP4 stays uniformly black.
+              // Any personal mark adds visible pixels somewhere in this frame.
+              for (var i = 0; i < frame.length; i += 4) {
+                if (mov) {
+                  if (frame[i + 3] != 0) {
+                    fail('Unexpected visible MOV pixel ${i ~/ 4}');
+                  }
+                } else {
+                  if (frame[i] > 3 || frame[i + 1] > 3 || frame[i + 2] > 3) {
+                    fail('Unexpected non-black MP4 pixel ${i ~/ 4}');
+                  }
                 }
               }
+            } finally {
+              await artifact.dispose();
+              expect(await file.exists(), isFalse);
             }
           }
         } finally {

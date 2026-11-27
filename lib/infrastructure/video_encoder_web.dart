@@ -8,6 +8,7 @@ import 'dart:typed_data';
 import '../engine/audio_timeline.dart';
 import '../engine/timeline.dart';
 import 'export_cancellation.dart';
+import '../features/export_session/domain/export_artifact.dart';
 import '../engine/export_timeline.dart';
 
 @JS('doodleEncoderBegin')
@@ -88,3 +89,28 @@ Future<Uint8List> encodeProRes(
     'ProRes MOV is available in the desktop/mobile app. Use transparent PNG frames here.',
   );
 }
+
+Future<ExportArtifact> encodeMp4Artifact(
+  ProjectPlan plan,
+  Stream<Uint8List> frames,
+  void Function(double) progress, {
+  ExportCancellation? cancellation,
+  Mp4Encoding? encoding,
+}) async => MemoryExportArtifact(
+  await encodeMp4(
+    plan,
+    frames,
+    progress,
+    cancellation: cancellation,
+    encoding: encoding,
+  ),
+);
+
+Future<ExportArtifact> encodeProResArtifact(
+  ProjectPlan plan,
+  Stream<Uint8List> frames,
+  void Function(double) progress, {
+  ExportCancellation? cancellation,
+}) async => MemoryExportArtifact(
+  await encodeProRes(plan, frames, progress, cancellation: cancellation),
+);

@@ -1,3 +1,5 @@
+import 'support/legacy_demo_project.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/engine/built_in_templates.dart';
@@ -11,7 +13,9 @@ void main() {
         InMemorySharedPreferencesAsync.empty();
     await tester.binding.setSurfaceSize(const Size(1360, 850));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    await tester.pumpWidget(const MBSketchApp(showDemo: true));
+    await tester.pumpWidget(
+      const MBSketchApp(demoProjectBuilder: legacyDemoProject, showDemo: true),
+    );
     await (() async {
       for (
         var i = 0;

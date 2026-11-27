@@ -118,4 +118,35 @@ void main() {
       expect(draft.state.error, sceneSettingsConflict);
     },
   );
+  test(
+    'repeated Apply cannot add hold or another history step while route closes',
+    () {
+      draft.update(draft.state.scene.copyWith(holdDuration: 2));
+      final original = editor.state.project;
+      expect(draft.apply(), true);
+      final applied = editor.state.project;
+      expect(draft.state.applied, true);
+      expect(draft.apply(), false);
+      expect(editor.state.project, same(applied));
+      expect(editor.state.scene.holdDuration, 2);
+      draft.update(draft.state.scene.copyWith(holdDuration: 9));
+      expect(draft.state.scene.holdDuration, 2);
+      editor.undo();
+      expect(editor.state.project, same(original));
+      expect(editor.canUndo, false);
+    },
+  );
+  test('cancel finishes the draft once and rejects later callbacks', () {
+    final original = editor.state.project;
+    draft.update(draft.state.scene.copyWith(name: 'local'));
+    expect(draft.cancel(), true);
+    expect(draft.state.finished, true);
+    expect(draft.state.applied, false);
+    expect(draft.cancel(), false);
+    expect(draft.apply(), false);
+    draft.update(draft.state.scene.copyWith(name: 'late'));
+    expect(draft.state.scene.name, 'local');
+    expect(editor.state.project, same(original));
+    expect(editor.canUndo, false);
+  });
 }

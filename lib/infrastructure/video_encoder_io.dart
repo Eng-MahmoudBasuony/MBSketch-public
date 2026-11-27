@@ -11,6 +11,10 @@ import 'package:path_provider/path_provider.dart';
 
 import '../engine/timeline.dart';
 import 'export_cancellation.dart';
+import 'export_cleanup.dart';
+import '../features/export_session/domain/export_delivery_result.dart';
+import '../features/export_session/domain/export_artifact.dart';
+import 'export_artifact_io.dart';
 import 'ffmpeg_frame_pipe.dart';
 import '../engine/export_timeline.dart';
 
@@ -18,6 +22,31 @@ bool get supportsMp4 => true;
 bool get supportsProRes =>
     Platform.isMacOS || Platform.isIOS || Platform.isAndroid;
 Future<Uint8List> encodeProRes(
+  ProjectPlan plan,
+  Stream<Uint8List> frames,
+  void Function(double) progress, {
+  ExportCancellation? cancellation,
+}) => materializeExportArtifact(
+  encodeProResArtifact(plan, frames, progress, cancellation: cancellation),
+);
+
+Future<Uint8List> encodeMp4(
+  ProjectPlan plan,
+  Stream<Uint8List> frames,
+  void Function(double) progress, {
+  ExportCancellation? cancellation,
+  Mp4Encoding? encoding,
+}) => materializeExportArtifact(
+  encodeMp4Artifact(
+    plan,
+    frames,
+    progress,
+    cancellation: cancellation,
+    encoding: encoding,
+  ),
+);
+
+Future<ExportArtifact> encodeProResArtifact(
   ProjectPlan plan,
   Stream<Uint8List> frames,
   void Function(double) progress, {
@@ -30,7 +59,7 @@ Future<Uint8List> encodeProRes(
   proRes: true,
 );
 
-Future<Uint8List> encodeMp4(
+Future<ExportArtifact> encodeMp4Artifact(
   ProjectPlan plan,
   Stream<Uint8List> frames,
   void Function(double) progress, {
@@ -51,7 +80,7 @@ Future<Uint8List> encodeMp4(
   );
 }
 
-Future<Uint8List> _encodeVideo(
+Future<ExportArtifact> _encodeVideo(
   ProjectPlan plan,
   Stream<Uint8List> frames,
   void Function(double) progress, {
@@ -71,6 +100,14 @@ Future<Uint8List> _encodeVideo(
   ).create(recursive: true);
   final dir = await parent.createTemp('session-');
   Process? process;
+  Object? primaryError;
+  var transferred = false;
+  ExportArtifact transfer(String output) {
+    cancellation?.check();
+    transferred = true;
+    return FileExportArtifact(path: output, stagingDirectory: dir);
+  }
+
   try {
     final size = plan.project.settings.outputSize;
     final output = '${dir.path}/video.${proRes ? 'mov' : 'mp4'}';
@@ -162,7 +199,7 @@ Future<Uint8List> _encodeVideo(
     ]);
     if (!const bool.fromEnvironment('NATIVE_EXPORT_TEST')) {
       await encodeFramesWithBundledFfmpeg(args, frames, cancellation);
-      return await File(output).readAsBytes();
+      return transfer(output);
     }
     final candidates = [
       if (Platform.isMacOS) '/opt/homebrew/bin/ffmpeg',
@@ -192,13 +229,35 @@ Future<Uint8List> _encodeVideo(
     final error = await errors;
     cancellation?.check();
     if (exit != 0) throw StateError('Video encoding failed: $error');
-    return await File(output).readAsBytes();
-  } catch (_) {
-    cancellation?.check();
-    rethrow;
+    return transfer(output);
+  } catch (error, stack) {
+    primaryError = error is ExportDeliveryFailure
+        ? error
+        : cancellation?.cancelled == true
+        ? ExportCancelled()
+        : error;
+    Error.throwWithStackTrace(primaryError, stack);
   } finally {
     removeCancellation?.call();
-    process?.kill();
-    if (await dir.exists()) await dir.delete(recursive: true);
+    if (!transferred) {
+      await cleanupExportStaging(
+        primaryError: primaryError,
+        stopEncoder: process == null
+            ? null
+            : () async {
+                final running = process!;
+                running.kill();
+                await running.exitCode;
+                try {
+                  await running.stdin.close();
+                } catch (_) {
+                  // A cancelled writer may already have a broken/closed input pipe.
+                }
+              },
+        removeStaging: () async {
+          if (await dir.exists()) await dir.delete(recursive: true);
+        },
+      );
+    }
   }
 }

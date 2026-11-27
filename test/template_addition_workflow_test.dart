@@ -1,3 +1,4 @@
+import 'support/legacy_demo_project.dart';
 import 'support/async_test_driver.dart';
 
 import 'dart:async';
@@ -197,7 +198,9 @@ Future<LibrarySidebarFixture> openTemplateFixture(
     tester.view.resetPhysicalSize();
     tester.view.resetDevicePixelRatio();
   });
-  await tester.pumpWidget(const MBSketchApp(showDemo: true));
+  await tester.pumpWidget(
+    const MBSketchApp(demoProjectBuilder: legacyDemoProject, showDemo: true),
+  );
   final f = LibrarySidebarFixture(
     tester,
     tester.state(find.byType(EditorWindow)),

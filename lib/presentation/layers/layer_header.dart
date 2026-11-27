@@ -28,25 +28,27 @@ class LayerHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final largeTargets = _largeLayerTargets(context);
     if (compact) {
-      return Row(
+      Widget row({bool showThumbnail = true}) => Row(
         textDirection: TextDirection.ltr,
         children: [
-          SizedBox(
-            width: 36,
-            height: 36,
-            child: RepaintBoundary(
-              child: FutureBuilder<Artwork>(
-                future: artworks.load(graphic),
-                builder: (context, snapshot) => snapshot.hasData
-                    ? CustomPaint(
-                        painter: LayerThumbnailPainter(snapshot.data!),
-                      )
-                    : const Icon(Icons.image_outlined, size: 20),
+          if (showThumbnail)
+            SizedBox(
+              width: 36,
+              height: 36,
+              child: RepaintBoundary(
+                child: FutureBuilder<Artwork>(
+                  future: artworks.load(graphic),
+                  builder: (context, snapshot) => snapshot.hasData
+                      ? CustomPaint(
+                          painter: LayerThumbnailPainter(snapshot.data!),
+                        )
+                      : const Icon(Icons.image_outlined, size: 20),
+                ),
               ),
             ),
-          ),
-          const SizedBox(width: 8),
+          if (showThumbnail) const SizedBox(width: 8),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -104,16 +106,44 @@ class LayerHeader extends StatelessWidget {
                 message: context.tr('Drag to reorder layers'),
                 child: MouseRegion(
                   cursor: SystemMouseCursors.grab,
-                  child: const SizedBox(
-                    width: 24,
-                    height: 36,
-                    child: Icon(Icons.drag_indicator, size: 18),
+                  child: SizedBox(
+                    width: largeTargets ? _minimumLayerTouchTarget : 24,
+                    height: largeTargets ? _minimumLayerTouchTarget : 36,
+                    child: const Icon(Icons.drag_indicator, size: 18),
                   ),
                 ),
               ),
             ),
           ),
         ],
+      );
+      if (!largeTargets) return row();
+      return LayoutBuilder(
+        builder: (context, constraints) {
+          const actionsWidth = _minimumLayerTouchTarget * 3;
+          const minimumLabelWidth = 48.0;
+          const thumbnailWidth = 36.0 + 8;
+          final minimumRowWidth = actionsWidth + minimumLabelWidth;
+          final showThumbnail =
+              constraints.maxWidth >= minimumRowWidth + thumbnailWidth;
+          // A narrow row scrolls instead of shrinking buttons or hiding the
+          // layer name. The surrounding layer row remains 48dp high.
+          final content = constraints.maxWidth < minimumRowWidth
+              ? SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  reverse: Directionality.of(context) == TextDirection.rtl,
+                  child: SizedBox(
+                    width: minimumRowWidth,
+                    child: row(showThumbnail: false),
+                  ),
+                )
+              : row(showThumbnail: showThumbnail);
+          return Semantics(
+            container: true,
+            label: graphic.name,
+            child: content,
+          );
+        },
       );
     }
     return Row(
@@ -206,17 +236,27 @@ class LayerHeader extends StatelessWidget {
                         label: context.tr('Drag to reorder layers'),
                         child: MouseRegion(
                           cursor: SystemMouseCursors.grab,
-                          child: Container(
-                            width: 36,
-                            height: 36,
-                            decoration: BoxDecoration(
-                              border: Border.all(color: colors.outlineVariant),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Icon(
-                              Icons.drag_indicator,
-                              size: 20,
-                              color: colors.onSurfaceVariant,
+                          child: SizedBox(
+                            width: largeTargets ? _minimumLayerTouchTarget : 36,
+                            height: largeTargets
+                                ? _minimumLayerTouchTarget
+                                : 36,
+                            child: Center(
+                              child: Container(
+                                width: 36,
+                                height: 36,
+                                decoration: BoxDecoration(
+                                  border: Border.all(
+                                    color: colors.outlineVariant,
+                                  ),
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: Icon(
+                                  Icons.drag_indicator,
+                                  size: 20,
+                                  color: colors.onSurfaceVariant,
+                                ),
+                              ),
                             ),
                           ),
                         ),
@@ -250,27 +290,47 @@ class LayerAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final hitSize = _largeLayerTargets(context)
+        ? math.max(size, _minimumLayerTouchTarget)
+        : size;
+    final decoration = BoxDecoration(
+      color: active ? colors.primaryContainer : colors.surface,
+      border: Border.all(
+        color: active ? colors.primary : colors.outlineVariant,
+      ),
+      borderRadius: BorderRadius.circular(8),
+    );
+    final button = IconButton(
+      tooltip: label,
+      onPressed: onPressed,
+      padding: EdgeInsets.zero,
+      color: active ? colors.onPrimaryContainer : colors.onSurfaceVariant,
+      icon: Icon(icon, size: 19),
+    );
     return Semantics(
+      label: label,
+      button: true,
+      enabled: true,
       toggled: active,
+      onTap: onPressed,
+      excludeSemantics: true,
       child: SizedBox(
-        width: size,
-        height: size,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: active ? colors.primaryContainer : colors.surface,
-            border: Border.all(
-              color: active ? colors.primary : colors.outlineVariant,
-            ),
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: IconButton(
-            tooltip: label,
-            onPressed: onPressed,
-            padding: EdgeInsets.zero,
-            color: active ? colors.onPrimaryContainer : colors.onSurfaceVariant,
-            icon: Icon(icon, size: 19),
-          ),
-        ),
+        width: hitSize,
+        height: hitSize,
+        child: hitSize == size
+            ? DecoratedBox(decoration: decoration, child: button)
+            : Stack(
+                alignment: Alignment.center,
+                children: [
+                  IgnorePointer(
+                    child: SizedBox.square(
+                      dimension: size,
+                      child: DecoratedBox(decoration: decoration),
+                    ),
+                  ),
+                  Positioned.fill(child: button),
+                ],
+              ),
       ),
     );
   }
@@ -301,3 +361,38 @@ class LayerThumbnailPainter extends CustomPainter {
   bool shouldRepaint(LayerThumbnailPainter oldDelegate) =>
       !identical(artwork, oldDelegate.artwork);
 }
+
+/// Scope the interaction platform of embedded layer controls without changing
+/// Flutter chrome, document rendering or native integration in their host.
+/// Accessibility navigation still requires large targets in every scope.
+class LayerInteractionTheme extends InheritedWidget {
+  const LayerInteractionTheme({
+    super.key,
+    required this.platform,
+    required super.child,
+  });
+  final TargetPlatform platform;
+
+  static TargetPlatform platformOf(BuildContext context) =>
+      context
+          .dependOnInheritedWidgetOfExactType<LayerInteractionTheme>()
+          ?.platform ??
+      Theme.of(context).platform;
+
+  @override
+  bool updateShouldNotify(LayerInteractionTheme oldWidget) =>
+      platform != oldWidget.platform;
+}
+
+const _minimumLayerTouchTarget = 48.0;
+
+bool _largeLayerTargets(BuildContext context) =>
+    MediaQuery.maybeOf(context)?.accessibleNavigation == true ||
+    switch (LayerInteractionTheme.platformOf(context)) {
+      TargetPlatform.android ||
+      TargetPlatform.iOS ||
+      TargetPlatform.fuchsia => true,
+      TargetPlatform.linux ||
+      TargetPlatform.macOS ||
+      TargetPlatform.windows => false,
+    };

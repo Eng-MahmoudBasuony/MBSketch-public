@@ -1,3 +1,5 @@
+import 'support/legacy_demo_project.dart';
+
 import 'dart:async';
 import 'dart:io';
 
@@ -76,7 +78,12 @@ void main() {
           InMemorySharedPreferencesAsync.empty();
       await tester.binding.setSurfaceSize(const Size(1360, 850));
       addTearDown(() => tester.binding.setSurfaceSize(null));
-      await tester.pumpWidget(const MBSketchApp(showDemo: true));
+      await tester.pumpWidget(
+        const MBSketchApp(
+          demoProjectBuilder: legacyDemoProject,
+          showDemo: true,
+        ),
+      );
       await (() async {
         for (
           var i = 0;

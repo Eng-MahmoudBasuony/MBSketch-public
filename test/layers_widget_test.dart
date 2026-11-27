@@ -1,3 +1,5 @@
+import 'support/legacy_demo_project.dart';
+
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -33,7 +35,10 @@ void main() {
     await tester.pumpWidget(
       RepaintBoundary(
         key: boundaryKey,
-        child: const MBSketchApp(showDemo: true),
+        child: const MBSketchApp(
+          demoProjectBuilder: legacyDemoProject,
+          showDemo: true,
+        ),
       ),
     );
     await (() async {

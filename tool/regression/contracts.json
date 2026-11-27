@@ -1121,12 +1121,15 @@
     },
     {
       "id": "ordered-recovery-save-sessions",
-      "behavior": "Recovery retains its two-second debounce and selection/launcher timing, serializes dispatched writes and bounds eligible waiting work to the newest snapshot. Delayed or failed writes cannot reorder later recovery. Save completions are generation-scoped to the attached session; stale/closed results cannot restore a destination or emit state. Preserve errors, safe file updates, original document data and Undo.",
+      "behavior": "Recovery retains its two-second debounce and selection/launcher timing, serializes dispatched writes and bounds eligible waiting work to the newest snapshot. Delayed or failed writes cannot reorder later recovery. Save completions are generation-scoped to the attached session; stale/closed results cannot restore a destination or emit state. Preserve errors, safe file updates, original document data and Undo. Close authorization and outer save feedback remain document-epoch scoped. Recent metadata mutations, including native bookmark completion and manual list changes, preserve invocation order and allow progress after failure.",
       "tests": [
         "test/recovery_save_debounce_test.dart",
         "test/recovery_lifecycle_widget_test.dart",
         "test/project_save_cubit_test.dart",
-        "test/project_save_widget_test.dart"
+        "test/project_save_widget_test.dart",
+        "test/project_save_session_widget_test.dart",
+        "test/window_async_operation_boundaries_test.dart",
+        "test/recent_metadata_ordering_test.dart"
       ],
       "fixtures": [],
       "nativeTests": [],
@@ -1209,13 +1212,15 @@
     },
     {
       "id": "flutter-hand-color-page-validation",
-      "behavior": "Unavailable custom hands cannot be selected and expose disabled semantics; valid custom and other persisted IDs remain usable in RTL/LTR. Image RGB/ARGB text is validated before Apply with translated errors, preserving alpha/source/Undo/Cancel. Paging failures preserve rows, surface retry, reject duplicate intents and ignore late completion after disposal.",
+      "behavior": "Unavailable custom hands cannot be selected and expose disabled semantics; valid custom and other persisted IDs remain usable in RTL/LTR. Image RGB/ARGB text is validated before Apply with translated errors, preserving alpha/source/Undo/Cancel. Paging failures preserve rows, surface retry, reject duplicate intents and ignore late completion after disposal. Custom hand decoding is prepared outside build, shared across cards and ignores superseded/disposed results. Layer controls retain desktop visuals with accessible 48dp touch targets, labels, and narrow-layout access.",
       "tests": [
         "test/hand_gallery_test.dart",
         "test/hand_gallery_availability_test.dart",
         "test/image_color_validation_test.dart",
         "test/image_settings_workflow_test.dart",
-        "test/paged_library_grid_error_test.dart"
+        "test/paged_library_grid_error_test.dart",
+        "test/custom_hand_preview_lifecycle_test.dart",
+        "test/layer_action_accessibility_test.dart"
       ],
       "fixtures": [],
       "nativeTests": [],
@@ -1225,7 +1230,7 @@
     },
     {
       "id": "scene-settings-draft-identity",
-      "behavior": "Scene settings are an immutable draft borrowing the editor. Apply validates document epoch and selected scene ID, rejects conflicting owned fields, preserves current graphics/audio/unknown metadata and nested narration hold extensions, and commits once through existing Undo. Cancel/no-op does not mutate the document.",
+      "behavior": "Scene settings are an immutable draft borrowing the editor. Apply validates document epoch and selected scene ID, rejects conflicting owned fields, preserves current graphics/audio/unknown metadata and nested narration hold extensions, and commits once through existing Undo. Cancel/no-op does not mutate the document. Applied/cancelled drafts are sealed: duplicate Apply cannot repeat camera holds or history.",
       "tests": [
         "test/scene_settings_cubit_test.dart",
         "test/scene_settings_widget_test.dart",
@@ -1235,6 +1240,54 @@
       "nativeTests": [],
       "manualChecks": [
         "While scene settings are open, complete a template load or replace the document. Verify Apply cannot overwrite the newly selected scene; retain nested camera/audio changes, cancel behavior and atomic Undo in EN/AR."
+      ]
+    },
+    {
+      "id": "native-file-export-session-ownership",
+      "behavior": "One export workflow owns encoding, delivery and temporary output. Native video delivery streams from an owned file without materializing the encoded file on the Dart heap; legacy byte APIs preserve decoded frames/audio and errors. Join cancelled encoder/FIFO work before deleting staging, retain primary failures and report cleanup failures separately. Save cancellation differs from successful delivery; committed destinations survive late cancellation. Path grants, temporary-source validation and atomic native replacement protect existing files; browser download initiation is not reported as a verified saved disk file. A synchronous whole-workflow latch covers chooser, preparation and batch work; duplicate export requests share one operation and stale or unmounted windows cannot start it.",
+      "tests": [
+        "test/export_session_cubit_test.dart",
+        "test/export_artifact_delivery_test.dart",
+        "test/export_artifact_bytes_delivery_test.dart",
+        "test/export_file_delivery_test.dart",
+        "test/export_cleanup_test.dart",
+        "test/frame_pipe_cancellation_handshake_test.dart",
+        "test/export_error_text_test.dart",
+        "test/frame_pipe_transfer_test.dart",
+        "test/file_picker_memory_test.dart",
+        "test/export_artifact_native_test.dart",
+        "test/export_file_copy_native_test.dart",
+        "test/video_logo_export_native_test.dart",
+        "test/window_async_operation_boundaries_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [],
+      "manualChecks": [
+        "Run actual sandboxed macOS SavePanel delivery and verify destination hash plus staging cleanup. Exercise actual FFmpeg cancellation before FIFO startup and during encoding; verify no orphan process. Compare matched fresh Release-process peak RSS for byte vs file delivery; distinguish delivery-only workloads from rendering. Mobile standalone compilation does not qualify device document-provider behavior."
+      ]
+    },
+    {
+      "id": "official-flutter-dash-editable-demo",
+      "behavior": "Preserve byte-identical official Dash and Flutter SVG assets, attribution and original geometry/colors/gradients. The production demo and first Flutter + Dash template share independent editable layers. Top Graphics library entries insert without removing existing document or user library content, and support Undo. Opt-in contour reveal excludes unpainted geometry, follows real source paint and retains exact final vector pixels; legacy unmarked SVG/reference traces remain unchanged. Frozen historical workflows inject an explicit legacy demo fixture rather than overriding production defaults. Opt-in library previews share CSS paint normalization and fit the complete source; asset/bundle changes supersede prepared futures without repeated build-time decoding.",
+      "tests": [
+        "test/default_demo_project_test.dart",
+        "test/reference_fidelity_test.dart",
+        "test/built_in_template_audio_test.dart",
+        "test/built_in_templates_visual_test.dart",
+        "test/built_in_asset_preview_test.dart"
+      ],
+      "fixtures": [
+        "assets/library/flutter-dash.svg",
+        "assets/library/flutter-logomark.svg",
+        "assets/library/catalog.json",
+        "docs/third_party/flutter-artwork.md",
+        "test/support/legacy_demo_project.dart",
+        "tool/profiling/default_demo_visual.dart"
+      ],
+      "nativeTests": [],
+      "manualChecks": [
+        "Run the native QA tool tool/profiling/default_demo_visual.dart against the real createDefaultDemoProject factory. Inspect actual 1080p source-derived start/mid/final PNG stages and decoded MP4 frames: complete Dash bird, correct Flutter logomark colors/gradient/shadow, hand attached to visible source contours, no invisible viewport drawing, no clipped/merged layers. Record the actual command/artifacts and distinguish automated pixel tests from manual visual acceptance.",
+        "In a normal launch, add the first Flutter + Dash starter template and both top Graphics items; select/move/edit them independently, Undo/Redo, save/reopen and confirm preexisting document/library entries remain. Check English/light and Arabic/dark layouts; original visual reference images must remain unchanged."
       ]
     }
   ]

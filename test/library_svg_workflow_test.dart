@@ -1,3 +1,5 @@
+import 'support/legacy_demo_project.dart';
+
 // Prepared OFFLINE only. Never run; copy into an isolated authorized test tree
 // only after the current frozen validation gate has completed.
 import 'dart:async';
@@ -155,7 +157,9 @@ class BatchFixture {
       tester.view.resetPhysicalSize();
       tester.view.resetDevicePixelRatio();
     });
-    await tester.pumpWidget(const MBSketchApp(showDemo: true));
+    await tester.pumpWidget(
+      const MBSketchApp(demoProjectBuilder: legacyDemoProject, showDemo: true),
+    );
     final f = BatchFixture(
       tester,
       tester.state(find.byType(EditorWindow)),

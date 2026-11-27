@@ -3,6 +3,8 @@
 - Protect delayed scene-settings and save sessions from replacing newer document data. Order recovery writes and make library paging, upserts and rename recovery consistent.
 - Freeze committed project metadata; safely stop in-flight AI connections, retry transient waveform failures and scope audio caches to their editor session.
 - Validate image colors, disable unavailable custom hands, and show retryable library-page failures. Refresh public documentation and bilingual editor screenshots.
+- Deliver native videos from owned files with safe replacement and cancellation cleanup, without loading the entire encoded file into Dart memory. Prepare custom-hand previews outside builds and provide accessible layer controls.
+- Add original official Dash and Flutter vector artwork as separate editable default-demo layers, top Graphics library items, and a Flutter + Dash starter template. Animate source contours while preserving original colors, gradients and final vector fidelity.
 
 # 0.8.174
 

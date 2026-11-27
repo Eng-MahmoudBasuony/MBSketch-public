@@ -1,6 +1,26 @@
 import 'package:flutter/material.dart';
 
 const arabicStrings = <String, String>{
+  'An export save dialog is already open.': 'يوجد حوار حفظ تصدير مفتوح بالفعل.',
+  'The temporary export is unavailable. Export again.':
+      'ملف التصدير المؤقت غير متاح. أعد التصدير.',
+  'Choose a destination outside the temporary export.':
+      'اختر مكان حفظ خارج مجلد التصدير المؤقت.',
+  'Could not save the export. Choose another destination and try again.':
+      'تعذر حفظ التصدير. اختر مكانًا آخر وحاول مجددًا.',
+  'File saving is unavailable. Try again.':
+      'حفظ الملفات غير متاح. حاول مجددًا.',
+  'Could not complete the export. Try again or choose another format.':
+      'تعذر إكمال التصدير. حاول مجددًا أو اختر صيغة أخرى.',
+  'MP4 does not preserve transparency. Choose ProRes 4444 MOV or PNG frames.':
+      'صيغة MP4 لا تحفظ الشفافية. اختر MOV بترميز ProRes 4444 أو إطارات PNG.',
+  'Transparency requires ProRes 4444 or 4444 XQ.':
+      'الشفافية تتطلب ProRes 4444 أو 4444 XQ.',
+  'Saving export': 'جارٍ حفظ التصدير',
+  'Export download started': 'بدأ تنزيل الملف المصدّر',
+  'Temporary export files could not be removed.':
+      'تعذر حذف ملفات التصدير المؤقتة.',
+  'Export preferences could not be saved.': 'تعذر حفظ تفضيلات التصدير.',
   'Invalid library rename recovery data.':
       'بيانات استرجاع تغيير اسم عنصر المكتبة غير صالحة.',
   'Enter six or eight HEX digits.': 'أدخل ست أو ثماني خانات لكود HEX.',

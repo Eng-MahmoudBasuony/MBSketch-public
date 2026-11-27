@@ -1,3 +1,5 @@
+import 'support/legacy_demo_project.dart';
+
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -59,7 +61,10 @@ void main() {
       rootBundle.clear();
       try {
         await tester.pumpWidget(
-          MBSketchApp(showDemo: scenario != 'default launcher'),
+          MBSketchApp(
+            demoProjectBuilder: legacyDemoProject,
+            showDemo: scenario != 'default launcher',
+          ),
         );
         final dynamic window = tester.state(find.byType(EditorWindow));
         await waitFor(
@@ -136,7 +141,12 @@ void main() {
         return messenger.delegate.send('flutter/assets', message);
       });
       try {
-        await tester.pumpWidget(const MBSketchApp(showDemo: true));
+        await tester.pumpWidget(
+          const MBSketchApp(
+            demoProjectBuilder: legacyDemoProject,
+            showDemo: true,
+          ),
+        );
         final dynamic window = tester.state(find.byType(EditorWindow));
         await waitFor(tester, () => find.text('Retry').evaluate().isNotEmpty);
         expect(window.ready, false);

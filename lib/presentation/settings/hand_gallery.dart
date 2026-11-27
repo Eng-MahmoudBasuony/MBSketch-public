@@ -1,19 +1,26 @@
 import 'drawing_hand_preview.dart';
 import '../../domain/drawing_hands.dart';
 
-import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_strings.dart';
 import 'settings_widgets.dart';
+import 'custom_hand_preview_bytes.dart';
 
 /// Uses the original hand images without cropping or changing drawing settings.
-class HandGallery extends StatelessWidget {
-  const HandGallery({super.key, required this.selected, this.customHand});
+class HandGallery extends StatefulWidget {
+  const HandGallery({
+    super.key,
+    required this.selected,
+    this.customHand,
+    this.decodePreview = decodeHandPreviewBytes,
+  });
 
   final int selected;
   final String? customHand;
+  final Future<Uint8List?> Function(String) decodePreview;
   static const labels = [
     'Light Skin',
     'Dark Skin',
@@ -52,6 +59,34 @@ class HandGallery extends StatelessWidget {
   static const assets = ['Light-Skin', 'Dark-Skin', 'Cartoon', 'ScrapBook'];
 
   @override
+  State<HandGallery> createState() => _HandGalleryState();
+}
+
+class _HandGalleryState extends State<HandGallery> {
+  Future<Uint8List?>? customPreview;
+  @override
+  void initState() {
+    super.initState();
+    prepareCustomPreview();
+  }
+
+  @override
+  void didUpdateWidget(HandGallery previous) {
+    super.didUpdateWidget(previous);
+    if (previous.customHand != widget.customHand ||
+        previous.decodePreview != widget.decodePreview) {
+      prepareCustomPreview();
+    }
+  }
+
+  void prepareCustomPreview() {
+    final encoded = widget.customHand;
+    customPreview = encoded == null
+        ? null
+        : Future<Uint8List?>.sync(() => widget.decodePreview(encoded));
+  }
+
+  @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return SettingsDialog(
@@ -68,9 +103,9 @@ class HandGallery extends StatelessWidget {
                 spacing: 12,
                 runSpacing: 12,
                 // Presentation order is independent of persisted hand IDs.
-                children: displayOrder.map((index) {
-                  final enabled = index != 5 || customHand != null;
-                  final active = index == selected;
+                children: HandGallery.displayOrder.map((index) {
+                  final enabled = index != 5 || widget.customHand != null;
+                  final active = index == widget.selected;
                   Widget preview;
                   if (index >= 6) {
                     preview = DrawingHandPreview(
@@ -78,20 +113,30 @@ class HandGallery extends StatelessWidget {
                     );
                   } else if (index < 4) {
                     preview = Image.asset(
-                      'assets/hands/${assets[index]}.png',
+                      'assets/hands/${HandGallery.assets[index]}.png',
                       fit: BoxFit.contain,
                     );
-                  } else if (index == 5 && customHand != null) {
-                    try {
-                      preview = Image.memory(
-                        base64Decode(customHand!),
-                        fit: BoxFit.contain,
-                        errorBuilder: (_, _, _) =>
-                            const Icon(Icons.broken_image_outlined),
-                      );
-                    } on FormatException {
-                      preview = const Icon(Icons.broken_image_outlined);
-                    }
+                  } else if (index == 5 && widget.customHand != null) {
+                    // FutureBuilder owns completion subscriptions and rejects
+                    // stale/disposed futures. Do not display retained old data
+                    // while a replacement source is still being prepared.
+                    preview = FutureBuilder<Uint8List?>(
+                      future: customPreview,
+                      builder: (_, snapshot) {
+                        if (snapshot.connectionState != ConnectionState.done) {
+                          return const Icon(Icons.add_photo_alternate_outlined);
+                        }
+                        final bytes = snapshot.data;
+                        return bytes == null
+                            ? const Icon(Icons.broken_image_outlined)
+                            : Image.memory(
+                                bytes,
+                                fit: BoxFit.contain,
+                                errorBuilder: (_, _, _) =>
+                                    const Icon(Icons.broken_image_outlined),
+                              );
+                      },
+                    );
                   } else {
                     preview = Icon(
                       index == 4
@@ -139,7 +184,7 @@ class HandGallery extends StatelessWidget {
                                   children: [
                                     Expanded(
                                       child: Text(
-                                        context.tr(labels[index]),
+                                        context.tr(HandGallery.labels[index]),
                                         textAlign: TextAlign.center,
                                       ),
                                     ),

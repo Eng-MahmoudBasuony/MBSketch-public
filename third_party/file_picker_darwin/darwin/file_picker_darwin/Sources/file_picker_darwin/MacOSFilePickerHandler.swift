@@ -21,6 +21,7 @@ final class MacOSFilePickerHandler: NSObject, FlutterStreamHandler {
     private let registrar: FlutterPluginRegistrar
     private var skipEntitlementsChecks: Bool = false
     private var eventSink: FlutterEventSink?
+    private var savingExport = false
 
     init(registrar: FlutterPluginRegistrar) {
         self.registrar = registrar
@@ -50,6 +51,9 @@ final class MacOSFilePickerHandler: NSObject, FlutterStreamHandler {
 
         case "save", "saveFile":
             handleSaveFile(call, result: result)
+
+        case "saveExportFile":
+            handleSaveExportFile(call, result: result)
 
         case "revealProject":
             guard let args = call.arguments as? [String: Any],
@@ -297,6 +301,74 @@ final class MacOSFilePickerHandler: NSObject, FlutterStreamHandler {
                 }
 
                 result(nil)
+            }
+        }
+    }
+
+    /// Unlike the byte save adapter, export delivery borrows an app-owned file
+    /// and completes only after the selected document is durably copied.
+    private func handleSaveExportFile(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard !savingExport else {
+            result(FlutterError(code: "export_delivery_busy", message: "Another export destination is active.", details: nil))
+            return
+        }
+        guard let args = call.arguments as? [String: Any],
+              let sourcePath = args["sourcePath"] as? String, !sourcePath.isEmpty,
+              let name = args["fileName"] as? String, !name.isEmpty else {
+            result(FlutterError(code: "invalid_export_source", message: "The temporary export file is unavailable.", details: nil))
+            return
+        }
+        savingExport = true
+        var replied = false
+        var windowObserver: NSObjectProtocol?
+        func finish(_ value: Any?) {
+            guard !replied else { return }
+            replied = true
+            if let windowObserver { NotificationCenter.default.removeObserver(windowObserver) }
+            self.savingExport = false
+            result(value)
+        }
+        withEntitlementCheck(requiredMode: .requireWrite, result: finish) { [weak self] in
+            guard let self else { finish(nil); return }
+            let panel = NSSavePanel()
+            panel.canCreateDirectories = true
+            panel.isExtensionHidden = true
+            panel.showsTagField = false
+            panel.nameFieldStringValue = name
+            self.applyDefaultExtension(panel, fileName: name)
+            if let initial = args["initialDirectory"] as? String, !initial.isEmpty {
+                panel.directoryURL = URL(fileURLWithPath: initial)
+            } else { panel.directoryURL = self.defaultDirectoryURL() }
+            guard let window = self.getFlutterWindow() else { finish(nil); return }
+            var copying = false
+            windowObserver = NotificationCenter.default.addObserver(
+                forName: NSWindow.willCloseNotification, object: window, queue: .main
+            ) { _ in
+                // Once chosen, the file copy owns the selected URL until its
+                // callback. Closing the window cannot delete its source early.
+                if !copying { window.endSheet(panel, returnCode: .cancel) }
+            }
+            panel.beginSheetModal(for: window) { response in
+                guard !replied else { return }
+                guard response == .OK, let destination = panel.url else { finish(nil); return }
+                copying = true
+                let source = URL(fileURLWithPath: sourcePath)
+                let access = destination.startAccessingSecurityScopedResource()
+                DispatchQueue.global(qos: .utility).async {
+                    let outcome: Any
+                    do {
+                        let saved = try ExportFileCopy.copy(source: source, destination: destination)
+                        var value: [String: Any] = ["path": saved.destination.path]
+                        if saved.cleanupError != nil {
+                            value["cleanupError"] = "Temporary export files could not be removed."
+                        }
+                        outcome = value
+                    } catch {
+                        outcome = FlutterError(code: "export_delivery_failed", message: "The export could not be copied.", details: nil)
+                    }
+                    if access { destination.stopAccessingSecurityScopedResource() }
+                    DispatchQueue.main.async { finish(outcome) }
+                }
             }
         }
     }

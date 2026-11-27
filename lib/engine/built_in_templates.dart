@@ -1,3 +1,5 @@
+import 'flutter_demo_artwork.dart';
+
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
@@ -7,9 +9,11 @@ import '../domain/project.dart';
 /// Polished starter compositions for the default 960×540 board. Every visual
 /// remains an ordinary editable Graphic after insertion.
 class BuiltInTemplates {
+  static const flutterDash = 'Flutter + Dash';
   static const dartAsyncGenerators = 'Dart Learning: Async Generators';
 
   static const names = [
+    flutterDash,
     'Character Speaking',
     'Character Thinking',
     'Character with Caption',
@@ -19,6 +23,7 @@ class BuiltInTemplates {
 
   static Future<Scene> load(String name) async {
     if (!names.contains(name)) throw ArgumentError.value(name, 'name');
+    if (name == flutterDash) return createFlutterDashScene();
     final isDartLesson = name == dartAsyncGenerators;
     final characters = isDartLesson
         ? const <String>[]

@@ -1,5 +1,7 @@
 import 'dart:typed_data';
 
+import '../features/export_session/domain/export_artifact.dart';
+
 import '../domain/mp4_encoding.dart';
 
 import 'dart:ui' as ui;
@@ -14,7 +16,10 @@ import 'export_cancellation.dart';
 export 'export_cancellation.dart';
 
 class ExportService {
-  final cancellation = ExportCancellation();
+  ExportService({ExportCancellation? cancellation})
+    : cancellation = cancellation ?? ExportCancellation();
+
+  final ExportCancellation cancellation;
   bool get cancelled => cancellation.cancelled;
   set cancelled(bool value) {
     if (value) cancellation.cancel();
@@ -69,6 +74,35 @@ class ExportService {
     progress,
     cancellation: cancellation,
   );
+
+  Future<ExportArtifact> artifact(
+    ProjectPlan plan,
+    DoodleRenderer renderer,
+    void Function(double) progress, {
+    required String format,
+    Mp4Encoding? encoding,
+  }) => switch (format) {
+    'mp4' => encodeMp4Artifact(
+      plan,
+      rawFrames(plan, renderer, progress),
+      progress,
+      cancellation: cancellation,
+      encoding: encoding,
+    ),
+    'mov' => encodeProResArtifact(
+      plan,
+      rawFrames(plan, renderer, progress),
+      progress,
+      cancellation: cancellation,
+    ),
+    _ => _pngArtifact(plan, renderer, progress),
+  };
+
+  Future<ExportArtifact> _pngArtifact(
+    ProjectPlan plan,
+    DoodleRenderer renderer,
+    void Function(double) progress,
+  ) async => MemoryExportArtifact(await pngSequence(plan, renderer, progress));
 
   Future<Uint8List> pngSequence(
     ProjectPlan plan,

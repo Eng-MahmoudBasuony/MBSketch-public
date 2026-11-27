@@ -5,12 +5,16 @@
     "en": [
       "Protect delayed scene-settings and save sessions from replacing newer document data. Order recovery writes and make library paging, upserts and rename recovery consistent.",
       "Freeze committed project metadata; safely stop in-flight AI connections, retry transient waveform failures and scope audio caches to their editor session.",
-      "Validate image colors, disable unavailable custom hands, and show retryable library-page failures. Refresh public documentation and bilingual editor screenshots."
+      "Validate image colors, disable unavailable custom hands, and show retryable library-page failures. Refresh public documentation and bilingual editor screenshots.",
+      "Deliver native videos from owned files with safe replacement and cancellation cleanup, without loading the entire encoded file into Dart memory. Prepare custom-hand previews outside builds and provide accessible layer controls.",
+      "Add original official Dash and Flutter vector artwork as separate editable default-demo layers, top Graphics library items, and a Flutter + Dash starter template. Animate source contours while preserving original colors, gradients and final vector fidelity."
     ],
     "ar": [
       "حماية مسودات إعدادات المشهد وعمليات الحفظ المتأخرة من استبدال بيانات أحدث. ترتيب حفظ الاسترجاع وضمان اتساق صفحات المكتبة وتحديث العناصر واسترجاع تغيير الأسماء.",
       "تثبيت بيانات المشروع المحفوظة، وإيقاف اتصالات الذكاء الاصطناعي الجارية بأمان، وإعادة محاولة أخطاء تجهيز الصوت المؤقتة، وربط الكاش بجلسة المحرر.",
-      "التحقق من ألوان الصور ومنع اختيار يد مخصصة غير متاحة وعرض أخطاء تحميل المكتبة مع إعادة المحاولة. تحديث التوثيق العام وصور الواجهة العربية والإنجليزية."
+      "التحقق من ألوان الصور ومنع اختيار يد مخصصة غير متاحة وعرض أخطاء تحميل المكتبة مع إعادة المحاولة. تحديث التوثيق العام وصور الواجهة العربية والإنجليزية.",
+      "تسليم الفيديو الأصلي من ملف مملوك مع استبدال آمن وتنظيف بعد الإلغاء دون تحميل الفيديو المشفّر كاملًا في ذاكرة Dart. تجهيز معاينات اليد خارج البناء وتحسين إمكانية الوصول لأزرار الطبقات.",
+      "إضافة رسمة Dash وشعار Flutter الرسميين كعناصر متجهة مستقلة قابلة للتعديل في المشهد التجريبي وأعلى قسم الرسومات بالمكتبة وقالب Flutter + Dash. تتبع اليد حدود الرسم الأصلي مع الحفاظ على الألوان والتدرجات وجودة المتجهات النهائية."
     ]
   },
   {

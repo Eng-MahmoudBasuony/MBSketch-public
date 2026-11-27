@@ -1,3 +1,6 @@
+import 'built_in_asset_preview.dart';
+import '../../engine/local_trace_svg.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -68,7 +71,9 @@ class LibraryCatalogGrid extends StatelessWidget {
                     Expanded(
                       child: ColoredBox(
                         color: Colors.white,
-                        child: Center(child: SvgPicture.asset(item['asset'])),
+                        child: item['reveal'] == contourPaintReveal
+                            ? BuiltInAssetPreview(asset: item['asset'])
+                            : Center(child: SvgPicture.asset(item['asset'])),
                       ),
                     ),
                     const SizedBox(height: 6),

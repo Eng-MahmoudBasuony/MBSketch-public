@@ -1,3 +1,4 @@
+import 'support/legacy_demo_project.dart';
 import 'support/async_test_driver.dart';
 
 import 'package:flutter/material.dart';
@@ -6,11 +7,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/application/editor_cubit.dart';
 import 'package:mbsketch/application/appearance_cubit.dart';
 import 'package:mbsketch/presentation/editor_app.dart';
+import 'package:mbsketch/presentation/layers/layer_header.dart';
 import 'package:mbsketch/presentation/text_editor/text_editor_dialog.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
 void main() {
+  // Keep the historical Flutter host while specifying desktop layer targets.
+  // Global platform changes alter unrelated dialogs and native integration.
   setUp(() => rootBundle.clear());
   setUpAll(() async {
     for (final font in [
@@ -45,10 +49,14 @@ void main() {
             SharedPreferencesAsyncPlatform.instance = preferences;
           });
           await tester.pumpWidget(
-            const MBSketchApp(
-              showDemo: true,
-              initialAppearance: AppearanceState(
-                palette: AppearancePalette.classic,
+            const LayerInteractionTheme(
+              platform: TargetPlatform.macOS,
+              child: MBSketchApp(
+                demoProjectBuilder: legacyDemoProject,
+                showDemo: true,
+                initialAppearance: AppearanceState(
+                  palette: AppearancePalette.classic,
+                ),
               ),
             ),
           );

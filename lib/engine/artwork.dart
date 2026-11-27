@@ -9,6 +9,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
+import 'package:xml/xml.dart';
 import 'package:crypto/crypto.dart';
 import 'package:glyph_path/glyph_path.dart' as glyph;
 import 'package:glyph_path_flutter/glyph_path_flutter.dart';
@@ -581,7 +582,11 @@ class ArtworkStore {
     );
   }
 
-  Future<Artwork> _localSvg(String source, String penSource) async {
+  Future<Artwork> _localSvg(
+    String source,
+    String penSource, {
+    bool vectorPaint = false,
+  }) async {
     final contour = source.contains(
       'data-mbsketch-reveal="$contourPaintReveal"',
     );
@@ -595,6 +600,7 @@ class ArtworkStore {
     final parsed = SvgContours.parse(
       penSource,
       resolveSettledBounds: false,
+      paintedOnly: vectorPaint,
       onStrokeLengths: lengths.addAll,
       onStrokeClips: clips.addAll,
     );
@@ -605,7 +611,9 @@ class ArtworkStore {
     // Paint their native grid before scaling in preview AND export; independently
     // antialiasing tiny rectangles at fractional scales fades dark lettering.
     // The SVG remains vector data and no source resolution is discarded.
-    final scale = pixelPaint || contour
+    final scale = vectorPaint
+        ? 480 / math.max(picture.size.width, picture.size.height)
+        : pixelPaint || contour
         ? 1.0
         : math.min(
             1.0,
@@ -629,15 +637,41 @@ class ArtworkStore {
         ))!;
         final data = await compute(buildPaintReveal, {
           ...PaintReveal.samples(
-            parsed.$1,
-            picture.size,
+            vectorPaint
+                ? parsed.$1
+                      .map(
+                        (path) => path.transform(
+                          Matrix4.diagonal3Values(scale, scale, 1).storage,
+                        ),
+                      )
+                      .toList()
+                : parsed.$1,
+            vectorPaint ? picture.size * scale : picture.size,
             writing: localTraceWriting(penSource),
           ),
+          if (vectorPaint) 'allPaintIsInk': true,
           'pixels': raw.buffer.asUint8List(),
           'width': preview.width,
           'height': preview.height,
         });
         reveal = PaintReveal.fromData(data);
+        if (vectorPaint) {
+          final matrix = Matrix4.diagonal3Values(
+            1 / scale,
+            1 / scale,
+            1,
+          ).storage;
+          reveal = PaintReveal(
+            reveal.masks.map((path) => path.transform(matrix)).toList(),
+            reveal.points.map((point) => point / scale).toList(),
+            reveal.surface.transform(matrix),
+            reveal.hasInk,
+          );
+        }
+      }
+      if (vectorPaint) {
+        preview.dispose();
+        preview = null;
       }
       return Artwork(
         picture.picture,
@@ -646,7 +680,7 @@ class ArtworkStore {
         warnings.toList(),
         strokeLengths: lengths,
         strokeClips: clips,
-        preview: preview,
+        preview: vectorPaint ? null : preview,
         revealPaint: faithful,
         contourReveal: reveal,
         sourcePixelPaint: pixelPaint,
@@ -667,6 +701,16 @@ class ArtworkStore {
     final settledSource = resolveWpfStraightJoins(source);
     final penSource = localTracePenSource(source);
     if (penSource != null) return _localSvg(source, penSource);
+    // Explicit vector opt-in uses the original SVG's own contours and paint.
+    // Ordinary imports and legacy traces keep their existing behavior.
+    if (source.contains('data-mbsketch-reveal="$contourPaintReveal"') ||
+        source.contains('data-mbsketch-reveal="$faithfulPaintReveal"')) {
+      final marker = XmlDocument.parse(source).rootElement
+          .getAttribute('data-mbsketch-reveal');
+      if (marker == contourPaintReveal || marker == faithfulPaintReveal) {
+        return _localSvg(source, source, vectorPaint: true);
+      }
+    }
     final parsed = SvgContours.parse(
       source,
       settledPaintSource: settledSource,

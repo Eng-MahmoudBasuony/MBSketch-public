@@ -220,4 +220,33 @@ void main() {
     expect(await current, true);
     expect(cubit.state.path, '/new');
   });
+  test(
+    'save receipt retains its destination and becomes stale after attach',
+    () async {
+      final cubit = ProjectSaveCubit(
+        saveNew: (_, _) async => (saved: true, path: '/A.mbsketch'),
+        update: (_, _, _) async {},
+      );
+      addTearDown(cubit.close);
+      final receipt = await cubit.saveWithReceipt(DoodleProject());
+      expect(receipt.saved, true);
+      expect(cubit.isCurrent(receipt), true);
+      cubit.attach(path: '/B.mbsketch', contents: 'B');
+      expect(receipt.path, '/A.mbsketch');
+      expect(cubit.isCurrent(receipt), false);
+      expect(cubit.state.path, '/B.mbsketch');
+    },
+  );
+  test('a newer save invalidates prior receipt without changing its committed path', () async {
+    final cubit = ProjectSaveCubit(
+      saveNew: (_, _) async => (saved: true, path: '/A.mbsketch'),
+      update: (_, _, _) async {},
+    );
+    addTearDown(cubit.close);
+    final a = await cubit.saveWithReceipt(DoodleProject());
+    final b = await cubit.saveWithReceipt(DoodleProject(), asCopy: true);
+    expect(cubit.isCurrent(a), false);
+    expect(cubit.isCurrent(b), true);
+    expect(b.operation, greaterThan(a.operation));
+  });
 }

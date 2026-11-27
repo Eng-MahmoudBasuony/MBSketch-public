@@ -18,6 +18,8 @@ import 'package:mbsketch/features/layers/application/layer_panel_cubit.dart';
 import 'layer_operations_test.dart' show svg;
 
 void main() {
+  // Desktop references use a per-test platform variant. Flutter restores it
+  // before checking debug invariants; touch targets have separate coverage.
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async {
     for (final font in [
@@ -247,6 +249,8 @@ void main() {
             await tester.runAsync(art.dispose);
             reveal.dispose();
           },
+
+          variant: TargetPlatformVariant.only(TargetPlatform.macOS),
         );
       }
     }

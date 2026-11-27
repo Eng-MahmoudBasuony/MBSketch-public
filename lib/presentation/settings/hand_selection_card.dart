@@ -1,15 +1,13 @@
 import 'drawing_hand_preview.dart';
 import '../../domain/drawing_hands.dart';
 
-import 'dart:convert';
 import 'dart:typed_data';
-
-import 'package:flutter/foundation.dart' show compute;
 
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_strings.dart';
 import 'hand_gallery.dart';
+import 'custom_hand_preview_bytes.dart';
 
 class HandSelectionCard extends StatefulWidget {
   const HandSelectionCard({
@@ -17,10 +15,12 @@ class HandSelectionCard extends StatefulWidget {
     required this.hand,
     this.customHand,
     required this.onTap,
+    this.decodePreview = decodeHandPreviewBytes,
   });
   final int hand;
   final String? customHand;
   final VoidCallback onTap;
+  final Future<Uint8List?> Function(String) decodePreview;
 
   @override
   State<HandSelectionCard> createState() => _HandSelectionCardState();
@@ -42,7 +42,10 @@ class _HandSelectionCardState extends State<HandSelectionCard> {
   @override
   void didUpdateWidget(HandSelectionCard previous) {
     super.didUpdateWidget(previous);
-    if (previous.customHand != customHand) prepareCustomPreview();
+    if (previous.customHand != customHand ||
+        previous.decodePreview != widget.decodePreview) {
+      prepareCustomPreview();
+    }
   }
 
   Future<void> prepareCustomPreview() async {
@@ -50,9 +53,21 @@ class _HandSelectionCardState extends State<HandSelectionCard> {
     customBytes = null;
     final encoded = customHand;
     if (encoded == null) return;
-    final bytes = await compute(_decodeHandPreview, encoded);
+    Uint8List? bytes;
+    try {
+      bytes = await widget.decodePreview(encoded);
+    } catch (_) {
+      // Invalid/unavailable preparation keeps the existing placeholder. Late
+      // completions never mutate a disposed or replaced preview owner.
+    }
     if (!mounted || request != generation) return;
     setState(() => customBytes = bytes);
+  }
+
+  @override
+  void dispose() {
+    generation++;
+    super.dispose();
   }
 
   @override
@@ -140,13 +155,5 @@ class _HandSelectionCardState extends State<HandSelectionCard> {
         ],
       ),
     );
-  }
-}
-
-Uint8List? _decodeHandPreview(String encoded) {
-  try {
-    return base64Decode(encoded);
-  } on FormatException {
-    return null;
   }
 }
