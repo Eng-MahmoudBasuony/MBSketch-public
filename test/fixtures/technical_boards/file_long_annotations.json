@@ -1,0 +1,19 @@
+{
+  "kind": "file",
+  "title": "اعتماد من Git — مثال توضيحي، وليس مستودعًا تم جلبه",
+  "filename": "pubspec.yaml",
+  "source": "dependencies:\n  company_ui:\n    git:\n      url: https://github.com/example/company_ui.git\n      ref: develop",
+  "files": [
+    "pubspec.yaml"
+  ],
+  "annotations": [
+    {
+      "quote": "url: https://github.com/example/company_ui.git",
+      "label": "git: مصدر Git؛ url: مستودع كود الحزمة"
+    },
+    {
+      "quote": "ref: develop",
+      "label": "ref: ‏Commit أو Branch أو Tag؛ develop: ‏Branch"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "Tajawal-Regular",
+    "name": "Tajawal Regular",
+    "url": "https://raw.githubusercontent.com/google/fonts/8e44913e4ff26fc997e6856c1ec40ff4791c98c5/ofl/tajawal/Tajawal-Regular.ttf",
+    "sha256": "6882892da3e03527d5db2bbab3b48bde6ef2e878a43f522d1a4eebda90010a19"
+  },
+  {
+    "id": "Tajawal-Bold",
+    "name": "Tajawal Bold",
+    "url": "https://raw.githubusercontent.com/google/fonts/8e44913e4ff26fc997e6856c1ec40ff4791c98c5/ofl/tajawal/Tajawal-Bold.ttf",
+    "sha256": "0342ab6b74b6bd1b4b5bf7beda45a9734a2b3147a31e8a3a45b6a3417a52d9d7"
+  },
+  {
+    "id": "Amiri-Regular",
+    "name": "Amiri Regular",
+    "url": "https://raw.githubusercontent.com/google/fonts/8e44913e4ff26fc997e6856c1ec40ff4791c98c5/ofl/amiri/Amiri-Regular.ttf",
+    "sha256": "ab391c4147d054c48976e98322ad0eefe1427aa0e0502a12a4c75d80a70cfcd7"
+  },
+  {
+    "id": "Amiri-Bold",
+    "name": "Amiri Bold",
+    "url": "https://raw.githubusercontent.com/google/fonts/8e44913e4ff26fc997e6856c1ec40ff4791c98c5/ofl/amiri/Amiri-Bold.ttf",
+    "sha256": "cfccb794268e7d573d857e6d6a67f89cf8a053e8ffd85dfa0c8ec1bb36fc4827"
+  },
+  {
+    "id": "Almarai-Regular",
+    "name": "Almarai Regular",
+    "url": "https://raw.githubusercontent.com/google/fonts/8e44913e4ff26fc997e6856c1ec40ff4791c98c5/ofl/almarai/Almarai-Regular.ttf",
+    "sha256": "5b5cad33c8e5922083728d271cdcda91f96ba291f1307eccc4f4ef732dc19622"
+  },
+  {
+    "id": "Almarai-Bold",
+    "name": "Almarai Bold",
+    "url": "https://raw.githubusercontent.com/google/fonts/8e44913e4ff26fc997e6856c1ec40ff4791c98c5/ofl/almarai/Almarai-Bold.ttf",
+    "sha256": "06401391b5b39fbcf2bc0c6a6e03faf992435e7b011183a1861737e913af8613"
+  }
+]

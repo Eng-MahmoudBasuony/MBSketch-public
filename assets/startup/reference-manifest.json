@@ -1,0 +1,195 @@
+{
+  "referenceSha256": "3b44be9afb66aaa7149718049827e184c5d966406fdba905db269a8b4daf3249",
+  "referenceSize": [
+    1672,
+    941
+  ],
+  "bounds": {
+    "logo": [
+      459,
+      282,
+      1195,
+      522
+    ],
+    "pencil": [
+      1068,
+      485,
+      1268,
+      614
+    ],
+    "stroke": [
+      480,
+      530,
+      1080,
+      602
+    ],
+    "caption": [
+      670,
+      616,
+      1005,
+      675
+    ]
+  },
+  "tip": [
+    1076,
+    578
+  ],
+  "pathPoints": [
+    [
+      487,
+      591.0
+    ],
+    [
+      505,
+      582.5
+    ],
+    [
+      523,
+      576.0
+    ],
+    [
+      541,
+      571.0
+    ],
+    [
+      559,
+      566.0
+    ],
+    [
+      577,
+      561.5
+    ],
+    [
+      595,
+      557.5
+    ],
+    [
+      613,
+      554.5
+    ],
+    [
+      631,
+      551.5
+    ],
+    [
+      649,
+      549.0
+    ],
+    [
+      667,
+      546.5
+    ],
+    [
+      685,
+      544.5
+    ],
+    [
+      703,
+      543.5
+    ],
+    [
+      721,
+      541.5
+    ],
+    [
+      739,
+      540.5
+    ],
+    [
+      757,
+      540.0
+    ],
+    [
+      775,
+      540.0
+    ],
+    [
+      793,
+      540.0
+    ],
+    [
+      811,
+      540.0
+    ],
+    [
+      829,
+      540.5
+    ],
+    [
+      847,
+      541.0
+    ],
+    [
+      865,
+      542.0
+    ],
+    [
+      883,
+      543.0
+    ],
+    [
+      901,
+      544.5
+    ],
+    [
+      919,
+      546.0
+    ],
+    [
+      937,
+      547.5
+    ],
+    [
+      955,
+      550.0
+    ],
+    [
+      973,
+      552.5
+    ],
+    [
+      991,
+      555.5
+    ],
+    [
+      1009,
+      558.5
+    ],
+    [
+      1027,
+      561.5
+    ],
+    [
+      1045,
+      565.5
+    ],
+    [
+      1063,
+      569.5
+    ],
+    [
+      1076,
+      578
+    ]
+  ],
+  "sampling": "palette-sampling.json",
+  "matteLimit": "Flattened RGB; dim antialias and pencil shadow transparency are estimated. Hidden paper pixels are reconstructed from unobstructed left texture. No 100% original-alpha claim.",
+  "originalFixtureRuntimeAsset": false,
+  "assets": {
+    "assets/startup/paper.png": "eb2defc5d6c32eec6eb2f1f01054e2ddaa5b4003de6ba8b53cbbfc286aaec31b",
+    "assets/startup/stroke.png": "2af64fb2ab16d7d8d5193964b2d3b27a9e7643af115e3f0b151b51601fef8f87",
+    "assets/startup/pencil.png": "002a99d816c9cbd6d0703a5341c538f09d60f3949c7601868de819e1df3a2d25",
+    "assets/startup/caption.png": "ae843de2ff42d9cd3b3adf8f9a32a52531158e342ceeb49a4e3622c0ad0d6b6c",
+    "assets/startup/logo-rounded.png": "b7d3fe378ee7212377d6169f31352a8ae903bc7246c36590440ef1b921e47778"
+  },
+  "wordmarkRefinement": {
+    "mask": [
+      0,
+      60,
+      280,
+      204
+    ],
+    "reference": "Rounded MB silhouette approved by owner; Sketch retained byte-for-byte",
+    "originalAssetFixture": "test/fixtures/branding/wordmark-before.png"
+  }
+}

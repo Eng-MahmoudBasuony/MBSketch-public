@@ -1,0 +1,85 @@
+[
+  {
+    "runtime": "WPF",
+    "first": "identity-plain-butt-miter-1",
+    "second": "identity-repeat-butt-miter-1",
+    "size": [
+      1600,
+      1200
+    ],
+    "alphaChangedPixels": 0,
+    "alphaAbsoluteError": 0,
+    "silhouetteChangedPixelsAbove16": 0,
+    "alphaDifferenceBox": null
+  },
+  {
+    "runtime": "WPF",
+    "first": "identity-plain-butt-bevel-1",
+    "second": "identity-repeat-butt-bevel-1",
+    "size": [
+      1600,
+      1200
+    ],
+    "alphaChangedPixels": 607,
+    "alphaAbsoluteError": 139386,
+    "silhouetteChangedPixelsAbove16": 555,
+    "alphaDifferenceBox": [
+      540,
+      173,
+      584,
+      196
+    ]
+  },
+  {
+    "runtime": "WPF",
+    "first": "identity-plain-butt-miter-1",
+    "second": "identity-repeat-butt-bevel-1",
+    "size": [
+      1600,
+      1200
+    ],
+    "alphaChangedPixels": 0,
+    "alphaAbsoluteError": 0,
+    "silhouetteChangedPixelsAbove16": 0,
+    "alphaDifferenceBox": null
+  },
+  {
+    "runtime": "Flutter",
+    "first": "identity-plain-butt-miter-1",
+    "second": "identity-repeat-butt-miter-1",
+    "size": [
+      1600,
+      1200
+    ],
+    "alphaChangedPixels": 0,
+    "alphaAbsoluteError": 0,
+    "silhouetteChangedPixelsAbove16": 0,
+    "alphaDifferenceBox": null
+  },
+  {
+    "runtime": "Flutter",
+    "first": "identity-plain-butt-bevel-1",
+    "second": "identity-repeat-butt-bevel-1",
+    "size": [
+      1600,
+      1200
+    ],
+    "alphaChangedPixels": 0,
+    "alphaAbsoluteError": 0,
+    "silhouetteChangedPixelsAbove16": 0,
+    "alphaDifferenceBox": null
+  },
+  {
+    "runtime": "Flutter",
+    "first": "identity-plain-butt-miter-1",
+    "second": "identity-repeat-butt-bevel-1",
+    "size": [
+      1600,
+      1200
+    ],
+    "alphaChangedPixels": 0,
+    "alphaAbsoluteError": 0,
+    "silhouetteChangedPixelsAbove16": 0,
+    "alphaDifferenceBox": null
+  }
+]

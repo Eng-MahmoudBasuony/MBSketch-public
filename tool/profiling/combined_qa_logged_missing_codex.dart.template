@@ -1,0 +1,139 @@
+// QA-only missing-CLI host. Never import into production.
+// Apply around main BEFORE WidgetsFlutterBinding.ensureInitialized/runApp.
+import 'dart:io';
+import 'dart:convert';
+
+import 'package:mbsketch/features/script_studio/infrastructure/codex_executable.dart';
+
+const blockedQaExecutables = <String>{
+  '/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex',
+  '/Applications/Codex.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex',
+  '/Applications/ChatGPT.app/Contents/Resources/codex',
+  '/Applications/Codex.app/Contents/Resources/codex',
+  '/opt/homebrew/bin/codex',
+  '/usr/local/bin/codex',
+};
+
+class QaMissingExecutable implements File {
+  QaMissingExecutable(this.path);
+  @override
+  final String path;
+  @override
+  Future<bool> exists() async => false;
+  @override
+  bool existsSync() => false;
+  @override
+  dynamic noSuchMethod(Invocation invocation) => throw StateError(
+    'Unexpected blocked CLI access: ${invocation.memberName}',
+  );
+}
+
+final class QaMissingCodexHost extends IOOverrides {
+  final requests = <String>[];
+  final _pending = <Map<String, Object>>[];
+  File? _audit;
+  int _records = 0;
+  bool ready = false;
+  bool failed = false;
+  void record(String phase, {int? candidate}) {
+    if (failed || _records >= 64) {
+      failed = true;
+      ready = false;
+      throw StateError('QA CLI audit unavailable/limit; refuse readiness');
+    }
+    final row = <String, Object>{
+      'epochUs': DateTime.now().toUtc().microsecondsSinceEpoch,
+      'phase': phase,
+      'currentHost': identical(IOOverrides.current, this),
+      'candidate': ?candidate,
+    };
+    _records++;
+    try {
+      if (_audit == null) {
+        _pending.add(row);
+      } else {
+        _audit!.writeAsStringSync(
+          '${jsonEncode(row)}\n',
+          mode: FileMode.append,
+          flush: true,
+        );
+      }
+    } catch (_) {
+      failed = true;
+      ready = false;
+      rethrow;
+    }
+  }
+
+  void attachAudit(String ownedSupport) {
+    if (_audit != null || failed) {
+      throw StateError('QA audit already attached/failed');
+    }
+    final file = super.createFile('$ownedSupport/qa-cli-guard.jsonl');
+    if (file.existsSync()) {
+      throw StateError('QA audit must be fresh');
+    }
+    try {
+      file.writeAsStringSync(
+        _pending.isEmpty ? '' : '${_pending.map(jsonEncode).join('\n')}\n',
+        flush: true,
+      );
+      _pending.clear();
+      _audit = file;
+      record('audit-attached');
+    } catch (_) {
+      failed = true;
+      ready = false;
+      rethrow;
+    }
+  }
+
+  Future<void> preflight(String phase) async {
+    if (!identical(IOOverrides.current, this) || failed) {
+      throw StateError('QA CLI host lost; refuse readiness');
+    }
+    final candidates = codexExecutableCandidates();
+    if (candidates.length != 6 ||
+        candidates.toSet().difference(blockedQaExecutables).isNotEmpty ||
+        blockedQaExecutables.difference(candidates.toSet()).isNotEmpty) {
+      throw StateError('QA CLI candidate set changed; refuse readiness');
+    }
+    final before = requests.length;
+    final executable = await findCodexExecutable(candidates);
+    if (executable != null ||
+        requests.length - before != 6 ||
+        requests.skip(before).toSet().length != 6) {
+      throw StateError('QA CLI blocker failed; refuse readiness');
+    }
+    record(phase);
+    if (phase == 'first-frame-ready') {
+      ready = true;
+    }
+  }
+
+  @override
+  File createFile(String path) {
+    if (blockedQaExecutables.contains(path)) {
+      record(
+        'executable-blocked',
+        candidate: blockedQaExecutables.toList().indexOf(path),
+      );
+      requests.add(path);
+      return QaMissingExecutable(path);
+    }
+    return super.createFile(path);
+  }
+}
+
+Future<void> runCombinedQaWithoutCodex(
+  Future<void> Function(QaMissingCodexHost host) body,
+) async {
+  final host = QaMissingCodexHost();
+  // QA process-lifetime fallback: native callbacks outside the inherited zone
+  // remain guarded. Do not restore when main returns after runApp.
+  IOOverrides.global = host;
+  await IOOverrides.runWithIOOverrides(() async {
+    await host.preflight('startup-preflight');
+    await body(host);
+  }, host);
+}

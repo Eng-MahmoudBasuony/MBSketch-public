@@ -1,0 +1,269 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+
+import '../../engine/timeline.dart';
+import '../../l10n/app_strings.dart';
+import '../../presentation/widgets/timing_field.dart';
+import 'preview_range.dart';
+
+class PreviewRangeDialog extends StatefulWidget {
+  const PreviewRangeDialog({
+    super.key,
+    required this.plan,
+    required this.sceneIndex,
+    required this.selection,
+    required this.initial,
+    this.resolveMargins,
+    this.showMargins = true,
+  });
+  final ProjectPlan plan;
+  final int sceneIndex;
+  final Set<String> selection;
+  final PreviewRange initial;
+  final PreviewRange Function(double before, double after)? resolveMargins;
+  final bool showMargins;
+  @override
+  State<PreviewRangeDialog> createState() => _PreviewRangeDialogState();
+}
+
+class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
+  late PreviewRange range = widget.initial;
+  late final start = TextEditingController(
+    text: range.start.toStringAsFixed(2),
+  );
+  late final end = TextEditingController(text: range.end.toStringAsFixed(2));
+  final form = GlobalKey<FormState>();
+  late double before = range.before, after = range.after;
+  late RangeValues window = zoomed(range);
+  String? error;
+  RangeValues zoomed(PreviewRange r) {
+    final span = math.max(1.0, r.duration * 3);
+    final center = (r.start + r.end) / 2;
+    return RangeValues(
+      math.max(0, center - span / 2),
+      math.min(widget.plan.duration, center + span / 2),
+    );
+  }
+
+  void setRange(PreviewRange next, {bool fit = false}) => setState(() {
+    range = next;
+    error = null;
+    start.text = range.start.toStringAsFixed(2);
+    end.text = range.end.toStringAsFixed(2);
+    if (fit || next.start < window.start || next.end > window.end) {
+      window = zoomed(next);
+    }
+  });
+  void typed() {
+    final a = double.tryParse(start.text), b = double.tryParse(end.text);
+    if (a == null ||
+        b == null ||
+        !a.isFinite ||
+        !b.isFinite ||
+        a < 0 ||
+        b > widget.plan.duration + .005 + 1e-9 ||
+        b - a < .1 - 1e-9) {
+      return;
+    }
+    setState(() {
+      range = range.copyWith(start: a, end: b).bounded(widget.plan.duration);
+      error = null;
+      window = zoomed(range);
+    });
+  }
+
+  void margins() {
+    try {
+      setRange(
+        widget.resolveMargins?.call(before, after) ??
+            PreviewRange.selected(
+              widget.plan,
+              widget.sceneIndex,
+              widget.selection,
+              before: before,
+              after: after,
+              loop: range.loop,
+            ),
+        fit: true,
+      );
+    } on FormatException catch (e) {
+      setState(() => error = context.tr(e.message));
+    }
+  }
+
+  @override
+  void dispose() {
+    start.dispose();
+    end.dispose();
+    super.dispose();
+  }
+
+  Widget endpoint(
+    String label,
+    TextEditingController controller,
+    bool isStart,
+  ) => TextFormField(
+    controller: controller,
+    textDirection: TextDirection.ltr,
+    decoration: InputDecoration(
+      labelText: context.tr(label),
+      suffixText: context.tr('s'),
+    ),
+    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+    onChanged: (_) => typed(),
+    validator: (text) {
+      final v = double.tryParse(text ?? '');
+      if (v == null ||
+          !v.isFinite ||
+          v < 0 ||
+          v > widget.plan.duration + .005 + 1e-9) {
+        return context.tr('Enter a valid time.');
+      }
+      final a = double.tryParse(start.text), b = double.tryParse(end.text);
+      if (!isStart &&
+          a != null &&
+          a.isFinite &&
+          a >= 0 &&
+          b != null &&
+          b - a < .1 - 1e-9) {
+        return context.tr('Preview end must follow its start.');
+      }
+      return null;
+    },
+  );
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: Row(
+      children: [
+        const Icon(Icons.play_circle_outline),
+        const SizedBox(width: 12),
+        Expanded(child: Text(context.tr('Preview selected segment'))),
+      ],
+    ),
+    content: SizedBox(
+      width: 480,
+      child: SingleChildScrollView(
+        child: Form(
+          key: form,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                context.tr('Temporary playback · with audio'),
+                style: TextStyle(color: Theme.of(context).colorScheme.primary),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                context.tr(
+                  'Temporary playback range. Your project and export stay unchanged.',
+                ),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: 24),
+              Row(
+                children: [
+                  Expanded(child: endpoint('Range start', start, true)),
+                  const SizedBox(width: 12),
+                  Expanded(child: endpoint('Range end', end, false)),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Directionality(
+                textDirection: TextDirection.ltr,
+                child: RangeSlider(
+                  values: RangeValues(range.start, range.end),
+                  min: window.start,
+                  max: window.end,
+                  labels: RangeLabels(
+                    range.start.toStringAsFixed(2),
+                    range.end.toStringAsFixed(2),
+                  ),
+                  semanticFormatterCallback: (v) =>
+                      '${v.toStringAsFixed(2)} ${context.tr('s')}',
+                  onChanged: (v) {
+                    if (v.end - v.start >= .1 - 1e-9) {
+                      setRange(range.copyWith(start: v.start, end: v.end));
+                    }
+                  },
+                ),
+              ),
+              Wrap(
+                spacing: 8,
+                children: [
+                  TextButton.icon(
+                    onPressed: () => setState(() => window = zoomed(range)),
+                    icon: const Icon(Icons.zoom_in),
+                    label: Text(context.tr('Fit range')),
+                  ),
+                  TextButton(
+                    onPressed: () => setState(
+                      () => window = RangeValues(0, widget.plan.duration),
+                    ),
+                    child: Text(context.tr('Full timeline')),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              if (widget.showMargins)
+                ExpansionTile(
+                  maintainState: true,
+                  tilePadding: EdgeInsets.zero,
+                  title: Text(context.tr('Time around selection')),
+                  children: [
+                    TimingField(
+                      label: 'Before selection (s)',
+                      value: before,
+                      max: 30,
+                      onChanged: (v) {
+                        before = v;
+                        margins();
+                      },
+                    ),
+                    TimingField(
+                      label: 'After selection (s)',
+                      value: after,
+                      max: 30,
+                      onChanged: (v) {
+                        after = v;
+                        margins();
+                      },
+                    ),
+                  ],
+                ),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(context.tr('Loop this segment')),
+                subtitle: Text(context.tr(range.loop ? 'Loop on' : 'Loop off')),
+                value: range.loop,
+                onChanged: (v) =>
+                    setState(() => range = range.copyWith(loop: v)),
+              ),
+              if (error != null)
+                Text(
+                  error!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+            ],
+          ),
+        ),
+      ),
+    ),
+    actions: [
+      TextButton(
+        onPressed: () => Navigator.pop(context),
+        child: Text(context.tr('Cancel')),
+      ),
+      FilledButton.icon(
+        onPressed: () {
+          if (form.currentState!.validate() && error == null) {
+            Navigator.pop(context, range.bounded(widget.plan.duration));
+          }
+        },
+        icon: const Icon(Icons.play_arrow),
+        label: Text(context.tr('Preview')),
+      ),
+    ],
+  );
+}

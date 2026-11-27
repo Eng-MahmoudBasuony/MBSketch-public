@@ -1,0 +1,19 @@
+{
+  "kind": "file",
+  "title": "تعريف path وحساب المسار النسبي",
+  "filename": "my_app/pubspec.yaml",
+  "source": "name: my_app\n\ndependencies:\n  company_ui:\n    path: ../company_ui",
+  "files": [
+    "my_app/pubspec.yaml"
+  ],
+  "annotations": [
+    {
+      "quote": "company_ui:",
+      "label": "اسم الباكتج تحت dependencies"
+    },
+    {
+      "quote": "../company_ui",
+      "label": "من مجلد my_app إلى الأب\nثم إلى مجلد company_ui"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Included third-party material
+
+- OpenDoodler: source reference and assets from Rsverma/OpenDoodler, AGPL-3.0. See root LICENSE and reference_manifest.json.
+- Noto Sans Regular/Bold: notofonts/noto-fonts, SIL Open Font License 1.1, bundled assets/fonts/OFL.txt.
+- FFmpeg WebAssembly core 0.12.10: @ffmpeg/core, GPL-2.0-or-later as declared by its package metadata. Upstream source/build recipes: https://github.com/ffmpegwasm/ffmpeg.wasm/tree/main/packages/core.
+- FFmpeg WebAssembly wrapper 0.12.15: @ffmpeg/ffmpeg, MIT. Upstream: https://github.com/ffmpegwasm/ffmpeg.wasm.
+- Native FFmpegKit: ffmpeg_kit_flutter_new 4.6.2 and its platform packages, including GPL codecs. Package metadata and upstream build/source links are retained by pub and pubspec.lock: https://pub.dev/packages/ffmpeg_kit_flutter_new.
+- HarfBuzz for JavaScript 1.6.1: official `harfbuzzjs` JavaScript/WebAssembly distribution, MIT. Upstream: https://github.com/harfbuzz/harfbuzzjs. License retained in `docs/third_party/HARFBUZZJS-LICENSE.txt`.
+- whisper.cpp v1.8.7: Apple Silicon static speech helpers, MIT. Pinned source, build recipe and executable hashes are retained in `assets/native_tools/whisper/provenance.json` and `tool/build_whisper_macos.py`; upstream license is bundled as `assets/native_tools/whisper/LICENSE`. The optional `large-v3-turbo-q5_0` model download derives from OpenAI Whisper (MIT), with its notice retained in `assets/native_tools/whisper/MODEL-LICENSE`. Model weights are not bundled in Git or the application.
+
+This development checkout is not a completed third-party source redistribution bundle. Prepare corresponding native/wasm source and notices before distributing compiled applications. Flutter package licenses are also available through the Flutter license registry.

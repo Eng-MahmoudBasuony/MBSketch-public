@@ -1,0 +1,222 @@
+{
+  "inputSha256": "703bb9863821e8682642948a63aaacbf923e7c5181c17f946a7265071d2267dc",
+  "cases": [
+    {
+      "id": "acute-butt-miter",
+      "sampleCount": 101,
+      "maxDistance": 1.5999027678695748e-05,
+      "rmsDistance": 5.488274288837387e-06
+    },
+    {
+      "id": "acute-butt-round",
+      "sampleCount": 101,
+      "maxDistance": 1.5999027678695748e-05,
+      "rmsDistance": 5.488274288837387e-06
+    },
+    {
+      "id": "acute-butt-bevel",
+      "sampleCount": 101,
+      "maxDistance": 1.5999027678695748e-05,
+      "rmsDistance": 5.488274288837387e-06
+    },
+    {
+      "id": "acute-round-miter",
+      "sampleCount": 101,
+      "maxDistance": 1.5999027678695748e-05,
+      "rmsDistance": 5.488274288837387e-06
+    },
+    {
+      "id": "acute-round-round",
+      "sampleCount": 101,
+      "maxDistance": 1.5999027678695748e-05,
+      "rmsDistance": 5.488274288837387e-06
+    },
+    {
+      "id": "acute-round-bevel",
+      "sampleCount": 101,
+      "maxDistance": 1.5999027678695748e-05,
+      "rmsDistance": 5.488274288837387e-06
+    },
+    {
+      "id": "acute-square-miter",
+      "sampleCount": 101,
+      "maxDistance": 1.5999027678695748e-05,
+      "rmsDistance": 5.488274288837387e-06
+    },
+    {
+      "id": "acute-square-round",
+      "sampleCount": 101,
+      "maxDistance": 1.5999027678695748e-05,
+      "rmsDistance": 5.488274288837387e-06
+    },
+    {
+      "id": "acute-square-bevel",
+      "sampleCount": 101,
+      "maxDistance": 1.5999027678695748e-05,
+      "rmsDistance": 5.488274288837387e-06
+    },
+    {
+      "id": "curve-butt-miter",
+      "sampleCount": 101,
+      "maxDistance": 1.581444320890943e-05,
+      "rmsDistance": 6.303049055138599e-06
+    },
+    {
+      "id": "curve-butt-round",
+      "sampleCount": 101,
+      "maxDistance": 1.581444320890943e-05,
+      "rmsDistance": 6.303049055138599e-06
+    },
+    {
+      "id": "curve-butt-bevel",
+      "sampleCount": 101,
+      "maxDistance": 1.581444320890943e-05,
+      "rmsDistance": 6.303049055138599e-06
+    },
+    {
+      "id": "curve-round-miter",
+      "sampleCount": 101,
+      "maxDistance": 1.581444320890943e-05,
+      "rmsDistance": 6.303049055138599e-06
+    },
+    {
+      "id": "curve-round-round",
+      "sampleCount": 101,
+      "maxDistance": 1.581444320890943e-05,
+      "rmsDistance": 6.303049055138599e-06
+    },
+    {
+      "id": "curve-round-bevel",
+      "sampleCount": 101,
+      "maxDistance": 1.581444320890943e-05,
+      "rmsDistance": 6.303049055138599e-06
+    },
+    {
+      "id": "curve-square-miter",
+      "sampleCount": 101,
+      "maxDistance": 1.581444320890943e-05,
+      "rmsDistance": 6.303049055138599e-06
+    },
+    {
+      "id": "curve-square-round",
+      "sampleCount": 101,
+      "maxDistance": 1.581444320890943e-05,
+      "rmsDistance": 6.303049055138599e-06
+    },
+    {
+      "id": "curve-square-bevel",
+      "sampleCount": 101,
+      "maxDistance": 1.581444320890943e-05,
+      "rmsDistance": 6.303049055138599e-06
+    },
+    {
+      "id": "closed-butt-miter",
+      "sampleCount": 101,
+      "maxDistance": 1.332368897589612e-05,
+      "rmsDistance": 6.6715554968351196e-06
+    },
+    {
+      "id": "closed-butt-round",
+      "sampleCount": 101,
+      "maxDistance": 1.332368897589612e-05,
+      "rmsDistance": 6.6715554968351196e-06
+    },
+    {
+      "id": "closed-butt-bevel",
+      "sampleCount": 101,
+      "maxDistance": 1.332368897589612e-05,
+      "rmsDistance": 6.6715554968351196e-06
+    },
+    {
+      "id": "closed-round-miter",
+      "sampleCount": 101,
+      "maxDistance": 1.332368897589612e-05,
+      "rmsDistance": 6.6715554968351196e-06
+    },
+    {
+      "id": "closed-round-round",
+      "sampleCount": 101,
+      "maxDistance": 1.332368897589612e-05,
+      "rmsDistance": 6.6715554968351196e-06
+    },
+    {
+      "id": "closed-round-bevel",
+      "sampleCount": 101,
+      "maxDistance": 1.332368897589612e-05,
+      "rmsDistance": 6.6715554968351196e-06
+    },
+    {
+      "id": "closed-square-miter",
+      "sampleCount": 101,
+      "maxDistance": 1.332368897589612e-05,
+      "rmsDistance": 6.6715554968351196e-06
+    },
+    {
+      "id": "closed-square-round",
+      "sampleCount": 101,
+      "maxDistance": 1.332368897589612e-05,
+      "rmsDistance": 6.6715554968351196e-06
+    },
+    {
+      "id": "closed-square-bevel",
+      "sampleCount": 101,
+      "maxDistance": 1.332368897589612e-05,
+      "rmsDistance": 6.6715554968351196e-06
+    },
+    {
+      "id": "repeat-butt-miter",
+      "sampleCount": 101,
+      "maxDistance": 1.5999027678695748e-05,
+      "rmsDistance": 5.488274288837387e-06
+    },
+    {
+      "id": "repeat-butt-round",
+      "sampleCount": 101,
+      "maxDistance": 1.5999027678695748e-05,
+      "rmsDistance": 5.488274288837387e-06
+    },
+    {
+      "id": "repeat-butt-bevel",
+      "sampleCount": 101,
+      "maxDistance": 1.5999027678695748e-05,
+      "rmsDistance": 5.488274288837387e-06
+    },
+    {
+      "id": "repeat-round-miter",
+      "sampleCount": 101,
+      "maxDistance": 1.5999027678695748e-05,
+      "rmsDistance": 5.488274288837387e-06
+    },
+    {
+      "id": "repeat-round-round",
+      "sampleCount": 101,
+      "maxDistance": 1.5999027678695748e-05,
+      "rmsDistance": 5.488274288837387e-06
+    },
+    {
+      "id": "repeat-round-bevel",
+      "sampleCount": 101,
+      "maxDistance": 1.5999027678695748e-05,
+      "rmsDistance": 5.488274288837387e-06
+    },
+    {
+      "id": "repeat-square-miter",
+      "sampleCount": 101,
+      "maxDistance": 1.5999027678695748e-05,
+      "rmsDistance": 5.488274288837387e-06
+    },
+    {
+      "id": "repeat-square-round",
+      "sampleCount": 101,
+      "maxDistance": 1.5999027678695748e-05,
+      "rmsDistance": 5.488274288837387e-06
+    },
+    {
+      "id": "repeat-square-bevel",
+      "sampleCount": 101,
+      "maxDistance": 1.5999027678695748e-05,
+      "rmsDistance": 5.488274288837387e-06
+    }
+  ],
+  "scope": "101 equal arc-length positions per contour in document units. WPF flattened polyline approximation; not original frame timing or raster parity."
+}

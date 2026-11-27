@@ -1,0 +1,206 @@
+{
+  "inputSha256": "8fee9c7722da510d1cc3a0956620350434ebbbf93f1855841818957099b33116",
+  "scope": "Paint bounds only; not frame, timing or full-app parity",
+  "referenceRuntime": ".NET 10.0.12",
+  "actualRuntime": "3.13.2 (stable) (Tue Aug 25 01:01:12 2026 -0700) on \"macos_arm64\"",
+  "cases": [
+    {
+      "id": "large-False-butt-2",
+      "deltaLTRB": [
+        1.245353658418935e-06,
+        0.7105482005037302,
+        -5.072310784726142e-06,
+        -2.5403410575108865e-06
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "large-False-butt-4",
+      "deltaLTRB": [
+        1.245353658418935e-06,
+        1.1102189461098533e-06,
+        -5.072310784726142e-06,
+        -2.5403410575108865e-06
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "large-False-butt-10",
+      "deltaLTRB": [
+        1.245353658418935e-06,
+        1.1102189461098533e-06,
+        -5.072310784726142e-06,
+        -2.5403410575108865e-06
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "large-False-square-2",
+      "deltaLTRB": [
+        1.0449784895172343e-06,
+        0.7105482005037302,
+        1.6742689012971823e-08,
+        1.6742674802117108e-08
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "large-False-square-4",
+      "deltaLTRB": [
+        1.0449784895172343e-06,
+        1.1102189461098533e-06,
+        1.6742689012971823e-08,
+        1.6742674802117108e-08
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "large-False-square-10",
+      "deltaLTRB": [
+        1.0449784895172343e-06,
+        1.1102189461098533e-06,
+        1.6742689012971823e-08,
+        1.6742674802117108e-08
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "large-False-round-2",
+      "deltaLTRB": [
+        3.814697265625e-05,
+        0.7105482005037302,
+        -9.1552734375e-05,
+        -9.918212890625e-05
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "large-False-round-4",
+      "deltaLTRB": [
+        3.814697265625e-05,
+        1.1102189461098533e-06,
+        -9.1552734375e-05,
+        -9.918212890625e-05
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "large-False-round-10",
+      "deltaLTRB": [
+        3.814697265625e-05,
+        1.1102189461098533e-06,
+        -9.1552734375e-05,
+        -9.918212890625e-05
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "large-True-butt-2",
+      "deltaLTRB": [
+        1.245353658418935e-06,
+        0.2671392344392771,
+        -5.072310784726142e-06,
+        -2.5403410575108865e-06
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "large-True-butt-4",
+      "deltaLTRB": [
+        1.245353658418935e-06,
+        -0.6720035894880851,
+        -5.072310784726142e-06,
+        -2.5403410575108865e-06
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "large-True-butt-10",
+      "deltaLTRB": [
+        1.245353658418935e-06,
+        -0.6720035894880851,
+        -5.072310784726142e-06,
+        -2.5403410575108865e-06
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "large-True-square-2",
+      "deltaLTRB": [
+        1.0449784895172343e-06,
+        0.2671392344392771,
+        1.6742689012971823e-08,
+        1.6742674802117108e-08
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "large-True-square-4",
+      "deltaLTRB": [
+        1.0449784895172343e-06,
+        -0.6720035894880851,
+        1.6742689012971823e-08,
+        1.6742674802117108e-08
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "large-True-square-10",
+      "deltaLTRB": [
+        1.0449784895172343e-06,
+        -0.6720035894880851,
+        1.6742689012971823e-08,
+        1.6742674802117108e-08
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "large-True-round-2",
+      "deltaLTRB": [
+        3.814697265625e-05,
+        0.2671392344392771,
+        -9.1552734375e-05,
+        -9.918212890625e-05
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "large-True-round-4",
+      "deltaLTRB": [
+        3.814697265625e-05,
+        -0.6720035894880851,
+        -9.1552734375e-05,
+        -9.918212890625e-05
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "large-True-round-10",
+      "deltaLTRB": [
+        3.814697265625e-05,
+        -0.6720035894880851,
+        -9.1552734375e-05,
+        -9.918212890625e-05
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    }
+  ]
+}

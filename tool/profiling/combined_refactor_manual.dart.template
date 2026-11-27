@@ -1,0 +1,47 @@
+// Isolated actual application. This entrypoint is QA-only, never production.
+import 'dart:convert';
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/infrastructure/project_store.dart';
+import 'package:mbsketch/presentation/editor_app.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+import 'combined_qa_paths.dart';
+import 'combined_qa_missing_codex.dart';
+
+Future<void> main() => runCombinedQaWithoutCodex((host) async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final paths = await installCombinedQaPaths(@QA_CONTAINER_DATA_LITERAL@);
+  @QA_GUARD_AUDIT_ATTACH@
+  SharedPreferencesAsyncPlatform.instance = InMemorySharedPreferencesAsync.empty();
+  final first = DoodleProject.decode(await rootBundle.loadString('qa_inputs/qa-combined-a.mbsketch'));
+  final second = DoodleProject.decode(await rootBundle.loadString('qa_inputs/qa-combined-b.mbsketch'));
+  if (first.id == second.id) {
+    throw StateError('QA project identities collide');
+  }
+  final graphics = (jsonDecode(await rootBundle.loadString('qa_inputs/library-seed.json')) as List)
+      .map((j) => Graphic.fromJson(Map<String,dynamic>.from(j as Map))).toList();
+  final templates = (jsonDecode(await rootBundle.loadString('qa_inputs/templates-seed.json')) as List)
+      .map((j) => Scene.fromJson(Map<String,dynamic>.from(j as Map))).toList();
+  final store = ProjectStore();
+  await store.writeRecentProjects([first,second]);
+  await store.saveLibrary(graphics);
+  await store.saveTemplates(templates);
+  await store.prefs.setString('mbsketch.language','en');
+  final files = await Directory('${paths.support}/manual-inputs').create();
+  for (final name in ['qa-combined-a.mbsketch','qa-combined-b.mbsketch',
+      'legacy-portable-qa.obap','valid-shape.svg','invalid-svg.svg',
+      'transparency-valid.svg','small-blue.jpg','approved-writing-pencil.wav',
+      'approved-narration.m4a']) {
+    final data = await rootBundle.load('qa_inputs/$name');
+    await File('${files.path}/$name').writeAsBytes(data.buffer.asUint8List(data.offsetInBytes,data.lengthInBytes));
+  }
+  debugPrint('COMBINED_QA_SEEDED files=${files.path} graphics=${graphics.length} templates=${templates.length} cli-blocked=${host.requests.length}');
+  WidgetsBinding.instance.addPostFrameCallback((_) async {
+    @QA_GUARD_FIRST_FRAME@
+    debugPrint('COMBINED_QA_FIRST_FRAME: actual app tree; editor/native readiness still UNVERIFIED');
+  });
+  runApp(const OpenDoodlerApp());
+});

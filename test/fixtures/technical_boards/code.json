@@ -1,0 +1,17 @@
+{
+  "kind": "code",
+  "title": "A small Dart example",
+  "filename": "greeting.dart",
+  "source": "String greet(String name) {\n  return 'Hello, $name!';\n}\n\nvoid main() {\n  print(greet('Mahmoud'));\n}",
+  "output": "Hello, Mahmoud!",
+  "annotations": [
+    {
+      "quote": "return",
+      "label": "Return a\ngreeting"
+    },
+    {
+      "quote": "print",
+      "label": "Call the\nfunction"
+    }
+  ]
+}

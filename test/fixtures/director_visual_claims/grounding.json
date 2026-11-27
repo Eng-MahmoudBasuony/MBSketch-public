@@ -1,0 +1,65 @@
+{
+  "source": "We are developing private_theme locally beside our application. The registry publishes shared_icons. Without the package manager, we would manage dependency resolution manually. المسار محسوب بالنسبة لمجلد ملف الإعداد.",
+  "cases": [
+    {
+      "name": "unsupported registry listing and function",
+      "expected": false,
+      "claim": {
+        "graphicId": "card",
+        "text": "The registry publishes private_theme as a UI toolkit.",
+        "basis": "unsupported",
+        "evidence": "No statement establishes this listing or capability."
+      }
+    },
+    {
+      "name": "visibly qualified hypothetical listing",
+      "expected": true,
+      "claim": {
+        "graphicId": "card",
+        "text": "A hypothetical registry listing for private_theme.",
+        "basis": "visible_example",
+        "evidence": "Illustrative example"
+      }
+    },
+    {
+      "name": "publication supported by actual source",
+      "expected": true,
+      "claim": {
+        "graphicId": "card",
+        "text": "The registry publishes shared_icons.",
+        "basis": "source",
+        "evidence": "The registry publishes shared_icons."
+      }
+    },
+    {
+      "name": "conditional limitation cannot become normal tool behaviour",
+      "expected": false,
+      "claim": {
+        "graphicId": "card",
+        "text": "When using the package manager, dependency resolution must be done manually.",
+        "basis": "unsupported",
+        "evidence": "The source describes the condition without the package manager."
+      }
+    },
+    {
+      "name": "explicit Arabic hypothetical qualifier",
+      "expected": true,
+      "claim": {
+        "graphicId": "card",
+        "text": "واجهة افتراضية لسجل الحزم.",
+        "basis": "visible_example",
+        "evidence": "مثال توضيحي افتراضي"
+      }
+    },
+    {
+      "name": "Arabic source quotation preserves exact meaning across whitespace",
+      "expected": true,
+      "claim": {
+        "graphicId": "card",
+        "text": "The path is relative to the configuration file directory.",
+        "basis": "source",
+        "evidence": "المسار محسوب\nبالنسبة لمجلد ملف الإعداد."
+      }
+    }
+  ]
+}

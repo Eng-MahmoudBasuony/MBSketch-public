@@ -1,0 +1,29 @@
+# Reviewed completion of selected reference artwork
+
+Select one or several reference cutouts on the board (including selected group members), then use **Complete selected artwork with AI** from Edit, the canvas context menu or the magic-wand canvas button. Mark a missing region and provide a separate description for each element. Generate one proposal or process all marked elements sequentially; inspect the element comparison and the shared scene drawing preview. Approve each acceptable element explicitly, then apply the approved subset once. Cancel leaves the document untouched.
+
+## Fidelity and scope
+
+This version accepts up to eight visible, unlocked reference cutouts with original PNG/crop metadata and the established native contour SVG format. Ordinary text, arbitrary imported SVGs and references whose tracing geometry cannot be reconciled are rejected conservatively. It does not segment an entire scene or recreate occluded objects automatically.
+
+Original nontransparent pixels, including white fills and antialiased edges, are protected by default. A user can explicitly allow replacement **inside the marked area** to remove damaged cut edges. The outside source pixels and original SVG paint remain protected. Changing this option recomposes the cached proposal without another provider request and invalidates approval. Changing a description invalidates its old proposal. Alignment uses shared high-contrast content anchors and rejects unreliable or insufficient matches; it contains no artwork-specific coordinates, names or exceptions.
+
+Hidden geometry is inferred, not recovered ground truth. Alignment and mask preservation do not prove semantic accuracy or absence of invented details. Review remains mandatory; no proposal is automatically approved. A recorded production-provider server proposal successfully registered and prepared in approximately 58 seconds. This is a single observed request, not a latency guarantee. A cached recomposition removed its cut seam without another request.
+
+## Responsibilities and ownership
+
+- `ArtworkCompletionCubit` owns temporary inputs, per-item guidance, proposal cache and approvals. It borrows image generation and tracing capabilities and performs no document writes.
+- Pixel composition and content registration are pure worker computations. Encoded input is limited to 16 MiB and 4 megapixels per image; a session has a 32 MiB serialized artwork/proposal budget. Provider jobs run sequentially. Cancellation invalidates late responses and terminates owned active tracing processes.
+- `appendLocalTraceRepair` retains approved source paint and handwriting paths, adding only the repair. Explicit replacement uses pixel-aligned clip regions. Repeated local repairs remain supported.
+- `replaceCompletedArtwork` is the shared pure replacement policy for scene review and commit. `EditorCubit` validates captured document identity, epoch, revision and scene before committing only SVG/reference image changes through existing history. IDs, transforms, order, timing, groups, fonts, manual settings, camera/audio data and unrelated elements retain their current values. Apply is one Undo/Redo step; a no-op creates none.
+- The dialog composition boundary owns and closes generation/session resources. `ProjectPlanPreview`, extracted from the existing studio viewer, borrows the artwork store and owns only its playback clock. Review uses the same planning/rendering services as preview/export without persisting draft changes.
+
+## Regression evidence
+
+The focused completion suite covers mask pixel centers and antialiasing, white/transparent fills, registration identity and translation, malformed and unrelated inputs, independent batch descriptions and failures, explicit approval, cached replacement, cancellation, stale identity including save/reload, serialization, metadata preservation, one-step Undo/Redo and no-op history. Widgets cover Arabic/English, light/dark and narrow layouts. Shared review tests exercise play, seeking, future reset and borrowed resource lifetime.
+
+Real server and company_ui cutout fixtures retain provenance in `test/fixtures/artwork_completion/README.md`. Both append-only and explicit replacement modes validate completed paint, protected pixels, repeat repairs, saved/reopened metadata, hand positions and representative intermediate reveal frames at 25%, 50%, 75% and completion through shared preview/export rendering. Existing color tracing, reference processing, drawing-order, personal-brand and studio regressions remain required. Native review and the clean release preparation are recorded separately; focused passing tests alone do not establish platform release acceptance.
+
+Native macOS Profile smoke: an isolated application bundle opened the real Hosted Repositories project, selected its server from the board, opened the completion dialog, accepted a dragged region and element description, and kept approval/apply disabled before a valid proposal. Its separate account container correctly displayed the sign-in requirement and returned to the editor on Cancel. Production-provider generation was verified separately through the actual image service with the existing application-owned account; the isolated UI smoke did not sign in or apply provider output. The real source project was not saved during this check.
+
+Strict text create/edit and SVG-import goldens were updated for the intentional added canvas toolbar button after inspecting all ten image differences. Each difference was confined to the 44-pixel-high toolbar; text dialogs, imported content and the rest of each screenshot were unchanged. The existing behavioral assertions and strict golden comparator remain intact. All eleven tests passed without `--update-goldens` afterward. The earlier candidate run with old goldens was rejected and preserved; only the clean candidate with reviewed goldens can be released.

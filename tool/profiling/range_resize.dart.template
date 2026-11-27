@@ -1,0 +1,358 @@
+// Isolated full-editor Profile characterization; no production observer.
+import 'dart:async';
+import 'dart:convert';
+import 'dart:developer' as developer;
+import 'dart:io';
+import 'dart:isolate';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/features/segment_preview/preview_range_dialog.dart';
+import 'package:mbsketch/features/timeline_view/timeline_panel.dart';
+import 'package:mbsketch/features/timeline_view/timeline_view_cubit.dart';
+import 'package:mbsketch/presentation/editor_app.dart';
+import 'package:mbsketch/presentation/timeline_strip.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+
+Future<Map<String, Object?>> memory() async {
+  final info = await developer.Service.getInfo();
+  final client = HttpClient();
+  try {
+    final uri = info.serverUri!
+        .resolve('getAllocationProfile')
+        .replace(
+          queryParameters: {
+            'isolateId': developer.Service.getIsolateId(Isolate.current)!,
+            'gc': 'true',
+          },
+        );
+    final response = await (await client.getUrl(uri)).close();
+    final data = jsonDecode(await utf8.decoder.bind(response).join()) as Map;
+    if (data['error'] != null) throw StateError('${data['error']}');
+    return {
+      'usage': data['result']['memoryUsage'],
+      'rss': ProcessInfo.currentRss,
+    };
+  } finally {
+    client.close(force: true);
+  }
+}
+
+DoodleProject fixture(int scenes) => DoodleProject(
+  title: 'W1.1 QA $scenes',
+  scenes: [
+    for (var i = 0; i < scenes; i++)
+      Scene(
+        name: 'مشهد $i · Scene $i',
+        holdDuration: 2,
+        graphics: [
+          for (var g = 0; g < 6; g++)
+            Graphic(
+              id: '$i-$g',
+              name: 'نطاق $g · Range $g',
+              duration: .5,
+              width: 80,
+              height: 60,
+              x: g * 90,
+              svg: '<svg width="80" height="60"><path d="M10 10L70 50" stroke="blue" stroke-width="4" fill="none"/></svg>',
+            ),
+        ],
+      ),
+  ],
+);
+
+const nativeWindow = MethodChannel('mbsketch.qa.resize');
+Future<void> resize(WidgetTester tester, double width) async {
+  await nativeWindow.invokeMethod<void>('resize', {
+    'width': width,
+    'height': 820.0,
+  });
+  await Future<void>.delayed(const Duration(milliseconds: 16));
+  await tester.pump();
+}
+
+void main() {
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
+  testWidgets('native continuous resize', (tester) async {
+    // Integration binding normally leaves native text input registered.
+    // Use the test input channel for deterministic draft setup, separate from real-keyboard QA.
+    binding.testTextInput.register();
+    print('RESIZE_PROCESS $pid');
+    final prefs = SharedPreferencesAsyncPlatform.instance;
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
+    final rows = <Map<String, Object?>>[];
+    binding.reportData = {'rows': rows};
+    await nativeWindow.invokeMethod<void>('focus');
+    final widths = <double>[
+      for (double w = 1360; w >= 560; w -= 40) w,
+      for (double w = 600; w <= 1360; w += 40) w,
+    ];
+    final initial = await memory();
+    for (final scenes in [2, 80]) {
+      rootBundle.clear();
+      dynamic window, editor, store, dialogState;
+      List<Object?>? resources;
+      TextEditingController? controller;
+      FocusNode? focus;
+      await resize(tester, 1360);
+      await tester.pumpWidget(const OpenDoodlerApp(showDemo: true));
+      for (var i = 0; i < 600; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 16));
+        await tester.pump();
+        if (find.byType(TimelinePanel).evaluate().isNotEmpty) {
+          window = tester.state(find.byType(EditorWindow));
+          editor = window.editor;
+          if (!editor.state.busy && editor.state.plan != null) break;
+        }
+      }
+      expect(editor, isNotNull);
+      editor.load(fixture(scenes));
+      for (
+        var i = 0;
+        i < 600 && (editor.state.busy || editor.state.plan == null);
+        i++
+      ) {
+        await Future<void>.delayed(const Duration(milliseconds: 16));
+        await tester.pump();
+      }
+      editor.select('0-0');
+      await tester.pump();
+      tester.widget<TimelinePanel>(find.byType(TimelinePanel)).onScopeChanged!(
+        TimelineFit.selection,
+      );
+      window.playbackScope.setLoop(true);
+      await tester.pumpAndSettle();
+      // Foreground only after fixture setup/driver connection, outside measurement.
+      await nativeWindow.invokeMethod<void>('focus');
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+      await tester.pump();
+      final ready = await nativeWindow.invokeMethod<Object?>('status');
+      print('Resize ready: $ready');
+      expect((ready as Map)['active'], true);
+      expect(ready['key'], true);
+      resources = [
+        window.editor,
+        window.playbackScope,
+        window.art,
+        window.audio,
+        window.previewTime,
+      ];
+      final range = window.playbackScope.state.range;
+      for (final draft in [false, true]) {
+        if (draft) {
+          await resize(tester, 1360);
+          await tester.tap(find.byIcon(Icons.timelapse));
+          await tester.pumpAndSettle();
+          dialogState = tester.state(find.byType(PreviewRangeDialog));
+          await tester.enterText(find.byType(TextFormField).first, '0.375');
+          await tester.pump();
+          controller = tester
+              .widget<TextFormField>(find.byType(TextFormField).first)
+              .controller!;
+          focus = FocusManager.instance.primaryFocus;
+          expect(focus!.hasFocus, true);
+          print('Draft immediately after enterText: ${controller?.text}');
+          expect(controller!.text, '0.375');
+        }
+        // Warm both directions before measuring; no GC or screenshots during a sweep.
+        for (final width in widths) {
+          await resize(tester, width);
+        }
+        print('Warm-up $scenes draft=$draft text=${controller?.text}');
+        if (draft) expect(controller!.text, '0.375');
+        for (var cycle = 0; cycle < 3; cycle++) {
+          // Native activation can be lost during launch/warm-up. Establish it
+          // outside every measured interval; never reactivate within a sweep.
+          Map? nativeBefore;
+          for (var attempt = 0; attempt < 5; attempt++) {
+            await nativeWindow.invokeMethod<void>('focus');
+            await Future<void>.delayed(const Duration(milliseconds: 500));
+            await tester.pump();
+            nativeBefore = await nativeWindow.invokeMethod<Map>('status');
+            print(
+              'Before sweep $scenes/$draft/$cycle activation $attempt: $nativeBefore',
+            );
+            if (nativeBefore!['active'] == true && nativeBefore['key'] == true)
+              break;
+          }
+          expect(nativeBefore!['active'], true);
+          expect(nativeBefore['key'], true);
+          final before = await memory();
+          final frames = <ui.FrameTiming>[];
+          void timing(List<ui.FrameTiming> batch) => frames.addAll(batch);
+          final counts = Map<String, int>.from(w11BuildCounts);
+          var peak = ProcessInfo.currentRss;
+          var samplerTicks = 0;
+          final sampler = Timer.periodic(const Duration(milliseconds: 10), (_) {
+            samplerTicks++;
+            final rss = ProcessInfo.currentRss;
+            if (rss > peak) peak = rss;
+          });
+          final measuredStart = DateTime.now().microsecondsSinceEpoch;
+          final started = Stopwatch()..start();
+          binding.addTimingsCallback(timing);
+          final observed = <List<double>>[];
+          final dprs = <double>[];
+          final displays = <int>[];
+          final refreshRates = <double>[];
+          for (final width in widths) {
+            await resize(tester, width);
+            final view = binding.platformDispatcher.views.first;
+            observed.add([
+              view.physicalSize.width / view.devicePixelRatio,
+              view.physicalSize.height / view.devicePixelRatio,
+            ]);
+            dprs.add(view.devicePixelRatio);
+            displays.add(view.display.id);
+            refreshRates.add(view.display.refreshRate);
+          }
+          await Future<void>.delayed(const Duration(milliseconds: 250));
+          binding.removeTimingsCallback(timing);
+          sampler.cancel();
+          final measuredEnd = DateTime.now().microsecondsSinceEpoch;
+          final elapsed = started.elapsedMicroseconds / 1000;
+          final nativeAfter = await nativeWindow.invokeMethod<Object?>(
+            'status',
+          );
+          print(
+            'Native status $scenes draft=$draft cycle=$cycle: $nativeBefore -> $nativeAfter; focusSame=${identical(FocusManager.instance.primaryFocus, focus)} hasFocus=${focus?.hasFocus}',
+          );
+          expect(observed.map((v) => v.first).toList(), widths);
+          expect(dprs.every((v) => v == 2), true);
+          expect(refreshRates.every((v) => v == 120), true);
+          expect(displays.toSet().length, 1);
+          expect((nativeBefore as Map)['active'], true);
+          expect((nativeAfter as Map)['active'], true);
+          expect(nativeAfter['key'], true);
+          expect(nativeAfter['foregroundLosses'], nativeBefore['foregroundLosses']);
+          expect(identical(window.editor, resources[0]), true);
+          expect(identical(window.playbackScope, resources[1]), true);
+          expect(identical(window.art, resources[2]), true);
+          expect(identical(window.audio, resources[3]), true);
+          expect(identical(window.previewTime, resources[4]), true);
+          expect(window.playbackScope.state.range, range);
+          expect(window.playbackScope.state.loop, true);
+          if (draft) {
+            expect(
+              identical(
+                tester.state(find.byType(PreviewRangeDialog)),
+                dialogState,
+              ),
+              true,
+            );
+            expect(
+              identical(
+                tester
+                    .widget<TextFormField>(find.byType(TextFormField).first)
+                    .controller,
+                controller,
+              ),
+              true,
+            );
+            expect(identical(FocusManager.instance.primaryFocus, focus), true);
+            expect(focus!.hasFocus, true);
+            expect(controller!.text, '0.375');
+          }
+          final error = tester.takeException();
+          if (error != null) throw StateError('resize layout failure: $error');
+          rows.add({
+            'scenes': scenes,
+            'draft': draft,
+            'cycle': cycle,
+            'before': before,
+            'after': await memory(),
+            'nativeBefore': nativeBefore,
+            'nativeAfter': nativeAfter,
+            'sameIsolateSamplerTicks': samplerTicks,
+            'measuredStartEpochUs': measuredStart,
+            'measuredEndEpochUs': measuredEnd,
+            'sampledPeakRss': peak,
+            'elapsedMs': elapsed,
+            'observedLogicalSizes': observed,
+            'observedDprs': dprs,
+            'observedDisplayIds': displays,
+            'observedRefreshRates': refreshRates,
+            'buildCounts': {
+              for (final e in w11BuildCounts.entries)
+                e.key: e.value - (counts[e.key] ?? 0),
+            },
+            'frames': [
+              for (final f in frames)
+                {
+                  'buildUs': f.buildDuration.inMicroseconds,
+                  'rasterUs': f.rasterDuration.inMicroseconds,
+                  'totalUs': f.totalSpan.inMicroseconds,
+                  'vsyncOverheadUs': f.vsyncOverhead.inMicroseconds,
+                },
+            ],
+            'invariants': 'range/loop and editor/scope/store/audio/clock identities; dialog/controller/focus/draft when open',
+          });
+        }
+        if (draft) {
+          await tester.tap(find.text('Cancel').last);
+          await tester.pumpAndSettle();
+          dialogState = null;
+          controller = null;
+          focus = null;
+        }
+      }
+      if (const bool.fromEnvironment('RESIZE_REGIONS')) {
+        try {
+          final mapped = await Process.run('/usr/bin/vmmap', [
+            '-summary',
+            '$pid',
+          ]);
+          rows.add({
+            'scenes': scenes,
+            'vmmapExitCode': mapped.exitCode,
+            'vmmapStdout': mapped.stdout,
+            'vmmapStderr': mapped.stderr,
+          });
+        } catch (error) {
+          rows.add({'scenes': scenes, 'vmmapError': '$error'});
+        }
+      }
+      store = window.art;
+      await tester.pumpWidget(const SizedBox());
+      await store.dispose();
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+      await tester.pump();
+      final disposed = await memory();
+      window = null;
+      editor = null;
+      store = null;
+      resources = null;
+      rows.add({
+        'scenes': scenes,
+        'afterDisposeWithHarnessRefs': disposed,
+        'afterDrop': await memory(),
+      });
+    }
+    final view = binding.platformDispatcher.views.first;
+    binding.reportData = {
+      'rows': rows,
+      'initial': initial,
+      'environment': {
+        'os': Platform.operatingSystemVersion,
+        'cpus': Platform.numberOfProcessors,
+        'dpr': view.devicePixelRatio,
+        'refreshHz': view.display.refreshRate,
+        'mode': 'Profile',
+        'widthsLogical': widths,
+        'heightLogical': 820,
+        'foreground': 'QA window pinned inside the 2x/120Hz display; per-step DPR/display/refresh assertions; QA focus established after fixture mount and before each sweep, outside measurement; active/key/visible/occlusion/thermal recorded outside every measured sweep',
+        'method': 'QA-only native NSWindow.setContentSize; real Flutter metrics; 16ms minimum pace; 3 measured bidirectional sweeps after warm-up per load/dialog state',
+        'limits': 'post-GC main-isolate heap/external; same-isolate nominal10ms RSS lower bound; no native/GPU attribution; totalSpan budget exceedance is not a direct dropped-frame counter',
+      },
+    };
+    binding.testTextInput.unregister();
+    SharedPreferencesAsyncPlatform.instance = prefs;
+  });
+}

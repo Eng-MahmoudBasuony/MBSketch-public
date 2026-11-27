@@ -1,0 +1,22 @@
+{
+  "kind": "file",
+  "title": "Inside pubspec.yaml",
+  "filename": "pubspec.yaml",
+  "files": [
+    "lib/",
+    "android/",
+    "ios/",
+    "pubspec.yaml"
+  ],
+  "source": "name: my_app\ndescription: A sample Flutter app\nversion: 1.0.0+1\nenvironment:\n  sdk: '>=3.3.0 <4.0.0'\ndependencies:\n  flutter:\n    sdk: flutter\n  http: ^1.2.0\nflutter:\n  uses-material-design: true",
+  "annotations": [
+    {
+      "quote": "'>=3.3.0 <4.0.0'",
+      "label": "Dart SDK constraint"
+    },
+    {
+      "quote": "dependencies:",
+      "label": "Packages the app uses"
+    }
+  ]
+}

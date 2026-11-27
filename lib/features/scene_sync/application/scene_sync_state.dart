@@ -1,0 +1,85 @@
+import '../../../domain/project.dart';
+import '../../../engine/timeline.dart';
+import '../domain/sync_document.dart';
+
+class SceneSyncState {
+  SceneSyncState({
+    this.script = '',
+    this.language = 'auto',
+    List<SceneAudioClip> clips = const [],
+    this.transcript,
+    List<ElementSpeechLink> links = const [],
+    this.schedule,
+    this.scene,
+    this.preview,
+    this.busy = false,
+    this.stage = '',
+    this.error,
+    this.inputValid = true,
+    this.semanticOrder = false,
+    this.preserveExisting = false,
+    this.modelReady = false,
+    this.progress = 0,
+    Set<String> selected = const {},
+  }) : clips = List.unmodifiable(clips),
+       links = List.unmodifiable(links),
+       selected = Set.unmodifiable(selected);
+  final String script, language, stage;
+  final List<SceneAudioClip> clips;
+  final SpeechTranscript? transcript;
+  final List<ElementSpeechLink> links;
+  final SyncSchedule? schedule;
+  final Scene? scene;
+  final Future<ProjectPlan>? preview;
+  final bool busy, semanticOrder, preserveExisting, modelReady;
+  final String? error;
+  final bool inputValid;
+  final double progress;
+  final Set<String> selected;
+  bool get canApply =>
+      !busy &&
+      inputValid &&
+      error == null &&
+      scene != null &&
+      schedule?.valid == true &&
+      preview != null;
+  SceneSyncState copyWith({
+    String? script,
+    String? language,
+    List<SceneAudioClip>? clips,
+    SpeechTranscript? transcript,
+    List<ElementSpeechLink>? links,
+    SyncSchedule? schedule,
+    Scene? scene,
+    Future<ProjectPlan>? preview,
+    bool? busy,
+    String? stage,
+    String? error,
+    bool? inputValid,
+    bool? semanticOrder,
+    bool? preserveExisting,
+    bool? modelReady,
+    double? progress,
+    Set<String>? selected,
+    bool invalidate = false,
+    bool clearPreview = false,
+  }) => SceneSyncState(
+    script: script ?? this.script,
+    language: language ?? this.language,
+    clips: clips ?? this.clips,
+    transcript: invalidate ? null : transcript ?? this.transcript,
+    links: invalidate ? const [] : links ?? this.links,
+    schedule: invalidate ? null : schedule ?? this.schedule,
+    scene: invalidate || clearPreview ? null : scene ?? this.scene,
+    preview: invalidate || clearPreview ? null : preview ?? this.preview,
+    busy: busy ?? this.busy,
+    stage: stage ?? this.stage,
+    error: error,
+    inputValid: inputValid ?? this.inputValid,
+    semanticOrder: semanticOrder ?? this.semanticOrder,
+    preserveExisting: preserveExisting ?? this.preserveExisting,
+    modelReady: modelReady ?? this.modelReady,
+    progress: progress ?? this.progress,
+    selected: selected ?? this.selected,
+  );
+}

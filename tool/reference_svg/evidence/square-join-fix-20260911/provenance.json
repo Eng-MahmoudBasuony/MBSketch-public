@@ -1,0 +1,6 @@
+{
+  "version": "0.8.17+82",
+  "referenceRun": 34620300357,
+  "cases": "../windows-34620300357/join-cases.json",
+  "scope": "Four identity square cap miter-limit-1/bevel cases. Actual ArtworkStore vector pictures translated to reference bounds at 4x; not exact pixel parity."
+}

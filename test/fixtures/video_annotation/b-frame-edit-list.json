@@ -1,0 +1,6 @@
+{
+  "origin": "Synthetic lavfi testsrc2; no user artwork or audio",
+  "command": "ffmpeg -f lavfi -i testsrc2=size=96x64:rate=30 -t 2 -c:v libx264 -bf 3 -g 60 -pix_fmt yuv420p -an b-frame-edit-list.mp4",
+  "sha256": "92bddf49b54610c4c9d742bbe704ba02505cc2146803a683f64832be828583ae",
+  "preservedBehavior": "Compressed indexing and sequential decoding use edited output presentation time, not media timestamps including encoder delay."
+}

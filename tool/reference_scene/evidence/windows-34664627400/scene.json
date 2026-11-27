@@ -1,0 +1,55 @@
+{
+  "inputSha256": "183c76d6bc4f04dcb8e2bf3069a38137e278b0fcc3260b08c180c596af4c29e4",
+  "sourceSha256": "73dfd8c12fbfb7ad07b7f2c139141ac3d7622006c71d3c693e84005a716068bd",
+  "duration": 3.5,
+  "frames": [
+    {
+      "time": 0,
+      "frameFile": "scene-frames/0000.png"
+    },
+    {
+      "time": 0.2,
+      "frameFile": "scene-frames/0001.png"
+    },
+    {
+      "time": 0.5,
+      "frameFile": "scene-frames/0002.png"
+    },
+    {
+      "time": 1,
+      "frameFile": "scene-frames/0003.png"
+    },
+    {
+      "time": 1.69,
+      "frameFile": "scene-frames/0004.png"
+    },
+    {
+      "time": 1.7,
+      "frameFile": "scene-frames/0005.png"
+    },
+    {
+      "time": 2,
+      "frameFile": "scene-frames/0006.png"
+    },
+    {
+      "time": 2.25,
+      "frameFile": "scene-frames/0007.png"
+    },
+    {
+      "time": 2.75,
+      "frameFile": "scene-frames/0008.png"
+    },
+    {
+      "time": 3.49,
+      "frameFile": "scene-frames/0009.png"
+    },
+    {
+      "time": 3.5,
+      "frameFile": "scene-frames/0010.png"
+    },
+    {
+      "time": 4,
+      "frameFile": "scene-frames/0011.png"
+    }
+  ]
+}

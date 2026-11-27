@@ -1,0 +1,6 @@
+{
+  "version": "0.8.22+87",
+  "referenceRun": 34647311959,
+  "referenceCommit": "ccb0d1d",
+  "scope": "12 closed straight triangle fixtures, miter/bevel, plain/repeated/explicit return, identity/affine. Not full pixel parity."
+}

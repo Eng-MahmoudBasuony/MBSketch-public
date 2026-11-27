@@ -1,0 +1,52 @@
+{
+  "inputSha256": "2d9b6e875ff4e346fb6e6a56882f5f0afe89a08f3c066d7c170331d5a712a10c",
+  "scope": "Paint bounds only; not frame, timing or full-app parity",
+  "referenceRuntime": ".NET 10.0.12",
+  "actualRuntime": "3.13.2 (stable) (Tue Aug 25 01:01:12 2026 -0700) on \"macos_arm64\"",
+  "cases": [
+    {
+      "id": "identity-plain-butt-miter-1",
+      "deltaLTRB": [
+        -3.1454510462936014e-07,
+        3.2056860720604234,
+        1.674267764428805e-07,
+        3.3485349604234216e-08
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "identity-plain-butt-bevel-1",
+      "deltaLTRB": [
+        -3.1454510462936014e-07,
+        1.4101951890665987e-06,
+        1.674267764428805e-07,
+        3.3485349604234216e-08
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "identity-repeat-butt-miter-1",
+      "deltaLTRB": [
+        -3.1454510462936014e-07,
+        3.2056860720604234,
+        1.674267764428805e-07,
+        3.3485349604234216e-08
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "identity-repeat-butt-bevel-1",
+      "deltaLTRB": [
+        -3.1454510462936014e-07,
+        3.2056860720604234,
+        1.674267764428805e-07,
+        3.3485349604234216e-08
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    }
+  ]
+}

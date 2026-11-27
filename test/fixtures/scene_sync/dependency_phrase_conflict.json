@@ -1,0 +1,15 @@
+{
+  "description": "Observed zero-cost contradiction: a connector phrase ends at 11s but an upstream context phrase starts at 14.428s. Generic text replaces the private recording; the original timing relationships are retained.",
+  "words": [
+    {"text":"opening context","start":0.06,"end":4.0,"confidence":1.0},
+    {"text":"local connection","start":8.0,"end":11.0,"confidence":1.0},
+    {"text":"package context","start":11.078,"end":16.338,"confidence":1.0},
+    {"text":"parent context","start":14.428,"end":18.228,"confidence":1.0},
+    {"text":"later connection","start":27.0,"end":31.4,"confidence":1.0}
+  ],
+  "links": [
+    {"id":"context","first":3,"dependencies":[]},
+    {"id":"package","first":2,"dependencies":["context"]},
+    {"id":"arrow","first":1,"dependencies":["package"]}
+  ]
+}

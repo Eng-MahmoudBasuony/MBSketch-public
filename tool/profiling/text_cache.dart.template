@@ -1,0 +1,396 @@
+// Text-only native Profile comparison; original user files/preferences are untouched.
+import 'dart:async';
+import 'dart:convert';
+import 'dart:developer' as developer;
+import 'dart:io';
+import 'dart:isolate';
+import 'dart:ui' as ui;
+
+import 'package:crypto/crypto.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/domain/text_format.dart';
+import 'package:mbsketch/domain/text_language_fonts.dart';
+import 'package:mbsketch/presentation/editor_app.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+
+Future<Map<String, Object?>> memory({
+  bool gc = true,
+  bool reset = false,
+}) async {
+  final info = await developer.Service.getInfo();
+  final client = HttpClient();
+  try {
+    final uri = info.serverUri!
+        .resolve('getAllocationProfile')
+        .replace(
+          queryParameters: {
+            'isolateId': developer.Service.getIsolateId(Isolate.current)!,
+            if (gc) 'gc': 'true',
+            if (reset) 'reset': 'true',
+          },
+        );
+    final response = await (await client.getUrl(uri)).close();
+    final data = jsonDecode(await utf8.decoder.bind(response).join()) as Map;
+    if (data['error'] != null) throw StateError('${data['error']}');
+    final result = data['result'] as Map;
+    return {
+      'rss': ProcessInfo.currentRss,
+      'lifetimeMaxRss': ProcessInfo.maxRss,
+      'usage': result['memoryUsage'],
+      'allocationCounterBytes': (result['members'] as List).fold<int>(
+        0,
+        (n, m) => n + ((m['bytesAccumulated'] as num?)?.toInt() ?? 0),
+      ),
+      'classes': [
+        for (final m in result['members'] as List)
+          if ([
+            'ArtworkStore',
+            'Artwork',
+            'EditorCubit',
+            '_EditorWindowState',
+            '_Record',
+            '_OneByteString',
+            '_TwoByteString',
+            '_TrueTypeFont',
+          ].contains(m['class']['name']))
+            {
+              'name': m['class']['name'],
+              'instances': m['instancesCurrent'],
+              'bytes': m['bytesCurrent'],
+            },
+      ],
+    };
+  } finally {
+    client.close(force: true);
+  }
+}
+
+Future<DoodleProject> fixture(String kind, int id) async {
+  final englishBytes = (await rootBundle.load(
+    'assets/fonts/NotoSans-Regular.ttf',
+  )).buffer.asUint8List();
+  final arabicBytes = (await rootBundle.load('assets/fonts/NotoSansArabic.ttf'))
+      .buffer
+      .asUint8List();
+  final english = base64Encode(englishBytes),
+      arabic = base64Encode(arabicBytes);
+  final padded = kind == 'padded' ? Uint8List(12 * 1024 * 1024) : null;
+  padded?.setAll(0, englishBytes);
+  final text = kind == 'rich'
+      ? List.filled(100, 'Packages 123 ').join()
+      : kind == 'complex'
+      ? List.filled(12, 'السَّلَامُ عَلَيْكُمْ حزم Packages 123 ').join()
+      : 'Normal text cache QA';
+  final count = kind == 'padded'
+      ? 2
+      : kind == 'normal'
+      ? 16
+      : 4;
+  return DoodleProject(
+    id: '$kind-$id',
+    scenes: [
+      Scene(
+        graphics: [
+          for (var i = 0; i < count; i++)
+            Graphic(
+              id: '$kind-$id-$i',
+              text: '$text $id $i',
+              fontData: padded != null
+                  ? base64Encode(padded)
+                  : kind == 'complex'
+                  ? arabic
+                  : english,
+              font: kind == 'complex' ? 'Noto Sans Arabic' : 'Noto Sans',
+              fontSize: 24,
+              languageFonts: kind == 'complex'
+                  ? TextLanguageFonts(
+                      enabled: true,
+                      arabic: TextFontFace(
+                        name: 'Noto Sans Arabic',
+                        data: arabic,
+                      ),
+                      english: TextFontFace(name: 'Noto Sans', data: english),
+                    )
+                  : const TextLanguageFonts(),
+              formatRuns: [
+                for (
+                  var r = 0;
+                  r <
+                      (kind == 'rich'
+                          ? 1000
+                          : kind == 'complex'
+                          ? 120
+                          : 0);
+                  r++
+                )
+                  TextFormatRun(
+                    start: r,
+                    length: 1,
+                    bold: r.isEven,
+                    italic: r % 3 == 0,
+                    underline: r % 5 == 0,
+                    strike: r % 7 == 0,
+                  ),
+              ],
+              x: 10 + (i % 2) * 420,
+              y: 10 + (i ~/ 2) * 45,
+              width: 400,
+              height: 40,
+              duration: .1,
+            ),
+        ],
+      ),
+    ],
+  );
+}
+
+void main() {
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  testWidgets('text cache identity Profile comparison', (tester) async {
+    final originalPrefs = SharedPreferencesAsyncPlatform.instance;
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
+    previewAuditCleanup = <String, Future<dynamic>>{};
+    dynamic window;
+    dynamic editor;
+    final steady = <Map<String, Object?>>[];
+    final loads = <Map<String, Object?>>[],
+        keys = <Map<String, Object?>>[],
+        renders = <String, Object?>{};
+    Future<void> ready() async {
+      for (var i = 0; i < 20000; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 8));
+        await tester.pump();
+        if (find.byType(EditorWindow).evaluate().isNotEmpty) {
+          window = tester.state(find.byType(EditorWindow));
+          editor = window.editor;
+          if (window.ready == true &&
+              !editor.state.busy &&
+              editor.state.plan != null) {
+            expect(editor.state.error, isNull);
+            return;
+          }
+        }
+      }
+      throw StateError('Editor not ready');
+    }
+
+    Future<void> benchmark(String kind) async {
+      DoodleProject? p = await fixture(kind, 90);
+      Graphic? g = p.scenes.single.graphics.first;
+      p = null;
+      final before = await memory(reset: true);
+      final times = <int>[], hashTimes = <int>[];
+      var checksum = 0;
+      final held = <Object>[];
+      print('TEXT_PHASE_BEGIN:key-$kind');
+      for (var i = 0; i < 40; i++) {
+        final clock = Stopwatch()..start();
+        final key = window.art.auditTextCacheKey(g);
+        times.add(clock.elapsedMicroseconds);
+        final hashClock = Stopwatch()..start();
+        checksum ^= key.hashCode;
+        hashTimes.add(hashClock.elapsedMicroseconds);
+        held.add(key);
+        if (held.length > 2) held.removeAt(0);
+        if (i % 4 == 0) await Future<void>.delayed(Duration.zero);
+      }
+      print('TEXT_PHASE_END:key-$kind');
+      final beforeGc = await memory(gc: false);
+      final withKeys = await memory();
+      held.clear();
+      g = null;
+      keys.add({
+        'kind': kind,
+        'timesMicros': times,
+        'hashMicros': hashTimes,
+        'checksum': checksum,
+        'before': before,
+        'withoutGc': beforeGc,
+        'withTwoKeys': withKeys,
+        'released': await memory(),
+      });
+    }
+
+    Future<void> load(String kind, int id, String name) async {
+      DoodleProject? p = await fixture(kind, id);
+      final frames = <ui.FrameTiming>[];
+      void collect(List<ui.FrameTiming> f) => frames.addAll(f);
+      await Future<void>.delayed(const Duration(milliseconds: 150));
+      binding.addTimingsCallback(collect);
+      print('TEXT_PHASE_BEGIN:load-$name');
+      final clock = Stopwatch()..start();
+      editor.load(p);
+      p = null;
+      await ready();
+      final latency = clock.elapsedMicroseconds;
+      final hashes = <String>[];
+      for (final t in [
+        editor.state.plan!.duration * .4,
+        editor.state.plan!.duration,
+      ]) {
+        final image = await window.renderer.frame(
+          editor.state.plan!,
+          t,
+          scale: .5,
+          hideHand: true,
+        );
+        try {
+          hashes.add(
+            sha256
+                .convert((await image.toByteData())!.buffer.asUint8List())
+                .toString(),
+          );
+        } finally {
+          image.dispose();
+        }
+      }
+      renders[name] = {
+        'pixels': hashes,
+        'geometry': [
+          for (final segment in editor.state.plan!.segments)
+            for (final gp in segment.plan.graphics)
+              {
+                'size': gp.artwork.size.toString(),
+                'lengths': gp.artwork.strokeLengths,
+                'bounds': gp.artwork.paths
+                    .map((ui.Path path) => path.getBounds().toString())
+                    .toList(),
+              },
+        ],
+      };
+      await window.startPreview();
+      for (var i = 0; i < 12; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 16));
+        await tester.pump();
+      }
+      window.stop();
+      await window.audio.pause();
+      await tester.pump();
+      await Future<void>.delayed(const Duration(milliseconds: 150));
+      await tester.pump();
+      print('TEXT_PHASE_END:load-$name');
+      binding.removeTimingsCallback(collect);
+      await Future<void>.delayed(const Duration(milliseconds: 2200));
+      await tester.pump();
+      if (const bool.fromEnvironment('TEXT_CACHE_STEADY_CHECK') &&
+          (name == 'normal-warm' || name == 'complex-warm')) {
+        final stableFrames = <ui.FrameTiming>[];
+        void stableCollect(List<ui.FrameTiming> f) => stableFrames.addAll(f);
+        await window.startPreview();
+        await Future<void>.delayed(const Duration(milliseconds: 150));
+        await tester.pump();
+        binding.addTimingsCallback(stableCollect);
+        for (var i = 0; i < 120; i++) {
+          window.seek(editor.state.plan!.duration * ((i % 100) / 100));
+          await Future<void>.delayed(const Duration(milliseconds: 8));
+          await tester.pump();
+        }
+        await Future<void>.delayed(const Duration(milliseconds: 150));
+        await tester.pump();
+        binding.removeTimingsCallback(stableCollect);
+        window.stop();
+        await window.audio.pause();
+        steady.add({
+          'name': name,
+          'frames': [
+            for (final f in stableFrames)
+              {
+                'build': f.buildDuration.inMicroseconds,
+                'raster': f.rasterDuration.inMicroseconds,
+              },
+          ],
+        });
+      }
+      loads.add({
+        'name': name,
+        'loadMicros': latency,
+        'counts': window.art.auditTextCacheCounts,
+        'memory': await memory(),
+        'frames': [
+          for (final f in frames)
+            {
+              'build': f.buildDuration.inMicroseconds,
+              'raster': f.rasterDuration.inMicroseconds,
+            },
+        ],
+      });
+    }
+
+    try {
+      await tester.pumpWidget(const OpenDoodlerApp(showDemo: true));
+      await ready();
+      print('TEXT_AUDIT_PID=$pid');
+      final initialized = await memory();
+      for (final kind in ['normal', 'complex', 'rich', 'padded']) {
+        await benchmark(kind);
+        await load(kind, 0, '$kind-cold');
+        await load(kind, 0, '$kind-warm');
+        await load(kind, 1, '$kind-distinct');
+        editor.load(DoodleProject(id: 'empty-$kind'));
+        await ready();
+        await Future<void>.delayed(const Duration(milliseconds: 2200));
+        await tester.pump();
+        loads.add({
+          'name': '$kind-empty',
+          'counts': window.art.auditTextCacheCounts,
+          'memory': await memory(),
+        });
+      }
+      final viewport = {
+        'width': binding.platformDispatcher.views.first.physicalSize.width,
+        'height': binding.platformDispatcher.views.first.physicalSize.height,
+        'dpr': binding.platformDispatcher.views.first.devicePixelRatio,
+        'refreshRate':
+            binding.platformDispatcher.views.first.display.refreshRate,
+      };
+      final weak = {
+        'window': WeakReference<Object>(window),
+        'editor': WeakReference<Object>(editor),
+        'store': WeakReference<Object>(window.art),
+      };
+      await tester.pumpWidget(const SizedBox());
+      await Future.wait(previewAuditCleanup!.values)
+          .timeout(const Duration(seconds: 30));
+      previewAuditCleanup!.clear();
+      previewAuditCleanup = null;
+      final disposed = {
+        'memory': await memory(),
+        'counts': window.art.auditTextCacheCounts,
+      };
+      window = null;
+      editor = null;
+      final released = <Map<String, Object?>>[];
+      for (var i = 0; i < 3; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 250));
+        await tester.pump();
+        released.add({
+          ...await memory(),
+          'weakAlive': {
+            for (final e in weak.entries) e.key: e.value.target != null,
+          },
+        });
+      }
+      expect(weak.values.every((w) => w.target == null), true);
+      binding.reportData ??= {};
+      binding.reportData!['textCache'] = {
+        'steady': steady,
+        'viewport': viewport,
+        'initialized': initialized,
+        'keys': keys,
+        'loads': loads,
+        'renders': renders,
+        'disposedWithReferences': disposed,
+        'released': released,
+      };
+    } finally {
+      await tester.pumpWidget(const SizedBox());
+      SharedPreferencesAsyncPlatform.instance = originalPrefs;
+    }
+  });
+}

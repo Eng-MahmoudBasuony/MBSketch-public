@@ -1,0 +1,98 @@
+[
+  {
+    "id": "butt-0-identity",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><line x1=\"10\" y1=\"30\" x2=\"105\" y2=\"70\" fill=\"none\" stroke=\"black\" stroke-width=\"4\" stroke-linecap=\"butt\" stroke-dasharray=\"10 10\" stroke-dashoffset=\"0\" transform=\"matrix(1 0 0 1 0 0)\"/></svg>"
+  },
+  {
+    "id": "butt-0-affine",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><line x1=\"10\" y1=\"30\" x2=\"105\" y2=\"70\" fill=\"none\" stroke=\"black\" stroke-width=\"4\" stroke-linecap=\"butt\" stroke-dasharray=\"10 10\" stroke-dashoffset=\"0\" transform=\"matrix(1.7 .4 -.3 .8 30 30)\"/></svg>"
+  },
+  {
+    "id": "butt-5-identity",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><line x1=\"10\" y1=\"30\" x2=\"105\" y2=\"70\" fill=\"none\" stroke=\"black\" stroke-width=\"4\" stroke-linecap=\"butt\" stroke-dasharray=\"10 10\" stroke-dashoffset=\"5\" transform=\"matrix(1 0 0 1 0 0)\"/></svg>"
+  },
+  {
+    "id": "butt-5-affine",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><line x1=\"10\" y1=\"30\" x2=\"105\" y2=\"70\" fill=\"none\" stroke=\"black\" stroke-width=\"4\" stroke-linecap=\"butt\" stroke-dasharray=\"10 10\" stroke-dashoffset=\"5\" transform=\"matrix(1.7 .4 -.3 .8 30 30)\"/></svg>"
+  },
+  {
+    "id": "butt--15-identity",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><line x1=\"10\" y1=\"30\" x2=\"105\" y2=\"70\" fill=\"none\" stroke=\"black\" stroke-width=\"4\" stroke-linecap=\"butt\" stroke-dasharray=\"10 10\" stroke-dashoffset=\"-15\" transform=\"matrix(1 0 0 1 0 0)\"/></svg>"
+  },
+  {
+    "id": "butt--15-affine",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><line x1=\"10\" y1=\"30\" x2=\"105\" y2=\"70\" fill=\"none\" stroke=\"black\" stroke-width=\"4\" stroke-linecap=\"butt\" stroke-dasharray=\"10 10\" stroke-dashoffset=\"-15\" transform=\"matrix(1.7 .4 -.3 .8 30 30)\"/></svg>"
+  },
+  {
+    "id": "butt-25-identity",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><line x1=\"10\" y1=\"30\" x2=\"105\" y2=\"70\" fill=\"none\" stroke=\"black\" stroke-width=\"4\" stroke-linecap=\"butt\" stroke-dasharray=\"10 10\" stroke-dashoffset=\"25\" transform=\"matrix(1 0 0 1 0 0)\"/></svg>"
+  },
+  {
+    "id": "butt-25-affine",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><line x1=\"10\" y1=\"30\" x2=\"105\" y2=\"70\" fill=\"none\" stroke=\"black\" stroke-width=\"4\" stroke-linecap=\"butt\" stroke-dasharray=\"10 10\" stroke-dashoffset=\"25\" transform=\"matrix(1.7 .4 -.3 .8 30 30)\"/></svg>"
+  },
+  {
+    "id": "round-0-identity",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><line x1=\"10\" y1=\"30\" x2=\"105\" y2=\"70\" fill=\"none\" stroke=\"black\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-dasharray=\"10 10\" stroke-dashoffset=\"0\" transform=\"matrix(1 0 0 1 0 0)\"/></svg>"
+  },
+  {
+    "id": "round-0-affine",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><line x1=\"10\" y1=\"30\" x2=\"105\" y2=\"70\" fill=\"none\" stroke=\"black\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-dasharray=\"10 10\" stroke-dashoffset=\"0\" transform=\"matrix(1.7 .4 -.3 .8 30 30)\"/></svg>"
+  },
+  {
+    "id": "round-5-identity",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><line x1=\"10\" y1=\"30\" x2=\"105\" y2=\"70\" fill=\"none\" stroke=\"black\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-dasharray=\"10 10\" stroke-dashoffset=\"5\" transform=\"matrix(1 0 0 1 0 0)\"/></svg>"
+  },
+  {
+    "id": "round-5-affine",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><line x1=\"10\" y1=\"30\" x2=\"105\" y2=\"70\" fill=\"none\" stroke=\"black\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-dasharray=\"10 10\" stroke-dashoffset=\"5\" transform=\"matrix(1.7 .4 -.3 .8 30 30)\"/></svg>"
+  },
+  {
+    "id": "round--15-identity",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><line x1=\"10\" y1=\"30\" x2=\"105\" y2=\"70\" fill=\"none\" stroke=\"black\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-dasharray=\"10 10\" stroke-dashoffset=\"-15\" transform=\"matrix(1 0 0 1 0 0)\"/></svg>"
+  },
+  {
+    "id": "round--15-affine",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><line x1=\"10\" y1=\"30\" x2=\"105\" y2=\"70\" fill=\"none\" stroke=\"black\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-dasharray=\"10 10\" stroke-dashoffset=\"-15\" transform=\"matrix(1.7 .4 -.3 .8 30 30)\"/></svg>"
+  },
+  {
+    "id": "round-25-identity",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><line x1=\"10\" y1=\"30\" x2=\"105\" y2=\"70\" fill=\"none\" stroke=\"black\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-dasharray=\"10 10\" stroke-dashoffset=\"25\" transform=\"matrix(1 0 0 1 0 0)\"/></svg>"
+  },
+  {
+    "id": "round-25-affine",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><line x1=\"10\" y1=\"30\" x2=\"105\" y2=\"70\" fill=\"none\" stroke=\"black\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-dasharray=\"10 10\" stroke-dashoffset=\"25\" transform=\"matrix(1.7 .4 -.3 .8 30 30)\"/></svg>"
+  },
+  {
+    "id": "square-0-identity",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><line x1=\"10\" y1=\"30\" x2=\"105\" y2=\"70\" fill=\"none\" stroke=\"black\" stroke-width=\"4\" stroke-linecap=\"square\" stroke-dasharray=\"10 10\" stroke-dashoffset=\"0\" transform=\"matrix(1 0 0 1 0 0)\"/></svg>"
+  },
+  {
+    "id": "square-0-affine",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><line x1=\"10\" y1=\"30\" x2=\"105\" y2=\"70\" fill=\"none\" stroke=\"black\" stroke-width=\"4\" stroke-linecap=\"square\" stroke-dasharray=\"10 10\" stroke-dashoffset=\"0\" transform=\"matrix(1.7 .4 -.3 .8 30 30)\"/></svg>"
+  },
+  {
+    "id": "square-5-identity",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><line x1=\"10\" y1=\"30\" x2=\"105\" y2=\"70\" fill=\"none\" stroke=\"black\" stroke-width=\"4\" stroke-linecap=\"square\" stroke-dasharray=\"10 10\" stroke-dashoffset=\"5\" transform=\"matrix(1 0 0 1 0 0)\"/></svg>"
+  },
+  {
+    "id": "square-5-affine",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><line x1=\"10\" y1=\"30\" x2=\"105\" y2=\"70\" fill=\"none\" stroke=\"black\" stroke-width=\"4\" stroke-linecap=\"square\" stroke-dasharray=\"10 10\" stroke-dashoffset=\"5\" transform=\"matrix(1.7 .4 -.3 .8 30 30)\"/></svg>"
+  },
+  {
+    "id": "square--15-identity",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><line x1=\"10\" y1=\"30\" x2=\"105\" y2=\"70\" fill=\"none\" stroke=\"black\" stroke-width=\"4\" stroke-linecap=\"square\" stroke-dasharray=\"10 10\" stroke-dashoffset=\"-15\" transform=\"matrix(1 0 0 1 0 0)\"/></svg>"
+  },
+  {
+    "id": "square--15-affine",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><line x1=\"10\" y1=\"30\" x2=\"105\" y2=\"70\" fill=\"none\" stroke=\"black\" stroke-width=\"4\" stroke-linecap=\"square\" stroke-dasharray=\"10 10\" stroke-dashoffset=\"-15\" transform=\"matrix(1.7 .4 -.3 .8 30 30)\"/></svg>"
+  },
+  {
+    "id": "square-25-identity",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><line x1=\"10\" y1=\"30\" x2=\"105\" y2=\"70\" fill=\"none\" stroke=\"black\" stroke-width=\"4\" stroke-linecap=\"square\" stroke-dasharray=\"10 10\" stroke-dashoffset=\"25\" transform=\"matrix(1 0 0 1 0 0)\"/></svg>"
+  },
+  {
+    "id": "square-25-affine",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><line x1=\"10\" y1=\"30\" x2=\"105\" y2=\"70\" fill=\"none\" stroke=\"black\" stroke-width=\"4\" stroke-linecap=\"square\" stroke-dasharray=\"10 10\" stroke-dashoffset=\"25\" transform=\"matrix(1.7 .4 -.3 .8 30 30)\"/></svg>"
+  }
+]

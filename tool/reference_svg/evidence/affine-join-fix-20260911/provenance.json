@@ -1,0 +1,5 @@
+{
+  "version": "0.8.20+85",
+  "referenceRun": 34620300357,
+  "scope": "12 affine straight miter/bevel cases, width 12, requested limit 1; three caps and repeated/plain vertices. Compare actual ArtworkStore PNGs to WPF and verify path/group placement equivalence."
+}

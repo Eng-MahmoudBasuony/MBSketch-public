@@ -1,0 +1,404 @@
+{
+  "inputSha256": "703bb9863821e8682642948a63aaacbf923e7c5181c17f946a7265071d2267dc",
+  "scope": "Paint bounds only; not frame, timing or full-app parity",
+  "referenceRuntime": ".NET 10.0.12",
+  "actualRuntime": "3.13.2 (stable) (Tue Aug 25 01:01:12 2026 -0700) on \"macos_arm64\"",
+  "cases": [
+    {
+      "id": "acute-butt-miter",
+      "deltaLTRB": [
+        -2.1379228244438053,
+        -5.529620336751556,
+        0.0037980685844161144,
+        5.789683242408586
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": true
+    },
+    {
+      "id": "acute-butt-round",
+      "deltaLTRB": [
+        -2.1379228244438053,
+        -0.8035992580336,
+        0.0037980685844161144,
+        5.789683242408586
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": true
+    },
+    {
+      "id": "acute-butt-bevel",
+      "deltaLTRB": [
+        -2.1379228244438053,
+        -1.8922985988539125,
+        0.0037980685844161144,
+        5.789683242408586
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": true
+    },
+    {
+      "id": "acute-round-miter",
+      "deltaLTRB": [
+        1.3698921321747548e-06,
+        -5.529620336751556,
+        -7.766383745888561e-05,
+        0.8030041652601483
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "acute-round-round",
+      "deltaLTRB": [
+        1.3698921321747548e-06,
+        -0.8035992580336,
+        -7.766383745888561e-05,
+        0.8030041652601483
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "acute-round-bevel",
+      "deltaLTRB": [
+        1.3698921321747548e-06,
+        -1.8922985988539125,
+        -7.766383745888561e-05,
+        0.8030041652601483
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "acute-square-miter",
+      "deltaLTRB": [
+        1.7327715085002637e-06,
+        -5.529620336751556,
+        6.3178218852044665e-06,
+        0.4063394525161641
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "acute-square-round",
+      "deltaLTRB": [
+        1.7327715085002637e-06,
+        -0.8035992580336,
+        6.3178218852044665e-06,
+        0.4063394525161641
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "acute-square-bevel",
+      "deltaLTRB": [
+        1.7327715085002637e-06,
+        -1.8922985988539125,
+        6.3178218852044665e-06,
+        0.4063394525161641
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "curve-butt-miter",
+      "deltaLTRB": [
+        -0.09931808811568033,
+        -28.1932476955336,
+        1.1541734347953536,
+        14.784540932051755
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": true
+    },
+    {
+      "id": "curve-butt-round",
+      "deltaLTRB": [
+        -0.09931808811568033,
+        -28.1932476955336,
+        1.1541734347953536,
+        0.8033703761976483
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": true
+    },
+    {
+      "id": "curve-butt-bevel",
+      "deltaLTRB": [
+        -0.09931808811568033,
+        -28.1932476955336,
+        1.1541734347953536,
+        2.7140759426038983
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": true
+    },
+    {
+      "id": "curve-round-miter",
+      "deltaLTRB": [
+        0.0011381496772884248,
+        -28.1932476955336,
+        -0.0009016384468338856,
+        14.784540932051755
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "curve-round-round",
+      "deltaLTRB": [
+        0.0011381496772884248,
+        -28.1932476955336,
+        -0.0009016384468338856,
+        0.8033703761976483
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "curve-round-bevel",
+      "deltaLTRB": [
+        0.0011381496772884248,
+        -28.1932476955336,
+        -0.0009016384468338856,
+        2.7140759426038983
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "curve-square-miter",
+      "deltaLTRB": [
+        1.5258789005656581e-06,
+        -28.1932476955336,
+        -1.283521754658068e-06,
+        14.784540932051755
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "curve-square-round",
+      "deltaLTRB": [
+        1.5258789005656581e-06,
+        -28.1932476955336,
+        -1.283521754658068e-06,
+        0.8033703761976483
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "curve-square-bevel",
+      "deltaLTRB": [
+        1.5258789005656581e-06,
+        -28.1932476955336,
+        -1.283521754658068e-06,
+        2.7140759426038983
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "closed-butt-miter",
+      "deltaLTRB": [
+        -0.7029403686523494,
+        -1.773622557682657,
+        0.7029479980468523,
+        1.7736225576826428
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": true
+    },
+    {
+      "id": "closed-butt-round",
+      "deltaLTRB": [
+        0.0011381496772884248,
+        -0.8036030727308656,
+        -0.0011457790718338856,
+        0.8035992580335858
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "closed-butt-bevel",
+      "deltaLTRB": [
+        -0.09931808811568033,
+        -1.0957058864515687,
+        0.09931808811566611,
+        1.0957135158460858
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": true
+    },
+    {
+      "id": "closed-round-miter",
+      "deltaLTRB": [
+        -0.7029403686523494,
+        -1.773622557682657,
+        0.7029479980468523,
+        1.7736225576826428
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": true
+    },
+    {
+      "id": "closed-round-round",
+      "deltaLTRB": [
+        0.0011381496772884248,
+        -0.8036030727308656,
+        -0.0011457790718338856,
+        0.8035992580335858
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "closed-round-bevel",
+      "deltaLTRB": [
+        -0.09931808811568033,
+        -1.0957058864515687,
+        0.09931808811566611,
+        1.0957135158460858
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": true
+    },
+    {
+      "id": "closed-square-miter",
+      "deltaLTRB": [
+        -0.7029403686523494,
+        -1.773622557682657,
+        0.7029479980468523,
+        1.7736225576826428
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": true
+    },
+    {
+      "id": "closed-square-round",
+      "deltaLTRB": [
+        0.0011381496772884248,
+        -0.8036030727308656,
+        -0.0011457790718338856,
+        0.8035992580335858
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "closed-square-bevel",
+      "deltaLTRB": [
+        -0.09931808811568033,
+        -1.0957058864515687,
+        0.09931808811566611,
+        1.0957135158460858
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": true
+    },
+    {
+      "id": "repeat-butt-miter",
+      "deltaLTRB": [
+        -2.1379228244438053,
+        -5.529620336751556,
+        0.0037980685844161144,
+        5.789683242408586
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": true
+    },
+    {
+      "id": "repeat-butt-round",
+      "deltaLTRB": [
+        -2.1379228244438053,
+        -0.8035992580336,
+        0.0037980685844161144,
+        5.789683242408586
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": true
+    },
+    {
+      "id": "repeat-butt-bevel",
+      "deltaLTRB": [
+        -2.1379228244438053,
+        0.3058825534898375,
+        0.0037980685844161144,
+        5.789683242408586
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "repeat-round-miter",
+      "deltaLTRB": [
+        1.3698921321747548e-06,
+        -5.529620336751556,
+        -7.766383745888561e-05,
+        0.8030041652601483
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "repeat-round-round",
+      "deltaLTRB": [
+        1.3698921321747548e-06,
+        -0.8035992580336,
+        -7.766383745888561e-05,
+        0.8030041652601483
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "repeat-round-bevel",
+      "deltaLTRB": [
+        1.3698921321747548e-06,
+        0.3058825534898375,
+        -7.766383745888561e-05,
+        0.8030041652601483
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "repeat-square-miter",
+      "deltaLTRB": [
+        1.7327715085002637e-06,
+        -5.529620336751556,
+        6.3178218852044665e-06,
+        0.4063394525161641
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "repeat-square-round",
+      "deltaLTRB": [
+        1.7327715085002637e-06,
+        -0.8035992580336,
+        6.3178218852044665e-06,
+        0.4063394525161641
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "repeat-square-bevel",
+      "deltaLTRB": [
+        1.7327715085002637e-06,
+        0.3058825534898375,
+        6.3178218852044665e-06,
+        0.4063394525161641
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    }
+  ]
+}

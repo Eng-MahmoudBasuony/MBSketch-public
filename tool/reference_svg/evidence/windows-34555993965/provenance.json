@@ -1,0 +1,7 @@
+{
+  "runUrl": "https://github.com/Eng-MahmoudBasuony/MBSketch/actions/runs/34555993965",
+  "commit": "bbb2cf8fd5d2faa6d59a21f916cccecabee93412",
+  "artifactId": 10182593172,
+  "pixelSampling": "4x, alpha > 16, raster bounding boxes only",
+  "afterFix": "Local Dart capture after settled-stroke envelope fix; identical SVG bytes"
+}

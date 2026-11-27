@@ -1,0 +1,218 @@
+// Comparison-only Profile audit: no font decoding, rendering or user files.
+import 'dart:convert';
+import 'dart:developer' as developer;
+import 'dart:io';
+import 'dart:isolate';
+import 'dart:typed_data';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:mbsketch/application/editor_cubit.dart';
+import 'package:mbsketch/application/text_operation.dart';
+import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/engine/artwork.dart';
+
+Future<Map> allocation({bool reset = false, bool gc = false}) async {
+  final uri = (await developer.Service.getInfo()).serverUri!;
+  final client = HttpClient();
+  try {
+    final response = await (await client.getUrl(
+      uri
+          .resolve('getAllocationProfile')
+          .replace(
+            queryParameters: {
+              'isolateId': developer.Service.getIsolateId(Isolate.current)!,
+              if (reset) 'reset': 'true',
+              if (gc) 'gc': 'true',
+            },
+          ),
+    )).close();
+    final value = jsonDecode(await utf8.decoder.bind(response).join()) as Map;
+    if (value['error'] != null) throw StateError('${value['error']}');
+    final result = value['result'] as Map;
+    return {
+      'memoryUsage': result['memoryUsage'],
+      'counters': {
+        for (final m in result['members'] as List)
+          m['class']['id']: {
+            'name': m['class']['name'],
+            'size': m['accumulatedSize'],
+            'count': m['instancesAccumulated'],
+          },
+      },
+    };
+  } finally {
+    client.close(force: true);
+  }
+}
+
+void main() {
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  testWidgets('target value comparison costs', (tester) async {
+    await tester.pumpWidget(const SizedBox());
+    final asset = await rootBundle.load('assets/fonts/NotoSansArabic.ttf');
+    final padded = Uint8List(12 * 1024 * 1024)
+      ..setRange(
+        0,
+        asset.lengthInBytes,
+        asset.buffer.asUint8List(asset.offsetInBytes, asset.lengthInBytes),
+      );
+    final font = base64Encode(padded);
+    final equalFont = String.fromCharCodes(font.codeUnits);
+    expect(equalFont, font);
+    expect(identical(equalFont, font), isFalse);
+    final samples = <Map<String, Object?>>[];
+    final heldMapSamples = <Map<String, Object?>>[];
+    for (final count in [0, 500, 2000]) {
+      for (final embedded in [false, true]) {
+        for (final reloaded in [false, true]) {
+          final original = Graphic(
+            id: 'text',
+            text: List.filled(4000, 'حزم Packages ').join(),
+            fontData: embedded ? font : null,
+            languageFonts: TextLanguageFonts(
+              enabled: embedded,
+              arabic: TextFontFace(name: 'QA', data: embedded ? font : ''),
+            ),
+            formatRuns: [
+              for (var i = 0; i < count; i++)
+                TextFormatRun(
+                  start: i * 2,
+                  length: 2,
+                  bold: i.isEven,
+                  italic: i % 3 == 0,
+                ),
+            ],
+          );
+          final current = reloaded
+              ? original.copyWith(
+                  fontData: embedded ? equalFont : null,
+                  languageFonts: TextLanguageFonts(
+                    enabled: embedded,
+                    arabic: TextFontFace(
+                      name: 'QA',
+                      data: embedded ? equalFont : '',
+                    ),
+                  ),
+                  formatRuns: [
+                    for (final r in original.formatRuns)
+                      TextFormatRun(
+                        start: r.start,
+                        length: r.length,
+                        bold: r.bold,
+                        italic: r.italic,
+                      ),
+                  ],
+                )
+              : original;
+          final json = original.toJson();
+          expect(identical(json['FlutterFontData'], original.fontData), isTrue);
+          expect(
+            identical((json['FormatRuns'] as List), original.formatRuns),
+            isFalse,
+          );
+          if (embedded)
+            expect(
+              identical(
+                ((json['FlutterLanguageFonts'] as Map)['arabic']
+                    as Map)['data'],
+                font,
+              ),
+              isTrue,
+            );
+          final store = ArtworkStore();
+          final editor = EditorCubit(
+            store,
+            project: DoodleProject(
+              scenes: [
+                Scene(graphics: [current]),
+              ],
+            ),
+          );
+          final target = TextOperationTarget(editor, original, () => true);
+          try {
+            for (var i = 0; i < 30; i++) {
+              expect(target.status, TextTargetStatus.valid);
+            }
+            for (var batch = 0; batch < 5; batch++) {
+              final before = await allocation(reset: true, gc: true);
+              final times = <int>[];
+              final loop = Stopwatch()..start();
+              for (var i = 0; i < 50; i++) {
+                final clock = Stopwatch()..start();
+                // Both checks performed by an ordinary edit operation.
+                final first = target.status, second = target.status;
+                times.add(clock.elapsedMicroseconds);
+                expect(first, TextTargetStatus.valid);
+                expect(second, TextTargetStatus.valid);
+              }
+              final elapsed = loop.elapsedMicroseconds;
+              final live = await allocation();
+              final retained = await allocation(gc: true);
+              times.sort();
+              samples.add({
+                'runs': count,
+                'embeddedBytes': embedded ? padded.length : 0,
+                'independentEqualValues': reloaded,
+                'batch': batch,
+                'twoChecksMicros': times,
+                'loopMicros': elapsed,
+                'beforeMemory': before['memoryUsage'],
+                'liveMemory': live['memoryUsage'],
+                'retainedMemory': retained['memoryUsage'],
+                'allocationDeltas': [
+                  for (final id in (live['counters'] as Map).keys)
+                    {
+                      'name': live['counters'][id]['name'],
+                      'bytes':
+                          (live['counters'][id]['size'] as int) -
+                          ((before['counters'][id]?['size'] as int?) ?? 0),
+                      'count':
+                          (live['counters'][id]['count'] as int) -
+                          ((before['counters'][id]?['count'] as int?) ?? 0),
+                    },
+                ],
+                'rssBytes': ProcessInfo.currentRss,
+              });
+            }
+            for (var probe = 0; probe < 3; probe++) {
+              final beforeMaps = await allocation(gc: true);
+              final heldMaps = [original.toJson(), current.toJson()];
+              final withMaps = await allocation(gc: true);
+              // Read after the snapshot to keep both materialized maps alive.
+              expect((heldMaps.first['FormatRuns'] as List).length, count);
+              expect(
+                identical(heldMaps.first['FlutterFontData'], original.fontData),
+                isTrue,
+              );
+              heldMapSamples.add({
+                'runs': count,
+                'embeddedBytes': embedded ? padded.length : 0,
+                'independentEqualValues': reloaded,
+                'probe': probe,
+                'heapDeltaBytes':
+                    (withMaps['memoryUsage']['heapUsage'] as int) -
+                    (beforeMaps['memoryUsage']['heapUsage'] as int),
+                'materializedRunMapCount': 2 * count,
+              });
+            }
+          } finally {
+            await target.dispose();
+            await editor.close();
+            await store.dispose();
+          }
+        }
+      }
+    }
+    binding.reportData ??= {};
+    binding.reportData!['textTargetComparison'] = {
+      'fontBytes': padded.length,
+      'fontBase64Chars': font.length,
+      'fontPayloadCopiedByToJson': false,
+      'samples': samples,
+      'heldMapSamples': heldMapSamples,
+    };
+  });
+}

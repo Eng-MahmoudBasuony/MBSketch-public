@@ -1,0 +1,76 @@
+{
+  "scope": "Matched native Profile timeline interactions on the same local QA project. This is a vector-cache versus raster-cache comparison, not a pre-feature baseline.",
+  "limitation": "Initial thumbnail preparation still has a cold build spike around 145 ms. Measurements are bounded to this fixture and session.",
+  "samples": {
+    "timeline_interactions_batch_0": {
+      "vector": {
+        "average_frame_build_time_millis": 10.082,
+        "worst_frame_build_time_millis": 146.772,
+        "worst_frame_rasterizer_time_millis": 34.909,
+        "missed_frame_rasterizer_budget_count": 33
+      },
+      "raster": {
+        "average_frame_build_time_millis": 6.494,
+        "worst_frame_build_time_millis": 145.49,
+        "worst_frame_rasterizer_time_millis": 6.552,
+        "missed_frame_rasterizer_budget_count": 0
+      }
+    },
+    "timeline_interactions_batch_1": {
+      "vector": {
+        "average_frame_build_time_millis": 7.743,
+        "worst_frame_build_time_millis": 24.192,
+        "worst_frame_rasterizer_time_millis": 35.672,
+        "missed_frame_rasterizer_budget_count": 37
+      },
+      "raster": {
+        "average_frame_build_time_millis": 3.517,
+        "worst_frame_build_time_millis": 17.978,
+        "worst_frame_rasterizer_time_millis": 10.192,
+        "missed_frame_rasterizer_budget_count": 0
+      }
+    },
+    "timeline_interactions_batch_2": {
+      "vector": {
+        "average_frame_build_time_millis": 7.848,
+        "worst_frame_build_time_millis": 15.48,
+        "worst_frame_rasterizer_time_millis": 27.931,
+        "missed_frame_rasterizer_budget_count": 31
+      },
+      "raster": {
+        "average_frame_build_time_millis": 4.081,
+        "worst_frame_build_time_millis": 12.067,
+        "worst_frame_rasterizer_time_millis": 10.847,
+        "missed_frame_rasterizer_budget_count": 0
+      }
+    },
+    "timeline_interactions_batch_3": {
+      "vector": {
+        "average_frame_build_time_millis": 7.854,
+        "worst_frame_build_time_millis": 25.039,
+        "worst_frame_rasterizer_time_millis": 29.349,
+        "missed_frame_rasterizer_budget_count": 32
+      },
+      "raster": {
+        "average_frame_build_time_millis": 3.515,
+        "worst_frame_build_time_millis": 16.197,
+        "worst_frame_rasterizer_time_millis": 9.152,
+        "missed_frame_rasterizer_budget_count": 0
+      }
+    },
+    "timeline_playback_switches": {
+      "vector": {
+        "average_frame_build_time_millis": 6.939,
+        "worst_frame_build_time_millis": 11.758,
+        "worst_frame_rasterizer_time_millis": 27.295,
+        "missed_frame_rasterizer_budget_count": 32
+      },
+      "raster": {
+        "average_frame_build_time_millis": 4.307,
+        "worst_frame_build_time_millis": 11.386,
+        "worst_frame_rasterizer_time_millis": 10.699,
+        "missed_frame_rasterizer_budget_count": 0
+      }
+    }
+  }
+}

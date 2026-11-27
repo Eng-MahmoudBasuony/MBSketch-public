@@ -1,0 +1,781 @@
+{
+  "schema": 1,
+  "inputSha256": "026648c42281f248eff607eb3510777939a9efd067915335a7a4ec75db516615",
+  "runtime": ".NET 10.0.12",
+  "os": "Microsoft Windows 10.0.20348",
+  "sharpVectors": "SharpVectors.Converters.Wpf, Version=1.8.5.0, Culture=neutral, PublicKeyToken=b532964b8548be77",
+  "cases": [
+    {
+      "id": "0-plain-miter",
+      "paintBounds": [
+        83.0809555053711,
+        43.306884765625,
+        161.46829223632812,
+        131.21102905273438
+      ],
+      "pixelBounds": [
+        83,
+        43.25,
+        161.5,
+        131.25
+      ],
+      "frameFile": "frames/wpf/0000.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": true,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ],
+              [
+                90,
+                120
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1-plain-bevel",
+      "paintBounds": [
+        85.11759948730469,
+        46.512569427490234,
+        160.88348388671875,
+        130.98233032226562
+      ],
+      "pixelBounds": [
+        85,
+        46.5,
+        161,
+        131
+      ],
+      "frameFile": "frames/wpf/0001.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": true,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ],
+              [
+                90,
+                120
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2-repeat-miter",
+      "paintBounds": [
+        83.0809555053711,
+        43.306884765625,
+        161.46829223632812,
+        131.21102905273438
+      ],
+      "pixelBounds": [
+        83,
+        43.25,
+        161.5,
+        131.25
+      ],
+      "frameFile": "frames/wpf/0002.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": true,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ],
+              [
+                90,
+                120
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3-repeat-bevel",
+      "paintBounds": [
+        85.11759948730469,
+        43.306884765625,
+        160.88348388671875,
+        130.98233032226562
+      ],
+      "pixelBounds": [
+        85,
+        43.25,
+        161,
+        131
+      ],
+      "frameFile": "frames/wpf/0003.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": true,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ],
+              [
+                90,
+                120
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4-explicit-miter",
+      "paintBounds": [
+        83.0809555053711,
+        43.306884765625,
+        161.46829223632812,
+        131.21102905273438
+      ],
+      "pixelBounds": [
+        83,
+        43.25,
+        161.5,
+        131.25
+      ],
+      "frameFile": "frames/wpf/0004.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": true,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ],
+              [
+                90,
+                120
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5-explicit-bevel",
+      "paintBounds": [
+        85.11759948730469,
+        46.512569427490234,
+        160.88348388671875,
+        130.98233032226562
+      ],
+      "pixelBounds": [
+        85,
+        46.5,
+        161,
+        131
+      ],
+      "frameFile": "frames/wpf/0005.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": true,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ],
+              [
+                90,
+                120
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6-plain-miter",
+      "paintBounds": [
+        69.82437133789062,
+        65.19841003417969,
+        162.4124755859375,
+        150.3438262939453
+      ],
+      "pixelBounds": [
+        69.75,
+        65.25,
+        162.5,
+        150.5
+      ],
+      "frameFile": "frames/wpf/0006.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": true,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ],
+              [
+                78,
+                120
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "7-plain-bevel",
+      "paintBounds": [
+        72.83860778808594,
+        67.39659118652344,
+        162.29551696777344,
+        149.2460479736328
+      ],
+      "pixelBounds": [
+        72.75,
+        67.25,
+        162.5,
+        149.25
+      ],
+      "frameFile": "frames/wpf/0007.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": true,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ],
+              [
+                78,
+                120
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8-repeat-miter",
+      "paintBounds": [
+        69.82437133789062,
+        65.19841003417969,
+        162.4124755859375,
+        150.3438262939453
+      ],
+      "pixelBounds": [
+        69.75,
+        65.25,
+        162.5,
+        150.5
+      ],
+      "frameFile": "frames/wpf/0008.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": true,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ],
+              [
+                78,
+                120
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9-repeat-bevel",
+      "paintBounds": [
+        72.83860778808594,
+        65.19841003417969,
+        162.29551696777344,
+        149.2460479736328
+      ],
+      "pixelBounds": [
+        72.75,
+        65.25,
+        162.5,
+        149.25
+      ],
+      "frameFile": "frames/wpf/0009.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": true,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ],
+              [
+                78,
+                120
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "10-explicit-miter",
+      "paintBounds": [
+        69.82437133789062,
+        65.19841003417969,
+        162.4124755859375,
+        150.3438262939453
+      ],
+      "pixelBounds": [
+        69.75,
+        65.25,
+        162.5,
+        150.5
+      ],
+      "frameFile": "frames/wpf/0010.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": true,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ],
+              [
+                78,
+                120
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "11-explicit-bevel",
+      "paintBounds": [
+        72.83860778808594,
+        67.39659118652344,
+        162.29551696777344,
+        149.2460479736328
+      ],
+      "pixelBounds": [
+        72.75,
+        67.25,
+        162.5,
+        149.25
+      ],
+      "frameFile": "frames/wpf/0011.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": true,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ],
+              [
+                78,
+                120
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

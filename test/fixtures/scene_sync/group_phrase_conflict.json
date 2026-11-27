@@ -1,0 +1,1320 @@
+{
+  "provenance": "Actual native UI file-chrome synchronization rejection, 2026-10-17. Source-order group follows a tab underline linked later than its filename.",
+  "words": [
+    {
+      "index": 0,
+      "text": "طيب",
+      "start": 0.07000000000000028,
+      "end": 0.21000000000000085,
+      "confidence": 0.8598266666666667
+    },
+    {
+      "index": 1,
+      "text": "نعرف",
+      "start": 0.21000000000000085,
+      "end": 0.490000000000002,
+      "confidence": 0.955663
+    },
+    {
+      "index": 2,
+      "text": "الديبندانس",
+      "start": 0.490000000000002,
+      "end": 1.1899999999999977,
+      "confidence": 0.783708
+    },
+    {
+      "index": 3,
+      "text": "بتاعتنا",
+      "start": 1.1899999999999977,
+      "end": 1.6799999999999997,
+      "confidence": 0.90334425
+    },
+    {
+      "index": 4,
+      "text": "ازاي",
+      "start": 1.6799999999999997,
+      "end": 2.009999999999998,
+      "confidence": 0.9299903333333334
+    },
+    {
+      "index": 5,
+      "text": "او",
+      "start": 2.009999999999998,
+      "end": 2.1400000000000006,
+      "confidence": 0.7487715
+    },
+    {
+      "index": 6,
+      "text": "الباكتج",
+      "start": 2.1400000000000006,
+      "end": 2.6499999999999986,
+      "confidence": 0.7756656
+    },
+    {
+      "index": 7,
+      "text": "بتاعتنا",
+      "start": 2.6499999999999986,
+      "end": 3.1400000000000006,
+      "confidence": 0.9866710000000001
+    },
+    {
+      "index": 8,
+      "text": "في",
+      "start": 3.1400000000000006,
+      "end": 3.270000000000003,
+      "confidence": 0.981083
+    },
+    {
+      "index": 9,
+      "text": "ملف",
+      "start": 3.270000000000003,
+      "end": 3.460000000000001,
+      "confidence": 0.9927255
+    },
+    {
+      "index": 10,
+      "text": "بابس",
+      "start": 3.460000000000001,
+      "end": 3.710000000000001,
+      "confidence": 0.6496993333333333
+    },
+    {
+      "index": 11,
+      "text": "بيجدو",
+      "start": 3.710000000000001,
+      "end": 4.009999999999998,
+      "confidence": 0.7543364
+    },
+    {
+      "index": 12,
+      "text": "تيامل",
+      "start": 4.009999999999998,
+      "end": 4.32,
+      "confidence": 0.779979
+    },
+    {
+      "index": 13,
+      "text": "بتاع",
+      "start": 4.32,
+      "end": 4.609999999999999,
+      "confidence": 0.7709805
+    },
+    {
+      "index": 14,
+      "text": "التطبيق",
+      "start": 4.609999999999999,
+      "end": 5.149999999999999,
+      "confidence": 0.95416
+    },
+    {
+      "index": 15,
+      "text": "احنا",
+      "start": 5.149999999999999,
+      "end": 5.439999999999998,
+      "confidence": 0.9184943333333333
+    },
+    {
+      "index": 16,
+      "text": "بنضيف",
+      "start": 5.439999999999998,
+      "end": 5.839999999999996,
+      "confidence": 0.9768016666666667
+    },
+    {
+      "index": 17,
+      "text": "اسم",
+      "start": 5.839999999999996,
+      "end": 6.32,
+      "confidence": 0.997343
+    },
+    {
+      "index": 18,
+      "text": "الباكتج",
+      "start": 6.32,
+      "end": 6.670000000000002,
+      "confidence": 0.9464734
+    },
+    {
+      "index": 19,
+      "text": "تحت",
+      "start": 6.670000000000002,
+      "end": 6.899999999999999,
+      "confidence": 0.9890915
+    },
+    {
+      "index": 20,
+      "text": "الديبندانسيز",
+      "start": 6.899999999999999,
+      "end": 7.799999999999997,
+      "confidence": 0.8668125
+    },
+    {
+      "index": 21,
+      "text": "وتحت",
+      "start": 7.799999999999997,
+      "end": 8.18,
+      "confidence": 0.9862310000000001
+    },
+    {
+      "index": 22,
+      "text": "اسمها",
+      "start": 8.18,
+      "end": 8.649999999999999,
+      "confidence": 0.930202
+    },
+    {
+      "index": 23,
+      "text": "بنحدد",
+      "start": 8.649999999999999,
+      "end": 9.119999999999997,
+      "confidence": 0.9962496666666666
+    },
+    {
+      "index": 24,
+      "text": "السورس",
+      "start": 9.119999999999997,
+      "end": 9.689999999999998,
+      "confidence": 0.8647283333333333
+    },
+    {
+      "index": 25,
+      "text": "وهنا",
+      "start": 9.689999999999998,
+      "end": 10.07,
+      "confidence": 0.97626
+    },
+    {
+      "index": 26,
+      "text": "بنكتب",
+      "start": 10.07,
+      "end": 10.530000000000001,
+      "confidence": 0.988539
+    },
+    {
+      "index": 27,
+      "text": "path",
+      "start": 10.530000000000001,
+      "end": 11.04,
+      "confidence": 0.7449903333333333
+    },
+    {
+      "index": 28,
+      "text": "وقدامها",
+      "start": 11.04,
+      "end": 11.630000000000003,
+      "confidence": 0.94803725
+    },
+    {
+      "index": 29,
+      "text": "بنكتب",
+      "start": 11.630000000000003,
+      "end": 12.030000000000001,
+      "confidence": 0.997471
+    },
+    {
+      "index": 30,
+      "text": "مصار",
+      "start": 12.030000000000001,
+      "end": 12.369999999999997,
+      "confidence": 0.786722
+    },
+    {
+      "index": 31,
+      "text": "الفولدر",
+      "start": 12.369999999999997,
+      "end": 12.96,
+      "confidence": 0.97149925
+    },
+    {
+      "index": 32,
+      "text": "الباكتج",
+      "start": 12.96,
+      "end": 13.68,
+      "confidence": 0.9541902
+    },
+    {
+      "index": 33,
+      "text": "زي",
+      "start": 13.68,
+      "end": 13.880000000000003,
+      "confidence": 0.948782
+    },
+    {
+      "index": 34,
+      "text": "اتنين",
+      "start": 13.880000000000003,
+      "end": 14.380000000000003,
+      "confidence": 0.98461325
+    },
+    {
+      "index": 35,
+      "text": "ضغط",
+      "start": 14.380000000000003,
+      "end": 14.68,
+      "confidence": 0.6991856666666667
+    },
+    {
+      "index": 36,
+      "text": "اللي",
+      "start": 14.68,
+      "end": 15.079999999999998,
+      "confidence": 0.9699825
+    },
+    {
+      "index": 37,
+      "text": "احنا",
+      "start": 15.079999999999998,
+      "end": 15.479999999999997,
+      "confidence": 0.9990426666666666
+    },
+    {
+      "index": 38,
+      "text": "كتبينهم",
+      "start": 15.479999999999997,
+      "end": 16.17,
+      "confidence": 0.9364934
+    },
+    {
+      "index": 39,
+      "text": "حاليا",
+      "start": 16.17,
+      "end": 16.68,
+      "confidence": 0.9989473333333333
+    },
+    {
+      "index": 40,
+      "text": "وكمباني",
+      "start": 16.68,
+      "end": 17.380000000000003,
+      "confidence": 0.9316196000000001
+    },
+    {
+      "index": 41,
+      "text": "واي",
+      "start": 17.380000000000003,
+      "end": 17.699999999999996,
+      "confidence": 0.6154634999999999
+    },
+    {
+      "index": 42,
+      "text": "طيب",
+      "start": 17.699999999999996,
+      "end": 18.0,
+      "confidence": 0.9997406666666667
+    },
+    {
+      "index": 43,
+      "text": "المصار",
+      "start": 18.0,
+      "end": 18.630000000000003,
+      "confidence": 0.998854
+    },
+    {
+      "index": 44,
+      "text": "ده",
+      "start": 18.630000000000003,
+      "end": 18.83,
+      "confidence": 0.9319189999999999
+    },
+    {
+      "index": 45,
+      "text": "بتحسب",
+      "start": 18.83,
+      "end": 19.35,
+      "confidence": 0.956156
+    },
+    {
+      "index": 46,
+      "text": "منين",
+      "start": 19.35,
+      "end": 19.86,
+      "confidence": 0.951874
+    },
+    {
+      "index": 47,
+      "text": "من",
+      "start": 19.86,
+      "end": 20.03,
+      "confidence": 0.999281
+    },
+    {
+      "index": 48,
+      "text": "الفولدر",
+      "start": 20.03,
+      "end": 20.619999999999997,
+      "confidence": 0.99833125
+    },
+    {
+      "index": 49,
+      "text": "اللي",
+      "start": 20.619999999999997,
+      "end": 20.96,
+      "confidence": 0.9979475
+    },
+    {
+      "index": 50,
+      "text": "فيه",
+      "start": 20.96,
+      "end": 21.21,
+      "confidence": 0.765676
+    },
+    {
+      "index": 51,
+      "text": "ملف",
+      "start": 21.21,
+      "end": 21.46,
+      "confidence": 0.991961
+    },
+    {
+      "index": 52,
+      "text": "بابس",
+      "start": 21.46,
+      "end": 21.79,
+      "confidence": 0.982256
+    },
+    {
+      "index": 53,
+      "text": "بيجدو",
+      "start": 21.79,
+      "end": 22.190000000000005,
+      "confidence": 0.9885738
+    },
+    {
+      "index": 54,
+      "text": "تيامل",
+      "start": 22.190000000000005,
+      "end": 22.71,
+      "confidence": 0.99808325
+    },
+    {
+      "index": 55,
+      "text": "اللي",
+      "start": 22.71,
+      "end": 23.08,
+      "confidence": 0.883432
+    },
+    {
+      "index": 56,
+      "text": "بنكتب",
+      "start": 23.08,
+      "end": 23.259999999999998,
+      "confidence": 0.97622475
+    },
+    {
+      "index": 57,
+      "text": "فيه",
+      "start": 23.259999999999998,
+      "end": 23.440000000000005,
+      "confidence": 0.993643
+    },
+    {
+      "index": 58,
+      "text": "الديبندانس",
+      "start": 23.440000000000005,
+      "end": 24.04,
+      "confidence": 0.983407
+    },
+    {
+      "index": 59,
+      "text": "بتاعتنا",
+      "start": 24.04,
+      "end": 24.520000000000003,
+      "confidence": 0.98811525
+    }
+  ],
+  "elements": [
+    {
+      "graphicId": "1792220216461868-137",
+      "name": "السبورة",
+      "protectedRegions": true,
+      "safeEmphasis": [],
+      "text": null,
+      "groupId": null,
+      "locked": false,
+      "bounds": [
+        0.0,
+        0.0,
+        960.0,
+        540.0
+      ],
+      "rotation": 0.0,
+      "connection": null,
+      "existingDrawing": null
+    },
+    {
+      "graphicId": "1792220216461869-138",
+      "name": "تعريف الاعتماد المحلي",
+      "protectedRegions": true,
+      "safeEmphasis": [],
+      "text": "تعريف الاعتماد المحلي",
+      "groupId": null,
+      "locked": false,
+      "bounds": [
+        268.0101306438446,
+        2.0,
+        423.9797387123108,
+        54.4846248626709
+      ],
+      "rotation": 0.0,
+      "connection": null,
+      "existingDrawing": null
+    },
+    {
+      "graphicId": "1792220216461869-139",
+      "name": "خط توضيحي",
+      "protectedRegions": true,
+      "safeEmphasis": [],
+      "text": null,
+      "groupId": null,
+      "locked": false,
+      "bounds": [
+        298.5,
+        71.5,
+        363.0,
+        3.0
+      ],
+      "rotation": 0.0,
+      "connection": null,
+      "existingDrawing": null
+    },
+    {
+      "graphicId": "1792220216461869-140",
+      "name": "مثال توضيحي",
+      "protectedRegions": true,
+      "safeEmphasis": [],
+      "text": "مثال توضيحي",
+      "groupId": null,
+      "locked": false,
+      "bounds": [
+        716.0,
+        70.0,
+        109.4656280875206,
+        22.700624465942383
+      ],
+      "rotation": 0.0,
+      "connection": null,
+      "existingDrawing": null
+    },
+    {
+      "graphicId": "1792220216461870-141",
+      "name": "my_app/pubspec.yaml",
+      "protectedRegions": true,
+      "safeEmphasis": [],
+      "text": null,
+      "groupId": "1792220216461908-162",
+      "locked": false,
+      "bounds": [
+        28.0,
+        101.0,
+        904.0,
+        422.0
+      ],
+      "rotation": 0.0,
+      "connection": null,
+      "existingDrawing": null
+    },
+    {
+      "graphicId": "1792220216461870-142",
+      "name": "my_app/pubspec.yaml",
+      "protectedRegions": true,
+      "safeEmphasis": [],
+      "text": null,
+      "groupId": "1792220216461908-162",
+      "locked": false,
+      "bounds": [
+        31.0,
+        135.0,
+        898.0,
+        385.0
+      ],
+      "rotation": 0.0,
+      "connection": null,
+      "existingDrawing": null
+    },
+    {
+      "graphicId": "1792220216461870-143",
+      "name": "زر النافذة",
+      "protectedRegions": true,
+      "safeEmphasis": [],
+      "text": null,
+      "groupId": "1792220216461908-162",
+      "locked": false,
+      "bounds": [
+        43.5,
+        112.5,
+        11.0,
+        11.0
+      ],
+      "rotation": 0.0,
+      "connection": null,
+      "existingDrawing": null
+    },
+    {
+      "graphicId": "1792220216461870-144",
+      "name": "زر النافذة",
+      "protectedRegions": true,
+      "safeEmphasis": [],
+      "text": null,
+      "groupId": "1792220216461908-162",
+      "locked": false,
+      "bounds": [
+        62.5,
+        112.5,
+        11.0,
+        11.0
+      ],
+      "rotation": 0.0,
+      "connection": null,
+      "existingDrawing": null
+    },
+    {
+      "graphicId": "1792220216461870-145",
+      "name": "زر النافذة",
+      "protectedRegions": true,
+      "safeEmphasis": [],
+      "text": null,
+      "groupId": "1792220216461908-162",
+      "locked": false,
+      "bounds": [
+        81.5,
+        112.5,
+        11.0,
+        11.0
+      ],
+      "rotation": 0.0,
+      "connection": null,
+      "existingDrawing": null
+    },
+    {
+      "graphicId": "1792220216461871-146",
+      "name": "my_app/pubspec.yaml",
+      "protectedRegions": true,
+      "safeEmphasis": [],
+      "text": null,
+      "groupId": "1792220216461908-162",
+      "locked": false,
+      "bounds": [
+        114.0,
+        104.0,
+        317.8159942626953,
+        31.0
+      ],
+      "rotation": 0.0,
+      "connection": null,
+      "existingDrawing": null
+    },
+    {
+      "graphicId": "1792220216461871-147",
+      "name": "ملف",
+      "protectedRegions": true,
+      "safeEmphasis": [],
+      "text": null,
+      "groupId": "1792220216461908-162",
+      "locked": false,
+      "bounds": [
+        126.0,
+        110.0,
+        13.0,
+        17.0
+      ],
+      "rotation": 0.0,
+      "connection": null,
+      "existingDrawing": null
+    },
+    {
+      "graphicId": "1792220216461871-148",
+      "name": "my_app/pubspec.yaml",
+      "protectedRegions": true,
+      "safeEmphasis": [],
+      "text": "my_app/pubspec.yaml",
+      "groupId": "1792220216461908-162",
+      "locked": false,
+      "bounds": [
+        148.0,
+        108.0,
+        252.8159942626953,
+        23.0
+      ],
+      "rotation": 0.0,
+      "connection": null,
+      "existingDrawing": null
+    },
+    {
+      "graphicId": "1792220216461871-149",
+      "name": "خط توضيحي",
+      "protectedRegions": true,
+      "safeEmphasis": [],
+      "text": null,
+      "groupId": "1792220216461908-162",
+      "locked": false,
+      "bounds": [
+        409.31597900390625,
+        112.5,
+        11.0,
+        11.0
+      ],
+      "rotation": 0.0,
+      "connection": null,
+      "existingDrawing": null
+    },
+    {
+      "graphicId": "1792220216461871-150",
+      "name": "خط توضيحي",
+      "protectedRegions": true,
+      "safeEmphasis": [],
+      "text": null,
+      "groupId": "1792220216461908-162",
+      "locked": false,
+      "bounds": [
+        409.31597900390625,
+        112.5,
+        11.0,
+        11.0
+      ],
+      "rotation": 0.0,
+      "connection": null,
+      "existingDrawing": null
+    },
+    {
+      "graphicId": "1792220216461872-151",
+      "name": "خط توضيحي",
+      "protectedRegions": true,
+      "safeEmphasis": [],
+      "text": null,
+      "groupId": "1792220216461908-162",
+      "locked": false,
+      "bounds": [
+        29.5,
+        133.5,
+        901.0,
+        3.0
+      ],
+      "rotation": 0.0,
+      "connection": null,
+      "existingDrawing": null
+    },
+    {
+      "graphicId": "1792220216461872-152",
+      "name": "خط توضيحي",
+      "protectedRegions": true,
+      "safeEmphasis": [],
+      "text": null,
+      "groupId": "1792220216461908-162",
+      "locked": false,
+      "bounds": [
+        120.5,
+        132.5,
+        304.81597900390625,
+        3.0
+      ],
+      "rotation": 0.0,
+      "connection": null,
+      "existingDrawing": null
+    },
+    {
+      "graphicId": "1792220216461872-153",
+      "name": "my_app/pubspec.yaml",
+      "protectedRegions": true,
+      "safeEmphasis": [],
+      "text": "my_app/pubspec.yaml",
+      "groupId": "1792220216461908-162",
+      "locked": false,
+      "bounds": [
+        68.0,
+        144.0,
+        208.0,
+        20.0
+      ],
+      "rotation": 0.0,
+      "connection": null,
+      "existingDrawing": null
+    },
+    {
+      "graphicId": "1792220216461872-154",
+      "name": "1\n2\n3\n4\n5",
+      "protectedRegions": true,
+      "safeEmphasis": [],
+      "text": "1\n2\n3\n4\n5",
+      "groupId": "1792220216461943-163",
+      "locked": false,
+      "bounds": [
+        8.0,
+        185.0,
+        16.8,
+        184.8
+      ],
+      "rotation": 0.0,
+      "connection": null,
+      "existingDrawing": null
+    },
+    {
+      "graphicId": "1792220216461873-155",
+      "name": "name: my_app\n\ndependencies:\n  company_ui:\n    path: ../company_ui",
+      "protectedRegions": true,
+      "safeEmphasis": [],
+      "text": "name: my_app\n\ndependencies:\n  company_ui:\n    path: ../company_ui",
+      "groupId": "1792220216461943-163",
+      "locked": false,
+      "bounds": [
+        35.0,
+        185.0,
+        386.40000000000015,
+        184.8
+      ],
+      "rotation": 0.0,
+      "connection": null,
+      "existingDrawing": null
+    },
+    {
+      "graphicId": "1792220216461873-156",
+      "name": "المجلد المرجعي:\nmy_app/",
+      "protectedRegions": true,
+      "safeEmphasis": [],
+      "text": "المجلد المرجعي:\nmy_app/",
+      "groupId": "1792220216461948-164",
+      "locked": false,
+      "bounds": [
+        744.0,
+        169.0,
+        155.3687468767166,
+        63.85000038146973
+      ],
+      "rotation": 0.0,
+      "connection": null,
+      "existingDrawing": null
+    },
+    {
+      "graphicId": "1792220216461873-157",
+      "name": "تمييز الكود",
+      "protectedRegions": true,
+      "safeEmphasis": [],
+      "text": null,
+      "groupId": "1792220216461948-164",
+      "locked": false,
+      "bounds": [
+        33.0,
+        183.0,
+        205.60000000000005,
+        40.96000000000001
+      ],
+      "rotation": 0.0,
+      "connection": null,
+      "existingDrawing": null
+    },
+    {
+      "graphicId": "1792220216461873-158",
+      "name": "سهم توضيحي",
+      "protectedRegions": true,
+      "safeEmphasis": [],
+      "text": null,
+      "groupId": "1792220216461948-164",
+      "locked": false,
+      "bounds": [
+        251.10000610351562,
+        196.4386444091797,
+        494.3999938964844,
+        17.061355590820312
+      ],
+      "rotation": 0.0,
+      "connection": null,
+      "existingDrawing": null
+    },
+    {
+      "graphicId": "1792220216461873-159",
+      "name": "المسار النسبي",
+      "protectedRegions": true,
+      "safeEmphasis": [],
+      "text": "المسار النسبي",
+      "groupId": "1792220216461955-165",
+      "locked": false,
+      "bounds": [
+        744.0,
+        309.32000000000005,
+        137.9968719482422,
+        28.371875762939453
+      ],
+      "rotation": 0.0,
+      "connection": null,
+      "existingDrawing": null
+    },
+    {
+      "graphicId": "1792220216461873-160",
+      "name": "تمييز الكود",
+      "protectedRegions": true,
+      "safeEmphasis": [],
+      "text": null,
+      "groupId": "1792220216461955-165",
+      "locked": false,
+      "bounds": [
+        201.00000000000003,
+        330.84000000000003,
+        222.40000000000012,
+        40.95999999999998
+      ],
+      "rotation": 0.0,
+      "connection": null,
+      "existingDrawing": null
+    },
+    {
+      "graphicId": "1792220216461874-161",
+      "name": "سهم توضيحي",
+      "protectedRegions": true,
+      "safeEmphasis": [],
+      "text": null,
+      "groupId": "1792220216461955-165",
+      "locked": false,
+      "bounds": [
+        435.8999938964844,
+        344.2786560058594,
+        309.6000061035156,
+        14.08270263671875
+      ],
+      "rotation": 0.0,
+      "connection": null,
+      "existingDrawing": null
+    }
+  ],
+  "links": [
+    {
+      "graphicId": "1792220216461868-137",
+      "firstWord": 0,
+      "lastWord": 7,
+      "confidence": 0.99,
+      "reason": "خلفية الشرح الافتتاحي.",
+      "dependencies": [],
+      "emphasis": "none",
+      "emphasisWord": 0,
+      "additionalEmphases": [],
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "graphicId": "1792220216461869-138",
+      "firstWord": 0,
+      "lastWord": 7,
+      "confidence": 0.95,
+      "reason": "السؤال الافتتاحي يقدم تعريف الاعتماد المحلي.",
+      "dependencies": [],
+      "emphasis": "none",
+      "emphasisWord": 0,
+      "additionalEmphases": [],
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "graphicId": "1792220216461869-139",
+      "firstWord": 8,
+      "lastWord": 14,
+      "confidence": 0.8,
+      "reason": "خط العنوان الموجود يظهر بعد اكتمال العنوان مع الانتقال إلى ملف التطبيق.",
+      "dependencies": [
+        "1792220216461869-138"
+      ],
+      "emphasis": "none",
+      "emphasisWord": 8,
+      "additionalEmphases": [],
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "graphicId": "1792220216461869-140",
+      "firstWord": 8,
+      "lastWord": 14,
+      "confidence": 0.88,
+      "reason": "تقديم ملف التطبيق يمهد للمثال المرئي.",
+      "dependencies": [],
+      "emphasis": "none",
+      "emphasisWord": 8,
+      "additionalEmphases": [],
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "graphicId": "1792220216461870-141",
+      "firstWord": 8,
+      "lastWord": 14,
+      "confidence": 0.96,
+      "reason": "ذكر ملف التطبيق يقدم نافذة المثال.",
+      "dependencies": [],
+      "emphasis": "none",
+      "emphasisWord": 8,
+      "additionalEmphases": [],
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "graphicId": "1792220216461870-142",
+      "firstWord": 8,
+      "lastWord": 14,
+      "confidence": 0.95,
+      "reason": "مساحة المحرر جزء من سياق ملف التطبيق.",
+      "dependencies": [],
+      "emphasis": "none",
+      "emphasisWord": 8,
+      "additionalEmphases": [],
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "graphicId": "1792220216461870-143",
+      "firstWord": 8,
+      "lastWord": 14,
+      "confidence": 0.9,
+      "reason": "زر زخرفي تابع لنافذة الملف المقدمة هنا.",
+      "dependencies": [],
+      "emphasis": "none",
+      "emphasisWord": 8,
+      "additionalEmphases": [],
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "graphicId": "1792220216461870-144",
+      "firstWord": 8,
+      "lastWord": 14,
+      "confidence": 0.9,
+      "reason": "زر زخرفي تابع لنافذة الملف المقدمة هنا.",
+      "dependencies": [],
+      "emphasis": "none",
+      "emphasisWord": 8,
+      "additionalEmphases": [],
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "graphicId": "1792220216461870-145",
+      "firstWord": 8,
+      "lastWord": 14,
+      "confidence": 0.9,
+      "reason": "زر زخرفي تابع لنافذة الملف المقدمة هنا.",
+      "dependencies": [],
+      "emphasis": "none",
+      "emphasisWord": 8,
+      "additionalEmphases": [],
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "graphicId": "1792220216461871-146",
+      "firstWord": 8,
+      "lastWord": 14,
+      "confidence": 0.94,
+      "reason": "تبويب الملف يظهر مع أول ذكر لملف التطبيق.",
+      "dependencies": [],
+      "emphasis": "none",
+      "emphasisWord": 8,
+      "additionalEmphases": [],
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "graphicId": "1792220216461871-147",
+      "firstWord": 8,
+      "lastWord": 14,
+      "confidence": 0.93,
+      "reason": "أيقونة الملف جزء من التبويب المذكور.",
+      "dependencies": [],
+      "emphasis": "none",
+      "emphasisWord": 8,
+      "additionalEmphases": [],
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "graphicId": "1792220216461871-148",
+      "firstWord": 8,
+      "lastWord": 14,
+      "confidence": 0.9,
+      "reason": "النطق المنقول لاسم الملف يقابل pubspec.yaml الظاهر في التبويب.",
+      "dependencies": [],
+      "emphasis": "none",
+      "emphasisWord": 8,
+      "additionalEmphases": [],
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "graphicId": "1792220216461871-149",
+      "firstWord": 8,
+      "lastWord": 14,
+      "confidence": 0.89,
+      "reason": "جزء من علامة إغلاق التبويب، وليس سهما تعليميا.",
+      "dependencies": [],
+      "emphasis": "none",
+      "emphasisWord": 8,
+      "additionalEmphases": [],
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "graphicId": "1792220216461871-150",
+      "firstWord": 8,
+      "lastWord": 14,
+      "confidence": 0.89,
+      "reason": "الجزء الآخر من علامة إغلاق التبويب يظهر مع الملف.",
+      "dependencies": [],
+      "emphasis": "none",
+      "emphasisWord": 8,
+      "additionalEmphases": [],
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "graphicId": "1792220216461872-151",
+      "firstWord": 8,
+      "lastWord": 14,
+      "confidence": 0.92,
+      "reason": "فاصل النافذة من بنية محرر الملف.",
+      "dependencies": [],
+      "emphasis": "none",
+      "emphasisWord": 8,
+      "additionalEmphases": [],
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "graphicId": "1792220216461872-152",
+      "firstWord": 15,
+      "lastWord": 20,
+      "confidence": 0.8,
+      "reason": "خط التبويب الموجود يؤكد الملف بعد تقديمه، عند بدء إضافة الاعتماد فيه.",
+      "dependencies": [
+        "1792220216461871-148"
+      ],
+      "emphasis": "none",
+      "emphasisWord": 15,
+      "additionalEmphases": [],
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "graphicId": "1792220216461872-153",
+      "firstWord": 8,
+      "lastWord": 14,
+      "confidence": 0.9,
+      "reason": "مسار الملف الظاهر يتبع أول ذكر لملف التطبيق.",
+      "dependencies": [],
+      "emphasis": "none",
+      "emphasisWord": 8,
+      "additionalEmphases": [],
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "graphicId": "1792220216461872-154",
+      "firstWord": 15,
+      "lastWord": 32,
+      "confidence": 0.93,
+      "reason": "أرقام الأسطر ترافق كشف المثال أثناء شرح الاسم والمصدر والمسار.",
+      "dependencies": [],
+      "emphasis": "none",
+      "emphasisWord": 15,
+      "additionalEmphases": [],
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "graphicId": "1792220216461873-155",
+      "firstWord": 15,
+      "lastWord": 32,
+      "confidence": 0.97,
+      "reason": "يبدأ المثال بإضافة اسم الحزمة تحت dependencies، ثم يشرح المصدر path ومسار مجلد الحزمة؛ المدى يتسع للكود المتكامل.",
+      "dependencies": [],
+      "emphasis": "none",
+      "emphasisWord": 15,
+      "additionalEmphases": [],
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "graphicId": "1792220216461873-156",
+      "firstWord": 47,
+      "lastWord": 54,
+      "confidence": 0.98,
+      "reason": "الإجابة تحدد المجلد الذي يحتوي ملف pubspec.yaml باعتباره مرجع حساب المسار.",
+      "dependencies": [],
+      "emphasis": "underline",
+      "emphasisWord": 59,
+      "additionalEmphases": [],
+      "region": [
+        0.01,
+        0.57,
+        0.76,
+        0.99
+      ]
+    },
+    {
+      "graphicId": "1792220216461873-157",
+      "firstWord": 47,
+      "lastWord": 54,
+      "confidence": 0.84,
+      "reason": "التمييز الموجود حول name: my_app يرافق شرح مجلد التطبيق المرجعي؛ السطر ليس تعريفا حرفيا للمجلد.",
+      "dependencies": [
+        "1792220216461873-155"
+      ],
+      "emphasis": "none",
+      "emphasisWord": 47,
+      "additionalEmphases": [],
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "graphicId": "1792220216461873-158",
+      "firstWord": 55,
+      "lastWord": 59,
+      "confidence": 0.86,
+      "reason": "السهم من بيان المجلد المرجعي إلى سطر التطبيق يكتمل عند توضيح أنه الملف الذي نكتب فيه الاعتماد، بعد ظهور طرفيه.",
+      "dependencies": [
+        "1792220216461873-156",
+        "1792220216461873-155",
+        "1792220216461873-157"
+      ],
+      "emphasis": "none",
+      "emphasisWord": 55,
+      "additionalEmphases": [],
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "graphicId": "1792220216461873-159",
+      "firstWord": 28,
+      "lastWord": 41,
+      "confidence": 0.96,
+      "reason": "ذكر مسار مجلد الحزمة ثم مثال ../company_ui يقدم معنى المسار النسبي.",
+      "dependencies": [],
+      "emphasis": "none",
+      "emphasisWord": 28,
+      "additionalEmphases": [],
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "graphicId": "1792220216461873-160",
+      "firstWord": 33,
+      "lastWord": 41,
+      "confidence": 0.92,
+      "reason": "تمييز المسار الموجود يظهر عند شرح المثال المكتوب بالنقطتين واسم الحزمة، بعد اكتمال الكود.",
+      "dependencies": [
+        "1792220216461873-155"
+      ],
+      "emphasis": "none",
+      "emphasisWord": 33,
+      "additionalEmphases": [],
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "graphicId": "1792220216461874-161",
+      "firstWord": 42,
+      "lastWord": 46,
+      "confidence": 0.97,
+      "reason": "سؤال «المسار ده بيتحسب منين» يربط تسمية المسار النسبي بقيمته المميزة بعد ظهور الطرفين.",
+      "dependencies": [
+        "1792220216461873-159",
+        "1792220216461873-155",
+        "1792220216461873-160"
+      ],
+      "emphasis": "none",
+      "emphasisWord": 42,
+      "additionalEmphases": [],
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ]
+    }
+  ]
+}

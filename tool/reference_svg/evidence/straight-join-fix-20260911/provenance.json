@@ -1,0 +1,6 @@
+{
+  "version": "0.8.15+80",
+  "referenceRun": 34620300357,
+  "sourceCases": "../windows-34620300357/cases.json",
+  "scope": "Actual normalized ArtworkStore pictures, translated back to the WPF capture coordinate system at 4x. Alpha >16 silhouette counts. Not an exact pixel parity pass."
+}

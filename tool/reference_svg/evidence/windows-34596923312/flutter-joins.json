@@ -1,0 +1,2924 @@
+{
+  "schema": 1,
+  "inputSha256": "b7b789087c3169ca2cc3f84efb53e02e86e29456603bc2968e9f532c8f0c364e",
+  "runtime": "3.13.2 (stable) (Tue Aug 25 01:01:12 2026 -0700) on \"macos_arm64\"",
+  "os": "Version 26.6.2 (Build 25G83)",
+  "cases": [
+    {
+      "pixelBounds": [
+        85.0,
+        46.5,
+        161.0,
+        126.25
+      ],
+      "id": "identity-plain-butt-miter-1",
+      "paintBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        85.0,
+        35.25,
+        161.0,
+        126.25
+      ],
+      "id": "identity-plain-butt-miter-4",
+      "paintBounds": [
+        84.0,
+        35.242856950557005,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        85.0,
+        35.25,
+        161.0,
+        126.25
+      ],
+      "id": "identity-plain-butt-miter-10",
+      "paintBounds": [
+        84.0,
+        35.242856950557005,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        85.0,
+        44.0,
+        161.0,
+        126.25
+      ],
+      "id": "identity-plain-butt-round-1",
+      "paintBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        85.0,
+        44.0,
+        161.0,
+        126.25
+      ],
+      "id": "identity-plain-butt-round-4",
+      "paintBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        85.0,
+        44.0,
+        161.0,
+        126.25
+      ],
+      "id": "identity-plain-butt-round-10",
+      "paintBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        85.0,
+        46.5,
+        161.0,
+        126.25
+      ],
+      "id": "identity-plain-butt-bevel-1",
+      "paintBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        85.0,
+        46.5,
+        161.0,
+        126.25
+      ],
+      "id": "identity-plain-butt-bevel-4",
+      "paintBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        85.0,
+        46.5,
+        161.0,
+        126.25
+      ],
+      "id": "identity-plain-butt-bevel-10",
+      "paintBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        84.0,
+        46.5,
+        161.0,
+        131.0
+      ],
+      "id": "identity-plain-round-miter-1",
+      "paintBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        84.0,
+        35.25,
+        161.0,
+        131.0
+      ],
+      "id": "identity-plain-round-miter-4",
+      "paintBounds": [
+        84.0,
+        35.242856950557005,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        84.0,
+        35.25,
+        161.0,
+        131.0
+      ],
+      "id": "identity-plain-round-miter-10",
+      "paintBounds": [
+        84.0,
+        35.242856950557005,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "id": "identity-plain-round-round-1",
+      "paintBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "id": "identity-plain-round-round-4",
+      "paintBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "id": "identity-plain-round-round-10",
+      "paintBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        84.0,
+        46.5,
+        161.0,
+        131.0
+      ],
+      "id": "identity-plain-round-bevel-1",
+      "paintBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        84.0,
+        46.5,
+        161.0,
+        131.0
+      ],
+      "id": "identity-plain-round-bevel-4",
+      "paintBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        84.0,
+        46.5,
+        161.0,
+        131.0
+      ],
+      "id": "identity-plain-round-bevel-10",
+      "paintBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        81.5,
+        46.5,
+        162.25,
+        132.25
+      ],
+      "id": "identity-plain-square-miter-1",
+      "paintBounds": [
+        81.63017001044501,
+        44.0,
+        162.06018086497463,
+        132.06018086497463
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        81.5,
+        35.25,
+        162.25,
+        132.25
+      ],
+      "id": "identity-plain-square-miter-4",
+      "paintBounds": [
+        81.63017001044501,
+        35.242856950557005,
+        162.06018086497463,
+        132.06018086497463
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        81.5,
+        35.25,
+        162.25,
+        132.25
+      ],
+      "id": "identity-plain-square-miter-10",
+      "paintBounds": [
+        81.63017001044501,
+        35.242856950557005,
+        162.06018086497463,
+        132.06018086497463
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        81.5,
+        44.0,
+        162.25,
+        132.25
+      ],
+      "id": "identity-plain-square-round-1",
+      "paintBounds": [
+        81.63017001044501,
+        44.0,
+        162.06018086497463,
+        132.06018086497463
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        81.5,
+        44.0,
+        162.25,
+        132.25
+      ],
+      "id": "identity-plain-square-round-4",
+      "paintBounds": [
+        81.63017001044501,
+        44.0,
+        162.06018086497463,
+        132.06018086497463
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        81.5,
+        44.0,
+        162.25,
+        132.25
+      ],
+      "id": "identity-plain-square-round-10",
+      "paintBounds": [
+        81.63017001044501,
+        44.0,
+        162.06018086497463,
+        132.06018086497463
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        81.5,
+        46.5,
+        162.25,
+        132.25
+      ],
+      "id": "identity-plain-square-bevel-1",
+      "paintBounds": [
+        81.63017001044501,
+        44.0,
+        162.06018086497463,
+        132.06018086497463
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        81.5,
+        46.5,
+        162.25,
+        132.25
+      ],
+      "id": "identity-plain-square-bevel-4",
+      "paintBounds": [
+        81.63017001044501,
+        44.0,
+        162.06018086497463,
+        132.06018086497463
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        81.5,
+        46.5,
+        162.25,
+        132.25
+      ],
+      "id": "identity-plain-square-bevel-10",
+      "paintBounds": [
+        81.63017001044501,
+        44.0,
+        162.06018086497463,
+        132.06018086497463
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        85.0,
+        46.5,
+        161.0,
+        126.25
+      ],
+      "id": "identity-repeat-butt-miter-1",
+      "paintBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        85.0,
+        35.25,
+        161.0,
+        126.25
+      ],
+      "id": "identity-repeat-butt-miter-4",
+      "paintBounds": [
+        84.0,
+        35.242856950557005,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        85.0,
+        35.25,
+        161.0,
+        126.25
+      ],
+      "id": "identity-repeat-butt-miter-10",
+      "paintBounds": [
+        84.0,
+        35.242856950557005,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        85.0,
+        44.0,
+        161.0,
+        126.25
+      ],
+      "id": "identity-repeat-butt-round-1",
+      "paintBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        85.0,
+        44.0,
+        161.0,
+        126.25
+      ],
+      "id": "identity-repeat-butt-round-4",
+      "paintBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        85.0,
+        44.0,
+        161.0,
+        126.25
+      ],
+      "id": "identity-repeat-butt-round-10",
+      "paintBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        85.0,
+        46.5,
+        161.0,
+        126.25
+      ],
+      "id": "identity-repeat-butt-bevel-1",
+      "paintBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        85.0,
+        46.5,
+        161.0,
+        126.25
+      ],
+      "id": "identity-repeat-butt-bevel-4",
+      "paintBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        85.0,
+        46.5,
+        161.0,
+        126.25
+      ],
+      "id": "identity-repeat-butt-bevel-10",
+      "paintBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        84.0,
+        46.5,
+        161.0,
+        131.0
+      ],
+      "id": "identity-repeat-round-miter-1",
+      "paintBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        84.0,
+        35.25,
+        161.0,
+        131.0
+      ],
+      "id": "identity-repeat-round-miter-4",
+      "paintBounds": [
+        84.0,
+        35.242856950557005,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        84.0,
+        35.25,
+        161.0,
+        131.0
+      ],
+      "id": "identity-repeat-round-miter-10",
+      "paintBounds": [
+        84.0,
+        35.242856950557005,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "id": "identity-repeat-round-round-1",
+      "paintBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "id": "identity-repeat-round-round-4",
+      "paintBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "id": "identity-repeat-round-round-10",
+      "paintBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        84.0,
+        46.5,
+        161.0,
+        131.0
+      ],
+      "id": "identity-repeat-round-bevel-1",
+      "paintBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        84.0,
+        46.5,
+        161.0,
+        131.0
+      ],
+      "id": "identity-repeat-round-bevel-4",
+      "paintBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        84.0,
+        46.5,
+        161.0,
+        131.0
+      ],
+      "id": "identity-repeat-round-bevel-10",
+      "paintBounds": [
+        84.0,
+        44.0,
+        161.0,
+        131.0
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        81.5,
+        46.5,
+        162.25,
+        132.25
+      ],
+      "id": "identity-repeat-square-miter-1",
+      "paintBounds": [
+        81.63017001044501,
+        44.0,
+        162.06018086497463,
+        132.06018086497463
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        81.5,
+        35.25,
+        162.25,
+        132.25
+      ],
+      "id": "identity-repeat-square-miter-4",
+      "paintBounds": [
+        81.63017001044501,
+        35.242856950557005,
+        162.06018086497463,
+        132.06018086497463
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        81.5,
+        35.25,
+        162.25,
+        132.25
+      ],
+      "id": "identity-repeat-square-miter-10",
+      "paintBounds": [
+        81.63017001044501,
+        35.242856950557005,
+        162.06018086497463,
+        132.06018086497463
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        81.5,
+        44.0,
+        162.25,
+        132.25
+      ],
+      "id": "identity-repeat-square-round-1",
+      "paintBounds": [
+        81.63017001044501,
+        44.0,
+        162.06018086497463,
+        132.06018086497463
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        81.5,
+        44.0,
+        162.25,
+        132.25
+      ],
+      "id": "identity-repeat-square-round-4",
+      "paintBounds": [
+        81.63017001044501,
+        44.0,
+        162.06018086497463,
+        132.06018086497463
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        81.5,
+        44.0,
+        162.25,
+        132.25
+      ],
+      "id": "identity-repeat-square-round-10",
+      "paintBounds": [
+        81.63017001044501,
+        44.0,
+        162.06018086497463,
+        132.06018086497463
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        81.5,
+        46.5,
+        162.25,
+        132.25
+      ],
+      "id": "identity-repeat-square-bevel-1",
+      "paintBounds": [
+        81.63017001044501,
+        44.0,
+        162.06018086497463,
+        132.06018086497463
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        81.5,
+        46.5,
+        162.25,
+        132.25
+      ],
+      "id": "identity-repeat-square-bevel-4",
+      "paintBounds": [
+        81.63017001044501,
+        44.0,
+        162.06018086497463,
+        132.06018086497463
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        81.5,
+        46.5,
+        162.25,
+        132.25
+      ],
+      "id": "identity-repeat-square-bevel-10",
+      "paintBounds": [
+        81.63017001044501,
+        44.0,
+        162.06018086497463,
+        132.06018086497463
+      ],
+      "geometryBounds": [
+        90.0,
+        50.0,
+        155.0,
+        125.0
+      ],
+      "timingLengths": [
+        162.508544921875
+      ],
+      "contourLengths": [
+        162.508544921875
+      ]
+    },
+    {
+      "pixelBounds": [
+        74.5,
+        66.5,
+        161.5,
+        144.25
+      ],
+      "id": "affine-plain-butt-miter-1",
+      "paintBounds": [
+        70.70068496364213,
+        65.50429258766953,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        74.5,
+        60.25,
+        161.5,
+        144.25
+      ],
+      "id": "affine-plain-butt-miter-4",
+      "paintBounds": [
+        70.70068496364213,
+        59.66878969742813,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        74.5,
+        60.25,
+        161.5,
+        144.25
+      ],
+      "id": "affine-plain-butt-miter-10",
+      "paintBounds": [
+        70.70068496364213,
+        59.66878969742813,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        74.5,
+        65.5,
+        161.5,
+        144.25
+      ],
+      "id": "affine-plain-butt-round-1",
+      "paintBounds": [
+        70.70068496364213,
+        65.50429258766953,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        74.5,
+        65.5,
+        161.5,
+        144.25
+      ],
+      "id": "affine-plain-butt-round-4",
+      "paintBounds": [
+        70.70068496364213,
+        65.50429258766953,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        74.5,
+        65.5,
+        161.5,
+        144.25
+      ],
+      "id": "affine-plain-butt-round-10",
+      "paintBounds": [
+        70.70068496364213,
+        65.50429258766953,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        74.5,
+        66.5,
+        161.5,
+        144.25
+      ],
+      "id": "affine-plain-butt-bevel-1",
+      "paintBounds": [
+        70.70068496364213,
+        65.50429258766953,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        74.5,
+        66.5,
+        161.5,
+        144.25
+      ],
+      "id": "affine-plain-butt-bevel-4",
+      "paintBounds": [
+        70.70068496364213,
+        65.50429258766953,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        74.5,
+        66.5,
+        161.5,
+        144.25
+      ],
+      "id": "affine-plain-butt-bevel-10",
+      "paintBounds": [
+        70.70068496364213,
+        65.50429258766953,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        71.5,
+        66.5,
+        161.5,
+        150.5
+      ],
+      "id": "affine-plain-round-miter-1",
+      "paintBounds": [
+        70.70068496364213,
+        65.50429258766953,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        71.5,
+        60.25,
+        161.5,
+        150.5
+      ],
+      "id": "affine-plain-round-miter-4",
+      "paintBounds": [
+        70.70068496364213,
+        59.66878969742813,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        71.5,
+        60.25,
+        161.5,
+        150.5
+      ],
+      "id": "affine-plain-round-miter-10",
+      "paintBounds": [
+        70.70068496364213,
+        59.66878969742813,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        71.5,
+        65.5,
+        161.5,
+        150.5
+      ],
+      "id": "affine-plain-round-round-1",
+      "paintBounds": [
+        70.70068496364213,
+        65.50429258766953,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        71.5,
+        65.5,
+        161.5,
+        150.5
+      ],
+      "id": "affine-plain-round-round-4",
+      "paintBounds": [
+        70.70068496364213,
+        65.50429258766953,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        71.5,
+        65.5,
+        161.5,
+        150.5
+      ],
+      "id": "affine-plain-round-round-10",
+      "paintBounds": [
+        70.70068496364213,
+        65.50429258766953,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        71.5,
+        66.5,
+        161.5,
+        150.5
+      ],
+      "id": "affine-plain-round-bevel-1",
+      "paintBounds": [
+        70.70068496364213,
+        65.50429258766953,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        71.5,
+        66.5,
+        161.5,
+        150.5
+      ],
+      "id": "affine-plain-round-bevel-4",
+      "paintBounds": [
+        70.70068496364213,
+        65.50429258766953,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        71.5,
+        66.5,
+        161.5,
+        150.5
+      ],
+      "id": "affine-plain-round-bevel-10",
+      "paintBounds": [
+        70.70068496364213,
+        65.50429258766953,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        69.0,
+        66.5,
+        161.75,
+        150.75
+      ],
+      "id": "affine-plain-square-miter-1",
+      "paintBounds": [
+        67.67720967954885,
+        65.50429258766953,
+        162.53085958930626,
+        150.7604959466568
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        69.0,
+        60.25,
+        161.75,
+        150.75
+      ],
+      "id": "affine-plain-square-miter-4",
+      "paintBounds": [
+        67.67720967954885,
+        59.66878969742813,
+        162.53085958930626,
+        150.7604959466568
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        69.0,
+        60.25,
+        161.75,
+        150.75
+      ],
+      "id": "affine-plain-square-miter-10",
+      "paintBounds": [
+        67.67720967954885,
+        59.66878969742813,
+        162.53085958930626,
+        150.7604959466568
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        69.0,
+        65.5,
+        161.75,
+        150.75
+      ],
+      "id": "affine-plain-square-round-1",
+      "paintBounds": [
+        67.67720967954885,
+        65.50429258766953,
+        162.53085958930626,
+        150.7604959466568
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        69.0,
+        65.5,
+        161.75,
+        150.75
+      ],
+      "id": "affine-plain-square-round-4",
+      "paintBounds": [
+        67.67720967954885,
+        65.50429258766953,
+        162.53085958930626,
+        150.7604959466568
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        69.0,
+        65.5,
+        161.75,
+        150.75
+      ],
+      "id": "affine-plain-square-round-10",
+      "paintBounds": [
+        67.67720967954885,
+        65.50429258766953,
+        162.53085958930626,
+        150.7604959466568
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        69.0,
+        66.5,
+        161.75,
+        150.75
+      ],
+      "id": "affine-plain-square-bevel-1",
+      "paintBounds": [
+        67.67720967954885,
+        65.50429258766953,
+        162.53085958930626,
+        150.7604959466568
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        69.0,
+        66.5,
+        161.75,
+        150.75
+      ],
+      "id": "affine-plain-square-bevel-4",
+      "paintBounds": [
+        67.67720967954885,
+        65.50429258766953,
+        162.53085958930626,
+        150.7604959466568
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        69.0,
+        66.5,
+        161.75,
+        150.75
+      ],
+      "id": "affine-plain-square-bevel-10",
+      "paintBounds": [
+        67.67720967954885,
+        65.50429258766953,
+        162.53085958930626,
+        150.7604959466568
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        74.5,
+        66.5,
+        161.5,
+        144.25
+      ],
+      "id": "affine-repeat-butt-miter-1",
+      "paintBounds": [
+        70.70068496364213,
+        65.50429258766953,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        74.5,
+        60.25,
+        161.5,
+        144.25
+      ],
+      "id": "affine-repeat-butt-miter-4",
+      "paintBounds": [
+        70.70068496364213,
+        59.66878969742813,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        74.5,
+        60.25,
+        161.5,
+        144.25
+      ],
+      "id": "affine-repeat-butt-miter-10",
+      "paintBounds": [
+        70.70068496364213,
+        59.66878969742813,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        74.5,
+        65.5,
+        161.5,
+        144.25
+      ],
+      "id": "affine-repeat-butt-round-1",
+      "paintBounds": [
+        70.70068496364213,
+        65.50429258766953,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        74.5,
+        65.5,
+        161.5,
+        144.25
+      ],
+      "id": "affine-repeat-butt-round-4",
+      "paintBounds": [
+        70.70068496364213,
+        65.50429258766953,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        74.5,
+        65.5,
+        161.5,
+        144.25
+      ],
+      "id": "affine-repeat-butt-round-10",
+      "paintBounds": [
+        70.70068496364213,
+        65.50429258766953,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        74.5,
+        66.5,
+        161.5,
+        144.25
+      ],
+      "id": "affine-repeat-butt-bevel-1",
+      "paintBounds": [
+        70.70068496364213,
+        65.50429258766953,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        74.5,
+        66.5,
+        161.5,
+        144.25
+      ],
+      "id": "affine-repeat-butt-bevel-4",
+      "paintBounds": [
+        70.70068496364213,
+        65.50429258766953,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        74.5,
+        66.5,
+        161.5,
+        144.25
+      ],
+      "id": "affine-repeat-butt-bevel-10",
+      "paintBounds": [
+        70.70068496364213,
+        65.50429258766953,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        71.5,
+        66.5,
+        161.5,
+        150.5
+      ],
+      "id": "affine-repeat-round-miter-1",
+      "paintBounds": [
+        70.70068496364213,
+        65.50429258766953,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        71.5,
+        60.25,
+        161.5,
+        150.5
+      ],
+      "id": "affine-repeat-round-miter-4",
+      "paintBounds": [
+        70.70068496364213,
+        59.66878969742813,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        71.5,
+        60.25,
+        161.5,
+        150.5
+      ],
+      "id": "affine-repeat-round-miter-10",
+      "paintBounds": [
+        70.70068496364213,
+        59.66878969742813,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        71.5,
+        65.5,
+        161.5,
+        150.5
+      ],
+      "id": "affine-repeat-round-round-1",
+      "paintBounds": [
+        70.70068496364213,
+        65.50429258766953,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        71.5,
+        65.5,
+        161.5,
+        150.5
+      ],
+      "id": "affine-repeat-round-round-4",
+      "paintBounds": [
+        70.70068496364213,
+        65.50429258766953,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        71.5,
+        65.5,
+        161.5,
+        150.5
+      ],
+      "id": "affine-repeat-round-round-10",
+      "paintBounds": [
+        70.70068496364213,
+        65.50429258766953,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        71.5,
+        66.5,
+        161.5,
+        150.5
+      ],
+      "id": "affine-repeat-round-bevel-1",
+      "paintBounds": [
+        70.70068496364213,
+        65.50429258766953,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        71.5,
+        66.5,
+        161.5,
+        150.5
+      ],
+      "id": "affine-repeat-round-bevel-4",
+      "paintBounds": [
+        70.70068496364213,
+        65.50429258766953,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        71.5,
+        66.5,
+        161.5,
+        150.5
+      ],
+      "id": "affine-repeat-round-bevel-10",
+      "paintBounds": [
+        70.70068496364213,
+        65.50429258766953,
+        162.29931503635785,
+        150.49570741233046
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        69.0,
+        66.5,
+        161.75,
+        150.75
+      ],
+      "id": "affine-repeat-square-miter-1",
+      "paintBounds": [
+        67.67720967954885,
+        65.50429258766953,
+        162.53085958930626,
+        150.7604959466568
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        69.0,
+        60.25,
+        161.75,
+        150.75
+      ],
+      "id": "affine-repeat-square-miter-4",
+      "paintBounds": [
+        67.67720967954885,
+        59.66878969742813,
+        162.53085958930626,
+        150.7604959466568
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        69.0,
+        60.25,
+        161.75,
+        150.75
+      ],
+      "id": "affine-repeat-square-miter-10",
+      "paintBounds": [
+        67.67720967954885,
+        59.66878969742813,
+        162.53085958930626,
+        150.7604959466568
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        69.0,
+        65.5,
+        161.75,
+        150.75
+      ],
+      "id": "affine-repeat-square-round-1",
+      "paintBounds": [
+        67.67720967954885,
+        65.50429258766953,
+        162.53085958930626,
+        150.7604959466568
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        69.0,
+        65.5,
+        161.75,
+        150.75
+      ],
+      "id": "affine-repeat-square-round-4",
+      "paintBounds": [
+        67.67720967954885,
+        65.50429258766953,
+        162.53085958930626,
+        150.7604959466568
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        69.0,
+        65.5,
+        161.75,
+        150.75
+      ],
+      "id": "affine-repeat-square-round-10",
+      "paintBounds": [
+        67.67720967954885,
+        65.50429258766953,
+        162.53085958930626,
+        150.7604959466568
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        69.0,
+        66.5,
+        161.75,
+        150.75
+      ],
+      "id": "affine-repeat-square-bevel-1",
+      "paintBounds": [
+        67.67720967954885,
+        65.50429258766953,
+        162.53085958930626,
+        150.7604959466568
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        69.0,
+        66.5,
+        161.75,
+        150.75
+      ],
+      "id": "affine-repeat-square-bevel-4",
+      "paintBounds": [
+        67.67720967954885,
+        65.50429258766953,
+        162.53085958930626,
+        150.7604959466568
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    },
+    {
+      "pixelBounds": [
+        69.0,
+        66.5,
+        161.75,
+        150.75
+      ],
+      "id": "affine-repeat-square-bevel-10",
+      "paintBounds": [
+        67.67720967954885,
+        65.50429258766953,
+        162.53085958930626,
+        150.7604959466568
+      ],
+      "geometryBounds": [
+        78.0,
+        72.0,
+        155.0,
+        144.0
+      ],
+      "timingLengths": [
+        160.26678466796875
+      ],
+      "contourLengths": [
+        160.26678466796875
+      ]
+    }
+  ]
+}

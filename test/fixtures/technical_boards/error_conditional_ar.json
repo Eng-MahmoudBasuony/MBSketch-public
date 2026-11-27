@@ -1,0 +1,9 @@
+{
+  "kind": "error",
+  "title": "المسار نفسه عند الفريق وCI",
+  "filename": "my_app/pubspec.yaml",
+  "diagnostic": "Missing: ../company_ui\nFound: ../company_ui",
+  "before": "dependencies:\n  company_ui:\n    path: ../company_ui",
+  "after": "dependencies:\n  company_ui:\n    path: ../company_ui",
+  "explanation": "ملخصان توضيحيان: جهّز الحزمة قبل pub get؛ لا تغيّر YAML. بدون Pub، تابع الاعتماديات يدويًا."
+}

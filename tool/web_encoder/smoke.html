@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>Encoder verification</title>
+<button id="run">Verify local MP4 encoder</button><pre id="result">Ready</pre><video id="video" controls></video>
+<script src="vendor/ffmpeg/ffmpeg.js"></script><script src="encoder_bridge.js"></script>
+<script>
+run.onclick=async()=>{try {result.textContent='Encoding';await doodleEncoderBegin(JSON.stringify({width:320,height:180,duration:1,audio:[]}));
+for(let f=0;f<30;f++){let bytes=new Uint8Array(320*180*4);for(let p=0;p<bytes.length;p+=4){bytes[p]=f*8;bytes[p+1]=150;bytes[p+2]=230;bytes[p+3]=255;}await doodleEncoderFrame(bytes,f);}
+const data=await doodleEncoderFinish();video.onloadedmetadata=()=>result.textContent=JSON.stringify({bytes:data.length,width:video.videoWidth,height:video.videoHeight,duration:video.duration});video.src=URL.createObjectURL(new Blob([data],{type:'video/mp4'}));await doodleEncoderAbort();}catch(e){result.textContent='FAILED: '+e;}};
+</script>

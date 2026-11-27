@@ -1,0 +1,10 @@
+{
+  "vtracer-aarch64-apple-darwin.tar.gz": {
+    "url": "https://github.com/visioncortex/vtracer/releases/download/0.6.4/vtracer-aarch64-apple-darwin.tar.gz",
+    "sha256": "4a597fd2df8b961d60620df40a7436109427d86e5c028758e6e8796b02d3d996"
+  },
+  "vtracer-x86_64-apple-darwin.tar.gz": {
+    "url": "https://github.com/visioncortex/vtracer/releases/download/0.6.4/vtracer-x86_64-apple-darwin.tar.gz",
+    "sha256": "f0d755292c2602d772d63d658a3498b23eca8b5620d4b92a991bd035d5abed16"
+  }
+}

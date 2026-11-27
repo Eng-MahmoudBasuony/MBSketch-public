@@ -1,0 +1,19 @@
+{
+  "kind": "file",
+  "title": "المسار نفسه عند الفريق وCI",
+  "filename": "my_app/pubspec.yaml",
+  "source": "dependencies:\n  company_ui:\n    path: ../company_ui",
+  "files": [
+    "my_app/pubspec.yaml"
+  ],
+  "annotations": [
+    {
+      "quote": "path: ../company_ui",
+      "label": "الفريق وCI: جهّز الحزمة هنا قبل pub get"
+    },
+    {
+      "quote": "dependencies:",
+      "label": "إذا لم يتوفر Pub، تابع الاعتماديات بنفسك"
+    }
+  ]
+}

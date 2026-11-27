@@ -1,0 +1,174 @@
+import 'dart:io';
+import 'dart:async';
+import 'dart:typed_data';
+
+import 'package:archive/archive_io.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/material.dart';
+import 'package:mbsketch/infrastructure/png_archive_io.dart' as native;
+import 'package:mbsketch/infrastructure/png_archive_memory.dart' as memory;
+
+class FailingHandle implements RandomAccessFile {
+  FailingHandle(this.delegate, this.events);
+  final RandomAccessFile delegate;
+  final List<String> events;
+  @override
+  int lengthSync() => delegate.lengthSync();
+  @override
+  void writeFromSync(List<int> buffer, [int start = 0, int? end]) {
+    throw const FileSystemException(
+      'QA ENOSPC',
+      '',
+      OSError('No space left', 28),
+    );
+  }
+
+  @override
+  void closeSync() {
+    events.add('closed');
+    delegate.closeSync();
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class FaultFile implements File {
+  FaultFile(this.delegate, this.mode, this.events);
+  final File delegate;
+  final String mode;
+  final List<String> events;
+  @override
+  String get path => delegate.path;
+  @override
+  void createSync({bool recursive = false, bool exclusive = false}) {
+    delegate.createSync(recursive: recursive, exclusive: exclusive);
+  }
+
+  @override
+  RandomAccessFile openSync({FileMode mode = FileMode.read}) {
+    if (this.mode == 'open')
+      throw const FileSystemException('QA permission denied');
+    final result = delegate.openSync(mode: mode);
+    return this.mode == 'write' ? FailingHandle(result, events) : result;
+  }
+
+  @override
+  Future<Uint8List> readAsBytes() {
+    if (mode == 'read')
+      return Future.error(const FileSystemException('QA read failure'));
+    return delegate.readAsBytes();
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class PendingReadFile extends FaultFile {
+  PendingReadFile(File delegate, this.ready, this.resume)
+    : super(delegate, 'pending', []);
+  final Completer<void> ready;
+  final Completer<void> resume;
+  @override
+  Future<Uint8List> readAsBytes() async {
+    final bytes = await delegate.readAsBytes();
+    ready.complete();
+    await resume.future;
+    return bytes;
+  }
+}
+
+Archive fixture() => Archive()
+  ..addFile(
+    ArchiveFile(
+      'frame_000000.png',
+      4096,
+      Uint8List.fromList(List.generate(4096, (i) => i % 251)),
+    ),
+  )
+  ..addFile(ArchiveFile('frame_000001.png', 3, Uint8List.fromList([0, 1, 2])));
+void main() {
+  test('native output preserves ZIP policy/content and leaves no temporary directory', () async {
+    final root = await Directory.systemTemp.createTemp('png-file-test-');
+    try {
+      final expected = await memory.encodePngArchive(fixture());
+      final archive = fixture();
+      final actual = await IOOverrides.runZoned(
+        () => native.encodePngArchive(archive),
+        getSystemTempDirectory: () => root,
+      );
+      // Entry dates can cross a DOS timestamp boundary, compare entry fields and bytes.
+      final a = ZipDecoder().decodeBytes(actual, verify: true),
+          b = ZipDecoder().decodeBytes(expected, verify: true);
+      expect(a.length, b.length);
+      for (var i = 0; i < a.length; i++) {
+        expect(a[i].name, b[i].name);
+        expect(a[i].content, b[i].content);
+        expect(a[i].compression, b[i].compression);
+      }
+      expect(archive.length, 0);
+      expect(await root.list().toList(), isEmpty);
+    } finally {
+      await root.delete(recursive: true);
+    }
+  });
+  for (final mode in ['open', 'write', 'read']) {
+    test(
+      'native $mode error cleans owned directory and closes write handle',
+      () async {
+        final root = await Directory.systemTemp.createTemp('png-file-test-');
+        final events = <String>[];
+        // Construct concrete File objects before entering the overriding zone.
+        final concreteZone = Zone.current;
+        File concrete(String path) => concreteZone.run(() => File(path));
+        try {
+          await expectLater(
+            IOOverrides.runZoned(
+              () => native.encodePngArchive(fixture()),
+              getSystemTempDirectory: () => root,
+              createFile: (path) => FaultFile(concrete(path), mode, events),
+            ),
+            throwsA(isA<FileSystemException>()),
+          );
+          expect(await root.list().toList(), isEmpty);
+          if (mode == 'write') expect(events, ['closed']);
+        } finally {
+          await root.delete(recursive: true);
+        }
+      },
+    );
+  }
+  testWidgets(
+    'pending final read owns cleanup after its presentation is removed',
+    (tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(home: Text('QA pending export')),
+      );
+      await tester.runAsync(() async {
+        final root = await Directory.systemTemp.createTemp('png-file-test-');
+        final zone = Zone.current;
+        final ready = Completer<void>(), resume = Completer<void>();
+        try {
+          final result = IOOverrides.runZoned(
+            () => native.encodePngArchive(fixture()),
+            getSystemTempDirectory: () => root,
+            createFile: (path) =>
+                PendingReadFile(zone.run(() => File(path)), ready, resume),
+          );
+          await ready.future;
+          expect(await root.list().toList(), hasLength(1));
+          await tester.pumpWidget(const SizedBox());
+          resume.complete();
+          expect(
+            ZipDecoder().decodeBytes(await result, verify: true).length,
+            2,
+          );
+          expect(await root.list().toList(), isEmpty);
+        } finally {
+          if (!resume.isCompleted) resume.complete();
+          await root.delete(recursive: true);
+        }
+      });
+    },
+  );
+}

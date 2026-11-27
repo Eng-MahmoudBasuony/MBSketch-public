@@ -1,0 +1,140 @@
+{
+  "inputSha256": "026648c42281f248eff607eb3510777939a9efd067915335a7a4ec75db516615",
+  "scope": "Paint bounds only; not frame, timing or full-app parity",
+  "referenceRuntime": ".NET 10.0.12",
+  "actualRuntime": "3.13.2 (stable) (Tue Aug 25 01:01:12 2026 -0700) on \"macos_arm64\"",
+  "cases": [
+    {
+      "id": "0-plain-miter",
+      "deltaLTRB": [
+        2.036643667388489,
+        3.2056860720604234,
+        -0.5848081821825986,
+        -0.22870213972487363
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "1-plain-bevel",
+      "deltaLTRB": [
+        -3.1454510462936014e-07,
+        1.4101951890665987e-06,
+        1.674267764428805e-07,
+        -3.409256123632076e-06
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "2-repeat-miter",
+      "deltaLTRB": [
+        2.036643667388489,
+        3.2056860720604234,
+        -0.5848081821825986,
+        -0.22870213972487363
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "3-repeat-bevel",
+      "deltaLTRB": [
+        -3.1454510462936014e-07,
+        3.2056860720604234,
+        1.674267764428805e-07,
+        -3.409256123632076e-06
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "4-explicit-miter",
+      "deltaLTRB": [
+        2.036643667388489,
+        3.2056860720604234,
+        -0.5848081821825986,
+        -0.22870213972487363
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "5-explicit-bevel",
+      "deltaLTRB": [
+        -3.1454510462936014e-07,
+        1.4101951890665987e-06,
+        1.674267764428805e-07,
+        -3.409256123632076e-06
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "6-plain-miter",
+      "deltaLTRB": [
+        3.014233501883794,
+        1.351942915016437,
+        -0.11695535879704266,
+        -0.14237225466146697
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "7-plain-bevel",
+      "deltaLTRB": [
+        -2.9483115184802955e-06,
+        -0.846238237327313,
+        3.2593670198366453e-06,
+        0.955406065651033
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": true
+    },
+    {
+      "id": "8-repeat-miter",
+      "deltaLTRB": [
+        3.014233501883794,
+        1.351942915016437,
+        -0.11695535879704266,
+        -0.14237225466146697
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "9-repeat-bevel",
+      "deltaLTRB": [
+        -2.9483115184802955e-06,
+        1.351942915016437,
+        3.2593670198366453e-06,
+        0.955406065651033
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "10-explicit-miter",
+      "deltaLTRB": [
+        3.014233501883794,
+        1.351942915016437,
+        -0.11695535879704266,
+        -0.14237225466146697
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "11-explicit-bevel",
+      "deltaLTRB": [
+        -2.9483115184802955e-06,
+        -0.846238237327313,
+        3.2593670198366453e-06,
+        0.955406065651033
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": true
+    }
+  ]
+}

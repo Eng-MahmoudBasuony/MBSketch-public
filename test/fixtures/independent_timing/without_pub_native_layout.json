@@ -1,0 +1,385 @@
+{
+  "units": [
+    {
+      "id": "1792641285755105-23-1792641675901490-24",
+      "name": "Without Pub? title and underline",
+      "bounds": [
+        0.4013682252922423,
+        0.01381509032943677,
+        0.1972635494155154,
+        0.08395324123273114
+      ]
+    },
+    {
+      "id": "1792641285755105-23-1792641675926771-25",
+      "name": "Networking heading",
+      "bounds": [
+        0.02656748140276301,
+        0.09564293304994687,
+        0.12194473963868226,
+        0.05632306057385761
+      ]
+    },
+    {
+      "id": "1792641285755105-23-1792641675954915-26",
+      "name": "Fetch Data phone",
+      "bounds": [
+        0.02357863974495217,
+        0.14984059511158343,
+        0.10819606801275237,
+        0.33475026567481403
+      ]
+    },
+    {
+      "id": "1792641285755105-23-1792641675991501-27",
+      "name": "API request and response panel",
+      "bounds": [
+        0.1407412327311371,
+        0.1487778958554729,
+        0.14465993623804466,
+        0.34006376195536664
+      ]
+    },
+    {
+      "id": "1792641285755105-23-1792641676018760-28",
+      "name": "Networking explanation",
+      "bounds": [
+        0.025969713071200842,
+        0.4899043570669501,
+        0.2534537725823592,
+        0.0393198724760892
+      ]
+    },
+    {
+      "id": "1792641285755105-23-1792641676082947-29",
+      "name": "Flutter project and package overview panel",
+      "bounds": [
+        0.3003453772582359,
+        0.11583421891604676,
+        0.4309909670563231,
+        0.42082890541976625
+      ]
+    },
+    {
+      "id": "1792641285755105-23-1792641676149469-30",
+      "name": "Local Storage heading",
+      "bounds": [
+        0.7624202975557918,
+        0.09883103081827843,
+        0.1428666312433581,
+        0.05632306057385758
+      ]
+    },
+    {
+      "id": "1792641285755105-23-1792641676173713-31",
+      "name": "Stored Data phone",
+      "bounds": [
+        0.8114373007438895,
+        0.153028692879915,
+        0.1255313496280553,
+        0.332624867162593
+      ]
+    },
+    {
+      "id": "1792641285755105-23-1792641676197320-32",
+      "name": "Local storage explanation",
+      "bounds": [
+        0.80605738575983,
+        0.48884165781083955,
+        0.14047555791710944,
+        0.03825717321997868
+      ]
+    },
+    {
+      "id": "1792641285755105-23-1792641676212292-33",
+      "name": "url_launcher heading",
+      "bounds": [
+        0.027763018065887348,
+        0.5547290116896918,
+        0.12792242295430395,
+        0.05207226354941552
+      ]
+    },
+    {
+      "id": "1792641285755105-23-1792641676231906-34",
+      "name": "Useful Link phone",
+      "bounds": [
+        0.022980871413390006,
+        0.6068012752391073,
+        0.09683846971307121,
+        0.22954303931987252
+      ]
+    },
+    {
+      "id": "1792641285755105-23-1792641676261121-35",
+      "name": "Example browser web page",
+      "bounds": [
+        0.12998140276301806,
+        0.6099893730074389,
+        0.19367693942614236,
+        0.2263549415515409
+      ]
+    },
+    {
+      "id": "1792641285755105-23-1792641676286528-36",
+      "name": "url_launcher explanation",
+      "bounds": [
+        0.0809643995749203,
+        0.8363443145589798,
+        0.20383900106269923,
+        0.03931987247608926
+      ]
+    },
+    {
+      "id": "1792641285755105-23-1792641676302779-37",
+      "name": "State Management heading",
+      "bounds": [
+        0.35534006376195537,
+        0.563230605738576,
+        0.19188363443145592,
+        0.05632306057385761
+      ]
+    },
+    {
+      "id": "1792641285755105-23-1792641676318228-38",
+      "name": "Package optional caption",
+      "bounds": [
+        0.553201381509033,
+        0.5738575982996812,
+        0.09624070138150911,
+        0.03931987247608926
+      ]
+    },
+    {
+      "id": "1792641285755105-23-1792641676337252-39",
+      "name": "Before counter phone",
+      "bounds": [
+        0.3643065887353879,
+        0.614240170031881,
+        0.09325185972369818,
+        0.2263549415515409
+      ]
+    },
+    {
+      "id": "1792641285755105-23-1792641676361581-40",
+      "name": "After counter phone",
+      "bounds": [
+        0.46951381509032947,
+        0.614240170031881,
+        0.09624070138150899,
+        0.2263549415515409
+      ]
+    },
+    {
+      "id": "1792641285755105-23-1792641676381488-41",
+      "name": "Counter update explanation",
+      "bounds": [
+        0.5693411264612114,
+        0.7258235919234857,
+        0.10580499468650374,
+        0.06907545164718387
+      ]
+    },
+    {
+      "id": "1792641285755105-23-1792641676396647-42",
+      "name": "And more heading",
+      "bounds": [
+        0.7193809776833155,
+        0.5568544102019128,
+        0.11716259298618491,
+        0.04888416578108401
+      ]
+    },
+    {
+      "id": "1792641285755105-23-1792641676415813-43",
+      "name": "Images phone",
+      "bounds": [
+        0.7062300743889479,
+        0.6078639744952179,
+        0.08488310308182781,
+        0.230605738575983
+      ]
+    },
+    {
+      "id": "1792641285755105-23-1792641676438688-44",
+      "name": "Location phone",
+      "bounds": [
+        0.7982863974495218,
+        0.6078639744952179,
+        0.08607863974495218,
+        0.230605738575983
+      ]
+    },
+    {
+      "id": "1792641285755105-23-1792641676461976-45",
+      "name": "Notifications phone",
+      "bounds": [
+        0.8933315621679064,
+        0.6078639744952179,
+        0.08966524973432517,
+        0.230605738575983
+      ]
+    },
+    {
+      "id": "1792641285755105-23-1792641676485535-46",
+      "name": "Reuse existing packages closing statement",
+      "bounds": [
+        0.15986981934112646,
+        0.89798087141339,
+        0.31980605738575985,
+        0.08076514346439956
+      ]
+    },
+    {
+      "id": "1792641285755105-23-1792641676504482-47",
+      "name": "From scratch caption",
+      "bounds": [
+        0.6195536663124336,
+        0.844845908607864,
+        0.08966524973432517,
+        0.036131774707757636
+      ]
+    },
+    {
+      "id": "1792641285755105-23-1792641676521512-48",
+      "name": "Code editor window",
+      "bounds": [
+        0.6201514346439957,
+        0.8777895855472901,
+        0.11536928799149847,
+        0.10520722635494151
+      ]
+    },
+    {
+      "id": "1792641285755105-23-1792641676539792-49",
+      "name": "Testing checklist clipboard",
+      "bounds": [
+        0.7420961742826779,
+        0.8597236981934112,
+        0.05439691817215728,
+        0.12433581296493101
+      ]
+    },
+    {
+      "id": "1792641285755105-23-1792641676555811-50",
+      "name": "Maintenance wrench",
+      "bounds": [
+        0.7982863974495218,
+        0.8682252922422954,
+        0.05379914984059509,
+        0.11477151965993626
+      ]
+    },
+    {
+      "id": "1792641285755105-23-1792641676570607-51",
+      "name": "Build Test Maintain heading",
+      "bounds": [
+        0.8580632306057385,
+        0.871413390010627,
+        0.13031349628055264,
+        0.03506907545164717
+      ]
+    },
+    {
+      "id": "1792641285755105-23-1792641676586031-52",
+      "name": "Testing and maintenance explanation",
+      "bounds": [
+        0.8580632306057385,
+        0.9086078639744952,
+        0.1362911795961743,
+        0.06269925611052074
+      ]
+    }
+  ],
+  "source": "Create an illustrated educational board titled exactly “Without Pub?” explaining how a Flutter project reuses packages instead of implementing every capability from scratch.\n\nInclude these ideas:\n- Networking: a mobile app exchanges requests and responses with an API.\n- Local Storage: an app stores notes, settings and user data on the device.\n- URLs: url_launcher opens a link in a browser or another app.\n- State Management: a counter changes from 0 to 1 when the user taps +; clearly label the package as optional.\n- And more…: images, location and notifications.\n\nShow a Flutter project using these packages, with clear directional connections between the project and the relevant capabilities.\n\nFinish with the takeaway “Reuse existing packages”. Include a smaller supporting illustration labeled “Build • Test • Maintain” and “From scratch” to represent the work involved in implementing capabilities yourself. Do not imply that packages eliminate testing or maintenance.\n\nUse the selected Default Design Profile and its references as the visual system. Preserve their drawing style and richness of purposeful detail while choosing a composition appropriate for this explanation.\n\nKeep the text concise, readable and in English. Do not invent package names, versions or APIs. Use url_launcher only for opening URLs. Keep the main teaching groups separately revealable for animation, with each group’s labels, details and connectors logically grouped.",
+  "links": [
+    {
+      "via": [],
+      "from": "1792641285755105-23-1792641676082947-29",
+      "to": "1792641285755105-23-1792641675954915-26",
+      "name": "Uses networking",
+      "evidence": "Show a Flutter project using these packages, with clear directional connections between the project and the relevant capabilities.",
+      "stroke": "#168E91"
+    },
+    {
+      "via": [],
+      "from": "1792641285755105-23-1792641676082947-29",
+      "to": "1792641285755105-23-1792641676173713-31",
+      "name": "Uses local storage",
+      "evidence": "Show a Flutter project using these packages, with clear directional connections between the project and the relevant capabilities.",
+      "stroke": "#168E91"
+    },
+    {
+      "via": [],
+      "from": "1792641285755105-23-1792641676082947-29",
+      "to": "1792641285755105-23-1792641676231906-34",
+      "name": "Uses url_launcher",
+      "evidence": "Show a Flutter project using these packages, with clear directional connections between the project and the relevant capabilities.",
+      "stroke": "#168E91"
+    },
+    {
+      "via": [],
+      "from": "1792641285755105-23-1792641676082947-29",
+      "to": "1792641285755105-23-1792641676337252-39",
+      "name": "Optional state management",
+      "evidence": "State Management: a counter changes from 0 to 1 when the user taps +; clearly label the package as optional.",
+      "stroke": "#168E91"
+    },
+    {
+      "via": [],
+      "from": "1792641285755105-23-1792641676082947-29",
+      "to": "1792641285755105-23-1792641676415813-43",
+      "name": "Uses images",
+      "evidence": "And more…: images, location and notifications.",
+      "stroke": "#168E91"
+    },
+    {
+      "via": [],
+      "from": "1792641285755105-23-1792641676082947-29",
+      "to": "1792641285755105-23-1792641676438688-44",
+      "name": "Uses location",
+      "evidence": "And more…: images, location and notifications.",
+      "stroke": "#168E91"
+    },
+    {
+      "via": [],
+      "from": "1792641285755105-23-1792641676082947-29",
+      "to": "1792641285755105-23-1792641676461976-45",
+      "name": "Uses notifications",
+      "evidence": "And more…: images, location and notifications.",
+      "stroke": "#168E91"
+    },
+    {
+      "via": [],
+      "from": "1792641285755105-23-1792641675954915-26",
+      "to": "1792641285755105-23-1792641675991501-27",
+      "name": "Request",
+      "evidence": "a mobile app exchanges requests and responses with an API.",
+      "stroke": "#168E91"
+    },
+    {
+      "via": [],
+      "from": "1792641285755105-23-1792641675991501-27",
+      "to": "1792641285755105-23-1792641675954915-26",
+      "name": "Response",
+      "evidence": "a mobile app exchanges requests and responses with an API.",
+      "stroke": "#3976AA"
+    },
+    {
+      "via": [],
+      "from": "1792641285755105-23-1792641676231906-34",
+      "to": "1792641285755105-23-1792641676261121-35",
+      "name": "Opens link",
+      "evidence": "url_launcher opens a link in a browser or another app.",
+      "stroke": "#168E91"
+    },
+    {
+      "via": [],
+      "from": "1792641285755105-23-1792641676337252-39",
+      "to": "1792641285755105-23-1792641676361581-40",
+      "name": "Tap + updates counter",
+      "evidence": "a counter changes from 0 to 1 when the user taps +",
+      "stroke": "#168E91"
+    }
+  ]
+}

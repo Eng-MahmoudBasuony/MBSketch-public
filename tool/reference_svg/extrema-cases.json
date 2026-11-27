@@ -1,0 +1,26 @@
+[
+  {
+    "id": "extrema-butt-identity",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><path d=\"M30 30 C30 130 130 130 130 30\" fill=\"none\" stroke=\"black\" stroke-width=\"10\" stroke-linecap=\"butt\" stroke-linejoin=\"round\" transform=\"matrix(1 0 0 1 0 0)\"/></svg>"
+  },
+  {
+    "id": "extrema-butt-affine",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><path d=\"M30 30 C30 130 130 130 130 30\" fill=\"none\" stroke=\"black\" stroke-width=\"10\" stroke-linecap=\"butt\" stroke-linejoin=\"round\" transform=\"matrix(1.2 .3 -.2 .9 60 30)\"/></svg>"
+  },
+  {
+    "id": "extrema-round-identity",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><path d=\"M30 30 C30 130 130 130 130 30\" fill=\"none\" stroke=\"black\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" transform=\"matrix(1 0 0 1 0 0)\"/></svg>"
+  },
+  {
+    "id": "extrema-round-affine",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><path d=\"M30 30 C30 130 130 130 130 30\" fill=\"none\" stroke=\"black\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" transform=\"matrix(1.2 .3 -.2 .9 60 30)\"/></svg>"
+  },
+  {
+    "id": "extrema-square-identity",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><path d=\"M30 30 C30 130 130 130 130 30\" fill=\"none\" stroke=\"black\" stroke-width=\"10\" stroke-linecap=\"square\" stroke-linejoin=\"round\" transform=\"matrix(1 0 0 1 0 0)\"/></svg>"
+  },
+  {
+    "id": "extrema-square-affine",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><path d=\"M30 30 C30 130 130 130 130 30\" fill=\"none\" stroke=\"black\" stroke-width=\"10\" stroke-linecap=\"square\" stroke-linejoin=\"round\" transform=\"matrix(1.2 .3 -.2 .9 60 30)\"/></svg>"
+  }
+]

@@ -1,0 +1,47 @@
+name: SVG WPF reference capture
+on:
+  push:
+    branches: ['feature/svg-wpf-reference-*', 'fix/svg-wpf-reference-*']
+    paths: ['tool/reference_scene/**', 'tool/reference_svg/**', '.github/workflows/svg-wpf-reference.yml']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Run actual SharpVectors and WPF measurements
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force results | Out-Null
+          dotnet run --project tool/reference_svg -c Release -- tool/reference_svg/cases.json results/wpf.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet run --project tool/reference_svg -c Release -- tool/reference_svg/join-cases.json results/wpf-joins.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet run --project tool/reference_svg -c Release -- tool/reference_svg/primitive-cases.json results/wpf-primitives.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet run --project tool/reference_scene -c Release -- tool/reference_scene/case.json results/scene.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item tool/reference_scene/case.json results/scene-input.json
+          Copy-Item tool/reference_svg/primitive-cases.json results/primitive-cases.json
+          Copy-Item tool/reference_svg/join-cases.json results/join-cases.json
+          Copy-Item tool/reference_svg/cases.json results/cases.json
+          Copy-Item tool/reference_svg/flutter-baseline.json results/flutter.json
+          dotnet --info | Out-File results/dotnet-info.txt
+      - name: Compare bounds without hiding differences
+        shell: pwsh
+        run: |
+          python tool/reference_svg/compare.py results/wpf.json results/flutter.json results/comparison.json
+          exit $LASTEXITCODE
+      - name: Retain measured results even when bounds differ
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: svg-wpf-measurements
+          path: results/
+          if-no-files-found: error
+          retention-days: 7

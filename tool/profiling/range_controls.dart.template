@@ -1,0 +1,212 @@
+// Isolated full-editor Profile characterization; no production observer.
+import 'dart:async';
+import 'dart:convert';
+import 'dart:developer' as developer;
+import 'dart:io';
+import 'dart:isolate';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/features/timeline_view/timeline_panel.dart';
+import 'package:mbsketch/features/timeline_view/timeline_view_cubit.dart';
+import 'package:mbsketch/presentation/editor_app.dart';
+import 'package:mbsketch/presentation/timeline_strip.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+
+Future<Map<String, Object?>> memory() async {
+  final info = await developer.Service.getInfo();
+  final client = HttpClient();
+  try {
+    final uri = info.serverUri!
+        .resolve('getAllocationProfile')
+        .replace(
+          queryParameters: {
+            'isolateId': developer.Service.getIsolateId(Isolate.current)!,
+            'gc': 'true',
+          },
+        );
+    final response = await (await client.getUrl(uri)).close();
+    final data = jsonDecode(await utf8.decoder.bind(response).join()) as Map;
+    if (data['error'] != null) throw StateError('${data['error']}');
+    return {
+      'usage': data['result']['memoryUsage'],
+      'rss': ProcessInfo.currentRss,
+    };
+  } finally {
+    client.close(force: true);
+  }
+}
+
+DoodleProject fixture(int scenes) => DoodleProject(
+  title: 'W1.1 QA $scenes',
+  scenes: [
+    for (var i = 0; i < scenes; i++)
+      Scene(
+        name: 'مشهد $i · Scene $i',
+        holdDuration: 2,
+        graphics: [
+          for (var g = 0; g < 6; g++)
+            Graphic(
+              id: '$i-$g',
+              name: 'نطاق $g · Range $g',
+              duration: .5,
+              width: 80,
+              height: 60,
+              x: g * 90,
+              svg: '<svg width="80" height="60"><path d="M10 10L70 50" stroke="blue" stroke-width="4" fill="none"/></svg>',
+            ),
+        ],
+      ),
+  ],
+);
+void main() {
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  testWidgets('range controls full editor Profile', (tester) async {
+    final prefs = SharedPreferencesAsyncPlatform.instance;
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
+    final rows = <Map<String, Object?>>[];
+    final initial = await memory();
+    try {
+      for (final scenes in [2, 80]) {
+        for (var cycle = 0; cycle < 3; cycle++) {
+          rootBundle.clear();
+          print('W11 cycle $scenes/$cycle');
+          dynamic window, editor;
+          await tester.pumpWidget(const OpenDoodlerApp(showDemo: true));
+          for (var wait = 0; wait < 600; wait++) {
+            await Future<void>.delayed(const Duration(milliseconds: 16));
+            await tester.pump();
+            if (find.byType(TimelinePanel).evaluate().isNotEmpty) {
+              window = tester.state(find.byType(EditorWindow));
+              editor = window.editor;
+              if (!editor.state.busy && editor.state.plan != null) break;
+            }
+          }
+          expect(editor, isNotNull);
+          editor.load(fixture(scenes));
+          for (
+            var wait = 0;
+            wait < 600 && (editor.state.busy || editor.state.plan == null);
+            wait++
+          ) {
+            await Future<void>.delayed(const Duration(milliseconds: 16));
+            await tester.pump();
+          }
+          await Future<void>.delayed(const Duration(milliseconds: 500));
+          await tester.pump();
+          final before = await memory();
+          final frames = <ui.FrameTiming>[];
+          void timing(List<ui.FrameTiming> values) => frames.addAll(values);
+          // debugOnRebuildDirtyWidget is assert-only: counts are unavailable in Profile.
+          final rowsBefore = w11BuildCounts.map((k, v) => MapEntry(k, v));
+          final started = Stopwatch()..start();
+          var sampledPeakRss = ProcessInfo.currentRss;
+          final sampler = Timer.periodic(const Duration(milliseconds: 10), (_) {
+            final value = ProcessInfo.currentRss;
+            if (value > sampledPeakRss) sampledPeakRss = value;
+          });
+          binding.addTimingsCallback(timing);
+          for (var step = 0; step < 72; step++) {
+            if (step % 6 == 0) {
+              editor.selectScene((step ~/ 6) % scenes);
+              editor.select('${(step ~/ 6) % scenes}-0');
+            }
+            final panel = tester.widget<TimelinePanel>(
+              find.byType(TimelinePanel),
+            );
+            panel.onScopeChanged!(TimelineFit.values[step % 3]);
+            window.playbackScope.setLoop(step.isEven);
+            await tester.pump();
+            var strip = tester.widget<TimelineStrip>(
+              find.byType(TimelineStrip),
+            );
+            strip.onSeek!(strip.previewRange?.start ?? 0);
+            strip.view!.zoom(step.isEven ? .8 : 1.25);
+            if (step % 12 == 0) {
+              panel.onScopeChanged!(TimelineFit.selection);
+              await tester.pump();
+              await tester.tap(find.byIcon(Icons.timelapse));
+              await tester.pumpAndSettle();
+              final field = find.byType(TextFormField).first;
+              await tester.enterText(field, '0.25');
+              await tester.pump();
+              await tester.tap(find.text('Cancel').last);
+              await tester.pumpAndSettle();
+            }
+            await Future<void>.delayed(const Duration(milliseconds: 16));
+            await tester.pump();
+          }
+          await Future<void>.delayed(const Duration(milliseconds: 200));
+          binding.removeTimingsCallback(timing);
+          sampler.cancel();
+          final elapsed = started.elapsedMicroseconds / 1000;
+          final builds = {
+            for (final entry in w11BuildCounts.entries)
+              entry.key: entry.value - (rowsBefore[entry.key] ?? 0),
+          };
+          final after = await memory();
+          dynamic store = window.art;
+          await tester.pumpWidget(const SizedBox());
+          await store.dispose();
+          await Future<void>.delayed(const Duration(milliseconds: 500));
+          await tester.pump();
+          final disposed = await memory();
+          window = null;
+          editor = null;
+          store = null;
+          // Explicitly drop harness resource and editor references after awaiting cleanup.
+          rows.add({
+            'scenes': scenes,
+            'cycle': cycle,
+            'before': before,
+            'after': after,
+            'afterDisposeWithStoreRef': disposed,
+            'afterDrop': await memory(),
+            'sampledPeakRss': sampledPeakRss,
+            'elapsedMs': elapsed,
+            'buildCounts': builds,
+            'frames': [
+              for (final f in frames)
+                {
+                  'buildUs': f.buildDuration.inMicroseconds,
+                  'rasterUs': f.rasterDuration.inMicroseconds,
+                },
+            ],
+          });
+        }
+        await Future<void>.delayed(const Duration(milliseconds: 500));
+        await tester.pump();
+        rows.add({
+          'scenes': scenes,
+          'afterDroppingCycleReferences': await memory(),
+        });
+      }
+      binding.reportData = {
+        'rows': rows,
+        'initial': initial,
+        'environment': {
+          'os': Platform.operatingSystemVersion,
+          'cpus': Platform.numberOfProcessors,
+          'viewportPixels': [
+            binding.platformDispatcher.views.first.physicalSize.width,
+            binding.platformDispatcher.views.first.physicalSize.height,
+          ],
+          'displayRefreshHz':
+              binding.platformDispatcher.views.first.display.refreshRate,
+          'dpr': binding.platformDispatcher.views.first.devicePixelRatio,
+          'mode': 'Profile',
+          'limits': 'main isolate post-GC heap; same-isolate nominal10ms RSS lower-bound sampling; no GPU attribution; QA observer counters in separate snapshot only',
+        },
+      };
+    } finally {
+      await tester.pumpWidget(const SizedBox());
+      SharedPreferencesAsyncPlatform.instance = prefs;
+    }
+  });
+}

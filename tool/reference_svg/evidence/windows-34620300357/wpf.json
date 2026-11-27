@@ -1,0 +1,253 @@
+{
+  "schema": 1,
+  "inputSha256": "2d9b6e875ff4e346fb6e6a56882f5f0afe89a08f3c066d7c170331d5a712a10c",
+  "runtime": ".NET 10.0.12",
+  "os": "Microsoft Windows 10.0.20348",
+  "sharpVectors": "SharpVectors.Converters.Wpf, Version=1.8.5.0, Culture=neutral, PublicKeyToken=b532964b8548be77",
+  "cases": [
+    {
+      "id": "identity-plain-butt-miter-1",
+      "paintBounds": [
+        85.11759948730469,
+        43.306884765625,
+        160.88348388671875,
+        126.17669677734375
+      ],
+      "pixelBounds": [
+        85,
+        43.25,
+        161,
+        126.25
+      ],
+      "frameFile": "frames/wpf/0000.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-plain-butt-bevel-1",
+      "paintBounds": [
+        85.11759948730469,
+        46.512569427490234,
+        160.88348388671875,
+        126.17669677734375
+      ],
+      "pixelBounds": [
+        85,
+        46.5,
+        161,
+        126.25
+      ],
+      "frameFile": "frames/wpf/0001.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-repeat-butt-miter-1",
+      "paintBounds": [
+        85.11759948730469,
+        43.306884765625,
+        160.88348388671875,
+        126.17669677734375
+      ],
+      "pixelBounds": [
+        85,
+        43.25,
+        161,
+        126.25
+      ],
+      "frameFile": "frames/wpf/0002.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-repeat-butt-bevel-1",
+      "paintBounds": [
+        85.11759948730469,
+        43.306884765625,
+        160.88348388671875,
+        126.17669677734375
+      ],
+      "pixelBounds": [
+        85,
+        43.25,
+        161,
+        126.25
+      ],
+      "frameFile": "frames/wpf/0003.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "0-plain-miter",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><path d=\"M30 90L80 20L95 95Z\" transform=\"matrix(1 0 0 1 60 30)\" fill=\"none\" stroke=\"black\" stroke-width=\"12\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke-miterlimit=\"1\"/></svg>"
+  },
+  {
+    "id": "1-plain-bevel",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><path d=\"M30 90L80 20L95 95Z\" transform=\"matrix(1 0 0 1 60 30)\" fill=\"none\" stroke=\"black\" stroke-width=\"12\" stroke-linecap=\"butt\" stroke-linejoin=\"bevel\" stroke-miterlimit=\"1\"/></svg>"
+  },
+  {
+    "id": "2-repeat-miter",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><path d=\"M30 90L80 20L80 20L95 95Z\" transform=\"matrix(1 0 0 1 60 30)\" fill=\"none\" stroke=\"black\" stroke-width=\"12\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke-miterlimit=\"1\"/></svg>"
+  },
+  {
+    "id": "3-repeat-bevel",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><path d=\"M30 90L80 20L80 20L95 95Z\" transform=\"matrix(1 0 0 1 60 30)\" fill=\"none\" stroke=\"black\" stroke-width=\"12\" stroke-linecap=\"butt\" stroke-linejoin=\"bevel\" stroke-miterlimit=\"1\"/></svg>"
+  },
+  {
+    "id": "4-explicit-miter",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><path d=\"M30 90L80 20L95 95L30 90Z\" transform=\"matrix(1 0 0 1 60 30)\" fill=\"none\" stroke=\"black\" stroke-width=\"12\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke-miterlimit=\"1\"/></svg>"
+  },
+  {
+    "id": "5-explicit-bevel",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><path d=\"M30 90L80 20L95 95L30 90Z\" transform=\"matrix(1 0 0 1 60 30)\" fill=\"none\" stroke=\"black\" stroke-width=\"12\" stroke-linecap=\"butt\" stroke-linejoin=\"bevel\" stroke-miterlimit=\"1\"/></svg>"
+  },
+  {
+    "id": "6-plain-miter",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><path d=\"M30 90L80 20L95 95Z\" transform=\"matrix(1.2 .3 -.2 .9 60 30)\" fill=\"none\" stroke=\"black\" stroke-width=\"12\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke-miterlimit=\"1\"/></svg>"
+  },
+  {
+    "id": "7-plain-bevel",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><path d=\"M30 90L80 20L95 95Z\" transform=\"matrix(1.2 .3 -.2 .9 60 30)\" fill=\"none\" stroke=\"black\" stroke-width=\"12\" stroke-linecap=\"butt\" stroke-linejoin=\"bevel\" stroke-miterlimit=\"1\"/></svg>"
+  },
+  {
+    "id": "8-repeat-miter",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><path d=\"M30 90L80 20L80 20L95 95Z\" transform=\"matrix(1.2 .3 -.2 .9 60 30)\" fill=\"none\" stroke=\"black\" stroke-width=\"12\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke-miterlimit=\"1\"/></svg>"
+  },
+  {
+    "id": "9-repeat-bevel",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><path d=\"M30 90L80 20L80 20L95 95Z\" transform=\"matrix(1.2 .3 -.2 .9 60 30)\" fill=\"none\" stroke=\"black\" stroke-width=\"12\" stroke-linecap=\"butt\" stroke-linejoin=\"bevel\" stroke-miterlimit=\"1\"/></svg>"
+  },
+  {
+    "id": "10-explicit-miter",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><path d=\"M30 90L80 20L95 95L30 90Z\" transform=\"matrix(1.2 .3 -.2 .9 60 30)\" fill=\"none\" stroke=\"black\" stroke-width=\"12\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke-miterlimit=\"1\"/></svg>"
+  },
+  {
+    "id": "11-explicit-bevel",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><path d=\"M30 90L80 20L95 95L30 90Z\" transform=\"matrix(1.2 .3 -.2 .9 60 30)\" fill=\"none\" stroke=\"black\" stroke-width=\"12\" stroke-linecap=\"butt\" stroke-linejoin=\"bevel\" stroke-miterlimit=\"1\"/></svg>"
+  }
+]

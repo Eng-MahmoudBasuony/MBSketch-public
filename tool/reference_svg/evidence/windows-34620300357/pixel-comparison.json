@@ -1,0 +1,70 @@
+{
+  "inputSha256": "2d9b6e875ff4e346fb6e6a56882f5f0afe89a08f3c066d7c170331d5a712a10c",
+  "scope": "Alpha/silhouette measurements only; antialiasing can differ. No full-app parity claim.",
+  "cases": [
+    {
+      "id": "identity-plain-butt-miter-1",
+      "size": [
+        1600,
+        1200
+      ],
+      "alphaChangedPixels": 2177,
+      "alphaAbsoluteError": 160084,
+      "silhouetteChangedPixelsAbove16": 593,
+      "alphaDifferenceBox": [
+        340,
+        173,
+        644,
+        505
+      ]
+    },
+    {
+      "id": "identity-plain-butt-bevel-1",
+      "size": [
+        1600,
+        1200
+      ],
+      "alphaChangedPixels": 1626,
+      "alphaAbsoluteError": 22978,
+      "silhouetteChangedPixelsAbove16": 44,
+      "alphaDifferenceBox": [
+        340,
+        186,
+        644,
+        505
+      ]
+    },
+    {
+      "id": "identity-repeat-butt-miter-1",
+      "size": [
+        1600,
+        1200
+      ],
+      "alphaChangedPixels": 2177,
+      "alphaAbsoluteError": 160084,
+      "silhouetteChangedPixelsAbove16": 593,
+      "alphaDifferenceBox": [
+        340,
+        173,
+        644,
+        505
+      ]
+    },
+    {
+      "id": "identity-repeat-butt-bevel-1",
+      "size": [
+        1600,
+        1200
+      ],
+      "alphaChangedPixels": 2177,
+      "alphaAbsoluteError": 160084,
+      "silhouetteChangedPixelsAbove16": 593,
+      "alphaDifferenceBox": [
+        340,
+        173,
+        644,
+        505
+      ]
+    }
+  ]
+}

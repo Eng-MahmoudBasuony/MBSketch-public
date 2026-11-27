@@ -1,0 +1,152 @@
+import 'drawing_hand_preview.dart';
+import '../../domain/drawing_hands.dart';
+
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:flutter/foundation.dart' show compute;
+
+import 'package:flutter/material.dart';
+
+import '../../l10n/app_strings.dart';
+import 'hand_gallery.dart';
+
+class HandSelectionCard extends StatefulWidget {
+  const HandSelectionCard({
+    super.key,
+    required this.hand,
+    this.customHand,
+    required this.onTap,
+  });
+  final int hand;
+  final String? customHand;
+  final VoidCallback onTap;
+
+  @override
+  State<HandSelectionCard> createState() => _HandSelectionCardState();
+}
+
+class _HandSelectionCardState extends State<HandSelectionCard> {
+  Uint8List? customBytes;
+  int generation = 0;
+  int get hand => widget.hand;
+  String? get customHand => widget.customHand;
+  VoidCallback get onTap => widget.onTap;
+
+  @override
+  void initState() {
+    super.initState();
+    prepareCustomPreview();
+  }
+
+  @override
+  void didUpdateWidget(HandSelectionCard previous) {
+    super.didUpdateWidget(previous);
+    if (previous.customHand != customHand) prepareCustomPreview();
+  }
+
+  Future<void> prepareCustomPreview() async {
+    final request = ++generation;
+    customBytes = null;
+    final encoded = customHand;
+    if (encoded == null) return;
+    final bytes = await compute(_decodeHandPreview, encoded);
+    if (!mounted || request != generation) return;
+    setState(() => customBytes = bytes);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final index = hand.clamp(0, HandGallery.labels.length - 1);
+    Widget preview = Icon(
+      index == 4 ? Icons.block_rounded : Icons.add_photo_alternate_outlined,
+      color: colors.onSurfaceVariant,
+    );
+    if (index >= 6) {
+      preview = DrawingHandPreview(hand: additionalHands[index - 6]);
+    } else if (index < 4) {
+      preview = Image.asset(
+        'assets/hands/${HandGallery.assets[index]}.png',
+        fit: BoxFit.contain,
+      );
+    } else if (index == 5 && customHand != null) {
+      preview = customBytes == null
+          ? const Icon(Icons.add_photo_alternate_outlined)
+          : Image.memory(
+              customBytes!,
+              fit: BoxFit.contain,
+              errorBuilder: (_, _, _) =>
+                  const Icon(Icons.broken_image_outlined),
+            );
+    }
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            context.tr('Hand Style'),
+            style: Theme.of(context).textTheme.labelMedium,
+          ),
+          const SizedBox(height: 6),
+          Semantics(
+            button: true,
+            label:
+                '${context.tr('Hand Style')}: ${context.tr(HandGallery.labels[index])}',
+            child: Material(
+              color: colors.surfaceContainerLow,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+                side: BorderSide(color: colors.outlineVariant),
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                onTap: onTap,
+                child: Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: Row(
+                    children: [
+                      ExcludeSemantics(
+                        child: Container(
+                          width: 88,
+                          height: 58,
+                          padding: const EdgeInsets.all(4),
+                          decoration: BoxDecoration(
+                            color: colors.surfaceContainerHighest,
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: preview,
+                        ),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Text(
+                          context.tr(HandGallery.labels[index]),
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Icon(
+                        Icons.expand_more_rounded,
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+Uint8List? _decodeHandPreview(String encoded) {
+  try {
+    return base64Decode(encoded);
+  } on FormatException {
+    return null;
+  }
+}

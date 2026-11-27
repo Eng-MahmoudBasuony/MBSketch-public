@@ -1,0 +1,9 @@
+{
+  "kind": "error",
+  "title": "Understand the error",
+  "filename": "lib/features/profile/profile_screen.dart",
+  "diagnostic": "The named parameter 'colour' isn't defined.",
+  "before": "TextStyle(\n  colour: Colors.blue,\n)",
+  "after": "TextStyle(\n  color: Colors.blue,\n)",
+  "explanation": "Use color: TextStyle has no colour parameter."
+}

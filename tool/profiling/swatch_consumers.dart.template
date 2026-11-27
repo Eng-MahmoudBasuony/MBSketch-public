@@ -1,0 +1,280 @@
+// QA-only native full-consumer Profile audit; no production instrumentation.
+import 'dart:async';
+import 'dart:convert';
+import 'dart:developer' as developer;
+import 'dart:io';
+import 'dart:isolate';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/presentation/editor_app.dart';
+import 'package:mbsketch/presentation/text_editor/text_editor_dialog.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+
+const native = MethodChannel('mbsketch.qa.swatch');
+Future<Map<String, Object?>> memory() async {
+  final info = await developer.Service.getInfo();
+  final client = HttpClient();
+  try {
+    final uri = info.serverUri!
+        .resolve('getAllocationProfile')
+        .replace(
+          queryParameters: {
+            'isolateId': developer.Service.getIsolateId(Isolate.current)!,
+            'gc': 'true',
+          },
+        );
+    final response = await (await client.getUrl(uri)).close();
+    final data = jsonDecode(await utf8.decoder.bind(response).join()) as Map;
+    if (data['error'] != null) throw StateError('${data['error']}');
+    return {
+      'usage': data['result']['memoryUsage'],
+      'rss': ProcessInfo.currentRss,
+    };
+  } finally {
+    client.close(force: true);
+  }
+}
+
+Finder square(int color, double size) => find.byWidgetPredicate(
+  (w) =>
+      w is Container &&
+      w.constraints?.maxWidth == size &&
+      w.decoration is BoxDecoration &&
+      (w.decoration as BoxDecoration).color == Color(color),
+);
+void main() {
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
+  testWidgets('square preset consumers Profile', (tester) async {
+    final prefs = SharedPreferencesAsyncPlatform.instance;
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
+    binding.testTextInput.register();
+    final rows = <Map<String, Object?>>[];
+    binding.reportData = {'rows': rows, 'status': 'incomplete'};
+    await native.invokeMethod<void>('focus');
+    Future<void> wait([int ms = 300]) async {
+      await Future<void>.delayed(Duration(milliseconds: ms));
+      await tester.pump();
+    }
+
+    final initial = await memory();
+    dynamic window, editor, store;
+    try {
+      for (final scenario in ['settings', 'plainText', 'richText']) {
+        await tester.pumpWidget(const OpenDoodlerApp(showDemo: true));
+        window = tester.state(find.byType(EditorWindow));
+        editor = window.editor;
+        store = window.art;
+        for (
+          var i = 0;
+          i < 600 && (editor.state.busy || window.ready != true);
+          i++
+        ) {
+          await wait(16);
+        }
+        editor.load(
+          DoodleProject(
+            title: 'W2.1 QA',
+            settings: ProjectSettings(boardBackground: BoardBackground.solid),
+            scenes: [
+              Scene(
+                graphics: [
+                  Graphic(
+                    id: 'text-target',
+                    text: scenario == 'richText'
+                        ? 'العربية English متعدد التنسيق Rich text sample'
+                        : 'عربي English',
+                    formatRuns: scenario == 'richText'
+                        ? const [
+                            TextFormatRun(start: 0, length: 7, bold: true),
+                            TextFormatRun(start: 8, length: 7, italic: true),
+                            TextFormatRun(
+                              start: 16,
+                              length: 12,
+                              underline: true,
+                            ),
+                          ]
+                        : const [],
+                  ),
+                ],
+              ),
+            ],
+          ),
+        );
+        for (var i = 0; i < 600 && editor.state.busy; i++) {
+          await wait(16);
+        }
+        await wait(500);
+        final graphic = editor.state.scene.graphics.first;
+        final original = editor.state.project;
+        for (var cycle = -1; cycle < 3; cycle++) {
+          final before = await memory();
+          final start = await native.invokeMapMethod<String, dynamic>('status');
+          expect(start!['active'], true);
+          expect(start['key'], true);
+          expect(start['foregroundLosses'], 0);
+          expect(start['thermal'], 0);
+          final frames = <ui.FrameTiming>[];
+          void timings(List<ui.FrameTiming> f) => frames.addAll(f);
+          var peak = ProcessInfo.currentRss;
+          final timer = Timer.periodic(const Duration(milliseconds: 10), (_) {
+            if (ProcessInfo.currentRss > peak) peak = ProcessInfo.currentRss;
+          });
+          binding.addTimingsCallback(timings);
+          final clock = Stopwatch()..start();
+          try {
+            final operation = scenario == 'settings'
+                ? window.projectSettings() as Future<void>
+                : window.textEditor(graphic) as Future<void>;
+            await wait(400);
+            if (scenario != 'settings') {
+              for (var i = 0; i < 600; i++) {
+                final dynamic dialog = tester.state(
+                  find.byType(TextEditorDialog),
+                );
+                if (!dialog.cubit.state.busy) break;
+                await wait(16);
+              }
+            }
+            if (const bool.fromEnvironment('SWATCH_RESIZE')) {
+              for (final width in [560.0, 800.0, 1360.0]) {
+                final draft = scenario == 'settings'
+                    ? null
+                    : (tester.state(
+                        find.byType(TextEditorDialog),
+                      ) as dynamic).cubit.state.graphic;
+                await native.invokeMethod<void>('resize', {'width': width});
+                await wait(250);
+                final state = await native.invokeMapMethod<String, dynamic>(
+                  'status',
+                );
+                expect(state!['active'], true);
+                expect(state['key'], true);
+                expect(state['foregroundLosses'], 0);
+                if (draft != null)
+                  expect(
+                    (tester.state(
+                      find.byType(TextEditorDialog),
+                    ) as dynamic).cubit.state.graphic,
+                    same(draft),
+                  );
+                expect(window.editor, same(editor));
+                expect(window.art, same(store));
+              }
+            }
+            for (final color in [
+              0xffe53935,
+              0xffffffff,
+              0xff1e88e5,
+              0xff000000,
+            ]) {
+              final target = square(
+                color,
+                scenario == 'settings' ? 24 : 36,
+              ).first;
+              await tester.ensureVisible(target);
+              await wait(50);
+              await tester.tap(target);
+              await wait(300);
+              if (scenario != 'settings') {
+                for (var i = 0; i < 600; i++) {
+                  final dynamic dialog = tester.state(
+                    find.byType(TextEditorDialog),
+                  );
+                  if (!dialog.cubit.state.busy) break;
+                  await wait(16);
+                }
+                final dynamic dialog = tester.state(
+                  find.byType(TextEditorDialog),
+                );
+                expect(dialog.cubit.state.graphic.color, color);
+                expect(
+                  dialog.cubit.state.graphic.formatRuns,
+                  graphic.formatRuns,
+                );
+              }
+            }
+            await tester.tap(find.text('Cancel').last);
+            await wait(300);
+            await operation;
+            await wait(200);
+          } finally {
+            timer.cancel();
+            binding.removeTimingsCallback(timings);
+            clock.stop();
+          }
+          expect(editor.state.project, same(original));
+          final end = await native.invokeMapMethod<String, dynamic>('status');
+          expect(end!['active'], true);
+          expect(end['key'], true);
+          expect(end['foregroundLosses'], start['foregroundLosses']);
+          expect(end['screen'], start['screen']);
+          expect(end['dpr'], 2);
+          expect(end['refresh'], 120);
+          expect(end['thermal'], start['thermal']);
+          final after = await memory();
+          if (cycle >= 0)
+            rows.add({
+              'scenario': scenario,
+              'cycle': cycle,
+              'before': before,
+              'after': after,
+              'peakRss': peak,
+              'elapsedMs': clock.elapsedMicroseconds / 1000,
+              'nativeBefore': start,
+              'nativeAfter': end,
+              'frames': [
+                for (final f in frames)
+                  {
+                    'buildUs': f.buildDuration.inMicroseconds,
+                    'rasterUs': f.rasterDuration.inMicroseconds,
+                  },
+              ],
+            });
+        }
+        await tester.pumpWidget(const SizedBox());
+        await store.dispose();
+        await wait(500);
+        final disposed = await memory();
+        window = null;
+        editor = null;
+        store = null;
+        await wait(500);
+        rows.add({
+          'scenario': scenario,
+          'afterDisposeWithHarnessRefs': disposed,
+          'afterDrop': await memory(),
+        });
+      }
+      final view = binding.platformDispatcher.views.first;
+      binding.reportData = {
+        'rows': rows,
+        'initial': initial,
+        'resizeScenario': const bool.fromEnvironment('SWATCH_RESIZE'),
+        'environment': {
+          'os': Platform.operatingSystemVersion,
+          'mode': 'Profile',
+          'dpr': view.devicePixelRatio,
+          'refresh': view.display.refreshRate,
+          'logicalSize': [
+            view.physicalSize.width / view.devicePixelRatio,
+            view.physicalSize.height / view.devicePixelRatio,
+          ],
+        },
+        'limits': '3 independent launches required; 3 cycles per scenario after warmup; same-isolate nominal10ms RSS lower-bound; VM main-isolate post-GC heap/external; no native/GPU attribution; synthetic small/rich text. Native foreground guard required; actual manual keyboard checks separate.',
+      };
+    } finally {
+      await tester.pumpWidget(const SizedBox());
+      if (store != null) await store.dispose();
+      binding.testTextInput.unregister();
+      SharedPreferencesAsyncPlatform.instance = prefs;
+    }
+  });
+}

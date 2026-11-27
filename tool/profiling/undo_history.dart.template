@@ -1,0 +1,176 @@
+// Native Profile validation of production history, not a timing unit test.
+import 'dart:convert';
+import 'dart:developer' as developer;
+import 'dart:io';
+import 'dart:isolate';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:mbsketch/application/editor_cubit.dart';
+import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/features/drawing/drawing_surface.dart';
+import 'package:mbsketch/presentation/editor_app.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+
+Future<Map<String, Object?>> memory() async {
+  final info = await developer.Service.getInfo();
+  if (info.serverUri == null) throw StateError('VM service is required');
+  final client = HttpClient();
+  try {
+    final uri = info.serverUri!.resolve('getAllocationProfile').replace(
+      queryParameters: {
+        'isolateId': developer.Service.getIsolateId(Isolate.current)!,
+        'gc': 'true',
+      },
+    );
+    final response = await (await client.getUrl(uri)).close();
+    final result = jsonDecode(await utf8.decoder.bind(response).join()) as Map;
+    if (result['error'] != null) throw StateError('${result['error']}');
+    return {
+      'rssAfterGCBytes': ProcessInfo.currentRss,
+      'maxRssBytes': ProcessInfo.maxRss,
+      'dartMemoryAfterGC': (result['result'] as Map)['memoryUsage'],
+    };
+  } finally {
+    client.close(force: true);
+  }
+}
+
+double percentile(List<int> values, double fraction) {
+  final sorted = List<int>.of(values)..sort();
+  return sorted[((sorted.length - 1) * fraction).round()] / 1000;
+}
+
+DoodleProject fixture() => DoodleProject(
+  id: 'history-profile-project',
+  title: 'History-only synthetic Profile',
+  settings: const ProjectSettings(hand: 4),
+  scenes: [
+    for (var scene = 0; scene < 3; scene++)
+      Scene(
+        id: 'scene-$scene',
+        graphics: [
+          for (var i = 0; i < 120; i++)
+            Graphic(
+              id: 'graphic-$scene-$i',
+              name: 'Frame $i',
+              x: 20 + (i % 12) * 65.0,
+              y: 40 + (i ~/ 12) * 35.0,
+              width: 55,
+              height: 25,
+              duration: .2,
+              svg: '<svg width="55" height="25"><rect x="2" y="2" width="51" height="21" fill="white" stroke="black"/></svg>',
+            ),
+        ],
+      ),
+  ],
+);
+
+void main() {
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  testWidgets('bounded history Profile comparison', (tester) async {
+    final previous = SharedPreferencesAsyncPlatform.instance;
+    SharedPreferencesAsyncPlatform.instance = InMemorySharedPreferencesAsync.empty();
+    EditorCubit? editor;
+    final samples = <Map<String, Object?>>[];
+    Future<void> ready() async {
+      final deadline = DateTime.now().add(const Duration(seconds: 60));
+      while (DateTime.now().isBefore(deadline)) {
+        await Future<void>.delayed(const Duration(milliseconds: 8));
+        await tester.pump();
+        final widgets = tester.widgetList<BlocBuilder<EditorCubit, EditorState>>(
+          find.byWidgetPredicate((w) => w is BlocBuilder<EditorCubit, EditorState>),
+        );
+        if (widgets.isNotEmpty) editor = widgets.first.bloc;
+        if (editor != null && !editor!.state.busy && editor!.state.plan != null &&
+            find.byType(DrawingSurface).evaluate().isNotEmpty) return;
+      }
+      throw StateError('Editor failed to become ready');
+    }
+    try {
+      await tester.pumpWidget(const OpenDoodlerApp(showDemo: true));
+      await ready();
+      for (var repetition = 0; repetition < 3; repetition++) {
+        editor!.load(fixture());
+        await ready();
+        editor!.select('graphic-0-119');
+        await tester.pump();
+        final start = await memory();
+        final historyMicros = <int>[];
+        final operationMicros = <int>[];
+        var liveRssPeak = ProcessInfo.currentRss;
+        final batchMemory = <Map<String, Object?>>[];
+        for (var batch = 0; batch < 3; batch++) {
+          await binding.watchPerformance(() async {
+            for (var step = 0; step < 200; step++) {
+              final operation = Stopwatch()..start();
+              editor!.beginGesture();
+              editor!.moveSelection(const ui.Offset(.25, .125), history: false);
+              editor!.moveSelection(const ui.Offset(.25, .125), history: false);
+              final history = Stopwatch()..start();
+              editor!.endGesture();
+              historyMicros.add(history.elapsedMicroseconds);
+              await ready();
+              operationMicros.add(operation.elapsedMicroseconds);
+              if (ProcessInfo.currentRss > liveRssPeak) liveRssPeak = ProcessInfo.currentRss;
+            }
+          }, reportKey: 'history_frames_${repetition}_$batch');
+          batchMemory.add({'gestures': (batch + 1) * 200, ...await memory()});
+        }
+        expect(editor!.state.project.id, 'history-profile-project');
+        expect(editor!.state.scene.graphics.last.x, 20 + 11 * 65 + 300);
+        final beforeUndo = await memory();
+        var undoSteps = 0;
+        while (editor!.canUndo) {
+          editor!.undo();
+          undoSteps++;
+        }
+        await ready();
+        var redoSteps = 0;
+        while (editor!.canRedo) {
+          editor!.redo();
+          redoSteps++;
+        }
+        await ready();
+        final afterRedo = await memory();
+        editor!.load(DoodleProject(id: 'reset-$repetition'));
+        await ready();
+        final afterLoad = await memory();
+        samples.add({
+          'repetition': repetition, 'gestureCount': 600,
+          'undoSteps': undoSteps, 'redoSteps': redoSteps,
+          'historyCommitP50Ms': percentile(historyMicros, .5),
+          'historyCommitP90Ms': percentile(historyMicros, .9),
+          'historyCommitP99Ms': percentile(historyMicros, .99),
+          'editUntilReadyP50Ms': percentile(operationMicros, .5),
+          'editUntilReadyP90Ms': percentile(operationMicros, .9),
+          'sampledLiveRssPeakBytes': liveRssPeak,
+          'before': start, 'batches': batchMemory,
+          'beforeUndo': beforeUndo, 'afterRedo': afterRedo, 'afterLoad': afterLoad,
+        });
+      }
+      await tester.pumpWidget(const SizedBox());
+      await Future<void>.delayed(const Duration(milliseconds: 150));
+      binding.reportData ??= {};
+      binding.reportData!['historySamples'] = samples;
+      binding.reportData!['afterDisposal'] = await memory();
+      final view = binding.platformDispatcher.views.first;
+      binding.reportData!['environment'] = {
+        'mode': 'native macOS Profile', 'os': Platform.operatingSystemVersion,
+        'cpus': Platform.numberOfProcessors,
+        'viewportWidth': view.physicalSize.width,
+        'viewportHeight': view.physicalSize.height,
+        'devicePixelRatio': view.devicePixelRatio,
+        'scenario': '360 identical SVG frames / 3 scenes; 600 two-update gestures per repetition; full production editor; 3 repetitions',
+        'limitations': 'Synthetic programmatic gestures; no native pointer/input latency claim. Explicit main-isolate GC only outside frame batches. Sampled RSS is not a continuous peak; worker heaps/native/GPU are not individually measured. Harness remains resident.',
+      };
+    } finally {
+      await tester.pumpWidget(const SizedBox());
+      SharedPreferencesAsyncPlatform.instance = previous;
+    }
+  }, timeout: const Timeout(Duration(minutes: 15)));
+}

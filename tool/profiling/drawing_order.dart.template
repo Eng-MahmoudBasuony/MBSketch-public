@@ -1,0 +1,313 @@
+// QA only. Real EditorWindow; bounded measurements, no focus requests.
+import 'dart:async';
+import 'dart:convert';
+import 'dart:developer' as dev;
+import 'dart:io';
+import 'dart:isolate';
+@DRAFT_IMPORT@
+import 'dart:ui' as ui;
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+import 'domain/project.dart';
+import 'infrastructure/project_store.dart';
+import 'presentation/editor_app.dart';
+import 'presentation/layers/layer_header.dart';
+import 'focus_qa_paths.dart';
+
+const host = MethodChannel('mbsketch/layer-profile');
+const qaStartRoute = @START_ROUTE@;
+const qaStartNonce = @START_NONCE@;
+const qaBundleId = @BUNDLE@;
+bool get draftOnly => @DRAFT@;
+IOSink? output;
+void emit(String phase, Map<String, Object?> values) {
+  final row = jsonEncode({'epochUs': DateTime.now().toUtc().microsecondsSinceEpoch,
+    'phase': phase, 'pid': pid, ...values});
+  output!.writeln(row);
+  stdout.writeln('DRAWING_ORDER_PROFILE $row');
+}
+Future<Map<String, Object?>> usage() async {
+  final info = await dev.Service.getInfo();
+  final client = HttpClient();
+  try {
+    final uri = info.serverUri!.resolve('getAllocationProfile').replace(queryParameters: {
+      'isolateId': dev.Service.getIsolateId(Isolate.current)!, 'gc': 'true',
+    });
+    final response = await (await client.getUrl(uri)).close();
+    final data = jsonDecode(await utf8.decoder.bind(response).join()) as Map<String, dynamic>;
+    if (data['error'] != null) throw StateError('VM RPC error: ${data['error']}');
+    final result = data['result'] as Map<String, dynamic>;
+    if (result['memoryUsage'] == null) throw StateError('VM usage missing');
+    final classes = <String, int>{};
+    for (final member in result['members'] as List<dynamic>? ?? []) {
+      final name = member['class']?['name'] as String? ?? '';
+      if (name.contains('LayerRow') || name.contains('Reveal') ||
+          name.contains('DragProxyLifetime') || name.contains('DrawingOrder') || name == 'ScrollController') {
+        classes[name] = (member['instancesCurrent'] as num? ?? 0).toInt();
+      }
+    }
+    return {'mainIsolateMemoryUsage': result['memoryUsage'], 'owners': classes};
+  } finally { client.close(force: true); }
+}
+class Frames {
+  final build = List<int>.filled(101, 0), raster = List<int>.filled(101, 0);
+  int count = 0, buildLate = 0, rasterLate = 0;
+  double maxBuild = 0, maxRaster = 0;
+  final int startUs = dev.Timeline.now;
+  int? endUs;
+  final double budget;
+  Frames(this.budget);
+  void add(List<ui.FrameTiming> values) {
+    for (final t in values) {
+      final stamp = t.timestampInMicroseconds(ui.FramePhase.buildStart);
+      if (stamp < startUs || (endUs != null && stamp > endUs!)) continue;
+      final b = t.buildDuration.inMicroseconds / 1000,
+          r = t.rasterDuration.inMicroseconds / 1000;
+      build[b.floor().clamp(0, 100)]++;
+      raster[r.floor().clamp(0, 100)]++;
+      count++;
+      if (b > maxBuild) maxBuild = b;
+      if (r > maxRaster) maxRaster = r;
+      if (b > budget) buildLate++;
+      if (r > budget) rasterLate++;
+    }
+  }
+  Map<String, Object?> json() => {'startUs':startUs,'endUs':endUs,'batchDrainMs':300,'count':count,'buildHistogramMs':build,
+    'rasterHistogramMs':raster,'maxBuildMs':maxBuild,'maxRasterMs':maxRaster,
+    'buildOverBudget':buildLate,'rasterOverBudget':rasterLate,'budgetMs':budget};
+}
+Future<void> pumpUntil(WidgetTester tester, bool Function() valid, {int limit = 250}) async {
+  for (var i = 0; i < limit; i++) {
+    await tester.pump(const Duration(milliseconds: 16));
+    if (valid()) return;
+  }
+  throw StateError('Actual consumer did not become ready');
+}
+Finder header(String id) => find.byWidgetPredicate((w) => w is LayerHeader && w.graphic.id == id);
+Future<void> cycle(WidgetTester tester, DoodleProject project, int cycle, double budget, String load) async {
+  SharedPreferencesAsyncPlatform.instance = InMemorySharedPreferencesAsync.empty();
+  await ProjectStore().writeRecentProjects([project]);
+  await tester.pumpWidget(const OpenDoodlerApp());
+  await pumpUntil(tester, () => find.byType(EditorWindow).evaluate().isNotEmpty);
+  dynamic window = tester.state(find.byType(EditorWindow));
+  await pumpUntil(tester, () => window.ready == true);
+  await tester.tap(find.text(project.title));
+  await pumpUntil(tester, () => window.launched == true && !window.editor.state.busy && window.editor.state.scene.id == project.scenes.first.id);
+  await tester.pump(const Duration(seconds: 3));
+  emit('mounted', {'load':load,'cycle':cycle, ...await usage()});
+  await output!.flush();
+  ScrollPosition? position;
+  if (draftOnly) {
+    await draftScenario(tester, window, cycle, budget, load);
+  } else {
+    final scrollable = find.descendant(of:find.byType(ReorderableListView), matching:find.byType(Scrollable)).first;
+    position = tester.state<ScrollableState>(scrollable).position;
+    final frames = Frames(budget);
+    WidgetsBinding.instance.addTimingsCallback(frames.add);
+    final watch = Stopwatch()..start();
+    try {
+      for (var round = 0; round < 3; round++) {
+        for (final fraction in [0.0, 0.5, 1.0, 0.0]) {
+          await position.animateTo(position.maxScrollExtent * fraction,
+              duration:const Duration(milliseconds:220), curve:Curves.easeInOut);
+          await tester.pump(const Duration(milliseconds:100));
+        }
+        final lastId = project.scenes.first.graphics.last.id;
+        window.editor.select(lastId);
+        await tester.pump(const Duration(milliseconds:100));
+        final card = find.ancestor(of:header(lastId), matching:find.byType(Card)).first;
+        final field = find.descendant(of:card, matching:find.byKey(const ValueKey('Delay (s)')));
+        final originalDelay = window.editor.state.scene.graphics.last.delay as double;
+        await tester.enterText(find.descendant(of:field, matching:find.byType(EditableText)), '${originalDelay + round + 1}');
+        await tester.testTextInput.receiveAction(TextInputAction.done);
+        await tester.pump(const Duration(milliseconds:100));
+        expect(window.editor.state.scene.graphics.last.delay, originalDelay + round + 1);
+        window.editor.undo();
+        await tester.pump(const Duration(milliseconds:100));
+        expect(window.editor.state.scene.graphics.last.delay, originalDelay);
+      }
+    } finally {
+      watch.stop();
+      frames.endUs = dev.Timeline.now;
+      await tester.pump(const Duration(milliseconds:300));
+      WidgetsBinding.instance.removeTimingsCallback(frames.add);
+    }
+    if (frames.count == 0) throw StateError('No measured frames; invalid sample');
+    emit('shared', {'load':load,'cycle':cycle,'elapsedMs':watch.elapsedMicroseconds/1000,...frames.json()});
+  }
+  if (!draftOnly) {
+    await pumpUntil(tester, () => !window.editor.state.busy);
+    final beforeProject = window.editor.state.project;
+    final beforeIds = window.editor.state.scene.graphics.map((g) => g.id).toList();
+    final expectedIds = [beforeIds.last, ...beforeIds.take(beforeIds.length - 1)];
+    final frames = Frames(budget);
+    WidgetsBinding.instance.addTimingsCallback(frames.add);
+    final watch = Stopwatch()..start();
+    try {
+      // Actual onReorderItem receives the final displayed index after removal.
+      // Both frozen consumers apply the same established reversed mapping.
+      final reorder = tester.widget<ReorderableListView>(find.byType(ReorderableListView)).onReorderItem;
+      if (reorder == null) throw StateError('Expected existing layer-list reorder callback');
+      reorder(0, beforeIds.length - 1);
+      expect(window.editor.state.scene.graphics.map((g) => g.id).toList(), expectedIds);
+      await pumpUntil(tester, () => !window.editor.state.busy);
+      expect(window.editor.state.error, isNull);
+      expect(identical(window.editor.state.plan?.project, window.editor.state.project), isTrue);
+      window.editor.undo();
+      await pumpUntil(tester, () => !window.editor.state.busy);
+      expect(window.editor.state.error, isNull);
+      expect(window.editor.state.scene.graphics.map((g) => g.id).toList(), beforeIds);
+      expect(identical(window.editor.state.project, beforeProject), isTrue);
+      expect(identical(window.editor.state.plan?.project, beforeProject), isTrue);
+    } finally {
+      watch.stop();
+      frames.endUs = dev.Timeline.now;
+      await tester.pump(const Duration(milliseconds:300));
+      WidgetsBinding.instance.removeTimingsCallback(frames.add);
+    }
+    if (frames.count == 0) throw StateError('No shared reorder frames; invalid sample');
+    emit('shared-reorder', {'load':load,'cycle':cycle,'displayedOldIndex':0,
+      'displayedNewIndexAfterRemoval':beforeIds.length - 1,
+      'elapsedMs':watch.elapsedMicroseconds/1000,...frames.json()});
+  }
+  emit('used', {'load':load,'cycle':cycle,...await usage()});
+  await tester.pumpWidget(const SizedBox());
+  // Observe the exact Futures captured from original lifecycle calls; never dispose twice.
+  await Future.wait<void>(List<Future<void>>.of(window.qaCleanupFutures));
+  await tester.pump(const Duration(seconds:5));
+  emit('disposed-retained-tool-refs', {'load':load,'cycle':cycle,...await usage()});
+  position = null;
+  window = null;
+  // All tester/widget/controller locals vanish at helper return.
+}
+Future<void> draftScenario(WidgetTester tester, dynamic window, int cycle, double budget, String load) async {
+@DRAFT_BODY@
+}
+void main() {
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
+  testWidgets('bounded real drawing order Profile', (tester) async {
+    try {
+    final paths = await installCombinedQaPaths(@CONTAINER@);
+    output = File('${paths.support}/profile.jsonl').openWrite();
+    emit('waiting-for-foreground', {'source':'@COMMIT@','support':paths.support,'draftOnly':draftOnly});
+    await output!.flush();
+    final samplerReady = File('${paths.support}/profile-ready.new');
+    await samplerReady.writeAsString(jsonEncode({'pid':pid,'report':'${paths.support}/profile.jsonl'}), flush:true);
+    await samplerReady.rename('${paths.support}/profile-ready.json');
+    Map<String,dynamic>? environment;
+    for (var i = 0; i < 600; i++) {
+      if (i == 0) { emit('before-first-native-status', {}); await output!.flush(); }
+      environment = await host.invokeMapMethod<String,dynamic>('status').timeout(const Duration(seconds:5));
+      if (i == 0 || i % 50 == 0) { emit('native-readiness-status', (environment ?? {'nullStatus':true}).cast<String,Object?>()); await output!.flush(); }
+      if (environment?['active'] == true && environment?['key'] == true) break;
+      if (i == 0) { emit('before-first-readiness-pump', {}); await output!.flush(); }
+      await tester.pump(const Duration(milliseconds:100)).timeout(const Duration(seconds:5));
+      if (i == 0) { emit('after-first-readiness-pump', {}); await output!.flush(); }
+    }
+    if (environment?['active'] != true || environment?['key'] != true) throw StateError('Foreground readiness failed');
+    // Readiness is not authorization to start timed work. The external BEGIN
+    // is submitted only after all computer-use inspection/activation has ended.
+    final readyEpochUs = DateTime.now().toUtc().microsecondsSinceEpoch;
+    final beginFile = File('${paths.support}/profile-begin.json');
+    final consumedFile = File('${paths.support}/profile-begin-consumed.json');
+    final startReady = {'pid':pid,'bundleId':qaBundleId,'sourceCommit':'@COMMIT@',
+      'routeId':qaStartRoute,'nonce':qaStartNonce,'epochUs':readyEpochUs,
+      'support':paths.support,'report':'${paths.support}/profile.jsonl',
+      'beginPath':beginFile.path,'consumedPath':consumedFile.path};
+    final startReadyTemporary = File('${paths.support}/profile-start-ready.new');
+    await startReadyTemporary.writeAsString(jsonEncode(startReady),flush:true);
+    await startReadyTemporary.rename('${paths.support}/profile-start-ready.json');
+    emit('waiting-for-start', startReady.cast<String,Object?>());
+    await output!.flush();
+    final startWait = Stopwatch()..start();
+    while (!await beginFile.exists()) {
+      if (startWait.elapsed >= const Duration(seconds:120)) throw StateError('BEGIN timed out; preserve attempt');
+      await tester.pump(const Duration(milliseconds:100)).timeout(const Duration(seconds:5));
+    }
+    if (await consumedFile.exists()) throw StateError('Duplicate BEGIN; preserve attempt');
+    final beginBytes = await beginFile.readAsBytes();
+    if (beginBytes.length > 4096) throw StateError('Oversized BEGIN');
+    final begin = jsonDecode(utf8.decode(beginBytes));
+    final nowUs = DateTime.now().toUtc().microsecondsSinceEpoch;
+    const keys = {'action','pid','bundleId','sourceCommit','routeId','nonce','readyEpochUs','epochUs'};
+    if (begin is! Map<String,dynamic> || begin.keys.toSet().difference(keys).isNotEmpty ||
+        keys.difference(begin.keys.toSet()).isNotEmpty || begin['action'] != 'BEGIN' ||
+        begin['pid'] != pid || begin['bundleId'] != qaBundleId || begin['sourceCommit'] != '@COMMIT@' ||
+        begin['routeId'] != qaStartRoute || begin['nonce'] != qaStartNonce ||
+        begin['readyEpochUs'] != readyEpochUs || begin['epochUs'] is! int ||
+        begin['epochUs'] < readyEpochUs || nowUs < begin['epochUs'] || nowUs - begin['epochUs'] > 10_000_000) {
+      throw StateError('Stale/malformed/mismatched BEGIN; preserve attempt');
+    }
+    await beginFile.rename(consumedFile.path);
+    environment = await host.invokeMapMethod<String,dynamic>('status').timeout(const Duration(seconds:5));
+    if (environment?['active'] != true || environment?['key'] != true) throw StateError('Foreground unavailable at accepted BEGIN');
+    emit('start-accepted', {'acceptedEpochUs':nowUs,'submittedEpochUs':begin['epochUs'],
+      'routeId':qaStartRoute,'pid':pid,'bundleId':qaBundleId,'sourceCommit':'@COMMIT@'});
+    emit('environment', environment!.cast<String,Object?>());
+    await output!.flush();
+    Map<String,dynamic>? stable;
+    for (var i = 0; i < 15; i++) {
+      await tester.pump(const Duration(milliseconds:200));
+      stable = await host.invokeMapMethod<String,dynamic>('status').timeout(const Duration(seconds:5));
+      if (stable?['active'] != true || stable?['key'] != true ||
+          ['width','height','dpr','screen'].any((name) => stable?[name] != environment?[name])) {
+        throw StateError('Foreground/environment unstable during post-BEGIN stabilization');
+      }
+    }
+    emit('post-start-stabilized', {'epochUs':DateTime.now().toUtc().microsecondsSinceEpoch,
+      'guardedPumpSteps':15,'stepMs':200,...stable!.cast<String,Object?>()});
+    await output!.flush();
+    SharedPreferencesAsyncPlatform.instance = InMemorySharedPreferencesAsync.empty();
+    final project = DoodleProject.decode(await rootBundle.loadString('qa_inputs/layers.mbsketch'));
+    tester.testTextInput.register();
+    var lost = false;
+    var checking = false;
+    final guard = Timer.periodic(const Duration(milliseconds:200), (_) async {
+      if (checking) return;
+      checking = true;
+      try {
+        final state = await host.invokeMapMethod<String,dynamic>('status').timeout(const Duration(seconds:5));
+        if (state?['active'] != true || state?['key'] != true) lost = true;
+        for (final name in ['width','height','dpr','screen']) {
+          if (state?[name] != environment?[name]) lost = true;
+        }
+      } catch (_) { lost = true; }
+      finally { checking = false; }
+    });
+    try {
+      final fps = ui.PlatformDispatcher.instance.views.first.display.refreshRate;
+      if (!fps.isFinite || fps <= 0) throw StateError('Invalid refresh rate');
+      if (project.scenes.first.graphics.length != 300) throw StateError('Expected frozen 300-graphic QA fixture');
+      final small = project.copyWith(scenes: [project.scenes.first.copyWith(
+        graphics: project.scenes.first.graphics.take(20).toList(),
+      )]);
+      emit('actual-display-rate', {'refreshRate':fps,'fixtureRetained':true,'derivedSmallCount':20});
+      await output!.flush();
+      for (final input in [('small', small),('long', project)]) {
+        for (var i = 0; i < 3; i++) {
+          await cycle(tester, input.$2, i, 1000 / fps, input.$1);
+          await tester.pump(const Duration(seconds:10));
+          emit('dropped-editor-tool-refs-fixture-retained', {'load':input.$1,'cycle':i,...await usage()});
+          await output!.flush();
+          if (lost) throw StateError('Foreground lost; preserve invalid attempt');
+        }
+      }
+      guard.cancel();
+      while (checking) { await Future<void>.delayed(const Duration(milliseconds:20)); }
+      final finalStatus = await host.invokeMapMethod<String,dynamic>('status').timeout(const Duration(seconds:5));
+      if (finalStatus?['active'] != true || finalStatus?['key'] != true) lost = true;
+      if (lost) throw StateError('Foreground lost; preserve invalid attempt');
+      emit('complete', {'valid':true});
+    } catch (e, s) { emit('failure', {'error':'$e','stack':'$s','foregroundLost':lost}); rethrow; }
+    finally { guard.cancel(); await output!.flush(); await output!.close(); output = null; }
+    } catch (e, s) {
+      if (output != null) { emit('failure', {'stage':'setup','error':'$e','stack':'$s'}); await output!.flush(); await output!.close(); output = null; }
+      rethrow;
+    }
+  }, timeout:const Timeout(Duration(minutes:9)));
+}

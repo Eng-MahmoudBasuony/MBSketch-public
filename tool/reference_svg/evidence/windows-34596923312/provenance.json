@@ -1,0 +1,9 @@
+{
+  "runUrl": "https://github.com/Eng-MahmoudBasuony/MBSketch/actions/runs/34596923312",
+  "commit": "9e1471e8ab3d5a278de24e1ef8497dc47f7fab89",
+  "artifactId": 10262509399,
+  "inputSha256": "b7b789087c3169ca2cc3f84efb53e02e86e29456603bc2968e9f532c8f0c364e",
+  "captureStep": "success",
+  "workflowConclusion": "failure: original 36-case bounds comparison still differs",
+  "scope": "108 static SVG cases; bounds and alpha>16 occupied rectangle at 4x; no full image or animation comparison"
+}

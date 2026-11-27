@@ -1,0 +1,74 @@
+{
+  "inputSha256": "2be21ec6dd4746afb9750635d34e5b5e510d24f0d4a1acdcd9251949f7b44ade",
+  "scope": "Paint bounds only; not frame, timing or full-app parity",
+  "referenceRuntime": ".NET 10.0.12",
+  "actualRuntime": "3.13.2 (stable) (Tue Aug 25 01:01:12 2026 -0700) on \"macos_arm64\"",
+  "cases": [
+    {
+      "id": "extrema-butt-identity",
+      "deltaLTRB": [
+        0.0,
+        -5.0,
+        0.0,
+        0.0
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": true
+    },
+    {
+      "id": "extrema-butt-affine",
+      "deltaLTRB": [
+        -0.07465431440709835,
+        -3.913089510275391,
+        0.08276253029822556,
+        0.7207419535010331
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": true
+    },
+    {
+      "id": "extrema-round-identity",
+      "deltaLTRB": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "equalWithin1e-6": true,
+      "containsReferenceWithin1e-6": true
+    },
+    {
+      "id": "extrema-round-affine",
+      "deltaLTRB": [
+        -0.07465431440709835,
+        -0.6683843100800786,
+        -0.0009471864986494438,
+        0.7207419535010331
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": false
+    },
+    {
+      "id": "extrema-square-identity",
+      "deltaLTRB": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "equalWithin1e-6": true,
+      "containsReferenceWithin1e-6": true
+    },
+    {
+      "id": "extrema-square-affine",
+      "deltaLTRB": [
+        -0.07465431440709835,
+        -0.45845192122573764,
+        0.0,
+        0.7207419535010331
+      ],
+      "equalWithin1e-6": false,
+      "containsReferenceWithin1e-6": true
+    }
+  ]
+}

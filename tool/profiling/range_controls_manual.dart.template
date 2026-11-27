@@ -1,0 +1,43 @@
+// Temporary isolated Release UI fixture; in-memory preferences, no user projects.
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/presentation/editor_app.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  final project = DoodleProject(
+    title: 'W1.1 temporary QA',
+    scenes: [
+      for (var i = 0; i < 3; i++)
+        Scene(
+          name: 'مشهد $i · Scene $i',
+          holdDuration: 3,
+          graphics: [
+            Graphic(
+              id: 'qa-$i',
+              name: 'نطاق اختبار طويل · Long range QA',
+              duration: 5,
+              width: 300,
+              height: 150,
+              x: 200,
+              y: 150,
+              svg: '<svg width="300" height="150"><path d="M10 10L280 130" fill="none" stroke="#2563eb" stroke-width="5"/></svg>',
+            ),
+          ],
+        ),
+    ],
+  );
+  SharedPreferencesAsyncPlatform.instance =
+      InMemorySharedPreferencesAsync.withData({
+        'opendoodler.recent': jsonEncode([project.toJson()]),
+        'mbsketch.language': const String.fromEnvironment(
+          'W11_LANGUAGE',
+          defaultValue: 'en',
+        ),
+      });
+  runApp(const OpenDoodlerApp());
+}

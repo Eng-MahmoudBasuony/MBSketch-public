@@ -1,0 +1,24 @@
+name: Public source quality
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.9'
+          channel: stable
+          cache: true
+      - run: brew install cmake ffmpeg
+      - run: flutter pub get
+      - run: python3 tool/sync_releases.py --check
+      - run: python3 tool/regression/check.py
+      - run: flutter analyze
+      - run: flutter test --concurrency=1 --dart-define=NATIVE_EXPORT_TEST=true --reporter=expanded
+      - run: flutter build macos --release

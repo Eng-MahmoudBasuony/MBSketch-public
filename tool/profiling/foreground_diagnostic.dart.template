@@ -1,0 +1,171 @@
+// QA-only foreground diagnosis; no memory or frame-performance collection.
+import 'dart:async';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/presentation/editor_app.dart';
+import 'package:mbsketch/features/timeline_view/timeline_panel.dart';
+import 'package:mbsketch/features/timeline_view/timeline_view_cubit.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+
+const channel = MethodChannel('mbsketch.qa.foreground');
+Future<void> mark(String source) async {
+  await channel.invokeMethod<void>('mark', {'source': source});
+}
+
+DoodleProject fixture(int scenes) => DoodleProject(
+  title: 'Foreground QA $scenes',
+  scenes: [
+    for (var i = 0; i < scenes; i++)
+      Scene(
+        name: 'Scene $i',
+        holdDuration: 2,
+        graphics: [
+          for (var g = 0; g < 6; g++)
+            Graphic(
+              id: '$i-$g',
+              name: 'Range $g',
+              duration: .5,
+              width: 80,
+              height: 60,
+              x: g * 90,
+              svg: '<svg width="80" height="60"><path d="M10 10L70 50" stroke="blue" stroke-width="4" fill="none"/></svg>',
+            ),
+        ],
+      ),
+  ],
+);
+void main() {
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
+  testWidgets('bounded foreground diagnosis', (tester) async {
+    final mode = (await channel.invokeMethod<String>('case'))!;
+    print('FOREGROUND_PROCESS $pid');
+    final prefs = SharedPreferencesAsyncPlatform.instance;
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
+    binding.testTextInput.register();
+    await channel.invokeMethod<void>('activateOnce', {
+      'source': 'foreground_diagnostic.main.begin:$mode',
+    });
+    final started = DateTime.now();
+    Future<void> wait(Duration duration, String phase) async {
+      await mark('$phase.begin');
+      final deadline = DateTime.now().add(duration);
+      while (DateTime.now().isBefore(deadline)) {
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+        await tester.pump();
+      }
+      await mark('$phase.end');
+    }
+
+    Future<void> resize(double width, String source) async {
+      await channel.invokeMethod<void>('resize', {
+        'width': width,
+        'source': source,
+      });
+      await Future<void>.delayed(const Duration(milliseconds: 16));
+      await tester.pump();
+      await mark('$source.afterPump');
+    }
+
+    if (mode == 'wait') {
+      await tester.pumpWidget(const SizedBox());
+      await wait(const Duration(seconds: 75), 'waitOnly');
+    } else {
+      for (final scenes in [2, 80]) {
+        await mark('fixture.$scenes.mount.before');
+        await tester.pumpWidget(const OpenDoodlerApp(showDemo: true));
+        dynamic window;
+        for (var i = 0; i < 600; i++) {
+          await Future<void>.delayed(const Duration(milliseconds: 16));
+          await tester.pump();
+          if (find.byType(TimelinePanel).evaluate().isNotEmpty) {
+            window = tester.state(find.byType(EditorWindow));
+            if (!window.editor.state.busy && window.editor.state.plan != null)
+              break;
+          }
+        }
+        expect(window, isNotNull);
+        await mark('fixture.$scenes.load.before');
+        window.editor.load(fixture(scenes));
+        for (
+          var i = 0;
+          i < 600 &&
+              (window.editor.state.busy || window.editor.state.plan == null);
+          i++
+        ) {
+          await Future<void>.delayed(const Duration(milliseconds: 16));
+          await tester.pump();
+        }
+        expect(window.editor.state.busy, false);
+        window.editor.select('0-0');
+        await tester.pump();
+        tester
+            .widget<TimelinePanel>(find.byType(TimelinePanel))
+            .onScopeChanged!(TimelineFit.selection);
+        window.playbackScope.setLoop(true);
+        await tester.pumpAndSettle();
+        await mark('fixture.$scenes.load.after');
+        if (mode == 'fixtures') {
+          await wait(const Duration(seconds: 35), 'fixture.$scenes.wait');
+        } else {
+          final widths = <double>[
+            for (double w = 1360; w >= 560; w -= 40) w,
+            for (double w = 600; w <= 1360; w += 40) w,
+          ];
+          for (final draft in [false, true]) {
+            if (draft) {
+              await mark('dialog.$scenes.open.before');
+              await tester.tap(find.byIcon(Icons.timelapse));
+              await tester.pumpAndSettle();
+              await tester.enterText(find.byType(TextFormField).first, '0.375');
+              await tester.pump();
+              await mark('dialog.$scenes.open.after');
+            }
+            for (var cycle = -1; cycle < 3; cycle++) {
+              final label =
+                  'resize.$scenes.$draft.${cycle < 0 ? 'warmup' : cycle}';
+              await mark('$label.begin');
+              for (var step = 0; step < widths.length; step++) {
+                await resize(widths[step], '$label.step$step');
+              }
+              await wait(const Duration(milliseconds: 250), '$label.drain');
+              await mark('$label.end');
+            }
+            if (draft) {
+              await tester.tap(find.text('Cancel').last);
+              await tester.pumpAndSettle();
+              await mark('dialog.$scenes.cancel');
+            }
+          }
+        }
+        final store = window.art;
+        await mark('fixture.$scenes.dispose.before');
+        await tester.pumpWidget(const SizedBox());
+        await store.dispose();
+        await mark('fixture.$scenes.dispose.after');
+      }
+      final remaining =
+          const Duration(seconds: 75) - DateTime.now().difference(started);
+      if (remaining > Duration.zero) await wait(remaining, 'tailWait');
+    }
+    await mark('case.$mode.end');
+    binding.reportData = Map<String, dynamic>.from(
+      (await channel.invokeMethod<Map>('finish'))!,
+    );
+    binding.reportData!['case'] = mode;
+    binding.reportData!['elapsedMs'] = DateTime.now()
+        .difference(started)
+        .inMilliseconds;
+    binding.reportData!['limits'] = 'Foreground diagnostic only; no RAM/frame benchmark; native probes/phase markers add timing overhead; receiver does not identify activation initiator.';
+    await tester.pumpWidget(const SizedBox());
+    binding.testTextInput.unregister();
+    SharedPreferencesAsyncPlatform.instance = prefs;
+  });
+}

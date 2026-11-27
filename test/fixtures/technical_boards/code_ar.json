@@ -1,0 +1,8 @@
+{
+  "kind": "code",
+  "title": "مثال Dart بالعربية",
+  "filename": "greeting.dart",
+  "source": "void main() {\n  // تعليق عربي\n  print('أهلًا');\n}",
+  "output": "أهلًا",
+  "annotations": []
+}

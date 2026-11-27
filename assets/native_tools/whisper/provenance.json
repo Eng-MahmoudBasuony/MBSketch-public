@@ -1,0 +1,18 @@
+{
+  "repository": "https://github.com/ggml-org/whisper.cpp",
+  "tag": "v1.8.7",
+  "commit": "48f628a84833905ee4a0658ee6d4a5c915ce1997",
+  "architecture": "arm64",
+  "build": "static Release; Metal embedded; Accelerate; system frameworks only",
+  "model": {
+    "name": "large-v3-turbo-q5_0",
+    "bytes": 574041195,
+    "sha256": "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2",
+    "source": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin",
+    "license": "https://github.com/openai/whisper/blob/main/LICENSE"
+  },
+  "executables": {
+    "whisper-macos-sandbox": "dd5f360b6802086fdf796c7d454f4c89e1074c36a4696dd01195bb3aff27fa86",
+    "whisper-macos": "8c2116facb5e1c160acb4ae1db7b781d4890c039b35b44b10c2f987c46ac4fc2"
+  }
+}

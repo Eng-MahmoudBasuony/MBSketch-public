@@ -1,0 +1,15 @@
+name: Permanent regression catalog
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject missing registered tests and fixtures
+        run: python3 tool/regression/check.py
+      - name: Test the regression gate itself
+        run: python3 -m unittest discover -s tool/regression -p 'test_*.py'

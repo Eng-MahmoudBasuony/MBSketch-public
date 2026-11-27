@@ -1,0 +1,1047 @@
+{
+  "provenance": "Anonymized structural reproduction of native automatic-run ordering failure; original timing windows and dependency links retained.",
+  "visual": {
+    "kind": "file",
+    "title": "تعريف الحزمة باستخدام path",
+    "filename": "pubspec.yaml",
+    "source": "name: my_app\ndependencies:\n  flutter:\n    sdk: flutter\n  company_ui:\n    path: ../company_ui",
+    "files": [
+      "workspace / my_app / pubspec.yaml"
+    ],
+    "annotations": [
+      {
+        "quote": "path:",
+        "label": "مصدر محلي"
+      },
+      {
+        "quote": "../company_ui",
+        "label": "المسار نسبي لمجلد التطبيق"
+      }
+    ]
+  },
+  "elements": [
+    {
+      "graphicId": "element-0",
+      "name": "السبورة",
+      "text": null,
+      "bounds": [
+        0.0,
+        0.0,
+        960.0,
+        540.0
+      ],
+      "groupId": null
+    },
+    {
+      "graphicId": "element-1",
+      "name": "تعريف الحزمة باستخدام path",
+      "text": "تعريف الحزمة باستخدام path",
+      "bounds": [
+        203.7285680770874,
+        2.0,
+        552.5428638458252,
+        55.3439998626709
+      ],
+      "groupId": null
+    },
+    {
+      "graphicId": "element-2",
+      "name": "خط توضيحي",
+      "text": null,
+      "bounds": [
+        298.5,
+        71.5,
+        363.0,
+        3.0
+      ],
+      "groupId": null
+    },
+    {
+      "graphicId": "element-3",
+      "name": "مثال توضيحي",
+      "text": "مثال توضيحي",
+      "bounds": [
+        716.0,
+        70.0,
+        109.4656280875206,
+        22.700624465942383
+      ],
+      "groupId": null
+    },
+    {
+      "graphicId": "element-4",
+      "name": "pubspec.yaml",
+      "text": null,
+      "bounds": [
+        28.0,
+        101.0,
+        904.0,
+        422.0
+      ],
+      "groupId": "group-0"
+    },
+    {
+      "graphicId": "element-5",
+      "name": "pubspec.yaml",
+      "text": null,
+      "bounds": [
+        31.0,
+        135.0,
+        898.0,
+        385.0
+      ],
+      "groupId": "group-0"
+    },
+    {
+      "graphicId": "element-6",
+      "name": "زر النافذة",
+      "text": null,
+      "bounds": [
+        43.5,
+        112.5,
+        11.0,
+        11.0
+      ],
+      "groupId": "group-0"
+    },
+    {
+      "graphicId": "element-7",
+      "name": "زر النافذة",
+      "text": null,
+      "bounds": [
+        62.5,
+        112.5,
+        11.0,
+        11.0
+      ],
+      "groupId": "group-0"
+    },
+    {
+      "graphicId": "element-8",
+      "name": "زر النافذة",
+      "text": null,
+      "bounds": [
+        81.5,
+        112.5,
+        11.0,
+        11.0
+      ],
+      "groupId": "group-0"
+    },
+    {
+      "graphicId": "element-9",
+      "name": "pubspec.yaml",
+      "text": null,
+      "bounds": [
+        114.0,
+        104.0,
+        274.0,
+        31.0
+      ],
+      "groupId": "group-0"
+    },
+    {
+      "graphicId": "element-10",
+      "name": "ملف",
+      "text": null,
+      "bounds": [
+        126.0,
+        110.0,
+        13.0,
+        17.0
+      ],
+      "groupId": "group-0"
+    },
+    {
+      "graphicId": "element-11",
+      "name": "pubspec.yaml",
+      "text": "pubspec.yaml",
+      "bounds": [
+        148.0,
+        108.0,
+        155.18099975585938,
+        23.0
+      ],
+      "groupId": "group-0"
+    },
+    {
+      "graphicId": "element-12",
+      "name": "خط توضيحي",
+      "text": null,
+      "bounds": [
+        365.5,
+        112.5,
+        11.0,
+        11.0
+      ],
+      "groupId": "group-0"
+    },
+    {
+      "graphicId": "element-13",
+      "name": "خط توضيحي",
+      "text": null,
+      "bounds": [
+        365.5,
+        112.5,
+        11.0,
+        11.0
+      ],
+      "groupId": "group-0"
+    },
+    {
+      "graphicId": "element-14",
+      "name": "خط توضيحي",
+      "text": null,
+      "bounds": [
+        29.5,
+        133.5,
+        901.0,
+        3.0
+      ],
+      "groupId": "group-0"
+    },
+    {
+      "graphicId": "element-15",
+      "name": "خط توضيحي",
+      "text": null,
+      "bounds": [
+        120.5,
+        132.5,
+        261.0,
+        3.0
+      ],
+      "groupId": "group-0"
+    },
+    {
+      "graphicId": "element-16",
+      "name": "workspace / my_app / pubspec.yaml",
+      "text": "workspace / my_app / pubspec.yaml",
+      "bounds": [
+        68.0,
+        144.0,
+        338.4599914550781,
+        20.0
+      ],
+      "groupId": "group-0"
+    },
+    {
+      "graphicId": "element-17",
+      "name": "1\n2\n3\n4\n5\n6",
+      "text": "1\n2\n3\n4\n5\n6",
+      "bounds": [
+        8.0,
+        185.0,
+        16.8,
+        221.76000000000002
+      ],
+      "groupId": "group-1"
+    },
+    {
+      "graphicId": "element-18",
+      "name": "name: my_app\ndependencies:\n  flutter:\n    sdk: flutter\n  company_ui:\n    path: ../company_ui",
+      "text": "name: my_app\ndependencies:\n  flutter:\n    sdk: flutter\n  company_ui:\n    path: ../company_ui",
+      "bounds": [
+        35.0,
+        185.0,
+        386.40000000000015,
+        221.76000000000002
+      ],
+      "groupId": "group-1"
+    },
+    {
+      "graphicId": "element-19",
+      "name": "تمييز الكود",
+      "text": null,
+      "bounds": [
+        100.2,
+        367.8,
+        88.00000000000001,
+        40.95999999999998
+      ],
+      "groupId": "group-2"
+    },
+    {
+      "graphicId": "element-20",
+      "name": "سهم توضيحي",
+      "text": null,
+      "bounds": [
+        435.8999938964844,
+        381.2386474609375,
+        309.6000061035156,
+        14.08270263671875
+      ],
+      "groupId": "group-2"
+    },
+    {
+      "graphicId": "element-21",
+      "name": "مصدر محلي",
+      "text": "مصدر محلي",
+      "bounds": [
+        744.0,
+        346.28,
+        118.515625,
+        28.371875762939453
+      ],
+      "groupId": "group-2"
+    },
+    {
+      "graphicId": "element-22",
+      "name": "تمييز الكود",
+      "text": null,
+      "bounds": [
+        201.00000000000003,
+        367.8,
+        222.40000000000012,
+        40.95999999999998
+      ],
+      "groupId": "group-3"
+    },
+    {
+      "graphicId": "element-23",
+      "name": "سهم توضيحي",
+      "text": null,
+      "bounds": [
+        435.8999938964844,
+        190.5,
+        309.6000061035156,
+        204.82135009765625
+      ],
+      "groupId": "group-3"
+    },
+    {
+      "graphicId": "element-24",
+      "name": "المسار نسبي\nلمجلد التطبيق",
+      "text": "المسار نسبي\nلمجلد التطبيق",
+      "bounds": [
+        744.0,
+        149.0,
+        139.58749389648438,
+        64.64999961853027
+      ],
+      "groupId": "group-3"
+    }
+  ],
+  "words": [
+    {
+      "text": "word-0",
+      "start": 0.07000000000000028,
+      "end": 0.21000000000000085,
+      "confidence": 0.8598266666666667
+    },
+    {
+      "text": "word-1",
+      "start": 0.21000000000000085,
+      "end": 0.490000000000002,
+      "confidence": 0.955663
+    },
+    {
+      "text": "word-2",
+      "start": 0.490000000000002,
+      "end": 1.1899999999999977,
+      "confidence": 0.783708
+    },
+    {
+      "text": "word-3",
+      "start": 1.1899999999999977,
+      "end": 1.6799999999999997,
+      "confidence": 0.90334425
+    },
+    {
+      "text": "word-4",
+      "start": 1.6799999999999997,
+      "end": 2.009999999999998,
+      "confidence": 0.9299903333333334
+    },
+    {
+      "text": "word-5",
+      "start": 2.009999999999998,
+      "end": 2.1400000000000006,
+      "confidence": 0.7487715
+    },
+    {
+      "text": "word-6",
+      "start": 2.1400000000000006,
+      "end": 2.6499999999999986,
+      "confidence": 0.7756656
+    },
+    {
+      "text": "word-7",
+      "start": 2.6499999999999986,
+      "end": 3.1400000000000006,
+      "confidence": 0.9866710000000001
+    },
+    {
+      "text": "word-8",
+      "start": 3.1400000000000006,
+      "end": 3.270000000000003,
+      "confidence": 0.981083
+    },
+    {
+      "text": "word-9",
+      "start": 3.270000000000003,
+      "end": 3.460000000000001,
+      "confidence": 0.9927255
+    },
+    {
+      "text": "word-10",
+      "start": 3.460000000000001,
+      "end": 3.710000000000001,
+      "confidence": 0.6496993333333333
+    },
+    {
+      "text": "word-11",
+      "start": 3.710000000000001,
+      "end": 4.009999999999998,
+      "confidence": 0.7543364
+    },
+    {
+      "text": "word-12",
+      "start": 4.009999999999998,
+      "end": 4.32,
+      "confidence": 0.779979
+    },
+    {
+      "text": "word-13",
+      "start": 4.32,
+      "end": 4.609999999999999,
+      "confidence": 0.7709805
+    },
+    {
+      "text": "word-14",
+      "start": 4.609999999999999,
+      "end": 5.149999999999999,
+      "confidence": 0.95416
+    },
+    {
+      "text": "word-15",
+      "start": 5.149999999999999,
+      "end": 5.439999999999998,
+      "confidence": 0.9184943333333333
+    },
+    {
+      "text": "word-16",
+      "start": 5.439999999999998,
+      "end": 5.839999999999996,
+      "confidence": 0.9768016666666667
+    },
+    {
+      "text": "word-17",
+      "start": 5.839999999999996,
+      "end": 6.32,
+      "confidence": 0.997343
+    },
+    {
+      "text": "word-18",
+      "start": 6.32,
+      "end": 6.670000000000002,
+      "confidence": 0.9464734
+    },
+    {
+      "text": "word-19",
+      "start": 6.670000000000002,
+      "end": 6.899999999999999,
+      "confidence": 0.9890915
+    },
+    {
+      "text": "word-20",
+      "start": 6.899999999999999,
+      "end": 7.799999999999997,
+      "confidence": 0.8668125
+    },
+    {
+      "text": "word-21",
+      "start": 7.799999999999997,
+      "end": 8.18,
+      "confidence": 0.9862310000000001
+    },
+    {
+      "text": "word-22",
+      "start": 8.18,
+      "end": 8.649999999999999,
+      "confidence": 0.930202
+    },
+    {
+      "text": "word-23",
+      "start": 8.649999999999999,
+      "end": 9.119999999999997,
+      "confidence": 0.9962496666666666
+    },
+    {
+      "text": "word-24",
+      "start": 9.119999999999997,
+      "end": 9.689999999999998,
+      "confidence": 0.8647283333333333
+    },
+    {
+      "text": "word-25",
+      "start": 9.689999999999998,
+      "end": 10.07,
+      "confidence": 0.97626
+    },
+    {
+      "text": "word-26",
+      "start": 10.07,
+      "end": 10.530000000000001,
+      "confidence": 0.988539
+    },
+    {
+      "text": "word-27",
+      "start": 10.530000000000001,
+      "end": 11.04,
+      "confidence": 0.7449903333333333
+    },
+    {
+      "text": "word-28",
+      "start": 11.04,
+      "end": 11.630000000000003,
+      "confidence": 0.94803725
+    },
+    {
+      "text": "word-29",
+      "start": 11.630000000000003,
+      "end": 12.030000000000001,
+      "confidence": 0.997471
+    },
+    {
+      "text": "word-30",
+      "start": 12.030000000000001,
+      "end": 12.369999999999997,
+      "confidence": 0.786722
+    },
+    {
+      "text": "word-31",
+      "start": 12.369999999999997,
+      "end": 12.96,
+      "confidence": 0.97149925
+    },
+    {
+      "text": "word-32",
+      "start": 12.96,
+      "end": 13.68,
+      "confidence": 0.9541902
+    },
+    {
+      "text": "word-33",
+      "start": 13.68,
+      "end": 13.880000000000003,
+      "confidence": 0.948782
+    },
+    {
+      "text": "word-34",
+      "start": 13.880000000000003,
+      "end": 14.380000000000003,
+      "confidence": 0.98461325
+    },
+    {
+      "text": "word-35",
+      "start": 14.380000000000003,
+      "end": 14.68,
+      "confidence": 0.6991856666666667
+    },
+    {
+      "text": "word-36",
+      "start": 14.68,
+      "end": 15.079999999999998,
+      "confidence": 0.9699825
+    },
+    {
+      "text": "word-37",
+      "start": 15.079999999999998,
+      "end": 15.479999999999997,
+      "confidence": 0.9990426666666666
+    },
+    {
+      "text": "word-38",
+      "start": 15.479999999999997,
+      "end": 16.17,
+      "confidence": 0.9364934
+    },
+    {
+      "text": "word-39",
+      "start": 16.17,
+      "end": 16.68,
+      "confidence": 0.9989473333333333
+    },
+    {
+      "text": "word-40",
+      "start": 16.68,
+      "end": 17.380000000000003,
+      "confidence": 0.9316196000000001
+    },
+    {
+      "text": "word-41",
+      "start": 17.380000000000003,
+      "end": 17.699999999999996,
+      "confidence": 0.6154634999999999
+    }
+  ],
+  "response": {
+    "links": [
+      {
+        "graphicId": "element-0",
+        "firstWord": 0,
+        "lastWord": 7,
+        "confidence": 0.96,
+        "reason": "Captured dependency and word-window contract",
+        "dependencies": [],
+        "emphasis": "none",
+        "emphasisWord": 0,
+        "additionalEmphases": [],
+        "region": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "graphicId": "element-1",
+        "firstWord": 0,
+        "lastWord": 7,
+        "confidence": 0.97,
+        "reason": "Captured dependency and word-window contract",
+        "dependencies": [],
+        "emphasis": "none",
+        "emphasisWord": 0,
+        "additionalEmphases": [],
+        "region": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "graphicId": "element-2",
+        "firstWord": 0,
+        "lastWord": 7,
+        "confidence": 0.94,
+        "reason": "Captured dependency and word-window contract",
+        "dependencies": [
+          "element-1"
+        ],
+        "emphasis": "none",
+        "emphasisWord": 0,
+        "additionalEmphases": [],
+        "region": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "graphicId": "element-3",
+        "firstWord": 8,
+        "lastWord": 14,
+        "confidence": 0.85,
+        "reason": "Captured dependency and word-window contract",
+        "dependencies": [],
+        "emphasis": "none",
+        "emphasisWord": 8,
+        "additionalEmphases": [],
+        "region": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "graphicId": "element-4",
+        "firstWord": 8,
+        "lastWord": 14,
+        "confidence": 0.94,
+        "reason": "Captured dependency and word-window contract",
+        "dependencies": [],
+        "emphasis": "none",
+        "emphasisWord": 8,
+        "additionalEmphases": [],
+        "region": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "graphicId": "element-5",
+        "firstWord": 8,
+        "lastWord": 14,
+        "confidence": 0.94,
+        "reason": "Captured dependency and word-window contract",
+        "dependencies": [
+          "element-4"
+        ],
+        "emphasis": "none",
+        "emphasisWord": 8,
+        "additionalEmphases": [],
+        "region": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "graphicId": "element-6",
+        "firstWord": 8,
+        "lastWord": 14,
+        "confidence": 0.91,
+        "reason": "Captured dependency and word-window contract",
+        "dependencies": [
+          "element-4"
+        ],
+        "emphasis": "none",
+        "emphasisWord": 8,
+        "additionalEmphases": [],
+        "region": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "graphicId": "element-7",
+        "firstWord": 8,
+        "lastWord": 14,
+        "confidence": 0.91,
+        "reason": "Captured dependency and word-window contract",
+        "dependencies": [
+          "element-4"
+        ],
+        "emphasis": "none",
+        "emphasisWord": 8,
+        "additionalEmphases": [],
+        "region": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "graphicId": "element-8",
+        "firstWord": 8,
+        "lastWord": 14,
+        "confidence": 0.91,
+        "reason": "Captured dependency and word-window contract",
+        "dependencies": [
+          "element-4"
+        ],
+        "emphasis": "none",
+        "emphasisWord": 8,
+        "additionalEmphases": [],
+        "region": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "graphicId": "element-9",
+        "firstWord": 8,
+        "lastWord": 14,
+        "confidence": 0.92,
+        "reason": "Captured dependency and word-window contract",
+        "dependencies": [
+          "element-4"
+        ],
+        "emphasis": "none",
+        "emphasisWord": 8,
+        "additionalEmphases": [],
+        "region": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "graphicId": "element-10",
+        "firstWord": 8,
+        "lastWord": 14,
+        "confidence": 0.92,
+        "reason": "Captured dependency and word-window contract",
+        "dependencies": [
+          "element-9"
+        ],
+        "emphasis": "none",
+        "emphasisWord": 8,
+        "additionalEmphases": [],
+        "region": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "graphicId": "element-11",
+        "firstWord": 9,
+        "lastWord": 14,
+        "confidence": 0.79,
+        "reason": "Captured dependency and word-window contract",
+        "dependencies": [
+          "element-9"
+        ],
+        "emphasis": "none",
+        "emphasisWord": 10,
+        "additionalEmphases": [],
+        "region": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "graphicId": "element-12",
+        "firstWord": 8,
+        "lastWord": 14,
+        "confidence": 0.9,
+        "reason": "Captured dependency and word-window contract",
+        "dependencies": [
+          "element-9"
+        ],
+        "emphasis": "none",
+        "emphasisWord": 8,
+        "additionalEmphases": [],
+        "region": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "graphicId": "element-13",
+        "firstWord": 8,
+        "lastWord": 14,
+        "confidence": 0.9,
+        "reason": "Captured dependency and word-window contract",
+        "dependencies": [
+          "element-9"
+        ],
+        "emphasis": "none",
+        "emphasisWord": 8,
+        "additionalEmphases": [],
+        "region": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "graphicId": "element-14",
+        "firstWord": 8,
+        "lastWord": 14,
+        "confidence": 0.91,
+        "reason": "Captured dependency and word-window contract",
+        "dependencies": [
+          "element-4"
+        ],
+        "emphasis": "none",
+        "emphasisWord": 8,
+        "additionalEmphases": [],
+        "region": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "graphicId": "element-15",
+        "firstWord": 9,
+        "lastWord": 14,
+        "confidence": 0.9,
+        "reason": "Captured dependency and word-window contract",
+        "dependencies": [
+          "element-9"
+        ],
+        "emphasis": "none",
+        "emphasisWord": 9,
+        "additionalEmphases": [],
+        "region": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "graphicId": "element-16",
+        "firstWord": 8,
+        "lastWord": 14,
+        "confidence": 0.86,
+        "reason": "Captured dependency and word-window contract",
+        "dependencies": [
+          "element-5"
+        ],
+        "emphasis": "none",
+        "emphasisWord": 8,
+        "additionalEmphases": [],
+        "region": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "graphicId": "element-17",
+        "firstWord": 15,
+        "lastWord": 24,
+        "confidence": 0.91,
+        "reason": "Captured dependency and word-window contract",
+        "dependencies": [
+          "element-5"
+        ],
+        "emphasis": "none",
+        "emphasisWord": 15,
+        "additionalEmphases": [],
+        "region": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "graphicId": "element-18",
+        "firstWord": 15,
+        "lastWord": 24,
+        "confidence": 0.96,
+        "reason": "Captured dependency and word-window contract",
+        "dependencies": [
+          "element-5"
+        ],
+        "emphasis": "pointer",
+        "emphasisWord": 27,
+        "additionalEmphases": [],
+        "region": [
+          0.17,
+          0.82,
+          0.41,
+          0.99
+        ]
+      },
+      {
+        "graphicId": "element-19",
+        "firstWord": 25,
+        "lastWord": 27,
+        "confidence": 0.98,
+        "reason": "Captured dependency and word-window contract",
+        "dependencies": [
+          "element-18"
+        ],
+        "emphasis": "none",
+        "emphasisWord": 27,
+        "additionalEmphases": [],
+        "region": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "graphicId": "element-20",
+        "firstWord": 28,
+        "lastWord": 32,
+        "confidence": 0.88,
+        "reason": "Captured dependency and word-window contract",
+        "dependencies": [
+          "element-18",
+          "element-21"
+        ],
+        "emphasis": "none",
+        "emphasisWord": 28,
+        "additionalEmphases": [],
+        "region": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "graphicId": "element-21",
+        "firstWord": 23,
+        "lastWord": 27,
+        "confidence": 0.93,
+        "reason": "Captured dependency and word-window contract",
+        "dependencies": [],
+        "emphasis": "none",
+        "emphasisWord": 24,
+        "additionalEmphases": [],
+        "region": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "graphicId": "element-22",
+        "firstWord": 28,
+        "lastWord": 32,
+        "confidence": 0.97,
+        "reason": "Captured dependency and word-window contract",
+        "dependencies": [
+          "element-18"
+        ],
+        "emphasis": "none",
+        "emphasisWord": 30,
+        "additionalEmphases": [],
+        "region": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "graphicId": "element-23",
+        "firstWord": 36,
+        "lastWord": 41,
+        "confidence": 0.78,
+        "reason": "Captured dependency and word-window contract",
+        "dependencies": [
+          "element-18",
+          "element-24"
+        ],
+        "emphasis": "none",
+        "emphasisWord": 38,
+        "additionalEmphases": [],
+        "region": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "graphicId": "element-24",
+        "firstWord": 30,
+        "lastWord": 35,
+        "confidence": 0.72,
+        "reason": "Captured dependency and word-window contract",
+        "dependencies": [],
+        "emphasis": "none",
+        "emphasisWord": 34,
+        "additionalEmphases": [],
+        "region": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ]
+  }
+}

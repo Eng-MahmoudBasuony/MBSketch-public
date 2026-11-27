@@ -1,0 +1,6 @@
+{
+  "version": "0.8.18+83",
+  "referenceRun": 34620300357,
+  "cases": "../windows-34620300357/join-cases.json",
+  "scope": "18 identity straight miter cases: width 12, requested limits 1/4/10, butt/square/round caps, plain/repeated vertices. Normalized artwork compared at 4x."
+}

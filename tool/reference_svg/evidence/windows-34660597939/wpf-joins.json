@@ -1,0 +1,6705 @@
+{
+  "schema": 1,
+  "inputSha256": "b7b789087c3169ca2cc3f84efb53e02e86e29456603bc2968e9f532c8f0c364e",
+  "runtime": ".NET 10.0.12",
+  "os": "Microsoft Windows 10.0.20348",
+  "sharpVectors": "SharpVectors.Converters.Wpf, Version=1.8.5.0, Culture=neutral, PublicKeyToken=b532964b8548be77",
+  "cases": [
+    {
+      "id": "identity-plain-butt-miter-1",
+      "paintBounds": [
+        85.11759948730469,
+        43.306884765625,
+        160.88348388671875,
+        126.17669677734375
+      ],
+      "pixelBounds": [
+        85,
+        43.25,
+        161,
+        126.25
+      ],
+      "frameFile": "frames/wpf-joins/0000.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-plain-butt-miter-4",
+      "paintBounds": [
+        85.11759948730469,
+        43.306884765625,
+        160.88348388671875,
+        126.17669677734375
+      ],
+      "pixelBounds": [
+        85,
+        43.25,
+        161,
+        126.25
+      ],
+      "frameFile": "frames/wpf-joins/0001.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-plain-butt-miter-10",
+      "paintBounds": [
+        85.11759948730469,
+        43.306884765625,
+        160.88348388671875,
+        126.17669677734375
+      ],
+      "pixelBounds": [
+        85,
+        43.25,
+        161,
+        126.25
+      ],
+      "frameFile": "frames/wpf-joins/0002.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-plain-butt-round-1",
+      "paintBounds": [
+        85.11759948730469,
+        43.9997444152832,
+        160.88348388671875,
+        126.17669677734375
+      ],
+      "pixelBounds": [
+        85,
+        44,
+        161,
+        126.25
+      ],
+      "frameFile": "frames/wpf-joins/0003.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-plain-butt-round-4",
+      "paintBounds": [
+        85.11759948730469,
+        43.9997444152832,
+        160.88348388671875,
+        126.17669677734375
+      ],
+      "pixelBounds": [
+        85,
+        44,
+        161,
+        126.25
+      ],
+      "frameFile": "frames/wpf-joins/0004.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-plain-butt-round-10",
+      "paintBounds": [
+        85.11759948730469,
+        43.9997444152832,
+        160.88348388671875,
+        126.17669677734375
+      ],
+      "pixelBounds": [
+        85,
+        44,
+        161,
+        126.25
+      ],
+      "frameFile": "frames/wpf-joins/0005.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-plain-butt-bevel-1",
+      "paintBounds": [
+        85.11759948730469,
+        46.512569427490234,
+        160.88348388671875,
+        126.17669677734375
+      ],
+      "pixelBounds": [
+        85,
+        46.5,
+        161,
+        126.25
+      ],
+      "frameFile": "frames/wpf-joins/0006.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-plain-butt-bevel-4",
+      "paintBounds": [
+        85.11759948730469,
+        46.512569427490234,
+        160.88348388671875,
+        126.17669677734375
+      ],
+      "pixelBounds": [
+        85,
+        46.5,
+        161,
+        126.25
+      ],
+      "frameFile": "frames/wpf-joins/0007.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-plain-butt-bevel-10",
+      "paintBounds": [
+        85.11759948730469,
+        46.512569427490234,
+        160.88348388671875,
+        126.17669677734375
+      ],
+      "pixelBounds": [
+        85,
+        46.5,
+        161,
+        126.25
+      ],
+      "frameFile": "frames/wpf-joins/0008.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-plain-round-miter-1",
+      "paintBounds": [
+        83.9995346069336,
+        43.306884765625,
+        161.00115966796875,
+        131.00115966796875
+      ],
+      "pixelBounds": [
+        84,
+        43.25,
+        161,
+        131
+      ],
+      "frameFile": "frames/wpf-joins/0009.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-plain-round-miter-4",
+      "paintBounds": [
+        83.9995346069336,
+        43.306884765625,
+        161.00115966796875,
+        131.00115966796875
+      ],
+      "pixelBounds": [
+        84,
+        43.25,
+        161,
+        131
+      ],
+      "frameFile": "frames/wpf-joins/0010.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-plain-round-miter-10",
+      "paintBounds": [
+        83.9995346069336,
+        43.306884765625,
+        161.00115966796875,
+        131.00115966796875
+      ],
+      "pixelBounds": [
+        84,
+        43.25,
+        161,
+        131
+      ],
+      "frameFile": "frames/wpf-joins/0011.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-plain-round-round-1",
+      "paintBounds": [
+        83.9995346069336,
+        43.9997444152832,
+        161.00115966796875,
+        131.00115966796875
+      ],
+      "pixelBounds": [
+        84,
+        44,
+        161,
+        131
+      ],
+      "frameFile": "frames/wpf-joins/0012.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-plain-round-round-4",
+      "paintBounds": [
+        83.9995346069336,
+        43.9997444152832,
+        161.00115966796875,
+        131.00115966796875
+      ],
+      "pixelBounds": [
+        84,
+        44,
+        161,
+        131
+      ],
+      "frameFile": "frames/wpf-joins/0013.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-plain-round-round-10",
+      "paintBounds": [
+        83.9995346069336,
+        43.9997444152832,
+        161.00115966796875,
+        131.00115966796875
+      ],
+      "pixelBounds": [
+        84,
+        44,
+        161,
+        131
+      ],
+      "frameFile": "frames/wpf-joins/0014.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-plain-round-bevel-1",
+      "paintBounds": [
+        83.9995346069336,
+        46.512569427490234,
+        161.00115966796875,
+        131.00115966796875
+      ],
+      "pixelBounds": [
+        84,
+        46.5,
+        161,
+        131
+      ],
+      "frameFile": "frames/wpf-joins/0015.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-plain-round-bevel-4",
+      "paintBounds": [
+        83.9995346069336,
+        46.512569427490234,
+        161.00115966796875,
+        131.00115966796875
+      ],
+      "pixelBounds": [
+        84,
+        46.5,
+        161,
+        131
+      ],
+      "frameFile": "frames/wpf-joins/0016.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-plain-round-bevel-10",
+      "paintBounds": [
+        83.9995346069336,
+        46.512569427490234,
+        161.00115966796875,
+        131.00115966796875
+      ],
+      "pixelBounds": [
+        84,
+        46.5,
+        161,
+        131
+      ],
+      "frameFile": "frames/wpf-joins/0017.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-plain-square-miter-1",
+      "paintBounds": [
+        81.63017272949219,
+        43.306884765625,
+        162.0601806640625,
+        132.0601806640625
+      ],
+      "pixelBounds": [
+        81.5,
+        43.25,
+        162.25,
+        132.25
+      ],
+      "frameFile": "frames/wpf-joins/0018.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-plain-square-miter-4",
+      "paintBounds": [
+        81.63017272949219,
+        43.306884765625,
+        162.0601806640625,
+        132.0601806640625
+      ],
+      "pixelBounds": [
+        81.5,
+        43.25,
+        162.25,
+        132.25
+      ],
+      "frameFile": "frames/wpf-joins/0019.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-plain-square-miter-10",
+      "paintBounds": [
+        81.63017272949219,
+        43.306884765625,
+        162.0601806640625,
+        132.0601806640625
+      ],
+      "pixelBounds": [
+        81.5,
+        43.25,
+        162.25,
+        132.25
+      ],
+      "frameFile": "frames/wpf-joins/0020.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-plain-square-round-1",
+      "paintBounds": [
+        81.63017272949219,
+        43.9997444152832,
+        162.0601806640625,
+        132.0601806640625
+      ],
+      "pixelBounds": [
+        81.5,
+        44,
+        162.25,
+        132.25
+      ],
+      "frameFile": "frames/wpf-joins/0021.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-plain-square-round-4",
+      "paintBounds": [
+        81.63017272949219,
+        43.9997444152832,
+        162.0601806640625,
+        132.0601806640625
+      ],
+      "pixelBounds": [
+        81.5,
+        44,
+        162.25,
+        132.25
+      ],
+      "frameFile": "frames/wpf-joins/0022.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-plain-square-round-10",
+      "paintBounds": [
+        81.63017272949219,
+        43.9997444152832,
+        162.0601806640625,
+        132.0601806640625
+      ],
+      "pixelBounds": [
+        81.5,
+        44,
+        162.25,
+        132.25
+      ],
+      "frameFile": "frames/wpf-joins/0023.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-plain-square-bevel-1",
+      "paintBounds": [
+        81.63017272949219,
+        46.512569427490234,
+        162.0601806640625,
+        132.0601806640625
+      ],
+      "pixelBounds": [
+        81.5,
+        46.5,
+        162.25,
+        132.25
+      ],
+      "frameFile": "frames/wpf-joins/0024.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-plain-square-bevel-4",
+      "paintBounds": [
+        81.63017272949219,
+        46.512569427490234,
+        162.0601806640625,
+        132.0601806640625
+      ],
+      "pixelBounds": [
+        81.5,
+        46.5,
+        162.25,
+        132.25
+      ],
+      "frameFile": "frames/wpf-joins/0025.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-plain-square-bevel-10",
+      "paintBounds": [
+        81.63017272949219,
+        46.512569427490234,
+        162.0601806640625,
+        132.0601806640625
+      ],
+      "pixelBounds": [
+        81.5,
+        46.5,
+        162.25,
+        132.25
+      ],
+      "frameFile": "frames/wpf-joins/0026.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-repeat-butt-miter-1",
+      "paintBounds": [
+        85.11759948730469,
+        43.306884765625,
+        160.88348388671875,
+        126.17669677734375
+      ],
+      "pixelBounds": [
+        85,
+        43.25,
+        161,
+        126.25
+      ],
+      "frameFile": "frames/wpf-joins/0027.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-repeat-butt-miter-4",
+      "paintBounds": [
+        85.11759948730469,
+        43.306884765625,
+        160.88348388671875,
+        126.17669677734375
+      ],
+      "pixelBounds": [
+        85,
+        43.25,
+        161,
+        126.25
+      ],
+      "frameFile": "frames/wpf-joins/0028.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-repeat-butt-miter-10",
+      "paintBounds": [
+        85.11759948730469,
+        43.306884765625,
+        160.88348388671875,
+        126.17669677734375
+      ],
+      "pixelBounds": [
+        85,
+        43.25,
+        161,
+        126.25
+      ],
+      "frameFile": "frames/wpf-joins/0029.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-repeat-butt-round-1",
+      "paintBounds": [
+        85.11759948730469,
+        43.9997444152832,
+        160.88348388671875,
+        126.17669677734375
+      ],
+      "pixelBounds": [
+        85,
+        44,
+        161,
+        126.25
+      ],
+      "frameFile": "frames/wpf-joins/0030.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-repeat-butt-round-4",
+      "paintBounds": [
+        85.11759948730469,
+        43.9997444152832,
+        160.88348388671875,
+        126.17669677734375
+      ],
+      "pixelBounds": [
+        85,
+        44,
+        161,
+        126.25
+      ],
+      "frameFile": "frames/wpf-joins/0031.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-repeat-butt-round-10",
+      "paintBounds": [
+        85.11759948730469,
+        43.9997444152832,
+        160.88348388671875,
+        126.17669677734375
+      ],
+      "pixelBounds": [
+        85,
+        44,
+        161,
+        126.25
+      ],
+      "frameFile": "frames/wpf-joins/0032.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-repeat-butt-bevel-1",
+      "paintBounds": [
+        85.11759948730469,
+        43.306884765625,
+        160.88348388671875,
+        126.17669677734375
+      ],
+      "pixelBounds": [
+        85,
+        43.25,
+        161,
+        126.25
+      ],
+      "frameFile": "frames/wpf-joins/0033.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-repeat-butt-bevel-4",
+      "paintBounds": [
+        85.11759948730469,
+        43.306884765625,
+        160.88348388671875,
+        126.17669677734375
+      ],
+      "pixelBounds": [
+        85,
+        43.25,
+        161,
+        126.25
+      ],
+      "frameFile": "frames/wpf-joins/0034.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-repeat-butt-bevel-10",
+      "paintBounds": [
+        85.11759948730469,
+        43.306884765625,
+        160.88348388671875,
+        126.17669677734375
+      ],
+      "pixelBounds": [
+        85,
+        43.25,
+        161,
+        126.25
+      ],
+      "frameFile": "frames/wpf-joins/0035.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-repeat-round-miter-1",
+      "paintBounds": [
+        83.9995346069336,
+        43.306884765625,
+        161.00115966796875,
+        131.00115966796875
+      ],
+      "pixelBounds": [
+        84,
+        43.25,
+        161,
+        131
+      ],
+      "frameFile": "frames/wpf-joins/0036.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-repeat-round-miter-4",
+      "paintBounds": [
+        83.9995346069336,
+        43.306884765625,
+        161.00115966796875,
+        131.00115966796875
+      ],
+      "pixelBounds": [
+        84,
+        43.25,
+        161,
+        131
+      ],
+      "frameFile": "frames/wpf-joins/0037.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-repeat-round-miter-10",
+      "paintBounds": [
+        83.9995346069336,
+        43.306884765625,
+        161.00115966796875,
+        131.00115966796875
+      ],
+      "pixelBounds": [
+        84,
+        43.25,
+        161,
+        131
+      ],
+      "frameFile": "frames/wpf-joins/0038.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-repeat-round-round-1",
+      "paintBounds": [
+        83.9995346069336,
+        43.9997444152832,
+        161.00115966796875,
+        131.00115966796875
+      ],
+      "pixelBounds": [
+        84,
+        44,
+        161,
+        131
+      ],
+      "frameFile": "frames/wpf-joins/0039.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-repeat-round-round-4",
+      "paintBounds": [
+        83.9995346069336,
+        43.9997444152832,
+        161.00115966796875,
+        131.00115966796875
+      ],
+      "pixelBounds": [
+        84,
+        44,
+        161,
+        131
+      ],
+      "frameFile": "frames/wpf-joins/0040.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-repeat-round-round-10",
+      "paintBounds": [
+        83.9995346069336,
+        43.9997444152832,
+        161.00115966796875,
+        131.00115966796875
+      ],
+      "pixelBounds": [
+        84,
+        44,
+        161,
+        131
+      ],
+      "frameFile": "frames/wpf-joins/0041.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-repeat-round-bevel-1",
+      "paintBounds": [
+        83.9995346069336,
+        43.306884765625,
+        161.00115966796875,
+        131.00115966796875
+      ],
+      "pixelBounds": [
+        84,
+        43.25,
+        161,
+        131
+      ],
+      "frameFile": "frames/wpf-joins/0042.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-repeat-round-bevel-4",
+      "paintBounds": [
+        83.9995346069336,
+        43.306884765625,
+        161.00115966796875,
+        131.00115966796875
+      ],
+      "pixelBounds": [
+        84,
+        43.25,
+        161,
+        131
+      ],
+      "frameFile": "frames/wpf-joins/0043.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-repeat-round-bevel-10",
+      "paintBounds": [
+        83.9995346069336,
+        43.306884765625,
+        161.00115966796875,
+        131.00115966796875
+      ],
+      "pixelBounds": [
+        84,
+        43.25,
+        161,
+        131
+      ],
+      "frameFile": "frames/wpf-joins/0044.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-repeat-square-miter-1",
+      "paintBounds": [
+        81.63017272949219,
+        43.306884765625,
+        162.0601806640625,
+        132.0601806640625
+      ],
+      "pixelBounds": [
+        81.5,
+        43.25,
+        162.25,
+        132.25
+      ],
+      "frameFile": "frames/wpf-joins/0045.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-repeat-square-miter-4",
+      "paintBounds": [
+        81.63017272949219,
+        43.306884765625,
+        162.0601806640625,
+        132.0601806640625
+      ],
+      "pixelBounds": [
+        81.5,
+        43.25,
+        162.25,
+        132.25
+      ],
+      "frameFile": "frames/wpf-joins/0046.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-repeat-square-miter-10",
+      "paintBounds": [
+        81.63017272949219,
+        43.306884765625,
+        162.0601806640625,
+        132.0601806640625
+      ],
+      "pixelBounds": [
+        81.5,
+        43.25,
+        162.25,
+        132.25
+      ],
+      "frameFile": "frames/wpf-joins/0047.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-repeat-square-round-1",
+      "paintBounds": [
+        81.63017272949219,
+        43.9997444152832,
+        162.0601806640625,
+        132.0601806640625
+      ],
+      "pixelBounds": [
+        81.5,
+        44,
+        162.25,
+        132.25
+      ],
+      "frameFile": "frames/wpf-joins/0048.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-repeat-square-round-4",
+      "paintBounds": [
+        81.63017272949219,
+        43.9997444152832,
+        162.0601806640625,
+        132.0601806640625
+      ],
+      "pixelBounds": [
+        81.5,
+        44,
+        162.25,
+        132.25
+      ],
+      "frameFile": "frames/wpf-joins/0049.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-repeat-square-round-10",
+      "paintBounds": [
+        81.63017272949219,
+        43.9997444152832,
+        162.0601806640625,
+        132.0601806640625
+      ],
+      "pixelBounds": [
+        81.5,
+        44,
+        162.25,
+        132.25
+      ],
+      "frameFile": "frames/wpf-joins/0050.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-repeat-square-bevel-1",
+      "paintBounds": [
+        81.63017272949219,
+        43.306884765625,
+        162.0601806640625,
+        132.0601806640625
+      ],
+      "pixelBounds": [
+        81.5,
+        43.25,
+        162.25,
+        132.25
+      ],
+      "frameFile": "frames/wpf-joins/0051.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-repeat-square-bevel-4",
+      "paintBounds": [
+        81.63017272949219,
+        43.306884765625,
+        162.0601806640625,
+        132.0601806640625
+      ],
+      "pixelBounds": [
+        81.5,
+        43.25,
+        162.25,
+        132.25
+      ],
+      "frameFile": "frames/wpf-joins/0052.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-repeat-square-bevel-10",
+      "paintBounds": [
+        81.63017272949219,
+        43.306884765625,
+        162.0601806640625,
+        132.0601806640625
+      ],
+      "pixelBounds": [
+        81.5,
+        43.25,
+        162.25,
+        132.25
+      ],
+      "frameFile": "frames/wpf-joins/0053.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        90,
+        50,
+        155,
+        125
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            90,
+            120
+          ],
+          "segments": [
+            [
+              [
+                140,
+                50
+              ],
+              [
+                140,
+                50
+              ],
+              [
+                155,
+                125
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-plain-butt-miter-1",
+      "paintBounds": [
+        72.83860778808594,
+        65.19841003417969,
+        162.29551696777344,
+        144.70602416992188
+      ],
+      "pixelBounds": [
+        72.75,
+        65.25,
+        162.5,
+        144.75
+      ],
+      "frameFile": "frames/wpf-joins/0054.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-plain-butt-miter-4",
+      "paintBounds": [
+        72.83860778808594,
+        65.19841003417969,
+        162.29551696777344,
+        144.70602416992188
+      ],
+      "pixelBounds": [
+        72.75,
+        65.25,
+        162.5,
+        144.75
+      ],
+      "frameFile": "frames/wpf-joins/0055.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-plain-butt-miter-10",
+      "paintBounds": [
+        72.83860778808594,
+        65.19841003417969,
+        162.29551696777344,
+        144.70602416992188
+      ],
+      "pixelBounds": [
+        72.75,
+        65.25,
+        162.5,
+        144.75
+      ],
+      "frameFile": "frames/wpf-joins/0056.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-plain-butt-round-1",
+      "paintBounds": [
+        72.83860778808594,
+        66.30789184570312,
+        162.29551696777344,
+        144.70602416992188
+      ],
+      "pixelBounds": [
+        72.75,
+        66.25,
+        162.5,
+        144.75
+      ],
+      "frameFile": "frames/wpf-joins/0057.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-plain-butt-round-4",
+      "paintBounds": [
+        72.83860778808594,
+        66.30789184570312,
+        162.29551696777344,
+        144.70602416992188
+      ],
+      "pixelBounds": [
+        72.75,
+        66.25,
+        162.5,
+        144.75
+      ],
+      "frameFile": "frames/wpf-joins/0058.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-plain-butt-round-10",
+      "paintBounds": [
+        72.83860778808594,
+        66.30789184570312,
+        162.29551696777344,
+        144.70602416992188
+      ],
+      "pixelBounds": [
+        72.75,
+        66.25,
+        162.5,
+        144.75
+      ],
+      "frameFile": "frames/wpf-joins/0059.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-plain-butt-bevel-1",
+      "paintBounds": [
+        72.83860778808594,
+        67.39659118652344,
+        162.29551696777344,
+        144.70602416992188
+      ],
+      "pixelBounds": [
+        72.75,
+        67.25,
+        162.5,
+        144.75
+      ],
+      "frameFile": "frames/wpf-joins/0060.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-plain-butt-bevel-4",
+      "paintBounds": [
+        72.83860778808594,
+        67.39659118652344,
+        162.29551696777344,
+        144.70602416992188
+      ],
+      "pixelBounds": [
+        72.75,
+        67.25,
+        162.5,
+        144.75
+      ],
+      "frameFile": "frames/wpf-joins/0061.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-plain-butt-bevel-10",
+      "paintBounds": [
+        72.83860778808594,
+        67.39659118652344,
+        162.29551696777344,
+        144.70602416992188
+      ],
+      "pixelBounds": [
+        72.75,
+        67.25,
+        162.5,
+        144.75
+      ],
+      "frameFile": "frames/wpf-joins/0062.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-plain-round-miter-1",
+      "paintBounds": [
+        70.70068359375,
+        65.19841003417969,
+        162.2993927001953,
+        149.6927032470703
+      ],
+      "pixelBounds": [
+        70.5,
+        65.25,
+        162.5,
+        149.75
+      ],
+      "frameFile": "frames/wpf-joins/0063.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-plain-round-miter-4",
+      "paintBounds": [
+        70.70068359375,
+        65.19841003417969,
+        162.2993927001953,
+        149.6927032470703
+      ],
+      "pixelBounds": [
+        70.5,
+        65.25,
+        162.5,
+        149.75
+      ],
+      "frameFile": "frames/wpf-joins/0064.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-plain-round-miter-10",
+      "paintBounds": [
+        70.70068359375,
+        65.19841003417969,
+        162.2993927001953,
+        149.6927032470703
+      ],
+      "pixelBounds": [
+        70.5,
+        65.25,
+        162.5,
+        149.75
+      ],
+      "frameFile": "frames/wpf-joins/0065.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-plain-round-round-1",
+      "paintBounds": [
+        70.70068359375,
+        66.30789184570312,
+        162.2993927001953,
+        149.6927032470703
+      ],
+      "pixelBounds": [
+        70.5,
+        66.25,
+        162.5,
+        149.75
+      ],
+      "frameFile": "frames/wpf-joins/0066.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-plain-round-round-4",
+      "paintBounds": [
+        70.70068359375,
+        66.30789184570312,
+        162.2993927001953,
+        149.6927032470703
+      ],
+      "pixelBounds": [
+        70.5,
+        66.25,
+        162.5,
+        149.75
+      ],
+      "frameFile": "frames/wpf-joins/0067.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-plain-round-round-10",
+      "paintBounds": [
+        70.70068359375,
+        66.30789184570312,
+        162.2993927001953,
+        149.6927032470703
+      ],
+      "pixelBounds": [
+        70.5,
+        66.25,
+        162.5,
+        149.75
+      ],
+      "frameFile": "frames/wpf-joins/0068.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-plain-round-bevel-1",
+      "paintBounds": [
+        70.70068359375,
+        67.39659118652344,
+        162.2993927001953,
+        149.6927032470703
+      ],
+      "pixelBounds": [
+        70.5,
+        67.25,
+        162.5,
+        149.75
+      ],
+      "frameFile": "frames/wpf-joins/0069.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-plain-round-bevel-4",
+      "paintBounds": [
+        70.70068359375,
+        67.39659118652344,
+        162.2993927001953,
+        149.6927032470703
+      ],
+      "pixelBounds": [
+        70.5,
+        67.25,
+        162.5,
+        149.75
+      ],
+      "frameFile": "frames/wpf-joins/0070.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-plain-round-bevel-10",
+      "paintBounds": [
+        70.70068359375,
+        67.39659118652344,
+        162.2993927001953,
+        149.6927032470703
+      ],
+      "pixelBounds": [
+        70.5,
+        67.25,
+        162.5,
+        149.75
+      ],
+      "frameFile": "frames/wpf-joins/0071.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-plain-square-miter-1",
+      "paintBounds": [
+        67.67720794677734,
+        65.19841003417969,
+        162.53085327148438,
+        150.35415649414062
+      ],
+      "pixelBounds": [
+        67.75,
+        65.25,
+        162.75,
+        150.5
+      ],
+      "frameFile": "frames/wpf-joins/0072.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-plain-square-miter-4",
+      "paintBounds": [
+        67.67720794677734,
+        65.19841003417969,
+        162.53085327148438,
+        150.35415649414062
+      ],
+      "pixelBounds": [
+        67.75,
+        65.25,
+        162.75,
+        150.5
+      ],
+      "frameFile": "frames/wpf-joins/0073.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-plain-square-miter-10",
+      "paintBounds": [
+        67.67720794677734,
+        65.19841003417969,
+        162.53085327148438,
+        150.35415649414062
+      ],
+      "pixelBounds": [
+        67.75,
+        65.25,
+        162.75,
+        150.5
+      ],
+      "frameFile": "frames/wpf-joins/0074.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-plain-square-round-1",
+      "paintBounds": [
+        67.67720794677734,
+        66.30789184570312,
+        162.53085327148438,
+        150.35415649414062
+      ],
+      "pixelBounds": [
+        67.75,
+        66.25,
+        162.75,
+        150.5
+      ],
+      "frameFile": "frames/wpf-joins/0075.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-plain-square-round-4",
+      "paintBounds": [
+        67.67720794677734,
+        66.30789184570312,
+        162.53085327148438,
+        150.35415649414062
+      ],
+      "pixelBounds": [
+        67.75,
+        66.25,
+        162.75,
+        150.5
+      ],
+      "frameFile": "frames/wpf-joins/0076.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-plain-square-round-10",
+      "paintBounds": [
+        67.67720794677734,
+        66.30789184570312,
+        162.53085327148438,
+        150.35415649414062
+      ],
+      "pixelBounds": [
+        67.75,
+        66.25,
+        162.75,
+        150.5
+      ],
+      "frameFile": "frames/wpf-joins/0077.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-plain-square-bevel-1",
+      "paintBounds": [
+        67.67720794677734,
+        67.39659118652344,
+        162.53085327148438,
+        150.35415649414062
+      ],
+      "pixelBounds": [
+        67.75,
+        67.25,
+        162.75,
+        150.5
+      ],
+      "frameFile": "frames/wpf-joins/0078.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-plain-square-bevel-4",
+      "paintBounds": [
+        67.67720794677734,
+        67.39659118652344,
+        162.53085327148438,
+        150.35415649414062
+      ],
+      "pixelBounds": [
+        67.75,
+        67.25,
+        162.75,
+        150.5
+      ],
+      "frameFile": "frames/wpf-joins/0079.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-plain-square-bevel-10",
+      "paintBounds": [
+        67.67720794677734,
+        67.39659118652344,
+        162.53085327148438,
+        150.35415649414062
+      ],
+      "pixelBounds": [
+        67.75,
+        67.25,
+        162.75,
+        150.5
+      ],
+      "frameFile": "frames/wpf-joins/0080.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-repeat-butt-miter-1",
+      "paintBounds": [
+        72.83860778808594,
+        65.19841003417969,
+        162.29551696777344,
+        144.70602416992188
+      ],
+      "pixelBounds": [
+        72.75,
+        65.25,
+        162.5,
+        144.75
+      ],
+      "frameFile": "frames/wpf-joins/0081.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-repeat-butt-miter-4",
+      "paintBounds": [
+        72.83860778808594,
+        65.19841003417969,
+        162.29551696777344,
+        144.70602416992188
+      ],
+      "pixelBounds": [
+        72.75,
+        65.25,
+        162.5,
+        144.75
+      ],
+      "frameFile": "frames/wpf-joins/0082.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-repeat-butt-miter-10",
+      "paintBounds": [
+        72.83860778808594,
+        65.19841003417969,
+        162.29551696777344,
+        144.70602416992188
+      ],
+      "pixelBounds": [
+        72.75,
+        65.25,
+        162.5,
+        144.75
+      ],
+      "frameFile": "frames/wpf-joins/0083.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-repeat-butt-round-1",
+      "paintBounds": [
+        72.83860778808594,
+        66.30789184570312,
+        162.29551696777344,
+        144.70602416992188
+      ],
+      "pixelBounds": [
+        72.75,
+        66.25,
+        162.5,
+        144.75
+      ],
+      "frameFile": "frames/wpf-joins/0084.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-repeat-butt-round-4",
+      "paintBounds": [
+        72.83860778808594,
+        66.30789184570312,
+        162.29551696777344,
+        144.70602416992188
+      ],
+      "pixelBounds": [
+        72.75,
+        66.25,
+        162.5,
+        144.75
+      ],
+      "frameFile": "frames/wpf-joins/0085.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-repeat-butt-round-10",
+      "paintBounds": [
+        72.83860778808594,
+        66.30789184570312,
+        162.29551696777344,
+        144.70602416992188
+      ],
+      "pixelBounds": [
+        72.75,
+        66.25,
+        162.5,
+        144.75
+      ],
+      "frameFile": "frames/wpf-joins/0086.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-repeat-butt-bevel-1",
+      "paintBounds": [
+        72.83860778808594,
+        65.19841003417969,
+        162.29551696777344,
+        144.70602416992188
+      ],
+      "pixelBounds": [
+        72.75,
+        65.25,
+        162.5,
+        144.75
+      ],
+      "frameFile": "frames/wpf-joins/0087.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-repeat-butt-bevel-4",
+      "paintBounds": [
+        72.83860778808594,
+        65.19841003417969,
+        162.29551696777344,
+        144.70602416992188
+      ],
+      "pixelBounds": [
+        72.75,
+        65.25,
+        162.5,
+        144.75
+      ],
+      "frameFile": "frames/wpf-joins/0088.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-repeat-butt-bevel-10",
+      "paintBounds": [
+        72.83860778808594,
+        65.19841003417969,
+        162.29551696777344,
+        144.70602416992188
+      ],
+      "pixelBounds": [
+        72.75,
+        65.25,
+        162.5,
+        144.75
+      ],
+      "frameFile": "frames/wpf-joins/0089.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Flat"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-repeat-round-miter-1",
+      "paintBounds": [
+        70.70068359375,
+        65.19841003417969,
+        162.2993927001953,
+        149.6927032470703
+      ],
+      "pixelBounds": [
+        70.5,
+        65.25,
+        162.5,
+        149.75
+      ],
+      "frameFile": "frames/wpf-joins/0090.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-repeat-round-miter-4",
+      "paintBounds": [
+        70.70068359375,
+        65.19841003417969,
+        162.2993927001953,
+        149.6927032470703
+      ],
+      "pixelBounds": [
+        70.5,
+        65.25,
+        162.5,
+        149.75
+      ],
+      "frameFile": "frames/wpf-joins/0091.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-repeat-round-miter-10",
+      "paintBounds": [
+        70.70068359375,
+        65.19841003417969,
+        162.2993927001953,
+        149.6927032470703
+      ],
+      "pixelBounds": [
+        70.5,
+        65.25,
+        162.5,
+        149.75
+      ],
+      "frameFile": "frames/wpf-joins/0092.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-repeat-round-round-1",
+      "paintBounds": [
+        70.70068359375,
+        66.30789184570312,
+        162.2993927001953,
+        149.6927032470703
+      ],
+      "pixelBounds": [
+        70.5,
+        66.25,
+        162.5,
+        149.75
+      ],
+      "frameFile": "frames/wpf-joins/0093.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-repeat-round-round-4",
+      "paintBounds": [
+        70.70068359375,
+        66.30789184570312,
+        162.2993927001953,
+        149.6927032470703
+      ],
+      "pixelBounds": [
+        70.5,
+        66.25,
+        162.5,
+        149.75
+      ],
+      "frameFile": "frames/wpf-joins/0094.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-repeat-round-round-10",
+      "paintBounds": [
+        70.70068359375,
+        66.30789184570312,
+        162.2993927001953,
+        149.6927032470703
+      ],
+      "pixelBounds": [
+        70.5,
+        66.25,
+        162.5,
+        149.75
+      ],
+      "frameFile": "frames/wpf-joins/0095.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-repeat-round-bevel-1",
+      "paintBounds": [
+        70.70068359375,
+        65.19841003417969,
+        162.2993927001953,
+        149.6927032470703
+      ],
+      "pixelBounds": [
+        70.5,
+        65.25,
+        162.5,
+        149.75
+      ],
+      "frameFile": "frames/wpf-joins/0096.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-repeat-round-bevel-4",
+      "paintBounds": [
+        70.70068359375,
+        65.19841003417969,
+        162.2993927001953,
+        149.6927032470703
+      ],
+      "pixelBounds": [
+        70.5,
+        65.25,
+        162.5,
+        149.75
+      ],
+      "frameFile": "frames/wpf-joins/0097.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-repeat-round-bevel-10",
+      "paintBounds": [
+        70.70068359375,
+        65.19841003417969,
+        162.2993927001953,
+        149.6927032470703
+      ],
+      "pixelBounds": [
+        70.5,
+        65.25,
+        162.5,
+        149.75
+      ],
+      "frameFile": "frames/wpf-joins/0098.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Round"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-repeat-square-miter-1",
+      "paintBounds": [
+        67.67720794677734,
+        65.19841003417969,
+        162.53085327148438,
+        150.35415649414062
+      ],
+      "pixelBounds": [
+        67.75,
+        65.25,
+        162.75,
+        150.5
+      ],
+      "frameFile": "frames/wpf-joins/0099.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-repeat-square-miter-4",
+      "paintBounds": [
+        67.67720794677734,
+        65.19841003417969,
+        162.53085327148438,
+        150.35415649414062
+      ],
+      "pixelBounds": [
+        67.75,
+        65.25,
+        162.75,
+        150.5
+      ],
+      "frameFile": "frames/wpf-joins/0100.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-repeat-square-miter-10",
+      "paintBounds": [
+        67.67720794677734,
+        65.19841003417969,
+        162.53085327148438,
+        150.35415649414062
+      ],
+      "pixelBounds": [
+        67.75,
+        65.25,
+        162.75,
+        150.5
+      ],
+      "frameFile": "frames/wpf-joins/0101.png",
+      "pens": [
+        {
+          "join": "Miter",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-repeat-square-round-1",
+      "paintBounds": [
+        67.67720794677734,
+        66.30789184570312,
+        162.53085327148438,
+        150.35415649414062
+      ],
+      "pixelBounds": [
+        67.75,
+        66.25,
+        162.75,
+        150.5
+      ],
+      "frameFile": "frames/wpf-joins/0102.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-repeat-square-round-4",
+      "paintBounds": [
+        67.67720794677734,
+        66.30789184570312,
+        162.53085327148438,
+        150.35415649414062
+      ],
+      "pixelBounds": [
+        67.75,
+        66.25,
+        162.75,
+        150.5
+      ],
+      "frameFile": "frames/wpf-joins/0103.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-repeat-square-round-10",
+      "paintBounds": [
+        67.67720794677734,
+        66.30789184570312,
+        162.53085327148438,
+        150.35415649414062
+      ],
+      "pixelBounds": [
+        67.75,
+        66.25,
+        162.75,
+        150.5
+      ],
+      "frameFile": "frames/wpf-joins/0104.png",
+      "pens": [
+        {
+          "join": "Round",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-repeat-square-bevel-1",
+      "paintBounds": [
+        67.67720794677734,
+        65.19841003417969,
+        162.53085327148438,
+        150.35415649414062
+      ],
+      "pixelBounds": [
+        67.75,
+        65.25,
+        162.75,
+        150.5
+      ],
+      "frameFile": "frames/wpf-joins/0105.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-repeat-square-bevel-4",
+      "paintBounds": [
+        67.67720794677734,
+        65.19841003417969,
+        162.53085327148438,
+        150.35415649414062
+      ],
+      "pixelBounds": [
+        67.75,
+        65.25,
+        162.75,
+        150.5
+      ],
+      "frameFile": "frames/wpf-joins/0106.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affine-repeat-square-bevel-10",
+      "paintBounds": [
+        67.67720794677734,
+        65.19841003417969,
+        162.53085327148438,
+        150.35415649414062
+      ],
+      "pixelBounds": [
+        67.75,
+        65.25,
+        162.75,
+        150.5
+      ],
+      "frameFile": "frames/wpf-joins/0107.png",
+      "pens": [
+        {
+          "join": "Bevel",
+          "limit": 1,
+          "width": 12,
+          "cap": "Square"
+        }
+      ],
+      "animation": [],
+      "geometryBounds": [
+        78,
+        72,
+        155,
+        144
+      ],
+      "flattenedTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "figures": [
+        {
+          "closed": false,
+          "start": [
+            78,
+            120
+          ],
+          "segments": [
+            [
+              [
+                152,
+                72
+              ],
+              [
+                152,
+                72
+              ],
+              [
+                155,
+                144
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

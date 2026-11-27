@@ -1,0 +1,282 @@
+// Native Profile sampling of the production text dialog and operation.
+import 'dart:async';
+import 'dart:convert';
+import 'dart:developer' as developer;
+import 'dart:io';
+import 'dart:isolate';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:mbsketch/application/editor_cubit.dart';
+import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/presentation/text_editor/text_editor_dialog.dart';
+import 'package:mbsketch/presentation/editor_app.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+
+Future<Map<String, Object?>> memory() async {
+  final info = await developer.Service.getInfo();
+  if (info.serverUri == null) throw StateError('VM service is required');
+  final client = HttpClient();
+  try {
+    final uri = info.serverUri!
+        .resolve('getAllocationProfile')
+        .replace(
+          queryParameters: {
+            'isolateId': developer.Service.getIsolateId(Isolate.current)!,
+            'gc': 'true',
+          },
+        );
+    final response = await (await client.getUrl(uri)).close();
+    final result = jsonDecode(await utf8.decoder.bind(response).join()) as Map;
+    if (result['error'] != null) throw StateError('${result['error']}');
+    return {
+      'rssAfterGCBytes': ProcessInfo.currentRss,
+      'maxRssBytes': ProcessInfo.maxRss,
+      'dartMemoryAfterGC': (result['result'] as Map)['memoryUsage'],
+    };
+  } finally {
+    client.close(force: true);
+  }
+}
+
+double percentile(List<int> values, double fraction) {
+  final sorted = List<int>.of(values)..sort();
+  return sorted[((sorted.length - 1) * fraction).round()] / 1000;
+}
+
+void main() {
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  testWidgets('production text operation Profile comparison', (tester) async {
+    final previous = SharedPreferencesAsyncPlatform.instance;
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
+    final samples = <Map<String, Object?>>[];
+    dynamic window;
+    EditorCubit? editor;
+    Future<void> ready() async {
+      for (var i = 0; i < 7500; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 8));
+        await tester.pump();
+        if (find.byType(EditorWindow).evaluate().isNotEmpty) {
+          window = tester.state(find.byType(EditorWindow));
+          editor = window.editor as EditorCubit;
+          if (window.ready == true &&
+              !editor!.state.busy &&
+              editor!.state.plan != null)
+            return;
+        }
+      }
+      throw StateError('Editor not ready');
+    }
+
+    Future<void> finish(Future<void> operation) async {
+      var done = false;
+      Object? failure;
+      operation.then(
+        (_) => done = true,
+        onError: (Object e) {
+          failure = e;
+          done = true;
+        },
+      );
+      for (var i = 0; !done && i < 7500; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 8));
+        await tester.pump();
+      }
+      if (!done) throw StateError('Operation did not finish');
+      if (failure != null) throw failure!;
+    }
+
+    Future<void> dialogGone() async {
+      for (var i = 0; i < 7500; i++) {
+        if (find.byType(TextEditorDialog).evaluate().isEmpty) return;
+        await Future<void>.delayed(const Duration(milliseconds: 8));
+        await tester.pump();
+      }
+      throw StateError('Dialog did not close');
+    }
+
+    Future<void> dialogReady() async {
+      for (var i = 0; i < 7500; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 8));
+        await tester.pump();
+        final dynamic state = tester.state(find.byType(TextEditorDialog));
+        if (!state.cubit.state.busy) return;
+      }
+      throw StateError('Text preview not ready');
+    }
+
+    try {
+      await tester.pumpWidget(const OpenDoodlerApp(showDemo: true));
+      await ready();
+      for (var repetition = 0; repetition < 3; repetition++) {
+        const large = bool.fromEnvironment('MBSKETCH_TEXT_LARGE');
+        editor!.load(
+          DoodleProject(
+            id: 'text-$repetition',
+            scenes: [
+              Scene(
+                graphics: [
+                  if (large)
+                    for (var i = 0; i < 1200; i++)
+                      Graphic(
+                        id: 'existing-$i',
+                        svg: '<svg width="20" height="20"><rect width="20" height="20" fill="#999999"/></svg>',
+                        x: (i % 40) * 25,
+                        y: (i ~/ 40) * 25,
+                        width: 20,
+                        height: 20,
+                        duration: .2,
+                      ),
+                ],
+              ),
+            ],
+          ),
+        );
+        await ready();
+        final before = await memory();
+        final previewMicros = <int>[];
+        final commitMicros = <int>[];
+        final readyMicros = <int>[];
+        final pulseGaps = <int>[];
+        final clock = Stopwatch()..start();
+        var lastPulse = 0;
+        var peak = ProcessInfo.currentRss;
+        final pulse = Timer.periodic(const Duration(milliseconds: 16), (_) {
+          final now = clock.elapsedMicroseconds;
+          pulseGaps.add(now - lastPulse);
+          lastPulse = now;
+          if (ProcessInfo.currentRss > peak) peak = ProcessInfo.currentRss;
+        });
+        final frameTimes = <ui.FrameTiming>[];
+        final phases = <Map<String, Object?>>[];
+        void phase(String value) =>
+            phases.add({'start': developer.Timeline.now, 'label': value});
+        void collectFrames(List<ui.FrameTiming> values) =>
+            frameTimes.addAll(values);
+        binding.addTimingsCallback(collectFrames);
+        try {
+          await binding.watchPerformance(() async {
+            for (final text in [
+              'Packages 123',
+              'حزم عربية ١٢٣',
+              List.filled(8, 'حزم Packages 123').join('\n'),
+            ]) {
+              for (var iteration = 0; iteration < 4; iteration++) {
+                final existing = iteration == 0
+                    ? null
+                    : editor!.state.scene.graphics.last;
+                phase('open-$iteration');
+                final operation = window.textEditor(existing) as Future<void>;
+                await tester.pump();
+                await dialogReady();
+                final previewClock = Stopwatch()..start();
+                final dynamic input = tester.state(
+                  find.byType(TextEditorDialog),
+                );
+                phase('input-$iteration');
+                input.text.text = '$text $iteration';
+                await tester.pump();
+                await dialogReady();
+                previewMicros.add(previewClock.elapsedMicroseconds);
+                phase('apply-$iteration');
+                final commitClock = Stopwatch()..start();
+                await tester.tap(
+                  find.descendant(
+                    of: find.byType(TextEditorDialog),
+                    matching: find.byType(FilledButton),
+                  ),
+                );
+                await finish(operation);
+                commitMicros.add(commitClock.elapsedMicroseconds);
+                phase('ready-$iteration');
+                await ready();
+                readyMicros.add(commitClock.elapsedMicroseconds);
+                await dialogGone();
+              }
+              phase('cancel-open');
+              final cancel = window.textEditor(
+                editor!.state.scene.graphics.last,
+              ) as Future<void>;
+              await tester.pump();
+              await dialogReady();
+              phase('cancel');
+              await tester.tap(find.text('Cancel'));
+              await finish(cancel);
+              await ready();
+              await dialogGone();
+            }
+          }, reportKey: 'textFrames-$repetition');
+        } finally {
+          binding.removeTimingsCallback(collectFrames);
+        }
+        pulse.cancel();
+        final refresh =
+            binding.platformDispatcher.views.first.display.refreshRate;
+        final budgetUs = refresh > 0 ? 1000000 / refresh : null;
+        samples.add({
+          'repetition': repetition,
+          'before': before,
+          'after': await memory(),
+          'previewMicros': previewMicros,
+          'commitMicros': commitMicros,
+          'readyMicros': readyMicros,
+          'pulseMicros': pulseGaps,
+          'sampledPeakRssBytes': peak,
+          'previewP90Ms': percentile(previewMicros, .9),
+          'commitP90Ms': percentile(commitMicros, .9),
+          'readyP90Ms': percentile(readyMicros, .9),
+          'pulseP99Ms': percentile(pulseGaps, .99),
+          'graphicCount': editor!.state.scene.graphics.length,
+          'large': large,
+          'displayRefreshRate': refresh,
+          'reportedRefreshBudgetUs': budgetUs,
+          'phases': phases,
+          'rawFrameMicros': [
+            for (final frame in frameTimes)
+              {
+                'buildStart': frame.timestampInMicroseconds(
+                  ui.FramePhase.buildStart,
+                ),
+                'build': frame.buildDuration.inMicroseconds,
+                'raster': frame.rasterDuration.inMicroseconds,
+              },
+          ],
+          'reportedRefreshBuildMisses': budgetUs == null
+              ? null
+              : frameTimes
+                    .where(
+                      (frame) => frame.buildDuration.inMicroseconds > budgetUs,
+                    )
+                    .length,
+          'reportedRefreshRasterMisses': budgetUs == null
+              ? null
+              : frameTimes
+                    .where(
+                      (frame) => frame.rasterDuration.inMicroseconds > budgetUs,
+                    )
+                    .length,
+        });
+      }
+      await tester.pumpWidget(const SizedBox());
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+      binding.reportData ??= {};
+      binding.reportData!['textOperation'] = {
+        'samples': samples,
+        'disposed': await memory(),
+        'viewport': {
+          'physicalWidth': tester.view.physicalSize.width,
+          'physicalHeight': tester.view.physicalSize.height,
+          'dpr': tester.view.devicePixelRatio,
+        },
+      };
+    } finally {
+      await tester.pumpWidget(const SizedBox());
+      SharedPreferencesAsyncPlatform.instance = previous;
+    }
+  });
+}

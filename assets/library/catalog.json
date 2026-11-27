@@ -1,0 +1,77 @@
+[
+  {
+    "name": "Rectangle",
+    "asset": "assets/library/shape-Rectangle.svg",
+    "category": "Shapes"
+  },
+  {
+    "name": "Rectangle-rounded",
+    "asset": "assets/library/shape-Rectangle-rounded.svg",
+    "category": "Shapes"
+  },
+  {
+    "name": "Square",
+    "asset": "assets/library/shape-Square.svg",
+    "category": "Shapes"
+  },
+  {
+    "name": "Square-rounded",
+    "asset": "assets/library/shape-Square-rounded.svg",
+    "category": "Shapes"
+  },
+  {
+    "name": "Circle",
+    "asset": "assets/library/shape-Circle.svg",
+    "category": "Shapes"
+  },
+  {
+    "name": "Ellipse-Vertical",
+    "asset": "assets/library/shape-Ellipse-Vertical.svg",
+    "category": "Shapes"
+  },
+  {
+    "name": "Line-Horizontal",
+    "asset": "assets/library/shape-Line-Horizontal.svg",
+    "category": "Shapes"
+  },
+  {
+    "name": "Triangle",
+    "asset": "assets/library/shape-Triangle.svg",
+    "category": "Shapes"
+  },
+  {
+    "name": "Speech-Bubble",
+    "asset": "assets/library/shape-Speech-Bubble.svg",
+    "category": "Shapes"
+  },
+  {
+    "name": "Thought-Bubble",
+    "asset": "assets/library/shape-Thought-Bubble.svg",
+    "category": "Shapes"
+  },
+  {
+    "name": "peep-102",
+    "asset": "assets/library/peep-102.svg",
+    "category": "Graphics"
+  },
+  {
+    "name": "peep-43",
+    "asset": "assets/library/peep-43.svg",
+    "category": "Graphics"
+  },
+  {
+    "name": "peep-61",
+    "asset": "assets/library/peep-61.svg",
+    "category": "Graphics"
+  },
+  {
+    "name": "peep-64",
+    "asset": "assets/library/peep-64.svg",
+    "category": "Graphics"
+  },
+  {
+    "name": "undraw_love_is_in_the_air_4uud",
+    "asset": "assets/library/undraw_love_is_in_the_air_4uud.svg",
+    "category": "Graphics"
+  }
+]

@@ -1,0 +1,64 @@
+import '../application/tracking_engine.dart';
+import '../application/verified_tracking_engine.dart';
+import '../application/video_document_cubit.dart';
+import '../application/video_inspector.dart';
+import '../application/video_target_draft.dart';
+import '../application/video_tracking_review.dart';
+import 'native_tracking_engine.dart';
+
+/// Desktop composition only. Native source inspection and analysis are owned
+/// per operation; the review borrows the factory's executable and inspector.
+class NativeTrackingReviewFactory {
+  NativeTrackingReviewFactory({
+    required this.executable,
+    required this.inspector,
+  });
+  final String executable;
+  final VideoInspector inspector;
+
+  VideoTrackingReview newTarget(
+    VideoDocumentCubit owner,
+    VideoTargetDraft draft,
+  ) {
+    late final VideoTrackingReview review;
+    review = VideoTrackingReview.newTarget(
+      owner: owner,
+      engine: _engine(() => review),
+      draft: draft,
+    );
+    return review;
+  }
+
+  VideoTrackingReview existingTarget(
+    VideoDocumentCubit owner,
+    String targetId,
+  ) {
+    late final VideoTrackingReview review;
+    review = VideoTrackingReview.existingTarget(
+      owner: owner,
+      engine: _engine(() => review),
+      targetId: targetId,
+    );
+    return review;
+  }
+
+  TrackingEngine _engine(VideoTrackingReview Function() review) =>
+      VerifiedTrackingEngine(
+        inspector: inspector,
+        resolveSource: (_) => review().currentSource,
+        engine: NativeTrackingEngine(
+          executable: executable,
+          resolveInput: (request) async {
+            final current = review();
+            final anchor = current.analysisAnchor(request);
+            return NativeTrackingInput(
+              videoPath: current.currentSource.path,
+              identity: request.identity,
+              target: anchor.region,
+              viewport: anchor.viewport,
+              anchorTransform: anchor.transform,
+            );
+          },
+        ),
+      );
+}

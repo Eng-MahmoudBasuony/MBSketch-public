@@ -1,0 +1,22 @@
+{
+  "kind": "device",
+  "title": "Explain the screen, keep the context",
+  "app": "My Tasks",
+  "section": "Today",
+  "rows": [
+    {
+      "label": "Read Dart docs",
+      "checked": true
+    },
+    {
+      "label": "Build a widget",
+      "checked": false
+    },
+    {
+      "label": "Review the app",
+      "checked": false
+    }
+  ],
+  "action": "Add task",
+  "explanation": "Focus on the action"
+}

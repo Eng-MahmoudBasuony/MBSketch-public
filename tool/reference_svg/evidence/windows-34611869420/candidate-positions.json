@@ -1,0 +1,90 @@
+{
+  "inputSha256": "f0936d231d3b552d401da1656711ce956b577366edbc549fc3de2d038199002b",
+  "cases": [
+    {
+      "id": "quadratic-identity",
+      "sampleCount": 101,
+      "maxDistance": 9.170798000221738e-06,
+      "rmsDistance": 3.7501814802005285e-06
+    },
+    {
+      "id": "quadratic-affine",
+      "sampleCount": 101,
+      "maxDistance": 1.0867692553797938e-05,
+      "rmsDistance": 5.057782745213611e-06
+    },
+    {
+      "id": "smooth-q-identity",
+      "sampleCount": 101,
+      "maxDistance": 1.8313393854517826e-05,
+      "rmsDistance": 7.547789880634238e-06
+    },
+    {
+      "id": "smooth-q-affine",
+      "sampleCount": 101,
+      "maxDistance": 1.765568208098651e-05,
+      "rmsDistance": 7.068657896192117e-06
+    },
+    {
+      "id": "relative-q-identity",
+      "sampleCount": 101,
+      "maxDistance": 1.8313393854517826e-05,
+      "rmsDistance": 7.547789880634238e-06
+    },
+    {
+      "id": "relative-q-affine",
+      "sampleCount": 101,
+      "maxDistance": 1.765568208098651e-05,
+      "rmsDistance": 7.068657896192117e-06
+    },
+    {
+      "id": "arc-small-identity",
+      "sampleCount": 101,
+      "maxDistance": 0.014991038139776217,
+      "rmsDistance": 0.010563599225842317
+    },
+    {
+      "id": "arc-small-affine",
+      "sampleCount": 101,
+      "maxDistance": 0.0163668660119274,
+      "rmsDistance": 0.0114507348089893
+    },
+    {
+      "id": "arc-large-identity",
+      "sampleCount": 101,
+      "maxDistance": 4.374829340275187e-05,
+      "rmsDistance": 1.3040711226480519e-05
+    },
+    {
+      "id": "arc-large-affine",
+      "sampleCount": 101,
+      "maxDistance": 4.666509813737004e-05,
+      "rmsDistance": 2.370997020715051e-05
+    },
+    {
+      "id": "arc-scaled-identity",
+      "sampleCount": 101,
+      "maxDistance": 0.00528715621519421,
+      "rmsDistance": 0.004535550348767788
+    },
+    {
+      "id": "arc-scaled-affine",
+      "sampleCount": 101,
+      "maxDistance": 0.005004581546811569,
+      "rmsDistance": 0.004470622159281052
+    },
+    {
+      "id": "mixed-identity",
+      "sampleCount": 101,
+      "maxDistance": 1.9774601639241198e-05,
+      "rmsDistance": 6.510183519951002e-06
+    },
+    {
+      "id": "mixed-affine",
+      "sampleCount": 101,
+      "maxDistance": 2.702243645734995e-05,
+      "rmsDistance": 1.238390521043923e-05
+    }
+  ],
+  "scope": "101 equal arc-length positions per contour in document units. WPF flattened polyline approximation; not original frame timing or raster parity."
+}

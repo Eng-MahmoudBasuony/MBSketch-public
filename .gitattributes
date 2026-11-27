@@ -1,0 +1,6 @@
+# Preserve upstream SVG source formatting, including its CRLF and trailing spaces.
+assets/library/*.svg -whitespace
+web/vendor/** -whitespace
+
+# Preserve the exact Windows-captured evidence bytes checked by inputSha256.
+tool/reference_scene/evidence/windows-34664627400/scene-input.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

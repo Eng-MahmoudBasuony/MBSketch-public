@@ -1,0 +1,561 @@
+import 'package:flutter/services.dart';
+import 'package:mbsketch/presentation/timeline_strip.dart';
+import 'package:mbsketch/features/timeline_view/timeline_panel.dart';
+import 'package:mbsketch/features/timeline_view/timeline_view_cubit.dart';
+import 'package:mbsketch/features/timeline_view/workspace_split.dart';
+import 'package:mbsketch/features/focus/focus_effect.dart';
+import 'package:mbsketch/engine/timeline.dart';
+import 'package:mbsketch/engine/renderer.dart';
+import 'dart:convert';
+import 'dart:developer' as developer;
+import 'dart:io';
+import 'dart:isolate';
+import 'dart:math' as math;
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:mbsketch/application/editor_cubit.dart';
+import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/engine/artwork.dart';
+import 'package:mbsketch/features/drawing/drawing_surface.dart';
+import 'package:mbsketch/features/image_elements/image_import.dart';
+import 'package:mbsketch/presentation/editor_app.dart';
+import 'package:mbsketch/infrastructure/project_importer.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+
+Future<Map<String, dynamic>> vmRpc(
+  String method,
+  Map<String, String> arguments,
+) async {
+  final info = await developer.Service.getInfo();
+  if (info.serverUri == null) return {'error': 'VM service unavailable'};
+  final client = HttpClient();
+  try {
+    final uri = info.serverUri!
+        .resolve(method)
+        .replace(
+          queryParameters: {
+            'isolateId': developer.Service.getIsolateId(Isolate.current)!,
+            ...arguments,
+          },
+        );
+    final response = await (await client.getUrl(uri)).close();
+    final json = jsonDecode(
+      await utf8.decoder.bind(response).join(),
+    ) as Map<String, dynamic>;
+    return (json['result'] ?? json) as Map<String, dynamic>;
+  } finally {
+    client.close(force: true);
+  }
+}
+
+Future<Map<String, Object?>> cpuSummary() async {
+  final profile = await vmRpc('getCpuSamples', {
+    'timeOriginMicros': '0',
+    'timeExtentMicros': '1000000000000000',
+  });
+  final functions = profile['functions'] as List? ?? [];
+  final sorted = functions.map((entry) => entry as Map).toList()
+    ..sort(
+      (a, b) => ((b['inclusiveTicks'] ?? 0) as int).compareTo(
+        (a['inclusiveTicks'] ?? 0) as int,
+      ),
+    );
+  return {
+    'sampleCount': profile['sampleCount'],
+    'error': profile['error'],
+    'topFunctions': [
+      for (final f in sorted.take(35))
+        {
+          'name': (f['function'] as Map?)?['name'],
+          'inclusiveTicks': f['inclusiveTicks'],
+          'exclusiveTicks': f['exclusiveTicks'],
+        },
+    ],
+  };
+}
+
+Future<Map<String, Object?>> memory() async {
+  final info = await developer.Service.getInfo();
+  final result = <String, Object?>{
+    'rssBytes': ProcessInfo.currentRss,
+    'maxRssBytes': ProcessInfo.maxRss,
+  };
+  if (info.serverUri != null) {
+    final client = HttpClient();
+    try {
+      final uri = info.serverUri!
+          .resolve('getAllocationProfile')
+          .replace(
+            queryParameters: {
+              'isolateId': developer.Service.getIsolateId(Isolate.current)!,
+              'gc': 'true',
+            },
+          );
+      final response = await (await client.getUrl(uri)).close();
+      final json = jsonDecode(await utf8.decoder.bind(response).join()) as Map;
+      result['dartMemoryAfterGC'] = (json['result'] as Map?)?['memoryUsage'];
+      if (json['error'] != null) result['vmError'] = json['error'];
+    } catch (error) {
+      result['vmError'] = error.toString();
+    } finally {
+      client.close(force: true);
+    }
+  }
+  result['rssAfterGCBytes'] = ProcessInfo.currentRss;
+  return result;
+}
+
+Future<Graphic> rasterFixture() async {
+  final recorder = ui.PictureRecorder();
+  final canvas = Canvas(recorder);
+  canvas.drawColor(const Color(0xfff1f5f9), BlendMode.src);
+  for (var i = 0; i < 80; i++) {
+    canvas.drawCircle(
+      Offset((i * 37 % 1024).toDouble(), (i * 29 % 768).toDouble()),
+      12,
+      Paint()..color = Color(0xff000000 | (i * 13579 & 0xffffff)),
+    );
+  }
+  final picture = recorder.endRecording();
+  final image = await picture.toImage(1024, 768);
+  final art = ArtworkStore();
+  try {
+    final data = await image.toByteData(format: ui.ImageByteFormat.png);
+    return await ImageImport(art).create(
+      'Profile-only.png',
+      data!.buffer.asUint8List(),
+      const Size(960, 540),
+    );
+  } finally {
+    image.dispose();
+    picture.dispose();
+    await art.dispose();
+  }
+}
+
+DoodleProject fixture(
+  int count,
+  int scenes,
+  int segments,
+  Graphic raster, {
+  int variant = 0,
+}) => DoodleProject(
+  title: 'Synthetic saved profile $count/$scenes/$segments/$variant',
+  settings: const ProjectSettings(hand: 4),
+  scenes: [
+    for (var scene = 0; scene < scenes; scene++)
+      Scene(
+        graphics: [
+          raster.copyWith(x: 20, y: 20, width: 100, height: 75, locked: true),
+          Graphic(
+            text: 'شرح الرسم العربي — English annotation',
+            x: 140,
+            y: 20,
+            width: 600,
+            height: 50,
+            fontSize: 24,
+            duration: 1,
+          ),
+          for (var i = 0; i < count; i++)
+            Graphic(
+              x: (i % 20) * 45.0,
+              y: 100 + (i ~/ 20) * 26.0,
+              width: 40,
+              height: 24,
+              duration: .12,
+              svg:
+                  '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="60" data-variant="$variant/$scene/$i"><path d="M0 30 ${[for (var p = 1; p <= segments; p++) 'L${p * 100 / segments} ${30 + math.sin(p + i) * 24}'].join(' ')}" stroke="#${(0x2563eb + i * 17 + variant * 57 & 0xffffff).toRadixString(16).padLeft(6, '0')}" stroke-width="3" fill="none"/></svg>',
+            ),
+        ],
+      ),
+  ],
+);
+
+void main() {
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  testWidgets(
+    'native Profile editor opening, frames and repeated retained memory',
+    (tester) async {
+      final previous = SharedPreferencesAsyncPlatform.instance;
+      SharedPreferencesAsyncPlatform.instance =
+          InMemorySharedPreferencesAsync.empty();
+      final folder = await Directory.systemTemp.createTemp(
+        'mbsketch-profile-fixtures-',
+      );
+      final rows = <Map<String, Object?>>[];
+      final mem = <Map<String, Object?>>[];
+      final cpu = <String, Object?>{};
+      const captureCpu = bool.fromEnvironment('MBSKETCH_CPU_PROFILE');
+      try {
+        final launch = Stopwatch()..start();
+        await tester.pumpWidget(const OpenDoodlerApp(showDemo: true));
+        EditorCubit? editor;
+        Future<void> ready() async {
+          final deadline = DateTime.now().add(const Duration(seconds: 90));
+          while (DateTime.now().isBefore(deadline)) {
+            await Future<void>.delayed(const Duration(milliseconds: 16));
+            await tester.pump();
+            final widgets = tester
+                .widgetList<BlocBuilder<EditorCubit, EditorState>>(
+                  find.byWidgetPredicate(
+                    (w) => w is BlocBuilder<EditorCubit, EditorState>,
+                  ),
+                );
+            if (widgets.isNotEmpty) editor = widgets.first.bloc;
+            if (editor != null &&
+                !editor!.state.busy &&
+                editor!.state.plan != null &&
+                find.byType(DrawingSurface).evaluate().isNotEmpty) {
+              await tester.pump();
+              return;
+            }
+          }
+          throw StateError('Profile editor did not become ready');
+        }
+
+        await ready();
+        rows.add({
+          'phase': 'cold_full_editor_startup',
+          'elapsedMs': launch.elapsedMicroseconds / 1000,
+        });
+        mem.add({'phase': 'cold_editor_ready', ...await memory()});
+        final raster = await rasterFixture();
+        final configs = [
+          (20, 1, 12),
+          (120, 3, 24),
+          (300, 5, 24),
+          (100, 3, 240),
+        ];
+        final files = <File>[];
+        for (final config in configs) {
+          final project = fixture(config.$1, config.$2, config.$3, raster);
+          final file = File(
+            '${folder.path}/saved-${config.$1}-${config.$2}-${config.$3}.mbsketch',
+          );
+          await file.writeAsString(project.encode());
+          files.add(file);
+        }
+        Future<void> open(
+          File file,
+          String label, {
+          bool frames = false,
+        }) async {
+          Future<void> action() async {
+            final timer = Stopwatch()..start();
+            final text = await file.readAsString();
+            final readMs = timer.elapsedMicroseconds / 1000;
+            final imported = await importProject(text, (path) async {
+              final linked = File(path);
+              return await linked.exists() ? await linked.readAsBytes() : null;
+            });
+            expect(imported.warnings, isEmpty);
+            final project = imported.project;
+            final decodeMs = timer.elapsedMicroseconds / 1000 - readMs;
+            editor!.load(project);
+            await ready();
+            rows.add({
+              'phase': label,
+              'fileBytes': await file.length(),
+              'scenes': project.scenes.length,
+              'graphics': project.scenes.fold<int>(
+                0,
+                (n, s) => n + s.graphics.length,
+              ),
+              'readMs': readMs,
+              'decodeMs': decodeMs,
+              'openUntilPaintMs': timer.elapsedMicroseconds / 1000,
+            });
+          }
+
+          if (frames) {
+            await binding.watchPerformance(action, reportKey: label);
+          } else {
+            await action();
+          }
+        }
+
+        for (var i = 0; i < files.length; i++) {
+          await open(files[i], 'saved_cold_$i', frames: true);
+          mem.add({'phase': 'after_saved_cold_$i', ...await memory()});
+        }
+        final normal = files[1];
+        await open(normal, 'warm_baseline');
+        mem.add({'phase': 'warm_same_project_baseline', ...await memory()});
+        for (var i = 0; i < 8; i++) {
+          await open(normal, 'same_saved_reopen_$i');
+          mem.add({'phase': 'same_saved_reopen_$i', ...await memory()});
+        }
+        // Every file contains genuinely distinct SVG keys, exercising cross-project retention.
+        for (var i = 1; i <= 8; i++) {
+          final file = File('${folder.path}/distinct-$i.mbsketch');
+          await file.writeAsString(
+            fixture(120, 3, 24, raster, variant: i).encode(),
+          );
+          if (captureCpu && i == 6) await vmRpc('clearCpuSamples', {});
+          await open(file, 'distinct_saved_open_$i');
+          if (captureCpu && i == 6) cpu['distinct_open_6'] = await cpuSummary();
+          mem.add({'phase': 'distinct_saved_open_$i', ...await memory()});
+          if (ProcessInfo.currentRss > 1500 * 1024 * 1024) {
+            rows.add({'phase': 'memory_safety_stop', 'limitMiB': 1500});
+            break;
+          }
+        }
+        await open(normal, 'interaction_project');
+        await binding.watchPerformance(() async {
+          final graphic = editor!.state.scene.graphics.last;
+          editor!.select(graphic.id);
+          await tester.pump();
+          final surface = find.byType(DrawingSurface);
+          final widget = tester.widget<DrawingSurface>(surface);
+          final origin = (tester.renderObject(surface) as RenderBox)
+              .localToGlobal(graphic.rect.center * widget.fit);
+          final gesture = await tester.startGesture(origin);
+          for (var i = 0; i < 90; i++) {
+            await gesture.moveBy(Offset(i < 45 ? .8 : -.8, .1));
+            await tester.pump();
+            await Future<void>.delayed(const Duration(milliseconds: 16));
+          }
+          await gesture.up();
+          await ready();
+        }, reportKey: 'selection_drag_frames');
+        await binding.watchPerformance(() async {
+          final viewport = tester.widget<InteractiveViewer>(
+            find.byType(InteractiveViewer).first,
+          );
+          final transform = viewport.transformationController!;
+          final original = transform.value.clone();
+          for (var i = 0; i < 90; i++) {
+            final scale = 1 + .1 * math.sin(i / 10);
+            transform.value = original.clone()
+              ..scaleByDouble(scale, scale, scale, 1);
+            await tester.pump();
+            await Future<void>.delayed(const Duration(milliseconds: 16));
+          }
+          transform.value = original;
+        }, reportKey: 'zoom_frames');
+        if (captureCpu) await vmRpc('clearCpuSamples', {});
+        await binding.watchPerformance(() async {
+          await tester.tap(find.text('Preview'));
+          await tester.pump();
+          for (var i = 0; i < 180; i++) {
+            await tester.pump();
+            await Future<void>.delayed(const Duration(milliseconds: 16));
+          }
+          await tester.tap(find.byTooltip('Stop Preview'));
+          await ready();
+        }, reportKey: 'playback_frames');
+        if (captureCpu) cpu['playback'] = await cpuSummary();
+        if (const bool.fromEnvironment('MBSKETCH_TIMELINE_PROFILE')) {
+          final narration = base64Encode((await rootBundle.load('assets/sounds/dart-async-generators-narration.m4a')).buffer.asUint8List());
+          final writing = base64Encode((await rootBundle.load('assets/sounds/writing_pencil.wav')).buffer.asUint8List());
+          final base = fixture(20, 18, 60, raster, variant: 108);
+          var source = base.copyWith(
+            music: AudioClip(name: 'Writing', data: writing, drawingOnly: true),
+            scenes: [for (final scene in base.scenes) scene.copyWith(holdDuration: 60,
+              voiceover: AudioClip(name: 'Narration', data: narration))]);
+          const localAsset = String.fromEnvironment('MBSKETCH_AUDIT_ASSET');
+          if (localAsset.isNotEmpty) {
+            final imported = await importProject(await rootBundle.loadString(localAsset, cache: false), (_) async => null);
+            expect(imported.warnings, isEmpty);
+            source = imported.project;
+            rows.add({'phase': 'local_timeline_fixture', 'fileBytes': const int.fromEnvironment('MBSKETCH_AUDIT_BYTES')});
+          }
+          editor!.load(source);
+          await ready();
+          editor!.saved();
+          await Future<void>.delayed(const Duration(seconds: 2));
+          await tester.pump();
+          final original = editor!.state.project;
+          final view = tester.widget<TimelineStrip>(find.byType(TimelineStrip)).view!;
+          final height = tester.widget<BlocBuilder<WorkspaceHeightCubit, double>>(
+            find.byWidgetPredicate((w) => w is BlocBuilder<WorkspaceHeightCubit, double>)).bloc!;
+          rows.add({'phase': 'timeline_fixture', 'scenes': source.scenes.length,
+            'durationSeconds': editor!.state.plan!.duration, 'graphics': source.scenes.fold<int>(0, (n, s) => n + s.graphics.length), 'hasNarrationAndDrawingAudio': source.music != null && source.scenes.any((s) => s.voiceover != null)});
+          mem.add({'phase': 'timeline_before_cycles', ...await memory()});
+          for (var batch = 0; batch < 4; batch++) {
+            await binding.watchPerformance(() async {
+              for (var step = 0; step < 80; step++) {
+                if (step % 20 == 0) {
+                  final index = (batch * 4 + step ~/ 20) % source.scenes.length;
+                  editor!.selectScene(index);
+                  tester.widget<TimelinePanel>(find.byType(TimelinePanel)).onScopeChanged!(TimelineFit.scene);
+                } else if (step % 2 == 0) {
+                  view.zoom(step % 4 == 0 ? .8 : 1.25, fraction: .3);
+                } else { view.pan(view.state.start + (step % 4 == 1 ? 1 : -1)); }
+                if (step % 4 == 0) height.resize(260 + (step % 12) * 10);
+                await tester.pump();
+                await Future<void>.delayed(const Duration(milliseconds: 16));
+              }
+            }, reportKey: 'timeline_interactions_batch_$batch');
+            expect(editor!.state.project, same(original));
+            expect(editor!.dirty, false);
+            mem.add({'phase': 'after_timeline_batch_$batch', ...await memory()});
+          }
+          view.fit(TimelineFit.project, 0, editor!.state.plan!.duration);
+          height.resize(280);
+          await tester.pump();
+          mem.add({'phase': 'timeline_after_reset', ...await memory()});
+          // Repeated explicit intent changes, playback, pause and seek share the same session.
+          await binding.watchPerformance(() async {
+            for (var step = 0; step < 24; step++) {
+              final mode = step % 3 == 0 ? TimelineFit.project : step % 3 == 1 ? TimelineFit.scene : TimelineFit.selection;
+              final targets = editor!.state.scene.graphics.where((g) => g.visible).toList();
+              if (mode == TimelineFit.selection && targets.isNotEmpty) editor!.select(targets.last.id);
+              tester.widget<TimelinePanel>(find.byType(TimelinePanel)).onScopeChanged!(mode);
+              await tester.pump();
+              final button = tester.widget<FilledButton>(find.byKey(const ValueKey('timeline-play')));
+              button.onPressed?.call();
+              await tester.pump();
+              await Future<void>.delayed(const Duration(milliseconds: 25));
+              await tester.pump();
+              final strip = tester.widget<TimelineStrip>(find.byType(TimelineStrip));
+              strip.onSeek?.call(strip.previewRange?.start ?? 0);
+              view.zoom(step.isEven ? .8 : 1.25);
+              await tester.pump();
+            }
+          }, reportKey: 'timeline_playback_switches');
+          tester.widget<TimelinePanel>(find.byType(TimelinePanel)).onScopeChanged!(TimelineFit.scene);
+          await tester.pump();
+          expect(editor!.state.project, same(original));
+          expect(editor!.dirty, false);
+          mem.add({'phase': 'timeline_after_playback_switches', ...await memory()});
+          if (const bool.fromEnvironment('MBSKETCH_TIMELINE_REVIEW')) {
+            print('Timeline native UI ready for review');
+            await Future<void>.delayed(const Duration(seconds: 60));
+          }
+        }
+        if (const bool.fromEnvironment('MBSKETCH_FOCUS_PROFILE')) {
+          final source = fixture(100, 1, 240, raster, variant: 106);
+          editor!.load(source);
+          await ready();
+          final scene = editor!.state.scene;
+          final target = scene.graphics.last;
+          editor!.select(target.id);
+          await ready();
+          final draftSource = editor!.state.project;
+          await tester.ensureVisible(find.byKey(const ValueKey('focus-element-action')));
+          await tester.tap(find.byKey(const ValueKey('focus-element-action')));
+          await tester.pumpAndSettle();
+          await binding.watchPerformance(() async {
+            for (var step = 0; step < 60; step++) {
+              tester.widget<Slider>(find.byKey(const ValueKey('focus-padding'))).onChanged!(.15 + .6 * step / 60);
+              await tester.pump();
+              await Future<void>.delayed(const Duration(milliseconds: 16));
+            }
+          }, reportKey: 'focus_draft_adjust_frames');
+          await binding.watchPerformance(() async {
+            await tester.tap(find.byTooltip('Preview motion'));
+            for (var frame = 0; frame < 180; frame++) {
+              await tester.pump();
+              await Future<void>.delayed(const Duration(milliseconds: 16));
+            }
+          }, reportKey: 'focus_draft_motion_frames');
+          expect(editor!.state.project, same(draftSource));
+          await tester.tap(find.text('Cancel'));
+          await ready();
+          mem.add({'phase': 'after_focus_draft_closed', ...await memory()});
+          final drawingEnd = editor!.state.plan!.segments.first.plan.graphics.last.start + target.duration;
+          final effect = FocusEffect(id: 'profile-focus', targetId: target.id, start: drawingEnd, transition: .15, hold: .15);
+          final focused = source.copyWith(scenes: [scene.copyWith(cameras: effect.compile(scene, source.settings))]);
+          final size = source.settings.size;
+          final baseline = source.copyWith(scenes: [scene.copyWith(cameras: [CameraMove(start: 0, end: effect.end, fromX: size.width / 2, fromY: size.height / 2, toX: size.width / 2, toY: size.height / 2, fromZoom: 1, toZoom: 1)])]);
+          Future<void> ranged(ProjectPlan plan, String label, int frames) async {
+            editor!.select(target.id);
+            await tester.pump();
+            await tester.ensureVisible(find.byKey(const ValueKey('preview-selection-action')));
+            await tester.tap(find.byKey(const ValueKey('preview-selection-action')));
+            await tester.pump();
+            await tester.tap(find.byIcon(Icons.timelapse));
+            await tester.pumpAndSettle();
+            tester.widget<RangeSlider>(find.byType(RangeSlider)).onChanged!(RangeValues(effect.start, effect.end));
+            await tester.pump();
+            await tester.tap(find.byType(SwitchListTile));
+            await tester.pump();
+            await tester.tap(find.text('Preview').last);
+            await tester.pump();
+            var loops = 0;
+            double? previousTime;
+            await binding.watchPerformance(() async {
+              for (var i = 0; i < frames; i++) {
+                await tester.pump();
+                final painter = tester.widget<CustomPaint>(find.byWidgetPredicate((w) => w is CustomPaint && w.painter is ScenePainter && (w.painter! as ScenePainter).clock != null)).painter! as ScenePainter;
+                if (previousTime != null && painter.time < previousTime!) loops++;
+                previousTime = painter.time;
+                await Future<void>.delayed(const Duration(milliseconds: 16));
+              }
+            }, reportKey: label);
+            expect(loops, greaterThan(0));
+            rows.add({'phase': label, 'observedLoops': loops, 'framesRequested': frames});
+            final stopButton = find.ancestor(of: find.byTooltip('Stop Preview'), matching: find.byType(IconButton));
+            tester.widget<IconButton>(stopButton).onPressed!();
+            await ready();
+          }
+          editor!.load(baseline);
+          await ready();
+          mem.add({'phase': 'dense_range_without_focus_before', ...await memory()});
+          await ranged(editor!.state.plan!, 'dense_range_without_focus_frames', 180);
+          mem.add({'phase': 'dense_range_without_focus_after', ...await memory()});
+          editor!.load(focused);
+          await ready();
+          mem.add({'phase': 'dense_focus_before', ...await memory()});
+          await ranged(editor!.state.plan!, 'dense_focus_range_frames', 180);
+          mem.add({'phase': 'dense_focus_after', ...await memory()});
+          for (var batch = 0; batch < 4; batch++) {
+            await ranged(editor!.state.plan!, 'focus_loop_batch_$batch', 240);
+            mem.add({'phase': 'after_focus_loop_batch_$batch', ...await memory()});
+          }
+          for (var cycle = 0; cycle < 8; cycle++) {
+            final originalProject = editor!.state.project;
+            await tester.ensureVisible(find.byKey(const ValueKey('focus-element-action')));
+            await tester.tap(find.byKey(const ValueKey('focus-element-action')));
+            await tester.pumpAndSettle();
+            await tester.tap(find.byTooltip('Preview motion'));
+            await Future<void>.delayed(const Duration(milliseconds: 300));
+            await tester.pump();
+            await tester.tap(find.text('Cancel'));
+            await ready();
+            expect(editor!.state.project, same(originalProject));
+            mem.add({'phase': 'after_focus_workspace_cycle_$cycle', ...await memory()});
+          }
+          for (var i = 0; i < 8; i++) {
+            editor!.load(i.isEven ? focused : baseline);
+            await ready();
+          }
+          mem.add({'phase': 'after_focus_project_switches', ...await memory()});
+        }
+        mem.add({'phase': 'after_interactions', ...await memory()});
+        await tester.pumpWidget(const SizedBox());
+        editor = null;
+        await Future<void>.delayed(const Duration(seconds: 1));
+        mem.add({'phase': 'after_editor_disposal', ...await memory()});
+        binding.reportData ??= {};
+        binding.reportData!['cpuProfiles'] = cpu;
+        binding.reportData!['operations'] = rows;
+        binding.reportData!['memorySamples'] = mem;
+        binding.reportData!['environment'] = {
+          'mode': 'native macOS Profile',
+          'os': Platform.operatingSystemVersion,
+          'cpus': Platform.numberOfProcessors,
+          'viewportWidth':
+              binding.platformDispatcher.views.first.physicalSize.width,
+          'viewportHeight':
+              binding.platformDispatcher.views.first.physicalSize.height,
+          'devicePixelRatio':
+              binding.platformDispatcher.views.first.devicePixelRatio,
+          'fixtureScope': 'synthetic saved files and optional byte-identical bundled user project; production importProject + EditorCubit.load + full editor paint; excludes file-dialog user wait; memory is RSS plus main-isolate heap after explicit GC',
+          'limitations': 'No guarantee of all-workload leak absence. RSS includes native allocator pools; main-isolate GC excludes worker heaps.',
+        };
+      } finally {
+        await tester.pumpWidget(const SizedBox());
+        SharedPreferencesAsyncPlatform.instance = previous;
+        await folder.delete(recursive: true);
+      }
+    },
+    timeout: const Timeout(Duration(minutes: 15)),
+  );
+}

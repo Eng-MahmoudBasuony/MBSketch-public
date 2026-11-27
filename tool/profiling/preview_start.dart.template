@@ -1,0 +1,296 @@
+// Native Profile production preview startup; isolated synthetic project only.
+import 'dart:async';
+import 'dart:convert';
+import 'dart:developer' as developer;
+import 'dart:io';
+import 'dart:isolate';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:mbsketch/application/editor_cubit.dart';
+import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/presentation/editor_app.dart';
+import 'package:mbsketch/features/timeline_view/playback_scope_cubit.dart';
+import 'package:flutter/services.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+
+Future<Map<String, Object?>> memory() async {
+  final sampleClock = Stopwatch()..start();
+  final info = await developer.Service.getInfo();
+  if (info.serverUri == null) throw StateError('VM service is required');
+  final client = HttpClient();
+  try {
+    final uri = info.serverUri!
+        .resolve('getAllocationProfile')
+        .replace(
+          queryParameters: {
+            'isolateId': developer.Service.getIsolateId(Isolate.current)!,
+            'gc': 'true',
+          },
+        );
+    final response = await (await client.getUrl(uri)).close();
+    final result = jsonDecode(await utf8.decoder.bind(response).join()) as Map;
+    if (result['error'] != null) throw StateError('${result['error']}');
+    return {
+      'sampleMicros': sampleClock.elapsedMicroseconds,
+      'rssAfterGCBytes': ProcessInfo.currentRss,
+      'maxRssBytes': ProcessInfo.maxRss,
+      'dartMemoryAfterGC': (result['result'] as Map)['memoryUsage'],
+      'liveClasses': [
+        for (final member in (result['result'] as Map)['members'] as List)
+          if (const {
+            '_EditorWindowState',
+            'EditorCubit',
+            'ArtworkStore',
+            'AudioPlayback',
+            'PreviewStartOperation',
+            'PreviewStartRequest',
+            'ProjectPlan',
+            'ScenePlan',
+            '_SeekRequest',
+          }.contains(member['class']['name']))
+            {
+              'name': member['class']['name'],
+              'instances': member['instancesCurrent'],
+              'bytes': member['bytesCurrent'],
+            },
+      ],
+    };
+  } finally {
+    client.close(force: true);
+  }
+}
+
+void main() {
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  testWidgets('preview startup Profile audit', (tester) async {
+    await audit(tester, binding);
+  });
+}
+
+Future<void> audit(
+  WidgetTester tester,
+  IntegrationTestWidgetsFlutterBinding binding,
+) async {
+  previewAuditCleanup = <String, Future<dynamic>>{};
+  final previous = SharedPreferencesAsyncPlatform.instance;
+  SharedPreferencesAsyncPlatform.instance =
+      InMemorySharedPreferencesAsync.empty();
+  final samples = <Map<String, Object?>>[];
+  dynamic window;
+  dynamic editor;
+  Future<void> ready() async {
+    for (var i = 0; i < 7500; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 8));
+      await tester.pump();
+      if (find.byType(EditorWindow).evaluate().isNotEmpty) {
+        window = tester.state(find.byType(EditorWindow));
+        editor = window.editor as EditorCubit;
+        if (window.ready == true &&
+            !editor.state.busy &&
+            editor.state.plan != null)
+          return;
+      }
+    }
+    throw StateError('editor not ready');
+  }
+
+  try {
+    await tester.pumpWidget(const OpenDoodlerApp(showDemo: true));
+    await ready();
+    ByteData? pencil = await rootBundle.load(
+      'assets/sounds/writing_pencil.wav',
+    );
+    DoodleProject? project = DoodleProject(
+      id: 'preview-profile',
+      title: 'Preview QA',
+      music: AudioClip(
+        name: 'writing_pencil.wav',
+        data: base64Encode(
+          pencil.buffer.asUint8List(pencil.offsetInBytes, pencil.lengthInBytes),
+        ),
+        drawingOnly: true,
+      ),
+      scenes: [
+        for (var s = 0; s < 3; s++)
+          Scene(
+            id: 'scene-$s',
+            holdDuration: .5,
+            graphics: [
+              for (var i = 0; i < 12; i++)
+                Graphic(
+                  id: 'g-$s-$i',
+                  x: (i % 4) * 180 + 60,
+                  y: (i ~/ 4) * 100 + 60,
+                  width: 100,
+                  height: 80,
+                  duration: .2,
+                  svg: '<svg width="100" height="80"><path d="M10 10L90 70" stroke="blue" fill="none" stroke-width="4"/></svg>',
+                ),
+            ],
+          ),
+      ],
+    );
+    pencil = null;
+    editor.load(project);
+    await ready();
+    // Retain cold media startup separately; steady repetitions start warm.
+    window.playbackScope.setLoop(true);
+    final coldClock = Stopwatch()..start();
+    await window.startPreview();
+    final coldStartMicros = coldClock.elapsedMicroseconds;
+    window.stop();
+    await window.audio.pause();
+    await tester.pump();
+    for (
+      var rep = 0;
+      rep <
+          const int.fromEnvironment(
+            'MBSKETCH_PREVIEW_BATCHES',
+            defaultValue: 6,
+          );
+      rep++
+    ) {
+      final before = await memory();
+      var naturalEndsDuringSampling = 0;
+      final times = <int>[], frames = <ui.FrameTiming>[];
+      void collect(List<ui.FrameTiming> values) => frames.addAll(values);
+      binding.addTimingsCallback(collect);
+      final start = developer.Timeline.now;
+      final clock = Stopwatch()..start();
+      try {
+        for (var cycle = 0; cycle < 12; cycle++) {
+          editor.selectScene(cycle % 3);
+          editor.select('g-${cycle % 3}-0');
+          await tester.pump();
+          window.choosePlaybackScope(PlaybackScope.values[cycle % 3]);
+          window.playbackScope.setLoop(cycle.isEven);
+          final begin = Stopwatch()..start();
+          await window.startPreview();
+          times.add(begin.elapsedMicroseconds);
+          expect(window.playing, true);
+          for (var frame = 0; frame < 12; frame++) {
+            await Future<void>.delayed(const Duration(milliseconds: 16));
+            await tester.pump();
+          }
+          // Native source waiting can exceed the range before sampling ends.
+          // Prove the legitimate end state before exercising explicit pause.
+          if (window.playing == false) {
+            expect(window.time, window.previewRange.end);
+            naturalEndsDuringSampling++;
+            window.togglePlay();
+            expect(window.playing, true);
+          }
+          window.togglePlay();
+          await tester.pump();
+          expect(window.playing, false);
+          window.seek(window.previewRange.start + .05);
+          await tester.pump();
+          window.togglePlay();
+          await tester.pump();
+          expect(window.playing, true);
+          // Production tick loop/end decision without changing render quality.
+          window.tick(
+            Duration(microseconds: (editor.state.plan!.duration * 1e6).ceil()),
+          );
+          await tester.pump();
+          expect(window.playing, cycle.isEven);
+          window.stop();
+          await tester.pump();
+          expect(window.preview, false);
+        }
+        await Future<void>.delayed(const Duration(milliseconds: 150));
+        await tester.pump();
+      } finally {
+        binding.removeTimingsCallback(collect);
+      }
+      samples.add({
+        'repetition': rep,
+        'cycles': 12,
+        'naturalEndsDuringSampling': naturalEndsDuringSampling,
+        'loopMicros': clock.elapsedMicroseconds,
+        'startMicros': times,
+        'before': before,
+        'after': await memory(),
+        'refreshRate':
+            binding.platformDispatcher.views.first.display.refreshRate,
+        'frames': [
+          for (final f in frames)
+            if (f.timestampInMicroseconds(ui.FramePhase.buildStart) >= start)
+              {
+                'build': f.buildDuration.inMicroseconds,
+                'raster': f.rasterDuration.inMicroseconds,
+              },
+        ],
+      });
+    }
+    expect(editor.state.project.encode(), project.encode());
+    project = null;
+    final targets = <String, WeakReference<Object>>{
+      'window': WeakReference<Object>(window),
+      'editor': WeakReference<Object>(editor),
+      'audio': WeakReference<Object>(window.audio),
+      'art': WeakReference<Object>(window.art),
+    };
+    await tester.pumpWidget(const SizedBox());
+    final immediatelyDisposed = await memory();
+    final cleanup = previewAuditCleanup!;
+    final cleanupNames = cleanup.keys.toList()..sort();
+    expect(
+      cleanupNames,
+      containsAll(['audio', 'startupAudio', 'art', 'editor', 'playbackScope']),
+    );
+    final cleanupClock = Stopwatch()..start();
+    await Future.wait(cleanup.values).timeout(const Duration(seconds: 30));
+    final cleanupMicros = cleanupClock.elapsedMicroseconds;
+    cleanup.clear();
+    previewAuditCleanup = null;
+    await tester.pump();
+    final afterCleanupWithReferences = await memory();
+    window = null;
+    editor = null;
+    final releasedSamples = <Map<String, Object?>>[];
+    for (var retry = 0; retry < 3; retry++) {
+      await Future<void>.delayed(const Duration(milliseconds: 250));
+      await tester.pump();
+      final sample = await memory();
+      sample['weakTargetsAlive'] = {
+        for (final entry in targets.entries)
+          entry.key: entry.value.target != null,
+      };
+      releasedSamples.add(sample);
+    }
+    expect(
+      targets.values.every((weak) => weak.target == null),
+      true,
+      reason:
+          'The harness must not retain the editor after dropping references',
+    );
+    binding.reportData ??= {};
+    binding.reportData!['previewStart'] = {
+      'schema': 2,
+      'coldStartMicros': coldStartMicros,
+      'samples': samples,
+      'cleanupNames': cleanupNames,
+      'cleanupWaitMicros': cleanupMicros,
+      'afterDisposeBeforeCleanup': immediatelyDisposed,
+      'afterCleanupWithReferences': afterCleanupWithReferences,
+      'afterDroppingReferences': releasedSamples,
+      'viewport': {
+        'width': tester.view.physicalSize.width,
+        'height': tester.view.physicalSize.height,
+        'dpr': tester.view.devicePixelRatio,
+      },
+    };
+    if (const bool.fromEnvironment('MBSKETCH_PREVIEW_MEMORY_PROBE')) {
+      stdout.writeln('PREVIEW_MEMORY_PROBE_PID:${pid}');
+      await Future<void>.delayed(const Duration(seconds: 30));
+    }
+  } finally {
+    await tester.pumpWidget(const SizedBox());
+    SharedPreferencesAsyncPlatform.instance = previous;
+  }
+}

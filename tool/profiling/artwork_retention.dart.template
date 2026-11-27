@@ -1,0 +1,218 @@
+// Diagnostic native Profile fixture; no original files and no production policy changes.
+import 'dart:async';
+import 'dart:convert';
+import 'dart:developer' as developer;
+import 'dart:io';
+import 'dart:isolate';
+import 'dart:ui' as ui;
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:mbsketch/application/editor_cubit.dart';
+import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/domain/raster_artwork.dart';
+import 'package:mbsketch/engine/timeline.dart';
+import 'package:mbsketch/presentation/editor_app.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+Future<Map<String, Object?>> memory() async {
+  final sampleClock = Stopwatch()..start();
+  final info = await developer.Service.getInfo();
+  if (info.serverUri == null) throw StateError('VM service is required');
+  final client = HttpClient();
+  try {
+    final uri = info.serverUri!
+        .resolve('getAllocationProfile')
+        .replace(
+          queryParameters: {
+            'isolateId': developer.Service.getIsolateId(Isolate.current)!,
+            'gc': 'true',
+          },
+        );
+    final response = await (await client.getUrl(uri)).close();
+    final result = jsonDecode(await utf8.decoder.bind(response).join()) as Map;
+    if (result['error'] != null) throw StateError('${result['error']}');
+    return {
+      'sampleMicros': sampleClock.elapsedMicroseconds,
+      'rssAfterGCBytes': ProcessInfo.currentRss,
+      'maxRssBytes': ProcessInfo.maxRss,
+      'dartMemoryAfterGC': (result['result'] as Map)['memoryUsage'],
+      'liveClasses': [
+        for (final member in (result['result'] as Map)['members'] as List)
+          if (const {
+            '_EditorWindowState',
+            'EditorCubit',
+            'ArtworkStore',
+            'AudioPlayback',
+            'PreviewStartOperation',
+            'PreviewStartRequest',
+            'ProjectPlan',
+            'ScenePlan',
+            '_SeekRequest', 'Artwork', 'Font', '_TrueTypeFont', '_CffFont', '_NativePath', '_PathMetric', '_NativePicture', '_Image', 'DoodleProject', 'Graphic',
+          }.contains(member['class']['name']))
+            {
+              'name': member['class']['name'],
+              'instances': member['instancesCurrent'],
+              'bytes': member['bytesCurrent'],
+            },
+      ],
+    };
+  } finally {
+    client.close(force: true);
+  }
+}
+
+
+Future<DoodleProject> fixture(int index, {bool largeFont = false}) async {
+  final recorder = ui.PictureRecorder();
+  final canvas = ui.Canvas(recorder);
+  canvas.drawColor(Color(0xff102030 + index * 0x1234), ui.BlendMode.src);
+  for (var i = 0; i < 128; i++) {
+    canvas.drawRect(Rect.fromLTWH((i * 31 % 1800).toDouble(), (i * 47 % 1800).toDouble(), 160, 160),
+      Paint()..color = Color(0xff000000 | ((i * 7921 + index * 31) & 0xffffff)));
+  }
+  final picture = recorder.endRecording();
+  final image = await picture.toImage(2048, 2048);
+  String encoded;
+  try { encoded = base64Encode((await image.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List()); }
+  finally { image.dispose(); picture.dispose(); }
+  final fontAsset = ['NotoSans-Regular', 'Inter-Regular', 'Outfit', 'NotoSans-Bold', 'Inter-Bold', 'Tajawal-Regular'][index % 6];
+  final data = await rootBundle.load('assets/fonts/$fontAsset.ttf');
+  // Separate stress fixture: valid bundled SFNT followed by unused padding.
+  // This enlarges embedded payload, not glyph complexity; do not call it a real 12 MiB font workload.
+  final bytes = largeFont ? Uint8List(12 * 1024 * 1024) : data.buffer.asUint8List();
+  if (largeFont) bytes.setAll(0, data.buffer.asUint8List());
+  final font = base64Encode(bytes);
+  final paths = StringBuffer();
+  for (var p = 0; p < 400; p++) {
+    paths.write('<path d="M${p % 40 * 10} ${p ~/ 40 * 10}');
+    for (var q = 0; q < 20; q++) { paths.write('l2 ${q.isEven ? 2 : -2}'); }
+    paths.write('" stroke="#${(0x102030 + index * 0x1234).toRadixString(16).padLeft(6, '0')}" stroke-width="1" fill="none"/>');
+  }
+  return DoodleProject(id: 'retention-$index-${largeFont ? "large" : "normal"}', title: 'Synthetic resource QA $index', scenes: [Scene(id: 'scene-$index', graphics: [
+    Graphic(id: 'raster-$index', width: 180, height: 180, duration: .2,
+      sourceJson: {rasterArtworkKey: {'bytes': encoded}}),
+    Graphic(id: 'svg-$index', x: 200, width: 300, height: 160, duration: .5,
+      svg: '<svg width="460" height="140">$paths</svg>'),
+    for (var i = 0; i < (largeFont ? 2 : 8); i++)
+      Graphic(id: 'text-$index-$i', text: 'Embedded font QA $index run $i', fontData: font,
+        fontSize: 26, x: 20, y: 220 + i * 32, width: 300, height: 30, duration: .1),
+    Graphic(id: 'arabic-$index', text: 'اختبار العربية والذاكرة', font: 'Noto Sans Arabic',
+      x: 400, y: 230, width: 400, height: 40, duration: .1),
+  ])]);
+}
+
+void main() {
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  testWidgets('artwork resource ownership Profile audit', (tester) async {
+    previewAuditCleanup = <String, Future<dynamic>>{};
+    final previousPrefs = SharedPreferencesAsyncPlatform.instance;
+    SharedPreferencesAsyncPlatform.instance = InMemorySharedPreferencesAsync.empty();
+    dynamic window; dynamic editor;
+    ProjectPlan? heldExport;
+    final samples = <Map<String, Object?>>[];
+    Future<void> ready() async {
+      for (var i = 0; i < 10000; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 8)); await tester.pump();
+        if (find.byType(EditorWindow).evaluate().isNotEmpty) {
+          window = tester.state(find.byType(EditorWindow)); editor = window.editor;
+          if (window.ready == true && !editor.state.busy && editor.state.plan != null) {
+            expect(editor.state.error, isNull); return;
+          }
+        }
+      }
+      throw StateError('Editor did not become ready');
+    }
+    Future<Map<String, Object?>> census() async {
+      final Map<String, Set<String>> uses = editor.auditUses();
+      Set<String> planKeys(ProjectPlan? plan) => plan == null ? <String>{} : plan.project.scenes
+          .expand((s) => s.graphics).map((g) => window.art.auditKey(g) as String?).whereType<String>().toSet();
+      uses['preview'] = planKeys(window.previewPlan as ProjectPlan?);
+      uses['borrowedExport'] = planKeys(heldExport);
+      return await window.art.auditSnapshot(uses) as Map<String, Object?>;
+    }
+    Future<void> sample(String name, {int? loadMicros, int? sampledPeakRss, List<Map<String, int>>? frames}) async {
+      // Let the original 2-second autosave timer release a captured previous project.
+      await Future<void>.delayed(const Duration(milliseconds: 2200)); await tester.pump();
+      final counts = await census();
+      samples.add({'name': name, 'loadMicros': loadMicros, 'sampledPeakRss': sampledPeakRss,
+        'census': counts, 'memory': await memory(), 'frames': frames});
+    }
+    Future<void> load(int index, String name, {bool largeFont = false}) async {
+      DoodleProject? p = await fixture(index, largeFont: largeFont);
+      final frames = <ui.FrameTiming>[];
+      void collect(List<ui.FrameTiming> f) => frames.addAll(f);
+      var peak = ProcessInfo.currentRss;
+      final timer = Timer.periodic(const Duration(milliseconds: 10), (_) { if (ProcessInfo.currentRss > peak) peak = ProcessInfo.currentRss; });
+      binding.addTimingsCallback(collect);
+      final clock = Stopwatch()..start();
+      try {
+        editor.load(p); p = null; await ready(); final loadMicros = clock.elapsedMicroseconds;
+        // Shared export renderer, intermediate and completed frames; no output files.
+        for (final t in [editor.state.plan!.duration * .4, editor.state.plan!.duration]) {
+          final frame = await window.renderer.frame(editor.state.plan!, t, scale: .5, hideHand: true);
+          expect(frame.width, greaterThan(0)); frame.dispose();
+        }
+        await window.startPreview(); await tester.pump();
+        for (var n = 0; n < 12; n++) { await Future<void>.delayed(const Duration(milliseconds: 16)); await tester.pump(); }
+        window.stop(); await window.audio.pause(); await tester.pump();
+        await Future<void>.delayed(const Duration(milliseconds: 150)); await tester.pump();
+        timer.cancel(); binding.removeTimingsCallback(collect);
+        await sample(name, loadMicros: loadMicros, sampledPeakRss: peak, frames: [for (final f in frames) {'build': f.buildDuration.inMicroseconds, 'raster': f.rasterDuration.inMicroseconds}]);
+      } finally { timer.cancel(); binding.removeTimingsCallback(collect); }
+    }
+    try {
+      await tester.pumpWidget(const OpenDoodlerApp(showDemo: true)); await ready();
+      await sample('initialized-demo');
+      for (var n = 0; n < 6; n++) { await load(0, 'same-$n'); }
+      editor.select('raster-0'); editor.copy();
+      for (var n = 1; n < 6; n++) { await load(n, 'distinct-$n'); }
+      heldExport = editor.state.plan;
+      await load(6, 'old-export-held');
+      final oldFrame = await window.renderer.frame(heldExport!, heldExport!.duration, scale: .5, hideHand: true);
+      oldFrame.dispose();
+      heldExport = null; await sample('old-export-released');
+      final g = editor.state.scene.graphics.first as Graphic;
+      editor.select(g.id); editor.deleteSelection(); await ready(); await sample('deleted-with-undo');
+      editor.undo(); await ready(); await sample('undo-with-redo');
+      editor.redo(); await ready(); await sample('redo-with-undo');
+      // Native actual build race: old load starts, then immediately superseded.
+      DoodleProject? superseded = await fixture(7);
+      editor.load(superseded); superseded = null;
+      editor.load(DoodleProject(id: 'empty-after-race')); await ready();
+      await sample('superseded-load-empty');
+      expect(editor.state.project.id, 'empty-after-race');
+      await load(8, 'large-embedded-payload', largeFont: true);
+      editor.load(DoodleProject(id: 'final-empty')); await ready(); await sample('empty-clipboard-kept');
+      // Copying an empty selection legitimately replaces old clipboard content.
+      editor.copy(); expect(editor.canPaste, false); await sample('empty-clipboard-replaced');
+      if (const bool.fromEnvironment('MBSKETCH_ARTWORK_MEMORY_PROBE')) {
+        print('R1_CACHE_ONLY_PROBE_PID=$pid');
+        await Future<void>.delayed(const Duration(seconds: 20));
+      }
+      final weak = {'window': WeakReference<Object>(window), 'editor': WeakReference<Object>(editor), 'art': WeakReference<Object>(window.art)};
+      await tester.pumpWidget(const SizedBox());
+      final afterUnmount = await memory();
+      final cleanup = previewAuditCleanup!;
+      await Future.wait(cleanup.values).timeout(const Duration(seconds: 30));
+      cleanup.clear(); previewAuditCleanup = null;
+      final afterCleanup = {'memory': await memory(), 'counts': window.art.auditCounts};
+      window = null; editor = null;
+      final released = <Map<String, Object?>>[];
+      for (var n = 0; n < 3; n++) {
+        await Future<void>.delayed(const Duration(milliseconds: 250)); await tester.pump();
+        released.add({...await memory(), 'weakTargetsAlive': {for (final e in weak.entries) e.key: e.value.target != null}});
+      }
+      expect(weak.values.every((w) => w.target == null), true);
+      binding.reportData ??= {};
+      binding.reportData!['artworkRetention'] = {'schema': 1, 'samples': samples,
+        'afterUnmount': afterUnmount, 'afterCleanupWithReferences': afterCleanup, 'afterDroppedReferences': released,
+        'refreshRate': binding.platformDispatcher.views.first.display.refreshRate};
+    } finally {
+      heldExport = null;
+      await tester.pumpWidget(const SizedBox());
+      SharedPreferencesAsyncPlatform.instance = previousPrefs;
+    }
+  });
+}

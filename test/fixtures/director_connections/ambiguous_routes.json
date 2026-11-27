@@ -1,0 +1,283 @@
+{
+  "source": "Real Scene4 committed graph after one source redraw; old v1 routes intersect despite source remaining intact",
+  "graphics": [
+    {
+      "FlutterId": "1792280491942772-554",
+      "Name": "Dependency Graph title",
+      "X": 292.2911795961743,
+      "Y": 8.72263549415515,
+      "Width": 366.80977683315626,
+      "Height": 69.78108395324124,
+      "FlutterRotation": 0.0,
+      "Delay": 0.0,
+      "Duration": 0.0,
+      "IsVisible": true,
+      "IsLocked": false
+    },
+    {
+      "FlutterId": "1792280491942774-555",
+      "Name": "Arabic explanatory subtitle",
+      "X": 287.2986184909671,
+      "Y": 73.56854410201915,
+      "Width": 386.55047821466525,
+      "Height": 37.64505844845908,
+      "FlutterRotation": 0.0,
+      "Delay": 0.0,
+      "Duration": 0.0,
+      "IsVisible": true,
+      "IsLocked": false
+    },
+    {
+      "FlutterId": "1792280491942774-556",
+      "Name": "MyApp folder with pubspec.yaml and lib/main.dart inset",
+      "X": 266.81190223166845,
+      "Y": 131.70031880977677,
+      "Width": 172.15727948990437,
+      "Height": 135.43039319872477,
+      "FlutterRotation": 0.0,
+      "Delay": 0.0,
+      "Duration": 0.7800000000000011,
+      "IsVisible": true,
+      "IsLocked": false
+    },
+    {
+      "FlutterId": "1792280491942774-557",
+      "Name": "Package A folder",
+      "X": 56.320935175345355,
+      "Y": 257.48990435706696,
+      "Width": 159.3028692879915,
+      "Height": 113.39426142401699,
+      "FlutterRotation": 0.0,
+      "Delay": 0.0,
+      "Duration": 0.0,
+      "IsVisible": true,
+      "IsLocked": false
+    },
+    {
+      "FlutterId": "1792280491942774-558",
+      "Name": "Package C folder",
+      "X": 458.02125398512214,
+      "Y": 261.33475026567476,
+      "Width": 145.53028692879917,
+      "Height": 107.42614240170036,
+      "FlutterRotation": 0.0,
+      "Delay": 0.0,
+      "Duration": 0.0,
+      "IsVisible": true,
+      "IsLocked": false
+    },
+    {
+      "FlutterId": "1792280491942774-559",
+      "Name": "MyApp/pubspec.yaml dependency source panel",
+      "X": 654.4527098831031,
+      "Y": 160.10626992561103,
+      "Width": 257.0882040382572,
+      "Height": 261.67906482465463,
+      "FlutterRotation": 0.0,
+      "Delay": 0.0,
+      "Duration": 4.170000000000002,
+      "IsVisible": true,
+      "IsLocked": false
+    },
+    {
+      "FlutterId": "1792280491942775-560",
+      "Name": "Package B folder",
+      "X": 262.10626992561106,
+      "Y": 372.3188097768332,
+      "Width": 148.28480340063763,
+      "Height": 100.08076514346438,
+      "FlutterRotation": 0.0,
+      "Delay": 0.0,
+      "Duration": 0.0,
+      "IsVisible": true,
+      "IsLocked": false
+    },
+    {
+      "FlutterConnection": {
+        "from": "1792280491942774-556",
+        "to": "1792280491942774-557",
+        "arrow": true,
+        "routing": "orthogonal-clearance-v1",
+        "gap": 19.2,
+        "strokeWidth": 4.8,
+        "stroke": "#397C9B",
+        "bounds": [
+          0,
+          0,
+          960.0,
+          540.0
+        ],
+        "routeValid": true,
+        "resolvedFromPort": [
+          352.8905419766206,
+          286.3307120085015
+        ],
+        "resolvedToPort": [
+          234.82380446333684,
+          314.1870350690755
+        ]
+      },
+      "FlutterId": "1792280491942775-563",
+      "Name": "اعتماد مباشر",
+      "X": 232.4238067626953,
+      "Y": 283.93071899414065,
+      "Width": 122.8667266845703,
+      "Height": 40.336315917968705,
+      "FlutterRotation": 0.0,
+      "Delay": 0.0,
+      "Duration": 0.0,
+      "IsVisible": true,
+      "IsLocked": false
+    },
+    {
+      "FlutterConnection": {
+        "from": "1792280491942774-556",
+        "to": "1792280491942774-558",
+        "arrow": true,
+        "routing": "orthogonal-clearance-v1",
+        "gap": 19.2,
+        "strokeWidth": 4.8,
+        "stroke": "#397C9B",
+        "bounds": [
+          0,
+          0,
+          960.0,
+          540.0
+        ],
+        "routeValid": true,
+        "resolvedFromPort": [
+          458.1691817215728,
+          199.41551540913915
+        ],
+        "resolvedToPort": [
+          530.7863974495217,
+          242.13475026567477
+        ]
+      },
+      "FlutterId": "1792280491942775-564",
+      "Name": "اعتماد مباشر",
+      "X": 455.769189453125,
+      "Y": 197.01551208496093,
+      "Width": 85.0971801757812,
+      "Height": 47.51923828125001,
+      "FlutterRotation": 0.0,
+      "Delay": 0.0,
+      "Duration": 1.0862885156948199,
+      "IsVisible": true,
+      "IsLocked": false
+    },
+    {
+      "FlutterId": "1792280491942775-561",
+      "Name": "Shared dependency Arabic sticky note",
+      "X": 446.3719447396387,
+      "Y": 407.26673751328383,
+      "Width": 112.01700318809776,
+      "Height": 67.48565356004251,
+      "FlutterRotation": 0.0,
+      "Delay": 2.66371148430518,
+      "Duration": 0.0,
+      "IsVisible": true,
+      "IsLocked": false
+    },
+    {
+      "FlutterConnection": {
+        "from": "1792280491942774-557",
+        "to": "1792280491942775-560",
+        "arrow": true,
+        "routing": "orthogonal-clearance-v1",
+        "gap": 19.2,
+        "strokeWidth": 4.8,
+        "stroke": "#397C9B",
+        "bounds": [
+          0,
+          0,
+          960.0,
+          540.0
+        ],
+        "routeValid": true,
+        "resolvedFromPort": [
+          135.9723698193411,
+          390.084165781084
+        ],
+        "resolvedToPort": [
+          242.90626992561107,
+          422.35919234856533
+        ]
+      },
+      "FlutterId": "1792280491942775-565",
+      "Name": "اعتماد مشترك",
+      "X": 133.5723663330078,
+      "Y": 387.6841674804688,
+      "Width": 111.73389892578126,
+      "Height": 44.755017089843705,
+      "FlutterRotation": 0.0,
+      "Delay": 0.0,
+      "Duration": 0.0,
+      "IsVisible": true,
+      "IsLocked": false
+    },
+    {
+      "FlutterConnection": {
+        "from": "1792280491942774-558",
+        "to": "1792280491942775-560",
+        "arrow": true,
+        "routing": "orthogonal-clearance-v1",
+        "gap": 19.2,
+        "strokeWidth": 4.8,
+        "stroke": "#397C9B",
+        "bounds": [
+          0,
+          0,
+          960.0,
+          540.0
+        ],
+        "routeValid": true,
+        "resolvedFromPort": [
+          438.82125398512215,
+          315.04782146652497
+        ],
+        "resolvedToPort": [
+          336.2486716259299,
+          353.11880977683313
+        ]
+      },
+      "FlutterId": "1792280491942776-566",
+      "Name": "اعتماد مشترك",
+      "X": 326.1686645507813,
+      "Y": 312.6478210449219,
+      "Width": 115.05259399414058,
+      "Height": 42.870983886718705,
+      "FlutterRotation": 0.0,
+      "Delay": 0.0,
+      "Duration": 1.1627753065297288,
+      "IsVisible": true,
+      "IsLocked": false
+    },
+    {
+      "FlutterId": "1792280491942775-562",
+      "Name": "Arabic bottom takeaway banner",
+      "X": 201.90860786397445,
+      "Y": 486.28692879914985,
+      "Width": 580.2848034006377,
+      "Height": 47.74495217853348,
+      "FlutterRotation": 0.0,
+      "Delay": 12.19722469347027,
+      "Duration": 4.5,
+      "IsVisible": true,
+      "IsLocked": false
+    },
+    {
+      "FlutterId": "sync-emphasis:1792280491942774-559",
+      "Name": "MyApp/pubspec.yaml dependency source panel",
+      "X": 648.326,
+      "Y": 153.9801,
+      "Width": 270.3419,
+      "Height": 273.4311,
+      "FlutterRotation": 0.0,
+      "Delay": 2.4200000000000017,
+      "Duration": 0.65,
+      "IsVisible": true,
+      "IsLocked": false
+    }
+  ]
+}

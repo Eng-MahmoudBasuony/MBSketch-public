@@ -1,0 +1,11 @@
+{
+  "runUrl": "https://github.com/Eng-MahmoudBasuony/MBSketch/actions/runs/34604782506",
+  "commit": "d91f0048d95d9da57ab981707adb90ac4e8426f6",
+  "artifactId": 10265354140,
+  "scope": "Static bounds; existing 36-case equality gate is still expected to fail",
+  "captureStep": "success",
+  "workflowConclusion": "failure: original strict bounds comparison still differs",
+  "primitiveStrictEquality": 9,
+  "primitiveStrictEnclosure": 27,
+  "cases": 36
+}

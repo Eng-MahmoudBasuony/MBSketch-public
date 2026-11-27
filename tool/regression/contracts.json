@@ -1,0 +1,1056 @@
+{
+  "schemaVersion": 1,
+  "contracts": [
+    {
+      "id": "independent-reference-connectors",
+      "behavior": "New manual reference image candidates reserve independently animated complete subjects and contain no baked explanatory connectors. The same shared separation review, source-ink integrity and native relationship routing used by automatic production prepare ordinary independently timed Graphics. Actual composed content receives a final review. Persist isolated region/conversion/review/relationship checkpoints, preserve native IDs on resume, bound source/region/relationship corrections across restarts, and correct relationships without regenerating source pixels. Legacy boards retain their existing path. Explicit existing-artwork separation extracts source pixels only, uses actual owned-cutout review, and conservatively rejects ambiguous occlusion. A learned connector-ink boundary may separate coloured strokes touching a neutral subject border without transferring that border; every original pixel has exactly one owner. Keep original subject details, layout/rotation, metadata, total timing and unrelated scenes/audio. Apply once through EditorCubit history; cancel and stale/colliding inputs do not mutate the project. Retain every ordered profile reference and explicit connector styling during native relationship inference and final five-dimension visual review; contradictory identity approvals cannot cache a scene. Whole manual boards are reviewed at destination width capped by reference resolution; narrow outputs are not upscaled, and the existing 480px director default is preserved. Explanatory inter-subject connections remain separate; integral UI navigation/action glyphs, link symbols and code operators retain their complete subject and cannot alone trigger source redraw. Review uses original teaching purpose when manual narration is absent.",
+      "tests": [
+        "test/reference_animation_production_test.dart",
+        "test/artwork_separation_test.dart",
+        "test/connector_pixel_ownership_test.dart",
+        "test/reference_preparation_test.dart",
+        "test/reference_cutout_test.dart",
+        "test/reference_fidelity_test.dart",
+        "test/artwork_completion_test.dart",
+        "test/director_illustrated_connections_test.dart",
+        "test/director_illustration_review_test.dart",
+        "test/director_separation_review_test.dart",
+        "test/director_board_integrity_test.dart",
+        "test/artwork_separation_cubit_test.dart",
+        "test/artwork_separation_widget_test.dart",
+        "test/independent_connector_routing_test.dart",
+        "test/video_director_automatic_test.dart",
+        "test/director_design_profiles_test.dart",
+        "test/profile_visual_fidelity_test.dart"
+      ],
+      "fixtures": [
+        "test/fixtures/independent_timing/without_pub_grouped_arrows.png",
+        "test/fixtures/independent_timing/reported_separation_review.json",
+        "test/fixtures/independent_timing/without_pub_native_layout.json"
+      ],
+      "nativeTests": [
+        "integration_test/independent_connector_native_test.dart"
+      ],
+      "manualChecks": [
+        "Generate actual Default-profile code/error, app UI and Without Pub relationship boards; inspect against all four references and count independently editable native arrows. Verify no baked duplicates, complete subjects before arrow reveal, clear text and complete final composition. Model approval and synthetic tests alone are not visual acceptance.",
+        "In an isolated native app, separate the reported existing five-arrow project-window artwork without image generation. Review each actual cutout, preserve all original source pixels and border strokes, apply once, Undo/Redo, save/reopen, edit individual arrow timing and inspect matching intermediate preview/MP4 frames. Verify the original user project/draft hashes remain unchanged. Reject monochrome/occluded junctions when independent ownership cannot be proved; do not invent missing pixels.",
+        "Run English/light and Arabic/dark native controls for the new separation command, cancellation and stale-document rejection. Retain fonts, project identity, audio, timing, manual overrides and existing artwork-completion behavior. Record actual validation artifacts and remaining limitations; a completed final frame is not proof of independent timing."
+      ]
+    },
+    {
+      "id": "reference-writing-direction",
+      "behavior": "New local reference traces may carry validated source-relative writing geometry. Only recognized lettering is permuted within its contour slots; Arabic proceeds right-to-left while measured Latin/decimal/filename islands retain left-to-right reveal. Closed Arabic contours start on their right edge. Preserve every contour, original approved paint/pixels, completed frames, graphic IDs, layout, narration and duration. Old traces, invalid/unsupported metadata and unsupported optional recognition sizes retain legacy behavior. Local platform recognition never supplies replacement lettering, runs outside frame rendering, owns bounded cancellable requests and rejects late success/timeouts. New conversion and explicit existing-trace annotation share the same validated metadata/renderer path.",
+      "tests": [
+        "test/reference_writing_reveal_test.dart",
+        "test/reference_writing_native_test.dart",
+        "test/reference_motion_test.dart",
+        "test/reference_fidelity_test.dart",
+        "test/drawing_style_cache_test.dart",
+        "test/source_compatibility_test.dart"
+      ],
+      "fixtures": [
+        "test/fixtures/reference_writing/arabic_subtitle.svg",
+        "test/fixtures/reference_writing/arabic_subtitle.png",
+        "test/fixtures/reference_writing/arabic_subtitle_recognition.json"
+      ],
+      "nativeTests": [
+        "integration_test/director_scene4_editor_native_test.dart"
+      ],
+      "manualChecks": [
+        "Run the native Scene4 editor test with REFERENCE_WRITING_NATIVE_REVIEW=true and its genuine writing-fixture.png. Actual Apple recognition must return the measured RTL line without a mocked writing channel. Open/save/reopen/UndoRedo/export the requested writing-only repair in an isolated app, preserving the source and real user preferences. Inspect early, middle and complete Arabic/Latin pen frames in the actual native MP4; technical final-frame success alone cannot qualify writing direction.",
+        "Verify the complete repaired project's only changes are SVG writing annotations, with unchanged audio, scene order, IDs, geometry and durations. Compare unchanged completed artwork and independent original-audio coverage. Measure matched legacy/annotated contour preparation on the real crop and a larger multiline fixture; report preparation separately from physical interaction latency. Older macOS versions without Arabic recognition and unrecognized lettering are not qualified by the current-host run."
+      ]
+    },
+    {
+      "id": "text-preview-async-lifecycle",
+      "behavior": "Text preview debounce and future completion retain the newest edit, reject older completion, clear a previously accepted preview before a failed render, and settle error/busy state. Invalid input never renders. Closing cancels pending debounce and rejects in-flight completion without another load or state mutation. Tests control virtual time and microtasks rather than assuming a narrow real-time scheduling margin; production preview timing and rendering remain unchanged.",
+      "tests": [
+        "test/text_editor_cubit_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [],
+      "manualChecks": [
+        "For this test-clock correction, verify production TextEditorCubit/renderTextPreview remains byte-identical to the prior source and retain all original assertions. Any future production scheduling/rendering change also requires actual Arabic/English dialog preview, cancellation and close checks; virtual-time tests alone do not establish physical input latency."
+      ]
+    },
+    {
+      "id": "project-shared-media-decode",
+      "behavior": "Lossless project/recent/template JSON decoding shares equal immutable string values of at least64Ki characters through one call-scoped table of at most512 entries. Preserve every value, order, extension, ID behavior, media byte, trim, gain and serialization; do not share mutable collections or keep a process cache. Invalid JSON retains standard failures. Smaller inputs, legacy linked-media hydration and external recent-list invalidation retain their behavior. Picker/recent imports can seed this temporary table from the currently owned immutable document on a worker. Reuse guarded raw text only after a fresh read compares exactly equal; never skip fresh parsing, changed values, malformed-input rejection or linked-file reads. Preserve separate mutable collection identities and legacy generated IDs.",
+      "tests": [
+        "test/project_decode_test.dart",
+        "test/recent_projects_test.dart",
+        "test/project_store_file_test.dart",
+        "test/project_recent_file_test.dart",
+        "test/project_save_cubit_test.dart",
+        "test/source_compatibility_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [
+        "integration_test/director_scene4_editor_native_test.dart"
+      ],
+      "manualChecks": [
+        "Compare matched standard/shared decoding of the genuine169MiB automatic Scene4 and a larger two-document recent-list workload; report raw timing/RSS observations separately from frame latency. Re-run real editor open, edit, Undo/Redo, save/reopen and unchanged-source export under the existing4GiB RSS/3.5GiB footprint/system-pressure guards. Preserve source hashes and real user preferences. Source tests and CLI decoding measurements alone do not establish native acceptance."
+      ]
+    },
+    {
+      "id": "director-audio-reference-quality",
+      "behavior": "Automatic audio production sends the complete style reference beside the unchanged480px candidate to current final content review. Require explicit consistent reference/candidate evidence; reject missing observations, crude placeholders and unreadable or reversed RTL/LTR relationships without weakening original claims, geometry, audio or sync gates. One isolated shared-studio correction is available per rejected board per attempt; repeat all gates and commit once after all pass. Durable transport ceilings bound retries across attempts. Manual studio and older no-reference review callers remain unchanged. Explicit complete source-pixel separation rejection may use the same one-board correction; region-only and malformed rejections cannot authorize source replacement. Distinguish direct from mediated relationships with a complete grounded intermediate path. New connectors opt into per-edge ports and a bounded160-coordinate orthogonal-grid fallback; prior saved policies retain their route search. Preserve all units, semantic centres and minimum scale while routing. A typed bounded-layout failure on an uncommitted generated candidate can invoke the same isolated shared-studio correction once, preserving the previous checkpoint until every gate passes. The router still never redraws source or drops a relationship; malformed inference and other format failures cannot authorize correction. Fresh uncommitted illustrated candidates retry local routing with a bounded 1.6px-at-480px compact stroke after the original 2.4px stroke and spacing fail. Scale all head, gap and port dimensions together through the unchanged shared clearance router; retain every grounded relation, exact source artwork, semantic centres and the 80% minimum unit scale. Successful original routes and committed/manual connectors remain unchanged. If both readable widths fail, keep the typed rejection and show the localized routing cause without another director model turn. Run this bounded pure geometry preparation on a worker, keep inference and resource ownership in the caller, and reject cancelled or superseded worker results before publication.",
+      "tests": [
+        "test/director_reference_review_test.dart",
+        "test/director_illustration_review_test.dart",
+        "test/video_director_automatic_test.dart",
+        "test/reference_production_test.dart",
+        "test/director_illustrated_connections_test.dart",
+        "test/director_separation_review_test.dart",
+        "test/connection_clearance_test.dart",
+        "test/director_separated_routes_test.dart",
+        "test/video_director_cubit_test.dart"
+      ],
+      "fixtures": [
+        "test/fixtures/director_connections/staggered_teaching_units.json",
+        "test/fixtures/director_connections/dense_shared_dependency.json",
+        "test/fixtures/director_separation/occluded_relationship_captions.json",
+        "test/fixtures/director_separation/occluded_relationship_captions.png",
+        "test/fixtures/director_connections/saved_profile_boards.json"
+      ],
+      "nativeTests": [],
+      "manualChecks": [
+        "Run a fresh supplied-audio production with original audio/style and explicit bounded operation. Do not inject responses, scenes, timing, approval or manually corrected sources. Inspect final and intermediate frames against the reference, save/reopen and export the unchanged automatic result with complete original audio coverage. Synthetic tests and model approvals alone do not establish acceptance.",
+        "Offline replay both saved profile boards with local cutout/vector preparation and an explicit recorded QA relationship graph; do not regenerate images or contact inference. Inspect all four fan-out arrows and both comparison arrows at 480px and intermediate reveal frames in native preview/MP4. Record that the original inference relationship response was not persisted; this local replay is routing evidence, not a new end-to-end automatic production approval. Verify original project, manual data, preparation and spend-ledger hashes unchanged; retain source image hashes and unchanged normal-width output on the already-routable board."
+      ]
+    },
+    {
+      "id": "director-separated-native-routes",
+      "behavior": "New director connectors use bounded joint v2 routing that reserves prior strokes and full arrow heads to avoid false junctions. Keep every endpoint pair, original object data, IDs/order, reveal timing and audio. At most8 retained alternatives,128 joint attempts per overlapping routing scope and16 scopes; disjoint bounds ignore remote obstacles and solve independently; failure rejects the uncommitted change. Existing saved v1 geometry is retained unless explicitly upgraded. Reopening and speech reordering must resolve the same geometry. The route resolver never regenerates source images to fix a route. A separate automatic-production owner may revise its own uncommitted generated candidate through the bounded correction contract; original projects and previously committed artwork remain protected.",
+      "tests": [
+        "test/director_separated_routes_test.dart",
+        "test/connection_clearance_test.dart",
+        "test/director_illustrated_connections_test.dart",
+        "test/video_director_automatic_test.dart",
+        "test/director_board_integrity_test.dart"
+      ],
+      "fixtures": [
+        "test/fixtures/director_connections/ambiguous_routes.json"
+      ],
+      "nativeTests": [
+        "integration_test/director_scene4_editor_native_test.dart"
+      ],
+      "manualChecks": [
+        "Inspect the real Scene4 graph before/after at480px and intermediate reveal; distinguish the four directed relationships without a junction. Verify source unit pixels/audio/timing retained and native MP4 reproduces the corrected routes.",
+        "Compare matched preparation costs for the real4-edge graph and a larger16-edge fixture; bounded algorithmic work and passing tests do not establish zero interaction lag. Explicit QA scene selection is assisted repair, not autonomous end-to-end acceptance."
+      ]
+    },
+    {
+      "id": "director-legacy-audio-resume-identity",
+      "behavior": "Legacy persisted scene voiceover slots derive stable runtime IDs across decode/save/reopen without changing legacy JSON, audio, trim, gain, metadata or explicit modern IDs. Historical bound pending source may migrate once only for legacy voiceover scenes, identical operation/project/style, complete valid storyboard and exact raw/assigned narration. No approval transfers; all current review gates rerun. New identity revisions and unexplained same-operation fingerprint mismatches fail closed before fresh planning, image generation or checkpoint overwrite.",
+      "tests": [
+        "test/director_legacy_source_identity_test.dart",
+        "test/director_preparation_test.dart",
+        "test/video_director_automatic_test.dart",
+        "test/video_director_project_audio_test.dart",
+        "test/source_compatibility_test.dart",
+        "test/project_decode_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [],
+      "manualChecks": [
+        "Resume a genuine legacy saved project through the public automatic owner on the unchanged durable operation. Verify same pending source hashes, no fresh planning/images, current separation/content/timing review, actual save/reopen/native MP4 and original audio coverage. Local identity tests alone do not establish professional artwork or full episode acceptance."
+      ]
+    },
+    {
+      "id": "director-region-only-review-repair",
+      "behavior": "One complete explicit negative separation review may revise only a fresh pending board geometry through the existing studio provider/cutout/conversion path. Keep exact source pixels and all untouched boards. Pass narration, current proposals and actual review issues as untrusted data; no image generation or injected approval. Persist each per-board repair attempt before dispatch so reopen cannot reset it; update minimum request estimates and retain durable spending. Reject unavailable, malformed/contradictory reviews, unchanged geometry, late results and failed re-review. Repeat unchanged separation, integrity, connections, factual content and speech gates; do not relax the2% missing-ink threshold or accept intact-board fallback. Existing manual studio defaults and legacy preparations remain compatible.",
+      "tests": [
+        "test/reference_region_revision_test.dart",
+        "test/director_separation_review_test.dart",
+        "test/director_preparation_test.dart",
+        "test/video_director_automatic_test.dart",
+        "test/director_spend_test.dart",
+        "test/director_board_integrity_test.dart",
+        "test/reference_production_test.dart",
+        "test/reference_preparation_test.dart"
+      ],
+      "fixtures": [
+        "test/fixtures/director_separation/split_panel_source.png",
+        "test/fixtures/director_separation/split_panel_review.json"
+      ],
+      "nativeTests": [],
+      "manualChecks": [
+        "Inspect the genuine same-source correction before/after, intermediate pen reveal and final composition at480px. Essential panel heading/frame/caption stay complete while separately explained files remain identifiable. Preserve exact source image hashes; do not replay captured regions or override a rejected review.",
+        "Resume through the public automatic owner on the same durable operation; preserve earlier requests and images, run native save/reopen/MP4 and original-audio/trim/timing checks. Synthetic renderer measurements establish fixture correctness, not real-board acceptance."
+      ]
+    },
+    {
+      "id": "director-operation-request-safety",
+      "behavior": "The actual director composition wraps text, vision/segmentation and image transports in one durable per-operation request ledger. Reserve before dispatch with atomic cross-process locking; failed, cancelled and uncertain attempts remain counted. Reopen, model/account/input changes and caught format errors cannot silently reset the ceiling. Explicit idle limit changes retain reservations and a new operation archives the previous ledger. Successful-path minimum estimates account for classification, illustration preparation/reviews, every visit sync and finish; unknown branches are a range, not a retry or money bound. A four-board/nine-visit illustration classification stops a 20-text operation before an image when its minimum becomes 22. Fresh generated source/region checkpoints are pending, never reviewed approval; exact bound resumes repeat content/integrity and retain existing legacy reviewed preparation as pending source when eligible. Replacement repairs retain the prior reviewed checkpoint until verified; partial replacement artifacts are not currently resumable.",
+      "tests": [
+        "test/director_spend_test.dart",
+        "test/director_spend_composition_test.dart",
+        "test/director_spend_widget_test.dart",
+        "test/director_preparation_test.dart",
+        "test/video_director_automatic_test.dart",
+        "test/video_director_cubit_test.dart",
+        "test/video_director_widget_test.dart",
+        "test/reference_production_test.dart",
+        "test/reference_preparation_test.dart",
+        "test/director_native_board_correction_test.dart"
+      ],
+      "fixtures": [
+        "test/support/director_spend_worker.dart"
+      ],
+      "nativeTests": [],
+      "manualChecks": [
+        "Run actual production composition with synthetic RPC transports only to qualify the request barrier without account spending; inspect Arabic/English limits and explicit idle intents. No live image-quality acceptance follows from this test.",
+        "Before a further live authorized production attempt, qualify a full original project with its entire recent/recovery state under the agreed memory/pressure guard. Preserve original audio/artwork and previous reservations; inspect pending/reviewed resume state, cancel/reopen, resulting intermediate artwork and original-audio export. Do not infer this native gate passed from compilation or unit tests."
+      ]
+    },
+    {
+      "id": "startup-motion-audio",
+      "behavior": "Loading motion stays gradual, delayed frames do not jump, reduced motion and completion gates remain valid, and opening audio follows motion with owned cleanup.",
+      "tests": [
+        "test/startup_motion_test.dart",
+        "test/startup_loading_widget_test.dart",
+        "test/startup_motion_audio_test.dart",
+        "test/startup_intro_cubit_test.dart",
+        "test/startup_intro_audio_test.dart",
+        "test/startup_audio_lifetime_positive_test.dart",
+        "test/startup_ready_transition_test.dart",
+        "test/startup_view_test.dart"
+      ],
+      "fixtures": [
+        "assets/sounds/writing_pencil.wav",
+        "test/goldens/startup-ar-dark-360.png",
+        "test/goldens/startup-en-light-1000.png"
+      ],
+      "nativeTests": [
+        "integration_test/startup_motion_native_test.dart"
+      ],
+      "manualChecks": [
+        "Review actual startup in Profile, including slow loading and intermediate reveal frames.",
+        "Listen for realistic pencil timing; measure matched frame gaps and memory when rendering or scheduling changes."
+      ]
+    },
+    {
+      "id": "stored-project-compatibility",
+      "behavior": "Large recovery/recent/template reads preserve original audio, backups, trim, timing, unknown fields and errors; small reads retain established completion behavior. Large linked-file imports share background parsing while preserving native file access, warnings, original source and safe destination checks. Connected artwork decodes on background workers without native UI resources and retains the established float32 connector/arrow bounds and SVG. Save uses one prepared encoded snapshot for picker bytes and exact guarded update identity. Recent snapshots retain the complete existing JSON and assets, use direct parsed-map decoding, and reuse a per-store immutable cache only for identical persisted text with at most eight stable-ID projects. External, malformed, failed-write, legacy-ID, ordering, recovery and full cached-project semantics remain unchanged.",
+      "tests": [
+        "test/startup_store_decode_test.dart",
+        "test/recent_projects_test.dart",
+        "test/project_decode_test.dart",
+        "test/project_recent_file_test.dart",
+        "test/source_compatibility_test.dart",
+        "test/project_save_cubit_test.dart",
+        "test/project_store_file_test.dart",
+        "test/project_save_widget_test.dart",
+        "test/project_map_decoding_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [
+        "integration_test/project_import_native_test.dart",
+        "integration_test/director_saved_editor_native_test.dart"
+      ],
+      "manualChecks": [
+        "Reopen an independent project copy and compare preserved audio/timing; measure large-input responsiveness when decode policy changes.",
+        "Open a connected project larger than the background-decode threshold using the real macOS file picker, then save/reopen and inspect unchanged connector geometry.",
+        "Run matched saved-production open/edit/UndoRedo/save-copy/reopen/MP4 through the actual editor under the unchanged 2 GiB physical / 4 GiB aggregate RSS guard, with phase samples before and after picker writing and recent-list completion; no forced GC, model calls, skipped recents, or dropped assets. Preserve earlier failures. Profile all sources and binary hashes, then full native-enabled suite and Release sealing. Human later authorized one 3.5 GiB physical runtime after repairs with system-pressure stop and 30-second idle trend, while retaining the original failures; this is a measured bounded qualification, not a leak exemption."
+      ]
+    },
+    {
+      "id": "narration-loudness",
+      "behavior": "Selected narration reaches the chosen reference, matching/silent clips remain valid, original backups persist, cancel changes nothing, and apply is one Undo operation. Shared leveling draft supports editor history and video audio drafts with identical prepared-payload validation, unchanged matched clips, stale cancellation and explicit borrowed ownership; video outer Apply remains one Undo. First-use sandbox caches are created before waveform or loudness codec jobs; both success and failure clean temporary children. Owner-specific validation rejection remains visible in review with results retained and no successful apply; retry requires a new analysis.",
+      "tests": [
+        "test/audio_leveling_test.dart",
+        "test/audio_leveling_hosted_test.dart",
+        "test/numeric_field_validation_test.dart",
+        "test/video_annotation/video_narration_leveling_test.dart",
+        "test/waveform_fresh_cache_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [
+        "integration_test/audio_leveling_native_test.dart"
+      ],
+      "manualChecks": [
+        "Measure generated audio LUFS/peaks and duration, listen before/after, and verify preview/export with selected and unselected scenes.",
+        "Opt-in Hosted regression: flutter test --dart-define=AUDIO_LEVELING_REVIEW=true test/audio_leveling_hosted_test.dart (requires the configured local real-project fixture).",
+        "On a fresh signed video workspace, import approved audio, trim and adjust gain/placement, open the existing leveling UI, measure/audition before and after, apply to the audio draft then Apply once; verify Undo/Redo, native playback and save/reopen retain trim, timing and original backup. Original video audio is not treated as an added narration clip."
+      ]
+    },
+    {
+      "id": "scene-narration-sync",
+      "behavior": "Semantic scheduling preserves pinned timings, dependencies, safe emphasis, partial resync/cache reuse, stale-result rejection, and one-step Undo without draft document mutation. Reject provably impossible dependency phrases with a conservative zero-pen-cost lower bound. The real AI linker may repair reveal phrase indices once using the unchanged indexed transcript, retaining dependencies and accepted emphasis. Geometry-only reviews, pinned/manual timing and cancellation never trigger an extra reveal rewrite. The existing scheduler remains the final pen-lane gate; cycles and unresolved conflicts still fail. Director failures expose bounded actual synchronization issues and preparation flags rather than inferring that the recording needs user confirmation. Bounded director diagnostics include issue totals and prioritize blocking causes ahead of harmless warnings. A later-linked group member cannot postpone an earlier-spoken following member: the zero-cost lower bound includes immutable group source order and sends its exact predecessor to the existing single bounded phrase repair. Source/layer order, audio, explicit dependencies, accepted emphasis and manual pins remain unchanged. Rapid-edit preview qualification subscribes before edits and awaits bounded actual prepared state, retaining final pin, immutable document and no extra analysis assertions instead of assuming async artwork preparation completes within a 350ms sleep.",
+      "tests": [
+        "test/scene_sync_policy_test.dart",
+        "test/scene_sync_cubit_test.dart",
+        "test/scene_sync_dialog_test.dart",
+        "test/scene_sync_performance_fixture_test.dart",
+        "test/scene_sync_dependency_test.dart",
+        "test/director_sync_diagnostics_test.dart"
+      ],
+      "fixtures": [
+        "test/fixtures/scene_sync/dependency_phrase_conflict.json",
+        "test/fixtures/scene_sync/group_phrase_conflict.json"
+      ],
+      "nativeTests": [
+        "integration_test/scene_sync_native_test.dart"
+      ],
+      "manualChecks": [
+        "Review Hosted with its actual narration and intermediate emphasis frames; verify partial resync, save/reopen and exported timing.",
+        "Optional performance-fixture generation: flutter test --dart-define=SCENE_SYNC_FIXTURE=true test/scene_sync_performance_fixture_test.dart; generated fixture is not itself a playback benchmark."
+      ]
+    },
+    {
+      "id": "timeline-incremental-planning",
+      "behavior": "Timing edits reuse unchanged artwork while matching full-plan start times, ordering, geometry and intermediate preview/export pixels. First audio waveform preparation recreates an absent platform cache in a fresh sandbox and releases temporary decoding files on success or failure.",
+      "tests": [
+        "test/incremental_timeline_plan_test.dart",
+        "test/scene_filmstrip_test.dart",
+        "test/waveform_test.dart",
+        "test/waveform_fresh_cache_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [],
+      "manualChecks": [
+        "Profile real repeated timeline edits and scrubbing with matched inputs; compare frame time, memory and preview/export parity.",
+        "Import approved audio from the real macOS picker in a fresh signed sandbox identity before any other audio tool runs; inspect waveform and actual trim audition. Preserve failed native proof08 and diagnostic proof09."
+      ]
+    },
+    {
+      "id": "artwork-and-drawing-order",
+      "behavior": "Artwork completion retains content; one committed drawing order preserves groups, selected slots, stale draft safety, document history and rendering contracts.",
+      "tests": [
+        "test/artwork_completion_test.dart",
+        "test/artwork_completion_preview_test.dart",
+        "test/artwork_completion_fidelity_test.dart",
+        "test/drawing_order_policy_test.dart",
+        "test/drawing_order_commit_test.dart",
+        "test/drawing_order_visual_test.dart"
+      ],
+      "fixtures": [
+        "test/fixtures/artwork_completion/server-before.svg"
+      ],
+      "nativeTests": [],
+      "manualChecks": [
+        "Inspect text RTL/LTR, arrows, frames, white fills, transparency and overlaps at intermediate preview/export frames; preserve approved originals."
+      ]
+    },
+    {
+      "id": "home-cold-scroll",
+      "behavior": "First home scroll defers uncached thumbnail work during animation and direct wheel input; valid cache/revision rules, shared renderer output, Arabic/English layout and cancellation/resource ownership remain intact.",
+      "tests": [
+        "test/home_page_test.dart",
+        "test/recent_projects_test.dart"
+      ],
+      "fixtures": [
+        "assets/branding/welcome-board.png",
+        "assets/startup/paper.png"
+      ],
+      "nativeTests": [],
+      "manualChecks": [
+        "Compare matched cold/warm animated and wheel-input Profile runs on actual first-scene snapshots; retain frame-tail, thumbnail readiness and RSS results.",
+        "Compare approved thumbnail pixels before/after with the shared renderer and review physical trackpad/mouse input after Splash.",
+        "Repeat matched native runs with all linked full-file copies, not only thumbnail snapshots; account separately for native transport and parsing."
+      ]
+    },
+    {
+      "id": "project-settings-workspace",
+      "behavior": "Settings drafts never mutate documents until save; one history step preserves scene/audio/source data, stale sessions are rejected, no-op creates no history, global validation survives section changes. Shared preview reuses loaded scene planning. Arabic/English, light/dark and narrow layouts keep actions accessible.",
+      "tests": [
+        "test/project_settings/project_settings_cubit_test.dart",
+        "test/project_settings/project_settings_dialog_test.dart",
+        "test/video_settings_panel_test.dart",
+        "test/settings_widgets_test.dart",
+        "test/project_settings/background_picker_test.dart",
+        "test/camera_audio_settings_workflow_test.dart",
+        "test/preset_color_consumers_test.dart",
+        "test/language_test.dart"
+      ],
+      "fixtures": [
+        "test/goldens/project-settings-ar-dark.png",
+        "test/goldens/project-settings-en-dark.png"
+      ],
+      "nativeTests": [],
+      "manualChecks": [
+        "Review all four sections in actual macOS application with an independent Hosted project copy. Compare desktop layout against approved concept and verify real preview artwork.",
+        "Verify custom hand, background music, watermark, save/reopen, Undo/Redo and export compatibility when their shared controls change."
+      ]
+    },
+    {
+      "id": "layers-workspace",
+      "behavior": "Compact reversed layer rows and a separate inspector preserve selection-only planning, range/group selection, cached artwork, legacy hidden/locked edit rules and one source of drawing order. Block drag and reference/final-position moves preserve every element exactly once and internal order, reject stale drafts, commit once and retain timing pins, audio, assets, unknown fields, Undo/Redo and save/reopen. Batch add/set edits affect only their explicit selection; invalid drafts cannot apply. The default inspector split adapts to available height instead of starving the layer viewport in shorter editor windows. Unchanged selection/navigation emits no duplicate work; unrelated library/timeline and immutable row content retain widget identity during layer selection. Move results and preview positions are immutable and prepared once per choice; artwork previews reuse store Futures without serializing large identity strings. Drawing style eligibility is cached by weak immutable graphic identity, including non-editable artwork, without bypassing hidden/locked or imported-artwork guards. Compiled literal eligibility search preserves full-SVG marker matching, including legacy non-root locations. Layer catalog indexing is prepared at input lifecycle boundaries, retains reversed display and committed positions, invalidates on immutable graphics/query/selection changes and keeps one bounded scene/query view. Filtering and inspector selection do not mutate document/history or reload artwork; changed names and Undo update results without stale row data. Hardware Space during layer search must not trigger playback; native text delivery, field caret actions and modifier Save remain available, and board Space still invokes playback. Unchanged narration waveforms do not repaint merely because layer planning reconstructs an AudioRegion; actual source/trim/volume, local duration, loop, color and size changes still update the source-peak visualization without changing waveform pixels or playback/export behavior. Disposing a focused inspector input retains document shortcut dispatch in the shared keyboard scope.",
+      "tests": [
+        "test/layers/layer_operations_test.dart",
+        "test/layers/layers_workspace_test.dart",
+        "test/layers_widget_test.dart",
+        "test/selected_geometry_workflow_test.dart",
+        "test/layer_timing_workflow_test.dart",
+        "test/layer_reveal_test.dart",
+        "test/layer_reveal_consumer_test.dart",
+        "test/layer_order_test.dart",
+        "test/drawing_order_commit_test.dart",
+        "test/drawing_order_visual_test.dart",
+        "test/image_editor_workflow_test.dart",
+        "test/image_settings_workflow_test.dart",
+        "test/selected_geometry_capture_test.dart",
+        "test/presentation_remainder_capture_test.dart",
+        "test/timeline_range_controls_workflow_test.dart",
+        "test/timeline_range_resize_test.dart",
+        "test/timeline_playback_workflow_test.dart",
+        "test/text_operation_widget_test.dart",
+        "test/svg_import_widget_test.dart",
+        "test/layers/layer_performance_contract_test.dart",
+        "test/library_sidebar_workflow_test.dart",
+        "test/drawing_style_cache_test.dart",
+        "test/drawing_color_workflow_test.dart",
+        "test/editable_drawing_test.dart",
+        "test/layers/layer_catalog_test.dart",
+        "test/layers/layer_catalog_consumer_test.dart",
+        "test/layers/layer_search_keyboard_test.dart",
+        "test/document_shortcut_scope_test.dart",
+        "test/audio_waveform_paint_test.dart"
+      ],
+      "fixtures": [
+        "test/goldens/layers-ar-dark.png",
+        "test/goldens/layers-en-dark.png",
+        "test/goldens/layer-move-ar-dark.png",
+        "test/goldens/layer-move-en-dark.png",
+        "test/goldens/waveform-paint-contract.png"
+      ],
+      "nativeTests": [],
+      "manualChecks": [
+        "Review actual Hosted in an independent project copy; compare compact rows, inspector and reference move dialog with the approved concept in Arabic/English and both themes.",
+        "Measure matched Profile selection/reveal and reordering on Hosted and an expanded detailed scene; retain frame tails, memory and limitations. Exercise physical drag, range selection, inspector focus, batch edits and resizing.",
+        "Inspect intermediate shared preview/export frames, save/reopen and Undo/Redo; preserve narration/camera timing and approved assets.",
+        "Type Arabic/English words with physical spaces in actual layer search; verify text receives spaces and playback does not start. Verify board Space playback, field caret/copy/undo and modifier Save.",
+        "Compare matched native layer interactions before/after waveform paint isolation; retain tails and memory results. Inspect waveform after timeline zoom/resize, trim/volume edits, theme change and save/reopen."
+      ]
+    },
+    {
+      "id": "element-exit",
+      "behavior": "Optional exits begin only after drawing completes plus hold; absent, malformed and future configurations preserve legacy visible artwork. All motion strategies share endpoint contracts and seeking determinism. Shared preview/export and filmstrips respect exits; editor remains editable. Draft cancel and stale sessions do not mutate documents; apply preserves locked/unrelated graphics, assets, timing and audio/cameras with one Undo/Redo and no-op without history.",
+      "tests": [
+        "test/element_exit_test.dart",
+        "test/element_exit_draft_test.dart",
+        "test/image_elements_test.dart",
+        "test/image_element_export_test.dart",
+        "test/incremental_timeline_plan_test.dart",
+        "test/preview_range_test.dart",
+        "test/scene_filmstrip_test.dart",
+        "test/element_exit_export_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [],
+      "manualChecks": [
+        "Review a copied Hosted scene: advanced conditional fields, hold, all exit motions, scrub/play preview, cancel/apply and Undo/Redo; inspect Arabic/English and small windows.",
+        "Inspect intermediate and completed exit frames in native exported video and after save/reopen; compare preview pixels.",
+        "Measure matched no-exit and exit-enabled workloads, including a larger detailed scene; retain frame outliers, latency and memory results."
+      ]
+    },
+    {
+      "id": "graphic-model-compatibility",
+      "behavior": "Model/codec boundary retains portable JSON key order, legacy normalization, unknown metadata, IDs, copy/clear contracts, fonts and optional exits without changing rendering or document ownership.",
+      "tests": [
+        "test/graphic_model_contract_test.dart",
+        "test/project_decode_test.dart",
+        "test/element_exit_test.dart",
+        "test/element_exit_draft_test.dart",
+        "test/element_exit_export_test.dart",
+        "test/incremental_timeline_plan_test.dart"
+      ],
+      "fixtures": [
+        "test/fixtures/graphic_model_contract.json"
+      ],
+      "nativeTests": [],
+      "manualChecks": [
+        "Open a copied Hosted project, edit/Undo/Redo/save/reopen and verify optional exit behavior, original assets, fonts and audio/camera clocks.",
+        "Compare matched native playback and large-fixture preparation, frame outliers and memory against the preserved pre-refactor local candidate."
+      ]
+    },
+    {
+      "id": "video-annotation-foundation",
+      "behavior": "Independent annotation timing never shifts or truncates work; displayed-frame PTS lookup never bridges loss or unanalysed frames; partial analysis preserves manual corrections; changed source/target and cancelled sessions reject stale success and failure without document mutation. Independent document/history and versioned save retain IDs, artwork, audio, VFR times and explicit overflow; applying analysis preserves intervening manual corrections and unrelated document edits; verified relink preserves tracking and different content is rejected. Native compressed indexing excludes non-displayed markers, matches decoded presentation PTS and cancellation owns the worker. Native seeks retain rational source PTS instead of reconstructing rounded microseconds. Unrelated audio/title edits reuse immutable annotation/target lists and never revalidate long tracking paths. Shared ink extraction preserves existing intermediate/completed frame pixels. Held VFR images keep their exact tracking PTS while drawing advances on the same native media clock; pause, seek supersession and EOF are explicit. Prepared source-pixel geometry and tracking transforms reuse compiled ink across audio/manual tracking edits. Overlay stays transparent and hides missing/lost targets, drawing hand paints after all layers and disappears at completion. Portable copies verify content identity, preserve document metadata, reject escaping references and clean cancelled unpublished copies. Prepared audio retains shared trim/delay/gain/lane rules, uses cancellable owned decoding and never transfers cancelled media; a prepared mix replaces original audio without applying its gain twice. Drawing on a scrolled/zoomed/rotated target maps complete preset geometry to its anchor, commits one Undo step, preserves unrelated elements and rejects unavailable or changed targets; unqualified skew editing fails explicitly. Media ownership retains PCM until native replacement/close, serializes player handoffs, cancels stale jobs and reuses unchanged audio inputs across metadata/annotation edits. Frame transport uses actual VFR source indices and accessible increase/decrease values; progress invalidates paint while numeric labels update at a bounded cadence, and scrubbing does not commit document changes. Paused drawing uses synchronous owner validation in addition to asynchronous Cubit subscriptions, so a repeated completion or intervening seek/edit cannot commit stale geometry. Root teardown releases unrelated subscriptions, artwork and document history even if native close reports a failure. Target drafts and timing properties have no document side effects until explicit apply; they retain unrelated edits, reject edited link destinations and incompatible coordinate rebinding, preserve IDs/configuration and make one history entry. Real pointer gestures share the existing fitted DrawingSurface; interrupted gestures cancel, while playback retains texture/list widget identity. Export composes raw-clock ink on indexed source images, reuses held images, cancels pending readers and owns all unpublished media. The MP4 encoder preserves the final video frame with exact source-duration sample timing and rejects short frame streams. Source content is verified before and after encoding. Tracking review stages multiple intervals and manual corrections without document mutation, retains intervening unrelated corrections and rejects overlapping concurrent manual edits. Timing dialog input rejects non-finite, negative and zero-rounded drawing spans; rapid field intents merge against current draft state rather than stale widget closures; source relinking invalidates open timing properties. Target selection reuses fitted rectangle gestures, rounds bounds outward, clips to the source, rejects tiny or out-of-viewport regions and never commits during selection. Seek interruption rejects a target selected on another image. Accepted-analysis results are reported explicitly, so cancelled requests cannot be mistaken for completed intervals. Native review verifies source content before and after analysis, cancels only owned work, rejects missing/lost start anchors and derives partial ROI from current zoom/translation or explicit manual correction. Tracking frame counts are prepared once, not recounted in builds. Review-only outlines share the affine matrix, move on displayed PTS and hide on loss; they never enter export or persistence. Import ownership retains file grants until the native workspace relinquishes readers, cancels late selection/inspection, preserves ready documents and does not revoke a live source scope on failed preparation. Save sessions capture immutable snapshots and retain opaque extension metadata; edits made during a write remain dirty, Undo to the saved snapshot clears dirtiness, external file changes block replacement, concurrent saves are rejected and close awaits owned writes without disposing borrowed document/store. Review previews retain source aspect ratio while reserving visible timing and correction controls; imprecise correction box height preserves uniform target zoom so drawing remains supported. Sandbox document access owns native picker/file leases, waits for atomic background writes, rejects changed destinations and never borrows parent-directory permission. Reopening constructs the verified saved document without a blank-document history step; same-content moved media updates its path and starts dirty, different content is rejected before workspace creation. Root composition cancels both owned pickers during pending open. Route exit retains drafts on Cancel, cancelled destination selection, failed writes or newer edits during save; cancelled selection never reports a false write error. Save As supplies its extension once. Geometry drafts validate finite coordinates and positive sizes, merge successive intents, cancel without mutation and apply as one Undo while preserving SVG, timing, target and unrelated edits. Reset geometry is a no-op; source or annotation replacement rejects stale drafts. Annotation deletion retains remaining artwork/tracking and Undo restores the original annotation. Audio add/replace/remove and source-gain intents preserve artwork/tracking/source identity, reject invalid gain, duplicate or missing placement identities and overflow without silently trimming approved media. Audio draft import/trim/gain changes remain uncommitted and merge against current draft; overlong imports remain explicitly trimmable, conflicting narration cannot apply, reset is a no-op and late import completion after close cannot mutate or decode audio. Audio/source replacement rejects stale application while unrelated graphics/title edits are retained. Shared narration rules and file reader preserve legacy limits, ordering, decode and metadata behavior. Shared leveling draft supports editor history and video audio drafts with identical prepared-payload validation, unchanged matched clips, stale cancellation and explicit borrowed ownership; video outer Apply remains one Undo. Paused VFR drawing starts at the media clock while geometry/tracking uses the displayed frame PTS; held-image playing ticks do not rebuild gesture drafts and stale paused-clock gestures cannot commit. Audio audition waits for completed native pause; failed pause, unavailable media and closed workspaces cannot open audio editing or mutate document history. Native pause returns its stopped image PTS and media clock; pausing cannot enable drawing/transport edits before acknowledgement, and stale pause snapshots cannot overwrite a newer seek. Export orchestration captures one immutable snapshot, rejects concurrent starts, throttles render progress, retains encoded staging through publication, awaits cancellation/close, releases staging once, preserves committed paths after late cancellation and reports publication/cleanup failures without claiming clean success. Selected-file export publication sends paths rather than video bytes over the platform channel, validates the atomic receipt, retains grants through cancellation and copy completion and never disposes borrowed encoded staging. Export presentation borrows its owner, blocks route pop during active work, allows cancellation and retains a published path when cleanup fails. Workspace export waits for acknowledged pause, captures the current immutable document and never adds an Undo entry; teardown awaits export before releasing source access. Timeline seeks inside held VFR images preserve the requested media clock while exact frame-button seeks retain source rational PTS and EOF remains readable. Audio item replacement restores that precise clock rather than rewinding to the held image start. B-frame encoder delay and track edits use the same output presentation timeline in compressed indexing and sequential decoding; every indexed frame remains readable through EOF. Large cached ink preparations yield between bounded batches so native/input events and cancellation can run. Reveal-style preparation reuses identical SVG content without changing element identity, ordering, geometry or edited styles. Drawing-only clips use prepared shared-renderer activity on the movie clock, translated to trimmed/delayed clip-local envelopes. Lost/unanalysed/hidden/pop-in/raster-wipe activity stays silent. Drawing sound and narration use independent validated lanes without weakening narration overlap rules. Changed activity supersedes pending mixes; identical activity reuses installed PCM and audio/title edits reuse cached windows. Reuse waits for native handoff bookkeeping and cannot retain an obsolete installed mix. Workspace close invalidates ink before awaiting drawing-audio preparation. Library insertion borrows catalog/artwork owners, preserves aspect ratio and exact paused target coordinates, rejects late loads and stale revisions, and copies assets under fresh identity in one Undo without mutating the library. Read-only catalog reuse hides mutation commands while preserving existing editable consumers. Paused canvas drags use pure reverse-compositing hit tests and inverse tracked coordinates, borrow compiled ink during pointer updates, commit once, reject stale frames/documents and release owned draft subscriptions. Transient rendering matches committed geometry without export selection outlines. Drawing-tool changes retain the video viewport rectangle. Route and application-exit requests reuse one save/discard/cancel decision, reject repeated requests and busy work, preserve late unsaved edits after saving and dispose the lifecycle observer without closing borrowed file owners. Clean route exit checks live operation ownership even without a widget rebuild; work starting while a modal is open rejects the stale discard/save exit decision. Repeated identical canvas pointer coordinates preserve draft state identity and do not emit unnecessary widget rebuild intents. Portable copy captures immutable content/extensions without marking the primary document saved. Modal cancellation waits for streamed copy ownership; moved packages obtain fresh source bookmarks, verify media identity and retain relative references after edits. Native directory publication uses exclusive rename; grant aliases borrow their selected parent and streamed read/copy preparation retains it until completion. Hosted video commands and exit review borrow their primary editor owners and release stale registrations; settings drafts apply one Undo and preserve unrelated edits, reject concurrent settings changes and leave history untouched on cancel/no-op. Custom hand assets are prepared in the shared ink plan and reused outside frame rendering. Custom PNG hand import validates pixels before staging; pending import blocks duplicate application, cancel preserves history and applying the imported hand creates one undo step in RTL and LTR. Native file panels attach to the current app window so sandbox import/save/export controls remain accessible. Explicit manual correction of a new target anchor remains previewable and survives partial reanalysis and one Undo/Redo commit; unexplained automatic anchor transforms remain rejected. Saved-target review opens the existing identity without document mutation and is unavailable during playback. Optional imported-hand calibration preserves legacy placement by default, validates normalized nib coordinates and scale, resets for a replaced asset and uses the same placement in preview/export; size editing does not repeatedly serialize image bytes.",
+      "tests": [
+        "test/video_annotation/domain_contract_test.dart",
+        "test/video_annotation/tracking_session_test.dart",
+        "test/video_annotation/native_result_test.dart",
+        "test/video_annotation/video_document_test.dart",
+        "test/video_annotation/video_document_codec_test.dart",
+        "test/video_annotation/video_import_test.dart",
+        "test/video_annotation/native_inspector_test.dart",
+        "test/video_annotation/shared_ink_render_test.dart",
+        "test/video_annotation/native_playback_adapter_test.dart",
+        "test/video_annotation/video_playback_cubit_test.dart",
+        "test/video_annotation/video_ink_plan_test.dart",
+        "test/video_annotation/video_ink_renderer_test.dart",
+        "test/video_annotation/video_ink_cubit_test.dart",
+        "test/video_annotation/video_ink_viewport_test.dart",
+        "test/video_annotation/video_ink_viewport_seek_test.dart",
+        "test/video_annotation/video_portable_store_test.dart",
+        "test/video_annotation/video_audio_plan_test.dart",
+        "test/video_annotation/native_audio_mixer_test.dart",
+        "test/video_annotation/video_annotation_edits_test.dart",
+        "test/video_annotation/video_media_session_test.dart",
+        "test/video_annotation/native_media_access_test.dart",
+        "test/video_annotation/video_transport_test.dart",
+        "test/video_annotation/video_workspace_session_test.dart",
+        "test/video_annotation/video_drawing_session_test.dart",
+        "test/video_annotation/video_drawing_viewport_test.dart",
+        "test/video_annotation/video_target_draft_test.dart",
+        "test/video_annotation/video_timing_draft_test.dart",
+        "test/video_annotation/video_workspace_view_test.dart",
+        "test/video_annotation/video_export_schedule_test.dart",
+        "test/video_annotation/native_frame_decoder_test.dart",
+        "test/video_annotation/native_frame_decoder_fault_test.dart",
+        "test/video_annotation/video_export_frames_test.dart",
+        "test/video_annotation/native_video_mp4_encoder_test.dart",
+        "test/video_annotation/video_export_operation_test.dart",
+        "test/video_annotation/video_tracking_review_test.dart",
+        "test/video_annotation/video_timing_dialog_test.dart",
+        "test/video_annotation/video_target_selection_test.dart",
+        "test/video_annotation/video_target_selection_dialog_test.dart",
+        "test/video_annotation/verified_tracking_engine_test.dart",
+        "test/video_annotation/video_tracking_anchor_test.dart",
+        "test/video_annotation/native_tracking_review_test.dart",
+        "test/video_annotation/video_tracking_preview_test.dart",
+        "test/video_annotation/video_tracking_review_dialog_test.dart",
+        "test/video_annotation/video_tracking_outline_test.dart",
+        "test/video_annotation/video_workspace_import_test.dart",
+        "test/video_annotation/tracking_correction_test.dart",
+        "test/video_annotation/video_save_cubit_test.dart",
+        "test/video_annotation/video_dialog_viewport_test.dart",
+        "test/video_annotation/native_document_access_test.dart",
+        "test/video_annotation/video_workspace_files_test.dart",
+        "test/video_annotation/video_workspace_exit_guard_test.dart",
+        "test/video_annotation/video_geometry_draft_test.dart",
+        "test/video_annotation/video_geometry_dialog_test.dart",
+        "test/video_annotation/video_audio_edits_test.dart",
+        "test/video_annotation/video_audio_draft_test.dart",
+        "test/scene_audio_clips_test.dart",
+        "test/video_annotation/video_audio_dialog_test.dart",
+        "test/audio_settings_content_test.dart",
+        "test/scene_audio_dialog_test.dart",
+        "test/video_annotation/video_narration_leveling_test.dart",
+        "test/video_annotation/video_export_cubit_test.dart",
+        "test/video_annotation/native_video_export_publisher_test.dart",
+        "test/video_annotation/video_export_dialog_test.dart",
+        "test/video_annotation/video_drawing_audio_windows_test.dart",
+        "test/video_annotation/video_library_insertion_test.dart",
+        "test/video_annotation/video_library_dialog_test.dart",
+        "test/library_catalog_read_only_test.dart",
+        "test/video_annotation/video_canvas_move_test.dart",
+        "test/video_annotation/video_portable_copy_test.dart",
+        "test/video_annotation/native_portable_access_test.dart",
+        "test/video_annotation/video_drawing_settings_test.dart",
+        "test/video_annotation/video_native_commands_test.dart",
+        "test/application_exit_review_test.dart",
+        "test/native_command_scope_test.dart",
+        "test/video_annotation/video_selection_test.dart",
+        "test/video_annotation/video_custom_hand_import_test.dart",
+        "test/video_annotation/video_drawing_settings_dialog_test.dart",
+        "test/custom_hand_placement_test.dart",
+        "test/hand_zoom_render_test.dart",
+        "test/custom_hand_alignment_test.dart",
+        "test/hand_selection_card_test.dart"
+      ],
+      "fixtures": [
+        "tool/video_annotation/tracking/fixtures.py",
+        "tool/video_annotation/native/tracking_contract_test.cpp",
+        "tool/video_annotation/test_native_worker.py",
+        "tool/video_annotation/native/inspect_source.mm",
+        "tool/video_annotation/playback_contract/main.swift",
+        "test/fixtures/video_annotation/pre-extraction-render.json",
+        "tool/video_annotation/probe_sandbox.swift",
+        "tool/video_annotation/playback_probe.dart",
+        "tool/video_annotation/run_playback_probe.py",
+        "tool/video_annotation/score_texture_alignment.py",
+        "tool/video_annotation/media_access_probe.dart",
+        "tool/video_annotation/native/read_frame.mm",
+        "test/fixtures/video_annotation/frame_reader_faults.py",
+        "tool/video_annotation/export_probe.dart",
+        "tool/video_annotation/score_export_audio.py",
+        "tool/video_annotation/workspace_probe.dart",
+        "tool/video_annotation/export_publication_probe.dart",
+        "tool/video_annotation/test_probe_process_pattern.py",
+        "test/fixtures/video_annotation/b-frame-edit-list.mp4",
+        "test/fixtures/video_annotation/b-frame-edit-list.json"
+      ],
+      "nativeTests": [],
+      "manualChecks": [
+        "Run the isolated OpenCV shared contracts with the pinned proof environment: artifacts/video-annotation/venv/bin/python tool/video_annotation/test_tracking_contract.py.",
+        "Run both engines against matched synthetic and annotated real recordings; inspect intermediate frames, repeated-line identity, cut/occlusion/outside coverage, actual PTS and worker cancellation. This foundation is not native playback/export acceptance.",
+        "Before exposing the workspace, qualify the shipping tracking runtime, actual video seeks, audio/hand/preview-export parity, save/relink and matched native frame-time/memory workloads.",
+        "Build the pinned native proof with tool/video_annotation/build_native_worker.py; run its tracking-contract-test and test_native_worker.py against the controlled recording, including partial PTS, failure, original-output preservation and real process cancellation.",
+        "Run flutter test --no-pub --dart-define=VIDEO_NATIVE_TRACKING=true test/video_annotation/native_engine_test.dart with the generated private native worker and recorded fixture. The opt-in standalone worker test is mandatory before accepting adapter changes; it is not app-sandbox acceptance.",
+        "Run native_inspector_test.dart with VIDEO_NATIVE_TRACKING=true and private native-proof-package-04; verify compressed VFR index against decoded frame PTS, streaming source SHA256, actual cancellation and original user media preservation. Compile VideoFrameClock.swift with playback_contract/main.swift and run against browser-scroll-01.mov/native-inspector-browser-08.json; preserve seek, supersession, paused callbacks and continuous actual-frame evidence. This standalone muted probe does not qualify Flutter texture, audio mixing, orientation, UI performance or export. Also run the shared clock on the user 30fps recording with native-inspector-user-03.json; first/middle/last/backwards seeks must display the indexed frame. Compare warmed old/new rendering CPU using benchmark_ink_extraction.py from the preserved baseline, then complete full native UI/GPU/interaction/memory gates.",
+        "Repeat the signed sandbox probe using owned bundle input and private container output; require streaming hash and exact source PTS equality. This bounded helper proof does not qualify security-scoped user picker grants or portable reopen. Run the shared playback clock against both recordings and require held-frame clock ticks, exact seeks, stopped pause callbacks and EOF. Flutter texture/display, audio and performance remain separate gates.",
+        "Run the native sandbox Flutter probe with prepared PCM through bundled FFmpegKit and the same AVPlayer composition; require exact PTS seeks, real texture pixels, cancellation, portable moved reopen and independent marker-to-ink pixel scoring. Keep early stale-overlay proof-02 as a failing control; repeated correct snapshots do not close its unresolved root-cause or continuous-playback gates. Muted probes do not qualify audible quality.",
+        "Exercise actual NSOpenPanel security-scoped grants and renewed bookmarks with original user-selected files and inherited native helpers; mock lease tests alone are not sandbox-read or reopen acceptance.",
+        "Run native_frame_decoder_test.dart with VIDEO_NATIVE_TRACKING=true against the freshly built native video-frame-reader; require exact first/held/middle/last VFR source PTS, immutable RGBA, sequential validation and owned shutdown. Decoder-only acceptance does not prove MP4 export, audible audio, sandbox helper packaging, source digest revalidation or continuous shared-renderer parity.",
+        "Run native_video_mp4_encoder_test.dart and legacy video encoder contracts with NATIVE_EXPORT_TEST=true. Then build the isolated export_probe.dart entrypoint and use run_playback_probe.py with the signed native helpers to produce an actual sandbox MP4. Verify exact final source duration/frame count, score_texture_alignment.py and score_export_audio.py against the controlled source tone. Restore and verify the default main.dart Release afterward. Completed-frame and controlled-tone proofs do not replace continuous hand/playback parity, actual narration listening or long 1080p/4K performance gates.",
+        "Run native_tracking_review_test.dart with VIDEO_NATIVE_TRACKING=true and package05 helpers against the controlled recording. Run the private workspace_probe.dart bundle with actual NSOpenPanel grants, target selection, analysis review, drawing/playback, Undo and route close; verify the external source digest is unchanged. Restore default main.dart Release immediately after copying the private probe bundle. This smoke is not shipping save/audio/library/manual-correction/performance acceptance.",
+        "Qualify manual box correction on exact paused PTS, seek/play mid-gesture cancellation, lost-frame correction and partial reanalysis retaining manual points in the signed workspace. Verify one document Undo and no exported editor outline. Unit/Widget correction coverage alone is not native acceptance.",
+        "Exercise signed sandbox NSOpenPanel/NSSavePanel create, repeated replace, external-edit conflict, Save As extension exactly once, reopen with saved artwork/history, explicit same-content relink and source preservation. Private native-workspace-proof-04/05 are bounded evidence; repeat against the shipping identity. Verify route Cancel/Discard/Save and native window/application close separately; a PopScope gate alone is not native quit protection.",
+        "In the sandbox workspace, edit annotation X/Y/size/rotation through actual keyboard input, verify preview movement, Undo/Redo, delete/Undo, then save/reopen. Inspect retained SVG/timing/target metadata. Accessibility setValue alone is not proof of Flutter onChanged input; finish route teardown and verify its report separately.",
+        "Use the actual sandbox audio picker with approved audio: inspect waveform, audition trim, cancel without document edits, apply one Undo, save/reopen and compare encoded source/gain/start/trim. Verify original-only, added-only and mixed PCM against actual exported output. Widget tests and waveform duration are not listener acceptance or pencil-gating qualification.",
+        "On a fresh signed video workspace, import approved audio, trim and adjust gain/placement, open the existing leveling UI, measure/audition before and after, apply to the audio draft then Apply once; verify Undo/Redo, native playback and save/reopen retain trim, timing and original backup. Original video audio is not treated as an added narration clip.",
+        "Pause during a held VFR image, draw a mark and resume. Verify reveal starts at the chosen media clock, tracking stays addressed to the held image PTS, Undo/save/reopen retain timing, and preview/export agree at start/mid/end. Pure tests do not establish native frame/audio sync acceptance.",
+        "In the signed native workspace pause after a held VFR image, verify the acknowledged pause image/clock updates drawing insertion and audio placement, and that seeking/loading a new source rejects an older pause reply. A controller-only probe does not establish continuous audio sync or visual parity.",
+        "Run the signed native export publication probe using a real prepared MP4. Save a new selected file and replace only a generated disposable fixture through the macOS Replace prompt; verify SHA-256/stream metadata and source/staging/grant cleanup. Also verify destination changes, picker/copy cancellation and large-file memory behavior before integrating export UI. Mock method-channel tests are not native publication acceptance.",
+        "In the signed workspace export actual added narration through the app-bar action, native destination picker and shared progress UI; inspect MP4 duration, frame count, actual trim/start/gain audio and document revision before/after. Verify cancel/failure/large-file workloads separately and retain cleanup evidence. A zero-annotation export is not hand/overlay parity acceptance.",
+        "Run python3 tool/video_annotation/test_probe_process_pattern.py and verify native probe cleanup terminates only its fresh private executable even when macOS adds launch arguments. Preserve a concurrently running user MBSketch process.",
+        "Build the current native worker; run flutter test --dart-define=VIDEO_NATIVE_TRACKING=true test/video_annotation/native_inspector_test.dart test/video_annotation/native_frame_decoder_test.dart. Require all 60 B-frame edit-list frames at exact edited PTS and preserve the browser VFR index, rational frame seeks and cancellation. Verify the native playback clock on the B-frame fixture and 1080p/4K long fixtures. Native checks cannot be replaced by skipped default tests.",
+        "Run native_audio_mixer_test.dart with --dart-define=NATIVE_EXPORT_TEST=true, then the signed private drawing_audio_probe.dart with the approved writing_pencil.wav and browser Scroll fixture. Inspect actual FFmpegKit PCM gates/gain, play/seek/pause and cleanup. CLI PCM success does not establish bundled plugin, audible quality, simultaneous narration leveling, looped sound or 40ms audiovisual sync; those remain native/listener gates.",
+        "In the signed private workspace choose a built-in and a saved graphic through the shared read-only catalog; draw its placement box, review completed artwork, add once, play/seek, Undo/Redo, save/reopen and export. Verify target zoom/rotation, cancellation, narrow RTL/LTR layouts and source preservation. Native-library-ui-proof-01 verifies only untracked built-in insertion, playback, Undo/Redo, route discard and release; saved/linked/export/performance gates remain open.",
+        "Run signed workspace canvas move smoke: pause on completed ink, select and drag, Undo/Redo, tool-switch viewport stability, source preservation and dirty route cancellation. Measure controller-driven draft cadence separately from real pointer/display latency; test tracked clipping/rotation and exit/lost policy. native-canvas-move-proof-01 covers untracked line drag, Undo/Redo and route release before reserved-toolbar fix; final native stability/performance qualification remains required.",
+        "With a signed workspace and unsaved video annotations, invoke macOS Cmd+Q, cancel and verify the same document and native playback remain; repeat during save/export. Verify composition with the existing drawing editor exit observer before enabling production navigation. Widget lifecycle tests do not establish actual macOS dispatch or double-prompt behavior.",
+        "Native portable copy: choose a parent directory, cancel selection/copy, verify no overwrite of an existing package, move the successful package and reopen it via the package picker. Play ink/audio, edit/save/reopen while source references remain relative, preserve metadata/source and primary dirty state. Native-portable-copy-ui-proof-02/open-ui-proof-01 qualify default-name untracked ink copy, moved opening/playback/save and resource release; native name editing, cancellation/publication race, large media/audio and integrated exit gates remain open.",
+        "Hosted native menu/file-sheet regression: main-workspace-ui-proof-02 verifies home entry, moved package open, hand selection, keyboard Undo/Redo, custom-name portable publication, MP4 export, Cmd+Q cancellation and route discard. Recheck under a loaded dirty primary drawing document, Arabic layout, active analysis/save/export and native picker cancellation.",
+        "Continuous native qualification: run the private playback probe with the authored browser recording, then score_continuous_alignment.py and score_tracked_drawing_export.py in the isolated OpenCV environment. Retain every failed result. native-continuous-proof-02 qualifies 100 moving captures and 840 export frames across scroll and CSS zoom; second pen-stroke AAC edges are within 8.46 ms/1.67 ms and qualified rest intervals are silent. This does not qualify arbitrary natural targets or subjective listening. Run score_narration_export.py against the default-main saved user-audio document/export; use established normalized shared mixing as the oracle.",
+        "Native file-panel host ownership: in a fresh default-main sandbox clone, reopen a saved video document, locate an identical moved MP4, verify Open is enabled and preparation reaches the correct frame/duration; cancel an unrelated picker and repeat. Panels must borrow the registrar view window, including while another editor document exists. Retain failed evidence; main-workspace-ui-proof-05/relinked.jpg qualifies one successful re-link, not all activation/automation cases.",
+        "Run native_tracking_review_test.dart with --dart-define=VIDEO_NATIVE_TRACKING=true and --concurrency=1 alongside native inspector/decoder/engine tests. The real partial reanalysis must retain a manual correction and every sample outside its interval, preserve concurrent document edits, apply once, Undo/Redo, and round-trip the saved path. The native inspector check observes a shared system-temporary directory namespace; run this native group serially to avoid unrelated tests creating/removing its baseline directories. This component check does not replace native pointer-driven correction review.",
+        "In the native tracking review, correct a new target on its anchor frame by dragging a different box, reanalyse a partial interval, Apply once, Undo/Redo and save/reopen. Preserve manual geometry and unrelated frames; reject unexplained automatic anchor transforms. Regression: test/video_annotation/video_tracking_review_test.dart (new target anchor correction) and existing video_target_draft_test.dart rejection cases.",
+        "Open a saved target from the workspace review menu, correct and partially reanalyse it, apply once and verify Undo/Redo/save/reopen. Calibrate an imported PNG nib and size, inspect active and completed preview/export frames; legacy and bundled hand placement must remain unchanged.",
+        "After final framework/helper embedding, verify the actual native bundle with codesign --verify --deep --strict. A successful Release build or individually valid App.framework does not establish a valid outer seal. Preserve framework symlinks and inherited sandbox helper entitlements when finalizing a local candidate. Evidence: artifacts/video-annotation/local-candidate-148/verify.log and raw main-build-51/52-signature.log failure controls."
+      ]
+    },
+    {
+      "id": "drawing-audio-envelope-cadence",
+      "behavior": "Drawing-gated PCM follows bounded pen activity after trim and placement: decoder packet boundaries must not leave a >15ms audible tail. Ordinary narration retains its established filter layout, trim, gain, scene boundaries and normalization. Real pencil comparison accounts for mono/stereo conversion and PCM16 quantization without accepting packet tails or measurable gain drift.",
+      "tests": [
+        "test/audio_timeline_test.dart",
+        "test/audio_mix_reference_test.dart",
+        "test/video_annotation/native_audio_mixer_test.dart",
+        "test/video_format_export_test.dart"
+      ],
+      "fixtures": [
+        "assets/sounds/writing_pencil.wav",
+        "tool/video_annotation/score_drawing_audio.py",
+        "tool/video_annotation/test_drawing_audio_score.py"
+      ],
+      "nativeTests": [],
+      "manualChecks": [
+        "Run the signed private drawing_audio_probe.dart with the approved pencil WAV; compare actual bundled FFmpegKit PCM using score_drawing_audio.py and preserve before/after evidence. Require silence 15ms outside gates and <=2 PCM16 counts stable error with RMS gain within 0.5 percent; inspect first/last signal separately. Muted PCM checks do not replace listening or full audiovisual sync acceptance.",
+        "Run tool/video_annotation/test_drawing_audio_score.py using a Python environment with numpy; delayed tails and gain drift must fail. Recheck concurrent narration, looping, preview/export parity and shared full-suite/Release gates before acceptance."
+      ]
+    },
+    {
+      "id": "video-director-production",
+      "behavior": "Director discussion is read-only; app-owned bounded commands preserve unrelated scenes, graphic IDs, assets, fonts, unknown metadata and recording bytes. Generation and compound edits commit once through editor Undo/Redo. Stale, cancelled, invalid and duplicate operations cannot commit. Recording partitions preserve speech order and pauses; shared synchronization determines new scene timing. Real shared-renderer frames feed visual review; native export remains owned by the existing host. Reject redrawing a vector whose document geometry has diverged from the saved director draft, before inference or mutation. New recorded scenes seed nonzero drawing durations so semantic scheduling does not treat every illustration as permanently present; retain zero-duration already-present artwork and manual timing in existing projects. Newly generated recording partitions retain exact scene boundaries: omit an unpinned optional accent that would extend the partition, report it, and reject overflowing original artwork or protected timing. Existing manual holds remain unchanged. Explicit saved/imported artwork revisions use the current subject rather than a stale draft; requested scene/selection scopes are enforced. Target and style images remain temporary, bounded and separately identified. Full revision batches preserve graphic IDs, geometry, group membership, timing, audio, fonts and unknown metadata, and commit once or not at all. Native text style and attached connector color remain editable without flattening artwork. Artwork revisions use the shared Studio artwork validator: valid horizontal/vertical strokes with retained viewport notices remain drawable while unsupported SVG warnings remain blocking. Reject embedded SVG text/images before path-only regeneration and preserve existing lettering in raster revision prompts; never silently remove approved content. Attached style references use per-subject image generation by default; never silently flatten textured media to the SVG schema. Explicit vector requests retain the existing vector contract. Creation styles subjects before one atomic document commit and reports styled IDs. Raster subjects cannot enter the legacy vector redraw path. New textured vector revisions inherit the scene entrance via existing image metadata; existing manual image settings are preserved. Automatic review frames and repairs have independent enforced budgets; transport timeouts clear busy and preserve completed document edits. Timed-out conversation persistence must recover its serialized write tail so a subsequent request can complete without replaying mutations. Release preparation rejects interrupted Flutter test execution even when its process exits zero; only this subprocess's complete final passing report qualifies the suite. An active raster with retained original centerline SVG must not expose or accept ineffective vector stroke edits; image appearance uses the image path, while native vector recolor/width editing remains unchanged. Reference-guided creation runs the same visual studio board planning, generation, region isolation, repair and native vector preparation in a private draft; source-word partitions cover all narration in order, source audio and pauses remain contiguous, manual studio output stays compatible, and failures/cancellation/stale results commit no partial scenes. Timeline narration is an optional source, ordered by existing scene/clip time. Select scenes without mutation; derive analysis-only trims from shared audible intervals, omit muted/outside audio, and preserve original source clips including processing backups. Explicit creation replaces only selected scene drawings in one Undo step, preserves scene IDs/order, cameras/transitions, audio bytes/trims/gains/gaps and exact shared timeline boundaries; multi-clip transcripts are prepared once per clip without duplication. Failed, cancelled, stale or protected batches commit no partial replacements. Default external attachments and unconstrained manual studio planning remain compatible. Explicit automatic direction saves a separately verified original before inference, validates complete ordered word coverage and single-token text-only corrections, generates unique reusable boards through the same isolated reference production session, compacts obsolete placement gaps while retaining original audio bytes/trims/gain/internal silence, and atomically replaces only a continuous selected scene range. Repeated boards retain prepared artwork and appear intact with distinct document IDs. Full original trims beyond old drawing boundaries are analyzed before retiming. Preserve fixed-timing creation, protected artwork, unselected content, shared preview/export, save/reopen and one-step Undo/Redo. Disk/inference/cancel/stale failures commit no partial candidate. The explicit automatic UI intent starts the production tool before bounded model review without a repeated confirmation conversation. Adjacent visits to the same board merge into a single drawing schedule across the full contiguous speech window, retaining all source words, trims and focus notes; actual returns after another board remain distinct. Model storyboard field constraints mirror local validation; allow one bounded repair before any image generation, reject a second invalid plan and stop stale/cancelled plans without retrying. Verify prepared board fidelity against the approved raster using shared rendering, background-aware contrast/color comparison and native-resolution-bounded sampling. The shared integrity service retains verified intact recovery for existing/manual artwork. Newly automatic independent animation now rejects a material separation loss or whole-board fallback instead of silently accepting it, as explicitly requested by the owner. Manual studio drafts and preparation remain unchanged. Automatic scope may bridge and remove structurally empty gap scenes; selecting all audible narration also clears empty leading/trailing holds, including obsolete 180-second gaps. Subset selection does not expand past its source range. Only structurally empty scenes are reported as empty. With explicit owner authorization for automatic range rebuilding, replace silent artwork/camera scenes between the first and last selected recordings, report their IDs separately and retain them in the verified original backup and one-step Undo. Preserve nonempty scenes outside the range, including leading/trailing artwork/cameras. Reject intervening unselected audio, including muted clips, and locked/hidden drawings anywhere in the rebuilt range before backup/inference. Fixed-timing creation still preserves unselected intervening scenes. Automatic storyboards explicitly group detail boards by topic: allow consecutive different boards within one topic, but require the shared overview before switching topics. Legacy boards without a topic retain the board key as their implicit topic. Retain complete ordered word coverage, original audio partitions and unique-board reuse. The reported real 1401-word multi-board lesson is a permanent fixture. A single bounded repair receives the exact rejected plan and actionable semantic diagnostics, and repeated failure reports a specific cause before image generation or document mutation; never silently substitute old timing. Preserve source ownership per word. Cuts at the first word of a new recording use that recording's start, assigning leading silence with the speech rather than constructing an empty transcript for a silence-only fragment. Within-source word cuts remain available, every source sample interval remains covered, canonical full-source trim endpoints/gain/data/processing backups are retained and shared speech validation is not weakened. Phrase-linked director camera focus requires a fresh current-scene speech inspection and real scene-frame review. Use ordinary committed camera moves, enclose selected groups or a normalized internal region, preserve all artwork/audio/identity and exact scene boundaries, consume existing still time, return to the whole board and restore the original hold on clear. Reject stale/cancelled inspections, protected targets, short or premature camera windows, unreviewed targets and existing/manual camera or hold edits. Repeated identical focus creates no history; refinement replaces its owned pair, never appends duplicates. Discussion can inspect timing but cannot focus. Product camera defaults are not empirical learning thresholds. Camera windows use shared compiled reveal and exit availability, including non-pen entrance minimums and other scene activity. Required context expands the viewport; unspecified internal context retains the complete graphic. Automatic production records conservative attention decisions inside the uncommitted scene batch. Existing semantic reveals/emphasis and overview returns stay quiet. First-visit intact fallback boards receive bounded visual review, retain whole-board context when panel boundaries are unverified, and abstain from unsafe crops. An optional review failure keeps static framing, while stale/cancelled work still aborts. A completed automatic attention review cannot be bypassed by another camera edit in the same conversation turn; explicit follow-up remains available. Optional static spoken-detail cards quote a heading and at most three later indexed transcript terms, retain full context and original graphic timing, preserve brand/filled/rotated artwork through shared ink coverage, and never shrink below the 480px review text-size default. Use existing native fonts, one pen lane, shared sync composition and ordinary editable grouped graphics; reject missing space, early/short speech, existing cards and manual cameras. The actual rendered 480px frame must be approved before the atomic production commit; rejected, stale or cancelled reviews retain source artwork and audio. Distinct list rows and an ordinary native frame/connector express the spoken relationship without unsupported arrow glyphs or ambiguous wrapped item pairs. Preserve separate pinned emphasis beats between terms while rejecting actual stroke overlap. Reject inverted normalized region edges without guessing width/height conversion. New automatic image boards request complete independent physical units and connectors ending in empty margins outside borders/content. A bounded visual review inspects the actual source and all proposed region identities, rejecting occluded containers, split units, label ghosts, inseparable assemblies and uncertainty before document commit. Native editable boards retain exact-source validation without unnecessary image inference. Reject missing/duplicate/unknown review identities, contradictory approval and stale results; do not lower the2% fidelity gate or alter source audio/words to pass. This model review is not mathematical segmentation proof and does not replace intermediate native pen review. Failed atomic automatic production ends its conversation turn immediately after recording the original tool result: no model review of unchanged artwork, hidden timeout or implicit production retry; explicit follow-up remains available. Automatic region proposals keep essential labels and physical bodies together through a dedicated complete-teaching-unit policy. The default manual Reference Studio layer policy and contour schema remain unchanged; genuinely occluded or inseparable units still fail the existing quality gate. Automatic illustrated boards contain complete physical units without baked-in arrows. One schema-only visual pass may propose narration-quoted relationships using actual unit IDs; invalid, duplicated, invented or stale relations reject without mutation. Native editable connectors use a persisted opt-in clearance strategy, avoid objects and point inward toward the destination. Remap every endpoint ID when cloning an initial or returned board; shared speech synchronization waits for both endpoints. Existing native technical boards avoid unnecessary relationship inference. Complete original artwork and audio remain unchanged. Complete teaching units follow the actual narrated purpose: incidental unnamed papers inside a folder remain part of that folder, while independently named/explained files must remain complete and independent. Separation review receives actual narration and composition, preserves exact source pixels and still rejects any reported issue, missing or duplicate identity. Automatic planning/generation/final review share owner-approved restrained semantic colour, quiet backgrounds, no decorative gradients/repeated ornaments, content-appropriate subjects and speech-linked pen motion without bounce/jitter/repeated zoom. Bounded QA records and reserves actual RPC turn slots before dispatch, counts failed attempts/retries and rejects over-budget/concurrent calls without dispatch. Fresh audio-only qualification refuses prior preparation and replay inputs; failure checkpoints retain counters and current project state. Current rendered-content review requires per-graphic coverage and an evidence ledger for visible factual claims. Accept only exact authoritative narration/explicit human-source quotations or a qualifier actually visible in a hypothetical example; reject unsupported claims even when approved=true. Generated briefs and companion native content are not source evidence. Apply this review to native and reused boards before commit; keep source/region ownership fingerprints and saved formats unchanged. Do not rewrite or reorder matching reused checkpoint boards after a rejected content review. Literal quote/identity validation is a bounded contract, not a proof that every model perception or semantic entailment is correct.",
+      "tests": [
+        "test/video_director_domain_test.dart",
+        "test/video_director_cubit_test.dart",
+        "test/video_director_tools_test.dart",
+        "test/video_director_widget_test.dart",
+        "test/video_director_repository_test.dart",
+        "test/script_studio_test.dart",
+        "test/script_studio_rpc_test.dart",
+        "test/scene_sync_policy_test.dart",
+        "test/scene_sync_cubit_test.dart",
+        "test/video_director_reference_test.dart",
+        "test/video_director_texture_render_test.dart",
+        "test/drawing_style_cache_test.dart",
+        "test/drawing_color_workflow_test.dart",
+        "test/drawing_recent_colors_test.dart",
+        "test/reference_production_test.dart",
+        "test/video_director_visual_production_test.dart",
+        "test/reference_multiple_scenes_test.dart",
+        "test/reference_studio_test.dart",
+        "test/reference_clear_test.dart",
+        "test/reference_constraints_test.dart",
+        "test/reference_sequence_test.dart",
+        "test/reference_joint_board_test.dart",
+        "test/video_director_project_audio_test.dart",
+        "test/video_director_automatic_test.dart",
+        "test/director_board_integrity_test.dart",
+        "test/video_director_focus_test.dart",
+        "test/video_director_attention_test.dart",
+        "test/video_director_detail_test.dart",
+        "test/director_separation_review_test.dart",
+        "test/reference_region_policy_test.dart",
+        "test/reference_region_timeout_test.dart",
+        "test/director_illustrated_connections_test.dart",
+        "test/connection_clearance_test.dart",
+        "test/review_budget_rpc_test.dart",
+        "test/review_storyboard_budget_test.dart",
+        "test/director_visual_claims_test.dart"
+      ],
+      "fixtures": [
+        "test/fixtures/video_director_texture/reference-document.png",
+        "test/fixtures/video_director_texture/README.md",
+        "tool/regression/test_release_preparation.py",
+        "test/video_director_visual_review_test.dart",
+        "test/fixtures/video_director_storyboard/multi_board_topics.json",
+        "test/fixtures/video_director_storyboard/README.md",
+        "test/video_director_focus_review_test.dart",
+        "test/fixtures/reference_context/contained_folder_units.json",
+        "test/fixtures/reference_context/contained_folder_units.png",
+        "test/support/review_budget_rpc.dart",
+        "test/support/review_storyboard_budget.dart",
+        "test/fixtures/director_visual_claims/grounding.json",
+        "test/fixtures/director_visual_claims/occluded_condition_board.json",
+        "test/fixtures/director_visual_claims/occluded_condition_board.png"
+      ],
+      "nativeTests": [
+        "integration_test/video_director_native_test.dart",
+        "integration_test/video_director_revision_native_test.dart"
+      ],
+      "manualChecks": [
+        "Run the native director review with the actual renderer and MP4 encoder; inspect intermediate and final frames and save/reopen plus Undo/Redo.",
+        "With a signed-in Codex session, discuss then generate a bilingual educational video, revise its illustration/geometry and inspect rendered frames; verify project history and model failures. With an approved recording, check transcript accuracy, scene boundaries and playback/export synchronization by listening. Do not equate deterministic/fake model tests with real model quality.",
+        "Verify Arabic/English, light/dark and narrow/wide layouts, native save/export dialog interaction and cancellation. Reopening conversation must not replay tools.",
+        "Use a saved project and an actual style image: target by name, by screenshot and editor selection; inspect intermediate/final output, atomic Undo/Redo, protected elements, save/reopen and cancellation. Keep current-draft manual divergence protection unchanged.",
+        "Compare an actual textured/hatching reference with native image-generated subjects, inspect transparency and intermediate/final preview/export. Confirm editable native text/connector retention and original-project protection. Run video_director_texture_render_test.dart with NATIVE_EXPORT_TEST=true for actual H264 output. Verify unavailable image generation, bounded repetitive review, model timeout and Stop without partial batch commits; no claim of physical pen strokes for raster reveals.",
+        "Run python3 -m unittest discover -s tool/regression -p test_*.py and clean prepare_release.py. Reject partial/failed output even if Flutter exits zero or an earlier native command printed a passing summary. Confirm the final full-suite report and validated source commit before packaging.",
+        "Run the opt-in DIRECTOR_VISUAL_REVIEW test with explicit app-owned home, support, supplied recording/reference and isolated output paths plus NATIVE_EXPORT_TEST=true; inspect complete boards, separated intermediate/final frames, actual exported audio/timing and native save/reopen. No copied credentials, user-draft writes or claims of exact AI quality; listening remains a separate acceptance gate.",
+        "Use project audio in Arabic/English narrow/wide director UI; select all and subsets, retain existing external attachment controls. Run DIRECTOR_VISUAL_REVIEW with DIRECTOR_REVIEW_PROJECT_AUDIO=true for real local speech plus visual production, source trims separated by a gap, native MP4, original audio/scene timing, save/reopen and one-step Undo/Redo. Inspect intermediate/final frames; listening acceptance remains independent.",
+        "Run the opt-in visual review with DIRECTOR_REVIEW_AUTOMATIC=true and DIRECTOR_REVIEW_PROJECT_AUDIO=true, verify original backup decoding, full source trim coverage, compacted duration, unique-board reuse, actual intermediate/native MP4 frames and exported audio. Verify Direct from audio in both languages, cancellation and the existing manual reference draft. No guarantee of perfect segmentation, handwriting, physical pen strokes or subjective quality; listening and visual acceptance are independent.",
+        "Compare exact completed/exported frames with the approved full board as well as intermediate reveals. Missing frames/letters/connectors must trigger verified intact-board fallback or fail without mutation. Test white, dark and transparent canvas backgrounds; inspect actual native pen drawing and disclose loss of separate element animation on fallback.",
+        "Run the opt-in real visual review with DIRECTOR_REVIEW_SILENT_GAP=true, DIRECTOR_REVIEW_AUTOMATIC=true and DIRECTOR_REVIEW_PROJECT_AUDIO=true. Rebuild two original recording scenes with an intervening old artwork/camera scene, verify exact backup, original audio order/trims/gain, compacted duration, native intermediate/completed frames, MP4, save/reopen and one-step Undo/Redo. Check updated Arabic/English range descriptions without changing the open user project.",
+        "Plan the complete ordered narration from an isolated read-only project copy with real app-owned inference. Verify explicit topic groups for multiple boards within one explanation, returns between different topics, every word/audio partition, original-source identity, and bounded diagnostic repair before generating images. Keep the original project untouched; planning acceptance alone is not full-video visual/listening acceptance.",
+        "Run the opt-in video_director_focus_review_test on an owned copy of a real narrated generated scene using the existing signed-in AI connection and installed Whisper model. Inspect the same before/after clip at mobile size, complete group labels/connectors, the actual spoken focus interval, eased return and final frame. Decode both native MP4s and compare narration duration and signal. Require no source asset/audio changes, no regenerated images, save/reopen and one Undo/Redo. Keep subjective listening/teaching acceptance separate from signal correlation; report unmeasured owner correction time, cost and learning outcomes. Preserve the first camera comparison as evidence. Compare the corrected conservative decision against it at 480px, explicitly inspect cropped code/relationship context and report when the safe decision is static rather than claiming a zoom was necessary.",
+        "Compare the same ref / Commit / Branch / Tag explanation at 480px before and after static native detail. Verify per-word pen timing, all board context, no cropped code, clear relationship and byte-identical decoded audio. Qualify a representative real audio -> scene planning -> approved-board replay/preparation -> synchronization -> actual rendered review -> native output path; label recorded image replay separately from fresh image generation. Preserve earlier comparisons and the validated 4e4278a checkpoint.",
+        "Run the actual automatic UI with an empty brief, original ordered audio and a style reference, within the explicitly authorized image budget. Inspect generated unit completeness, actual proposed regions, endpoint-first intermediate pen frames and native MP4/audio. Explicitly reject inseparable artwork and intact fallback in this automatic path; preserve manual Reference Studio generation, repair and save/reopen behavior. Isolate the observed native export memory stall with bounded no-AI workloads before release; a passing final frame or mocked approval does not qualify stable production.",
+        "For the fresh QA-only image ceiling, preserve the actual model storyboard before any images. Up to four unique boards proves an upper bound of four original images without changing model instructions. More boards stop before images with an unproven illustration-count notice, not a claim that every board is an illustration. Actual retries still consume the independent RPC budget. Preserve the prior attempt and record cumulative text/image calls.",
+        "Resume the preserved real Path preparation through the normal UI with matching original UUID/audio/style, zero image-provider entries and a bounded text budget. Review actual 480px pixels with the evidence ledger; reject an unqualified publication/function claim absent from the recording. Preserve source/region checkpoint bytes and original project on rejection. Distinguish source/region approval, current semantic review, whole-chapter synchronization, camera/audio/export and edit/save/reopen/UndoRedo gates. No injected model replies, invented illustrative captions or changed fingerprints."
+      ]
+    },
+    {
+      "id": "continuous-narration-export",
+      "behavior": "Only explicitly marked continuous narration partitions share one mix group across scene boundaries, preserving source gain rather than dividing by scene count. Group metadata persists through project save/reopen. Legacy unmarked scenes and invalid metadata keep existing per-scene/master normalization, and music/original-video mixing semantics remain unchanged. Use the same resolved audio regions and mixer for native exports. Complete validated narration runs now use one immutable prepared cumulative frame/audio clock. Preserve every selected 48 kHz source sample without scene-frame caps, sample-based trim/delay, gaps, duplicated source intervals or accumulated frame drift. Round internal boundaries cumulatively and ceil the last boundary; keep every scene at least one frame. Different groups, transitions, ungrouped/invalid data, sub-frame scenes and manually shortened/overhanging narration keep explicit legacy fallback. Preview/export source-local sampling, drawing-sound windows and full frame counts share the same prepared clock, without document/timing/ID mutation or per-frame preparation.",
+      "tests": [
+        "test/continuous_narration_audio_test.dart",
+        "test/audio_timeline_test.dart",
+        "test/scene_audio_clips_test.dart",
+        "test/video_annotation/video_audio_plan_test.dart",
+        "test/audio_mix_reference_test.dart",
+        "test/continuous_narration_clock_test.dart",
+        "test/export_clock_test.dart"
+      ],
+      "fixtures": [
+        "test/audio_mix_reference_test.dart",
+        "test/fixtures/audio_timeline/continuous_fractional_scenes.json"
+      ],
+      "nativeTests": [
+        "integration_test/director_saved_editor_native_test.dart"
+      ],
+      "manualChecks": [
+        "Run flutter test --dart-define=NATIVE_EXPORT_TEST=true test/continuous_narration_audio_test.dart test/audio_mix_reference_test.dart. Compare decoded original-source trims at their gain with actual multi-scene director MP4 audio, and separately listen to preview/export with narration and music. Do not change the legacy normalization reference to accommodate the opt-in lane.",
+        "On the actual saved six-recording Path result, retain SHA/UUID/audio/source/regions, use no AI, and exercise real app open, editable qualifier dialog, toolbar Undo/Redo, save-copy/reopen, and native ExportDialog MP4. OS chooser destinations/preferences may be controlled but must be disclosed. Wait for actual product save success before hashing. Decode bundled-backend MP4; confirm all 5,888,000 input mix samples are represented once by the graph, no boundary caps, original content and order, seam windows and continuous-clock acoustic alignment. Verify expected cumulative video frame count, pen frames, camera framing and title/condition/qualifier. Preserve the failing old capped artifact. Full suite/analyze/universal Release and strict/deep sealing required. A separate saved-project export is not a fresh AI or combined same-process workflow pass."
+      ]
+    },
+    {
+      "id": "editable-code-text",
+      "behavior": "Optional text-run colours preserve legacy JSON/default ink, exact editable source, monospaced indentation and explicit LTR code layout without restyling old text. Colour-only ranges cannot split Arabic joining, combining clusters, ligatures or kerning. Shared preview/export and intermediate pen strokes use the same document ink; editing, emphasis and save/reopen retain unaffected colour ranges. Conservative YAML colouring distinguishes keys, quoted scalars, comments and literal URL fragments without rewriting source.",
+      "tests": [
+        "test/code_text_test.dart",
+        "test/text_color_runs_test.dart",
+        "test/source_compatibility_test.dart",
+        "test/text_artwork_cache_identity_test.dart"
+      ],
+      "fixtures": [
+        "assets/fonts/JetBrainsMono-Regular.ttf",
+        "assets/fonts/Kalam-Bold.ttf",
+        "docs/licenses/technical-fonts.json"
+      ],
+      "nativeTests": [],
+      "manualChecks": [
+        "Inspect native intermediate pen frames and completed exact code at full and 480px size, including Arabic comments, whitespace, combining clusters and coloured ligatures; compare preview/export, edit/save/reopen and Undo/Redo. Run equivalent web shaping checks where available and report any unrun platform gate.",
+        "Before accepting shared text/renderer changes, compare baseline legacy text geometry and decoded pixels, run the full sequential native-enabled suite, build macOS Release and verify the final packaged app with strict/deep codesign. Native/automated success alone does not establish the four approved style compositions or complete audio-to-video readiness."
+      ]
+    },
+    {
+      "id": "technical-teaching-scenes",
+      "behavior": "New technical file, Dart/output, device/detail and diagnostic/fix boards compose ordinary editable source text, frames and semantic groups. Preserve original code, indentation, logical line numbers, validated YAML, unique source annotation anchors, Arabic fallback and Latin monospace. Keep the exact rejected 52-column Git URL readable at 480px with a full-width editor; retain all source and file labels, and preserve bounded failure for unsupported layouts. Source code follows supporting line numbers within its speech group so the existing scheduler can use the available pen window for the teaching content. Old approved image boards retain generation, separation, repair and save formats; native-only production never requires image availability, mixed illustration failures remain explicit. Candidates remain atomic under stale/cancelled work and commit through normal save/reopen/Undo/Redo. Rich technical compositions retain contextual file trees, selected tabs and measured source highlights. Dense whole-file context keeps every authored line and aligned unique line numbers at its reviewed 12px minimum; existing long-line cases retain 14px. Complete connector bodies and arrowheads stay outside source lettering and line-number gutters across file, Dart and diagnostic fixtures; Dart connects the invocation to output. Degenerate/non-finite routes fail explicitly. Device detail repeats the same action and input-driven checkbox state. Diagnostic emphasis targets the actual changed occurrence, even when its spelling appears earlier in a comment. Technical source highlights are translucent phrase-owned graphics grouped with their explanatory annotation after the intact source, so independent explanations do not reveal all highlights with the code or redraw source. Existing shared speech scheduling, committed order and history remain authoritative. Production guidance exposes measured dense file context as well as compact/wide layouts without source rewriting or line-count quotas. Measure real project-relative file labels and expand selected tabs, switching to the existing wide toolbar when the tree column cannot fit the complete path. Preserve full paths and the 14px wide-source minimum. The actual rejected local-path response and its bounded shorter-note repair remain fixtures; do not truncate labels, shrink source or claim a failed production committed scenes. Compose explanatory labels before their highlights and connectors inside each new native group. Preserve the captured distinct source/highlight/label/arrow phrase windows and real artwork costs: the former order must fail while endpoint-first composition succeeds without speeding or modifying words, dependencies or global group scheduling. New technical surfaces use flat intentional document colours; existing saved SVG assets and their source remain unchanged. Technical code-output composition explicitly declares the existing light output ink through standard text-run colours on its owned dark surface. The shared renderer is unchanged. Arabic/Latin ink remains visible and progressive; glyph metrics, layout and timing remain the same. Ordinary white text on light/transparent surfaces, selected pens, other colours and existing saved artwork retain legacy behaviour. Final antialias edge differences from the existing explicit-colour pipeline must be measured, not claimed byte-identical. Preserve conditional label wording through exact-style wrapping and measured rectangle fitting; keep a safe title margin, unchanged source panels, minimum font guards and mixed Arabic explanations with English titles.",
+      "tests": [
+        "test/technical_board_composer_test.dart",
+        "test/technical_board_production_test.dart",
+        "test/video_director_cubit_test.dart",
+        "test/video_director_automatic_test.dart",
+        "test/code_text_test.dart",
+        "test/text_color_runs_test.dart",
+        "test/reference_production_test.dart",
+        "test/reference_studio_test.dart",
+        "test/reference_image_auth_test.dart",
+        "test/technical_highlight_timing_test.dart",
+        "test/light_text_reveal_test.dart",
+        "test/technical_conditional_layout_test.dart"
+      ],
+      "fixtures": [
+        "test/fixtures/technical_boards/file.json",
+        "test/fixtures/technical_boards/code.json",
+        "test/fixtures/technical_boards/device.json",
+        "test/fixtures/technical_boards/error.json",
+        "test/fixtures/technical_boards/code_ar.json",
+        "test/fixtures/technical_boards/file_wide.json",
+        "test/fixtures/technical_boards/file_long_annotations.json",
+        "test/fixtures/technical_boards/file_reference.json",
+        "test/fixtures/technical_boards/device_reference.json",
+        "test/fixtures/technical_boards/error_repeated_token.json",
+        "test/fixtures/technical_boards/file_relative_path.json",
+        "test/fixtures/technical_boards/file_relative_path_tab.json",
+        "test/fixtures/technical_boards/file_relative_path_long_note.json",
+        "test/fixtures/technical_boards/code_context.json",
+        "test/fixtures/technical_boards/error_context.json",
+        "test/fixtures/technical_boards/device_context.json",
+        "test/fixtures/technical_boards/endpoint_phrase_order.json",
+        "test/fixtures/technical_boards/error_conditional_ar.json"
+      ],
+      "nativeTests": [
+        "integration_test/technical_teaching_native_test.dart",
+        "integration_test/light_text_reveal_native_test.dart"
+      ],
+      "manualChecks": [
+        "Run the opt-in technical_teaching_native_test with an owned real narration project, approved style and the existing signed-in connection/installed Whisper model. Exercise the public Direct from audio action with the documented short operating request. Record human preparation, actual model/image calls, editable source, scene timing, unchanged voice trims and decoded narration, one Undo/Redo, save/reopen and native MP4. No image replay or new image generation may substitute for this native-only case; mixed illustrated boards keep their independent availability contract.",
+        "Inspect all four approved templates, the real long Git URL and Arabic code at full/480px and intermediate pen frames, not only settled screenshots. Check source drawing has usable pen time, and disclose necessary direct appearances and unsupported aspects/glyphs. Run browser text checks with tool/verify_technical_web.py. Required shared gates remain full sequential native-enabled tests, macOS Release and strict/deep final package verification. This does not establish universal AI content correctness, arbitrary code execution, full-lesson quality, subjective listening/learning gains or owner correction-time/cost reductions.",
+        "Compare actual pre/post Arabic and Latin output at intermediate and final frames; preserve selected legacy pen ink on light/transparent surfaces and per-contour explicit colours. Record bounds/metric identity and final antialias differences. Qualify new native/browser evidence within the authorized bounded resources; do not reuse older package evidence as qualification of changed composition."
+      ]
+    },
+    {
+      "id": "reference-context-isolation",
+      "behavior": "Reference cutouts retain source pixels, manual masks, continuous container surfaces, real foreground ownership and shared intermediate preview/export rendering. A structural parent must not copy pale lettering or white cards from an automatically owned foreground child that overlaps only part of its crop; keep the original parent texture and independently revealed child source. Enclosed-child neutral underpainting and manual foreground ink retain their existing behavior. Complete structural-shell region planning uses the existing model/parts/ownership path, with conservative intact fallback when actual artwork fidelity fails; prompt wording alone is not evidence of coverage. Preserve unsupported partially occluded boundaries rather than extrapolating backing from overlapping rectangles. Independently review connector/card occlusion in intermediate frames; final-fidelity success alone does not establish complete staged-reveal acceptance.",
+      "tests": [
+        "test/reference_motion_test.dart",
+        "test/reference_cutout_test.dart",
+        "test/reference_context_fixture_test.dart",
+        "test/reference_cutout_widget_test.dart",
+        "test/reference_repair_widget_test.dart"
+      ],
+      "fixtures": [
+        "test/fixtures/reference_context/local-workspace.png",
+        "test/fixtures/reference_context/parts.json"
+      ],
+      "nativeTests": [],
+      "manualChecks": [
+        "On the actual approved image, run the ordinary region analyzer and signed bundled native converter. Preserve exact requests/responses, source hashes and the original parts; inspect structural context alone and intermediate pen frames for premature lettering, paths, connectors, holes and duplicated fills. Do not run copied untrusted helpers in the real user container or bypass an OS warning.",
+        "Compare final source fidelity using the existing 2% strong-ink gate, and actual separated per-part speech links against unchanged recordings. Manual added-region proof is not automatic planner acceptance. Full shared native-enabled suite, macOS Release and final strict/deep signing verification remain required before publication.",
+        "Run the native cutout converter checks only in a macOS native host using the verified bundled sandbox helper. test/reference_cutout_native_test.dart exercises an empty cutout; ordinary copied-helper execution in the real container is excluded after the observed OS rejection."
+      ]
+    },
+    {
+      "id": "export-frame-pipe-lifecycle",
+      "behavior": "Frame transport preserves exact ordered bytes and waits for encoder completion. Nonblocking write-only FIFO ownership bounds retained input to one frame and one 64 KiB native buffer. Cancellation and encoder failure release a missing-reader or full-pipe transfer; actual reader exit produces EPIPE, early successful encoder exit rejects unfinished input, and delayed source cleanup is not awaited indefinitely. Cleanup stops only the owned session, preserves the primary failure, and rejects ordinary files without overwriting them.",
+      "tests": [
+        "test/frame_pipe_transfer_test.dart",
+        "test/video_annotation/video_export_cubit_test.dart"
+      ],
+      "fixtures": [
+        "test/support/frame_pipe_probe.dart"
+      ],
+      "nativeTests": [],
+      "manualChecks": [
+        "On an explicitly trusted native host, qualify bundled FFmpegKit session ownership, missing/full FIFO cancellation, encoder exit, exact frame count, original audio and preview/export parity. Do not launch an OS-rejected app or copied helper, alter security settings, or treat the independent Homebrew FFmpeg smoke test as bundled-native acceptance.",
+        "Measure matched native export frame time, transport overhead and physical/GPU memory using a small bounded workload before representative larger projects. The tiny raw FIFO benchmark showed slower transport; no full-video performance equivalence or fix for the observed 19.8 GiB footprint is established. Separate GPU investigation remains open. Full sequential native-enabled suite, macOS Release and final strict/deep signing and host trust checks are required before release."
+      ]
+    },
+    {
+      "id": "diagram-connector-clearance",
+      "behavior": "Existing attached connectors retain legacy default geometry, metadata, deletion, duplication and background decoding. Only explicit orthogonal-clearance-v1 links use bounded pure-coordinate routing around all visible physical objects, fixed outward source ports and inward target ports, sufficient straight head run, positive gaps and complete arrow-head clearance. Persist routing, stroke, gap and bounds so save/reopen and movement recompute the same safe geometry without dart:ui Path on background isolates. Unroutable or invalid new routes retain their source graphic and mark the derived route invalid; EditorCubit rejects the change before Undo/Redo or document revision. Explicit endpoint deletion retains established attached-connector deletion semantics. New diagram relations retain every original unit, audio, unknown metadata and exact source evidence; copy/return remaps real endpoint IDs. Sequential native relations reserve distinct, stroke-spaced endpoint ports, recomputed deterministically from current geometry rather than trusting saved reservations. A bounded uniform unit reduction never exceeds twenty percent and requires actual rendered 480px readability and meaning review with complete identity coverage. Review receives actual companion native text and ordered visits; it must not demand code duplication on conceptual boards. Routing preparation reserves ports in deterministic endpoint-geometry order, while the original graphic sequence remains the only drawing/compositing order. Changing reveal order or remapping copy IDs cannot alter source connector SVG/ports. Generated speech accents are already checked against actual ink by synchronization and do not become broad structural obstacle rectangles. Strict validSyncCommit remains unchanged; both former rejection cases must now apply without rewriting original geometry.",
+      "tests": [
+        "test/connection_clearance_test.dart",
+        "test/director_illustrated_connections_test.dart",
+        "test/project_decode_test.dart",
+        "test/studio_composition_test.dart",
+        "test/scene_sync_policy_test.dart",
+        "test/video_director_automatic_test.dart",
+        "test/director_illustration_review_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [],
+      "manualChecks": [
+        "With a fresh automatic board from ordered original recordings, inspect actual native SVG pen frames before both endpoints complete, during the connector and afterwards. Record actual compiled start/end times and endpoint IDs; inspect full arrow heads, all object borders, legible labels and original audio.",
+        "Save/reopen a real diagram, move/rotate an endpoint and an unrelated object, attempt a blocked route, cancel, Undo/Redo and duplicate/delete a group. Confirm safe recomputation and preservation of unknown metadata/IDs and legacy default connectors. Check preview/export parity and explicit rejected edits without hidden history entries.",
+        "Compare matched preparation and interaction workloads for representative diagrams and a larger bounded fixture; report routing latency/frame-time outliers and memory separately. Full suite, actual macOS Release and strict/deep sealing remain required for shared domain/document changes."
+      ]
+    },
+    {
+      "id": "director-reviewed-preparation",
+      "behavior": "The automatic director stores only reviewed complete source boards/regions and a currently validated storyboard in a separate bounded atomic checkpoint per project. Exact original encoded-audio identity/order/trims, source material, reference SHA, model, settings and policy revision govern reuse. Source/region/story hashes and project ownership reject corrupt, mismatched or wrong-typed data. A new session may reuse approved artwork without plan/image/region inference, but must still run current source-pixel integrity, new connector composition/final render review, current speech scheduling and the same single document commit. Late cancellation cannot replace a reviewed checkpoint. Manual Reference Studio drafts, original projects/audio and Undo/Redo remain unchanged. Expanded crop metadata and local contour seeds share the current crop coordinate frame; historical proposal rectangles remain audit data, not the final ownership mask. Diagnostic region replay is bound to the exact recorded native normalized inference PNG, model and reference, rather than the differently encoded raw generation image; mismatches fail without changing proposals.",
+      "tests": [
+        "test/director_preparation_test.dart",
+        "test/video_director_automatic_test.dart",
+        "test/reference_production_test.dart",
+        "test/director_separation_review_test.dart",
+        "test/reference_region_replay_test.dart"
+      ],
+      "fixtures": [
+        "test/fixtures/reference_context/contained_folder_units.json",
+        "test/fixtures/reference_context/contained_folder_units.png"
+      ],
+      "nativeTests": [],
+      "manualChecks": [
+        "With actual source/style/audio, preserve previously reviewed regions by matching source/reference/regions hashes; never edit example coordinates or override a rejected proposal. Distinguish diagnostic saved-response imports from a new independent production.",
+        "Close and reopen the normal director on the same original project and inputs using the general saved-preparation repository, with image-generation RPC disabled and no injected story, image or regions. Require cache-hit metadata, zero generate/region calls, actual current synchronization and 1080p native MP4, original audio, source ownership, before/during/after pen frames and save/reopen plus Undo/Redo.",
+        "Change audio order/bytes/trims, reference or source material and verify no stale reuse. Recheck current actual pixel integrity even on a matching cache; corrupted/oversize caches must be ignored, and late cancellation must retain the prior verified checkpoint. Full suite, macOS Release and strict/deep sealing remain required."
+      ]
+    },
+    {
+      "id": "director-content-grounding",
+      "behavior": "Automatic scene planning and actual rendered-content review require factual grounding or an explicit visible hypothetical qualifier. Exact source quotations and complete graphic coverage are checked locally; unsupported claims cannot pass because approved=true. Native and cached boards are reviewed with current rules before any document commit. Source/region fingerprints and formats stay compatible, and unchanged reused preparation is not rewritten on semantic rejection. Model perception and semantic entailment still require real visual qualification.",
+      "tests": [
+        "test/director_visual_claims_test.dart",
+        "test/director_illustration_review_test.dart",
+        "test/video_director_automatic_test.dart"
+      ],
+      "fixtures": [
+        "test/fixtures/director_visual_claims/grounding.json"
+      ],
+      "nativeTests": [
+        "integration_test/technical_teaching_ui_native_test.dart"
+      ],
+      "manualChecks": [
+        "Run a declared normal-UI resume of the actual preserved Path checkpoint with matching UUID/audio/style, zero image-provider entries and the authorized bounded text RPC budget. Inspect the actual rendered image and claim ledger. An unqualified registry listing or capability absent from the authoritative narration must reject without changing source, region ownership or the original document. Do not inject a reply, add an illustrative caption to hide pixels, bypass fingerprints or claim mock tests establish all model factual accuracy. Distinguish a successful negative quality gate from a completed whole-video export."
+      ]
+    },
+    {
+      "id": "director-rejected-board-correction",
+      "behavior": "An explicit, complete current rendered-content rejection may trigger at most one isolated board correction per automatic operation. Protocol failures and contradictory approvals never request correction. Borrow the existing whole-board generation/separation pipeline with original source and style; preserve board identity, storyboard visits, narration, audio and all other boards. Re-run unchanged separation/integrity/content gates, reject unchanged source images, and replace saved preparation only after corrected content passes. Rejection/cancellation preserves the old checkpoint; optional cache write failure is reported and must not be claimed as resumable success. Correction prompts explicitly require clear gaps between independently narrated cards and unoccluded complete object borders. A reported source card occlusion stays blocking even when the segmenter groups it with the folder.",
+      "tests": [
+        "test/video_director_automatic_test.dart",
+        "test/director_illustration_review_test.dart",
+        "test/director_visual_claims_test.dart",
+        "test/reference_production_test.dart",
+        "test/director_separation_review_test.dart"
+      ],
+      "fixtures": [
+        "test/fixtures/director_visual_claims/grounding.json",
+        "test/fixtures/director_visual_claims/occluded_condition_board.json",
+        "test/fixtures/director_visual_claims/occluded_condition_board.png"
+      ],
+      "nativeTests": [
+        "integration_test/technical_teaching_ui_native_test.dart"
+      ],
+      "manualChecks": [
+        "Run a declared product checkpoint resume with one authorized selected-target image, bounded actual text turns, no raw replay or modified cache. Compare unchanged boards by JSON and source/region digest; preserve the rejected image, source project and old checkpoint. Inspect corrected pixels and evidence ledger, then validate actual six-clip timing, intermediate pen frames, camera, native MP4/audio, save/reopen and UndoRedo. A failed completion assertion or saved source-unit preparation is not whole-video acceptance."
+      ]
+    },
+    {
+      "id": "director-native-example-qualification",
+      "behavior": "Only a complete coherent negative content ledger identifying a plausible illustrative file structure may request a native qualifier. Unsupported alone, malformed coverage/quotes, publication/capability facts and conditional errors cannot qualify. Place measured ordinary editable text at >=12 pixels on a 480px frame in verified empty space, preserving source pixels, IDs, other elements and cache formats. Re-review actual full composition. Keep the label as opening context on every visit without invented speech; remap target IDs and verify actual shared ScenePlan cumulative start/completion and no exit after sync/fit/attention. One final document commit preserves existing UndoRedo and save/reopen.",
+      "tests": [
+        "test/director_example_qualification_test.dart",
+        "test/director_illustration_review_test.dart",
+        "test/video_director_automatic_test.dart",
+        "test/director_visual_claims_test.dart"
+      ],
+      "fixtures": [
+        "test/fixtures/director_visual_claims/grounding.json"
+      ],
+      "nativeTests": [
+        "integration_test/technical_teaching_ui_native_test.dart"
+      ],
+      "manualChecks": [
+        "Resume the genuine updated Path checkpoint with all four original sources/regions and corrected overview, original UUID/audio/style, zero image-provider entries and an explicitly bounded text budget. Require actual full 480px composition review of the native workspace qualifier, opening and final reveal frames, actual shared-plan timing, editable text save/reopen and exact UndoRedo, actual MP4 and decoded acoustic comparison. Preserve the original source-region checkpoint byte-for-byte; the ordinary native qualifier belongs to the resulting composed scene, not a forged source image or approved region. Reject any qualifier that appears after its example, overlaps an object/brand, cannot fit, changes recorded words, hides a false factual statement or is claimed successful from metadata only."
+      ]
+    },
+    {
+      "id": "native-technical-label-layout",
+      "behavior": "New technical titles retain an ink-safe top margin without moving source panels. Wrap labels with the same final font/style and measured bounds; report actual geometry and retain the existing minimum label/code sizes and two-line limit. A complete conditional Arabic explanation at the threshold fits the existing gap without removing negation or code. English board titles cannot force Arabic labels into a Latin embedded handwriting font. Oversized labels still reject without truncation. Native Director corrections carry the current composition kind and preserve all conditions instead of inventing a source difference to follow a stale AI brief. Existing saved graphic geometry and renderer behavior stay unchanged. File annotations measure actual final-font aside ink in available source-free space. Keep complete conditions, route leaders outside lettering with a visible stroke gap, and use the existing straight-stroke path for row-aligned notes instead of a curling cubic. Preserve exact source, drawing order and the shared renderer. Native canvas conversion and actual 480px alpha masks prove separate labels, complete arrowheads and independent leaders.",
+      "tests": [
+        "test/technical_conditional_layout_test.dart",
+        "test/technical_board_composer_test.dart",
+        "test/technical_board_production_test.dart",
+        "test/director_native_board_correction_test.dart",
+        "test/technical_callout_clearance_test.dart"
+      ],
+      "fixtures": [
+        "test/fixtures/technical_boards/error_conditional_ar.json",
+        "test/fixtures/technical_boards/file_conditional_callouts_ar.json"
+      ],
+      "nativeTests": [
+        "integration_test/technical_teaching_ui_native_test.dart",
+        "integration_test/director_saved_export_native_test.dart",
+        "integration_test/director_saved_editor_native_test.dart"
+      ],
+      "manualChecks": [
+        "Inspect actual 480px Arabic and English-title conditional boards, full title ink, all condition/negation text and unchanged exact source. Resume the genuine corrected Path preparation through product native correction/review with zero image calls; do not approve raw saved proposals. Preserve healthy board digests and original audio. Complete native synchronization, intermediate reveals, qualifier opening timing, MP4/acoustic comparison and native editable text save/reopen/UndoRedo. Shared Technical Studio composer changes require the full native-enabled sequential suite and macOS Release plus strict/deep signature before acceptance. Inspect the full composed conditional file board after native conversion, independent alpha masks for both labels and both leaders, and title top margin. Text-text spacing alone cannot qualify leader clearance."
+      ]
+    },
+    {
+      "id": "design-profile-reference-snapshots",
+      "behavior": "Design profiles own bounded immutable ordered PNG reference sets and embedded typography. Catalog edits/cancel/failure cannot mutate projects or overwrite unread saved profiles. Failed persistence keeps the editable profile draft open for retry. Optional snapshots retain legacy JSON defaults and asset identities, isolate new artwork reuse by reference content/direction, forward every reference and effort through existing JSON/native image connections, keep edit targets last, fail on unsupported capabilities, and preserve current planned reference identity when another future profile is selected. Project commits deduplicate portable snapshots without changing manual artwork, IDs, timing, audio, unknown fields or Undo/Redo. Standalone saved templates carry their reference snapshots into independent projects without source-catalog access. Profile controls retain the existing font-picker reachability and focus workflow on narrow Arabic layouts. New automatic compositions allocate separate heading rows and a shared bounded content region, preserving bilingual headings, all element identities/timing, single-heading geometry and saved free/manual layouts. The bundled Default preset retains all four owner-supplied style-only reference images outside the writable catalog; loading/selection never seeds or overwrites existing user profiles. Customization creates an independent identity and notes without modifying the preset. Missing or pending preset assets cannot block existing catalog editing. The selected next-plan profile is carried into a fresh visual-reference session. Video Director reuses the shared profile picker and the complete ordered image-generation boundary. Optional next-request profiles round-trip through legacy-compatible conversations, leave current artwork/history untouched, and supersede an attached single style without dropping target screenshots. All image generation, explicit artwork revision, narrated replacement, storyboard planning and corrective-board generation retain the frozen snapshot. Production/spend/checkpoint identities include every reference and note; changing a secondary reference cannot reuse old-style artwork. Narrow and short English/Arabic windows keep the composer, profile controls and expanded narration reachable by scrolling. Director AI prompts contain only the base drawing style and reference context, never embedded font data or local typography payloads; saved profile snapshots retain their complete fonts for local rendering. The composer remains anchored at the bottom when its content fits; unused height belongs to the conversation rather than an empty area below the message controls. The director conversation is authoritative for the next vector plan even after restart: clearing its profile clears an older restored Studio draft reference context before inference, while retaining approved artwork and the existing manual typography/design choices. New profile requests use a shared visual-system contract for per-reference roles, stroke/material/color coverage, lettering, functional internal detail, characters, annotations and subject-adapted composition. Actual raster candidates undergo an independent multi-image comparison on identity, drawing quality, detail richness, composition and text clarity. Every dimension requires evidence and every reference a role; palette-only matches cannot override failed detail. Automatic repair retains bounded review history and anchors local edits to the candidate with the fewest failed dimensions. After two unsuccessful local edits it independently replans every remaining failure, rebuilds a new board or retains the original revision target, and continues correction/review for a second three-image cycle (at most six images and one replanning turn). No failed candidate can be approved automatically; caller operation budgets remain authoritative. Manual progress distinguishes review, correction and replanning. Stop cancels both providers, invalidates the operation and rejects late review/repair results. Exhausted repair exposes its actionable correction while preserving prior artwork. Invalid/unavailable/unresolved review and cancellation cannot replace prior candidates, approvals or manual artwork. Original revision targets remain authoritative throughout correction. Legacy and font-only generation retain their old route. Profile generation/preparation/spending identities include the visual policy revision so new operations cannot reuse preparation from an older policy. Complete profile boards use a clean white exterior already supported by shared separation rather than forcing sticker-like alpha cutouts; isolated subject revisions and legacy boards retain existing transparency guidance and intentional white fills.",
+      "tests": [
+        "test/design_profiles_test.dart",
+        "test/design_profiles_widget_test.dart",
+        "test/design_profile_ai_test.dart",
+        "test/script_studio_design_test.dart",
+        "test/script_studio_rpc_test.dart",
+        "test/reference_image_auth_test.dart",
+        "test/script_studio_widget_test.dart",
+        "test/reference_studio_widget_test.dart",
+        "test/library_cubit_test.dart",
+        "test/template_addition_workflow_test.dart",
+        "test/library_templates_list_workflow_test.dart",
+        "test/studio_composition_test.dart",
+        "test/default_design_profile_test.dart",
+        "test/director_design_profiles_test.dart",
+        "test/video_director_widget_test.dart",
+        "test/video_director_visual_production_test.dart",
+        "test/video_director_automatic_test.dart",
+        "test/video_director_reference_test.dart",
+        "test/reference_production_test.dart",
+        "test/profile_visual_fidelity_test.dart",
+        "test/profile_auto_correction_widget_test.dart"
+      ],
+      "fixtures": [
+        "assets/design_profiles/default/profile.json",
+        "assets/design_profiles/default/style-1.png",
+        "assets/design_profiles/default/style-2.png",
+        "assets/design_profiles/default/style-3.png",
+        "assets/design_profiles/default/style-4.png",
+        "test/fixtures/profile_fidelity/without_pub.json"
+      ],
+      "nativeTests": [],
+      "manualChecks": [
+        "In the signed macOS app, create/rename/delete a profile with multiple distinct local references; exercise cancel, reorder, image notes, corrupt/missing/oversized input and English/light plus Arabic/dark layouts. Close/reopen, remove the source files/catalog entry and reopen a saved project on another location. Existing manual elements, text, audio and timings must remain intact.",
+        "With an available visual account, compare actual SVG and image results using the same complete reference set. Inspect style consistency, native editable text and intermediate preview/export animation; no pixel-quality or model-availability claim follows from mocked transport tests. Verify cancellation and stale results cannot commit candidates. Full native-enabled sequential suite, macOS Release build and final strict/deep signature verification precede publication.",
+        "Inspect a live multi-reference Arabic/English two-heading composition at intermediate and final preview/export frames; headings must remain separate. Keep the original generated vectors/images and manual legacy scene while correcting layout; verify save/reopen and Undo/Redo.",
+        "Select the bundled Default preset in English/light and Arabic/dark, verify all four source references in a real generation request and inspect the generated material/lettering/palette in native preview and exported frames. Customize a copy, reorder/edit its notes, reopen and delete it while retaining the preset and all pre-existing catalog/project data. Do not claim deterministic or 100-percent visual reproduction from reference guidance.",
+        "In the native Video Director, select Default from the shared catalog in English/light and Arabic/dark; retain typed draft and current project/history, persist all four references, clear the future selection and reopen the conversation. Check short/narrow windows with selected narration and an expanded transcript. Inspect existing live artwork in the production preview; generation-quality claims still require real account output, never protocol fixtures.",
+        "Run the explicit tool/qa/profile_fidelity_live_test.dart workload using the existing app-owned account. Compare all four Default references side by side with code/error, app UI and concept/relationship boards. Inspect actual independent review evidence, not just prompt assertions; record remaining identity, drawing, detail, composition and text differences. Review transparent artwork on the actual white canvas and verify native preview/export intermediate frames, save/reopen and Undo/Redo before publication.",
+        "Run tool/qa/profile_auto_correction_live_test.dart using the app-owned account and the reported Without Pub fixture with all four Default references; inspect actual output and review evidence. Run the bilingual automatic correction/stop widget regression in native macOS, including cancellation during replanning. Verify existing drawings, scope and explicit operation budgets remain protected; no success claim follows solely from a passing mocked review."
+      ]
+    },
+    {
+      "id": "resumable-profile-generation-sessions",
+      "behavior": "Manual reference boards, part revisions and Video Director raster generation share an explicit checkpoint state machine. Persist returned PNGs before decode/review, validated reviews and executable repair plans before the next request. Independent sidecars and isolated production drafts preserve original project JSON, approved artwork, IDs, unknown fields, manual changes and existing preview/export paths. Reopen from the last successful stage without regenerating completed pixels or repeating a completed review/repair plan. Reviewed candidate delivery is local and works offline. Immutable SHA256 image blobs and atomic bounded manifests reject damaged/missing data; an explicit restart archives the old manifest. Cross-process leases reject duplicate owners and release after a crash. Input/model/account/target/frozen-reference identity rejects stale resume. Persist reservations before dispatch and bound six image calls and twenty-one review/planning calls across restarts; uncertain image calls remain counted and are not silently duplicated. Malformed review/repair replies are automatically retried against the same image with schema diagnostics, while storage, authentication, quota, provider rejection, stale/corrupt sessions and budget barriers retain typed phase diagnostics. A storage failure retains the newest result for a same-controller save retry. Cancellation invalidates late results; borrowed providers are not disposed. EN/light and AR/dark resume controls remain reachable in narrow/short dialogs. Existing unavailable-service preflight still prevents fresh planning. No passing fixture review establishes actual visual quality.",
+      "tests": [
+        "test/profile_generation_session_test.dart",
+        "test/profile_generation_session_widget_test.dart",
+        "test/profile_visual_fidelity_test.dart",
+        "test/profile_auto_correction_widget_test.dart",
+        "test/reference_production_test.dart",
+        "test/video_director_reference_test.dart",
+        "test/director_spend_composition_test.dart",
+        "test/reference_image_auth_test.dart",
+        "test/script_studio_rpc_test.dart",
+        "test/reference_studio_test.dart"
+      ],
+      "fixtures": [
+        "test/fixtures/profile_fidelity/without_pub_resumption.json",
+        "test/fixtures/profile_fidelity/without_pub.json"
+      ],
+      "nativeTests": [],
+      "manualChecks": [
+        "Run tool/qa/profile_session_resume_live_test.dart on an isolated copy of the reported Without Pub draft with all four Default references and an available account. Interrupt after a real returned PNG is saved, close all controllers/RPC clients, reopen from file storage, inject one malformed review and verify automatic response repair on the same pixels. Accepted reviews and any subsequent correction images must use real inference. Record exact image/review counts, stage history and remaining visual differences. Never modify the original draft or infer the discarded historical cause.",
+        "Run both bilingual generation/stop and saved-session/resume widget workflows in native macOS. Inspect localized stage/diagnostic output, restart and stale-source behavior in short/narrow EN/light and AR/dark windows. Corrupt file/OS crash lock/failure injection coverage remains mandatory.",
+        "Render the actual resumed Without Pub board at intermediate and completed shared native preview/export frames, inspect connectors, lettering, fills and detail; verify save/reopen plus atomic Undo/Redo with original manual elements intact. Run the full sequential native-enabled suite, macOS Release build and strict/deep signature verification before publication."
+      ]
+    },
+    {
+      "id": "portable-publication-tooling",
+      "behavior": "Historical text-focus QA preparation requires an explicit source checkout and validates it before creating output. It never silently depends on a developer-specific absolute path. Native tracking builds retain their required modules and exclude the unused depth-camera SDK; helper hashes and licenses remain verified before cache reuse.",
+      "tests": [
+        "test/publication_tooling_test.dart"
+      ],
+      "fixtures": [
+        "tool/profiling/prepare_text_focus_resize_qa.py",
+        "tool/video_annotation/build_native_worker.py",
+        "tool/video_annotation/test_bundle_native_tools.py"
+      ],
+      "nativeTests": [],
+      "manualChecks": [
+        "For an actual historical QA build, supply an unchanged source checkout matching the pinned text editor hash via --source and a fresh external --output. Do not use the active project as the output directory.",
+        "Build macOS Release from an empty helper cache and run the native tracking contract executable. Confirm the configured OpenCV cache has WITH_OBSENSOR=OFF and all required tracking helpers and notices are bundled."
+      ]
+    }
+  ]
+}

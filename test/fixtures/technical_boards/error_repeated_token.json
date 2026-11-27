@@ -1,0 +1,9 @@
+{
+  "kind": "error",
+  "title": "Understand the error",
+  "filename": "lib/main.dart",
+  "diagnostic": "The named parameter 'colour' isn't defined.",
+  "before": "// colour\nTextStyle(\n  colour: Colors.blue)",
+  "after": "// colour\nTextStyle(\n  color: Colors.blue)",
+  "explanation": "Use color: TextStyle has no colour parameter."
+}

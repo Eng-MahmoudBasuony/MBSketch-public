@@ -1,0 +1,387 @@
+// QA-only native Profile audit; production observers live in a disposable copy.
+import 'dart:async';
+import 'dart:convert';
+import 'dart:developer' as developer;
+import 'dart:io';
+import 'dart:isolate';
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:archive/archive.dart';
+import 'package:crypto/crypto.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/engine/artwork.dart';
+import 'package:mbsketch/engine/timeline.dart';
+import 'package:mbsketch/engine/renderer.dart';
+import 'package:mbsketch/engine/export_timeline.dart';
+import 'package:mbsketch/infrastructure/export_service.dart';
+
+Future<Map<String, Object?>> memory({bool gc = false}) async {
+  final info = await developer.Service.getInfo();
+  final client = HttpClient();
+  try {
+    final uri = info.serverUri!
+        .resolve('getAllocationProfile')
+        .replace(
+          queryParameters: {
+            'isolateId': developer.Service.getIsolateId(Isolate.current)!,
+            if (gc) 'gc': 'true',
+          },
+        );
+    final response = await (await client.getUrl(uri)).close();
+    final data = jsonDecode(await utf8.decoder.bind(response).join()) as Map;
+    if (data['error'] != null) throw StateError('${data['error']}');
+    final r = data['result'] as Map;
+    return {
+      'rss': ProcessInfo.currentRss,
+      'lifetimeMaxRss': ProcessInfo.maxRss,
+      'usage': r['memoryUsage'],
+    };
+  } finally {
+    client.close(force: true);
+  }
+}
+
+class AuditFailingRenderer extends DoodleRenderer {
+  AuditFailingRenderer(super.store);
+  var delivered = 0;
+  @override
+  Future<ui.Image> frame(
+    ProjectPlan plan,
+    double t, {
+    double? scale,
+    bool hideHand = false,
+    ExportSample? exportSample,
+  }) {
+    if (delivered++ == 3) throw StateError('QA late renderer failure');
+    return super.frame(
+      plan,
+      t,
+      scale: scale,
+      hideHand: hideHand,
+      exportSample: exportSample,
+    );
+  }
+}
+
+Future<String> texture() async {
+  const n = 256;
+  final bytes = Uint8List(n * n * 4);
+  var seed = 12345;
+  for (var i = 0; i < bytes.length; i++) {
+    seed = (1664525 * seed + 1013904223) & 0xffffffff;
+    bytes[i] = i % 4 == 3 ? 255 : (seed >> 24);
+  }
+  final buffer = await ui.ImmutableBuffer.fromUint8List(bytes);
+  final descriptor = ui.ImageDescriptor.raw(
+    buffer,
+    width: n,
+    height: n,
+    pixelFormat: ui.PixelFormat.rgba8888,
+  );
+  final codec = await descriptor.instantiateCodec();
+  final im = (await codec.getNextFrame()).image;
+  try {
+    return base64Encode(
+      (await im.toByteData(format: ui.ImageByteFormat.png))!.buffer
+          .asUint8List(),
+    );
+  } finally {
+    im.dispose();
+    codec.dispose();
+    descriptor.dispose();
+    buffer.dispose();
+  }
+}
+
+Future<Map<String, Object?>> run(
+  int w,
+  double seconds,
+  bool textured,
+  String mode,
+) async {
+  final phase = <Map<String, Object?>>[];
+  final art = ArtworkStore();
+  final exporter = ExportService();
+  ProjectPlan? plan;
+  Uint8List? bytes;
+  final total = Stopwatch()..start();
+  var peakSampleRss = ProcessInfo.currentRss;
+  var maxTickGap = 0;
+  var last = DateTime.now();
+  final timer = Timer.periodic(const Duration(milliseconds: 10), (_) {
+    final now = DateTime.now();
+    final gap = now.difference(last).inMicroseconds;
+    if (gap > maxTickGap) maxTickGap = gap;
+    last = now;
+    peakSampleRss = ProcessInfo.currentRss > peakSampleRss
+        ? ProcessInfo.currentRss
+        : peakSampleRss;
+  });
+  final dir = await Directory.systemTemp.createTemp('mbsketch-png-output-');
+  final errors = <String>[];
+  phase.add({'phase': 'start', ...await memory()});
+  final project = DoodleProject(
+    settings: ProjectSettings(
+      videoWidth: w,
+      videoHeight: w * 9 ~/ 16,
+      hand: 4,
+      boardBackground: BoardBackground.transparent,
+    ),
+    scenes: [
+      Scene(
+        graphics: [
+          if (textured)
+            Graphic(
+              svg:
+                  '<svg width="960" height="540"><image width="960" height="540" href="data:image/png;base64,${await texture()}"/></svg>',
+              width: 960,
+              height: 540,
+              duration: 0,
+            ),
+          Graphic(
+            text: 'PNG QA عربي 123',
+            fontSize: 28,
+            width: 650,
+            height: 100,
+            x: 100,
+            y: 100,
+            duration: seconds,
+          ),
+          Graphic(
+            svg: '<svg width="100" height="100"><rect width="100" height="100" fill="red" fill-opacity=".5"/></svg>',
+            x: 100,
+            y: 300,
+            width: 100,
+            height: 100,
+            duration: 0,
+          ),
+        ],
+        cameras: [CameraMove(start: 0, end: seconds, toZoom: 1.05)],
+      ),
+    ],
+  );
+  plan = await ProjectPlan.build(project, art);
+  final renderer = mode == 'renderFailure'
+      ? AuditFailingRenderer(art)
+      : DoodleRenderer(art);
+  exporter.pngAudit = null;
+  if (mode == "cancelInFlight") exporter.pngAudit = null;
+  print('PNG_FILE_START $pid ${auditRun++}');
+  final exportClock = Stopwatch()..start();
+  int delivered = 0;
+  int? cancelAt;
+  String? status;
+  Timer? cancellationTimer;
+  if (mode == 'cancelInFlight') {
+    cancellationTimer = Timer(const Duration(milliseconds: 30), () {
+      cancelAt = DateTime.now().microsecondsSinceEpoch;
+      exporter.cancelled = true;
+    });
+  }
+  try {
+    bytes = await exporter.pngSequence(plan, renderer, (_) {
+      delivered++;
+      if (mode == 'cancel' && delivered == 3) {
+        cancelAt = DateTime.now().microsecondsSinceEpoch;
+        exporter.cancelled = true;
+      }
+    });
+    status = 'success';
+  } catch (e) {
+    status = e.runtimeType.toString();
+    errors.add('$e');
+  }
+  cancellationTimer?.cancel();
+  final exportUs = exportClock.elapsedMicroseconds;
+  final cancelLatency = cancelAt == null
+      ? null
+      : DateTime.now().microsecondsSinceEpoch - cancelAt!;
+  phase.add({'phase': 'returned', ...await memory()});
+  final saveClock = Stopwatch()..start();
+  if (bytes != null) {
+    try {
+      await File(
+        mode == 'saveFailure'
+            ? '${dir.path}/missing/output.zip'
+            : '${dir.path}/output.zip',
+      ).writeAsBytes(bytes, flush: false);
+    } catch (e) {
+      errors.add('$e');
+    }
+  }
+  final saveUs = saveClock.elapsedMicroseconds;
+  phase.add({'phase': 'afterSave', ...await memory()});
+  final exportSaveSampledPeakRss = peakSampleRss;
+  print('PNG_FILE_SAVE_DONE');
+  final operationMaxTimerGapUs = maxTickGap;
+  final frameTimes = List<Map<String, int>>.from(auditFrames);
+  auditFrames.clear();
+  final validations = <String, Object?>{};
+  if (bytes != null) {
+    final archive = ZipDecoder().decodeBytes(bytes, verify: true);
+    final samples = exportSamples(plan);
+    expect(archive.length, samples.length);
+    for (var i = 0; i < archive.length; i++) {
+      expect(archive[i].name, 'frame_${i.toString().padLeft(6, '0')}.png');
+    }
+    for (final i in {0, archive.length ~/ 2, archive.length - 1}) {
+      final codec = await ui.instantiateImageCodec(archive[i].content);
+      final actual = (await codec.getNextFrame()).image;
+      final sample = samples[i];
+      final expected = await renderer.frame(
+        plan,
+        sample.time,
+        hideHand: sample.hideHand,
+        exportSample: sample,
+      );
+      try {
+        expect(actual.width, w);
+        expect(actual.height, w * 9 ~/ 16);
+        final a = (await actual.toByteData())!.buffer.asUint8List(),
+            e = (await expected.toByteData())!.buffer.asUint8List();
+        var changed = 0, maxError = 0, totalError = 0;
+        for (var j = 0; j < a.length; j++) {
+          final d = (a[j] - e[j]).abs();
+          if (d > 0) changed++;
+          if (d > maxError) maxError = d;
+          totalError += d;
+        }
+        validations['sample$i'] = {
+          'differentChannels': changed,
+          'maxChannelError': maxError,
+          'meanChannelError': totalError / a.length,
+          'exact': changed == 0,
+        };
+        if (changed > 0) {
+          final folder = Directory(
+            '${Directory.systemTemp.path}/mbsketch-png-validation-$pid',
+          );
+          await folder.create(recursive: true);
+          validations['evidenceFolder'] = folder.path;
+          await File('${folder.path}/actual-$w-$seconds-$i.png')
+              .writeAsBytes(archive[i].content);
+          await File('${folder.path}/reference-$w-$seconds-$i.png')
+              .writeAsBytes(
+                (await expected.toByteData(format: ui.ImageByteFormat.png))!
+                    .buffer
+                    .asUint8List(),
+              );
+        }
+      } finally {
+        actual.dispose();
+        expected.dispose();
+        codec.dispose();
+      }
+    }
+    final lastHash = sha256.convert(archive.last.content).toString();
+    expect(
+      archive
+          .skip(archive.length - 15)
+          .every((f) => sha256.convert(f.content).toString() == lastHash),
+      true,
+    );
+    validations.addAll({
+      'frames': archive.length,
+      'allFramePayloadDigest': sha256
+          .convert(
+            utf8.encode(
+              archive
+                  .map((f) => '${f.name}:${sha256.convert(f.content)}')
+                  .join('\n'),
+            ),
+          )
+          .toString(),
+      'order': true,
+      'zipCRC': true,
+      'sampledRGBAEqual': validations.values.whereType<Map>().every(
+        (m) => m['exact'] == true,
+      ),
+      'tailHoldFrames': 15,
+      'width': w,
+      'height': w * 9 ~/ 16,
+    });
+  }
+  bytes = null;
+  plan = null;
+  await art.dispose();
+  await dir.delete(recursive: true);
+  await Future<void>.delayed(const Duration(milliseconds: 200));
+  phase.add({'phase': 'disposed', ...await memory(gc: true)});
+  timer.cancel();
+  return {
+    'width': w,
+    'seconds': seconds,
+    'textured': textured,
+    'mode': mode,
+    'status': status,
+    'errors': errors,
+    'delivered': delivered,
+    'cancelLatencyUs': cancelLatency,
+    'times': exporter.pngAuditTimes,
+    'counts': exporter.pngAuditCounts,
+    'exportUsExcludingValidation': exportUs,
+    'saveUs': saveUs,
+    'totalUs': total.elapsedMicroseconds,
+    'sampledPeakRss': peakSampleRss,
+    'exportSaveSampledPeakRss': exportSaveSampledPeakRss,
+    'maxTimerGapUs': maxTickGap,
+    'phases': phase,
+    'validation': validations,
+    'frameTimes': frameTimes,
+    'operationMaxTimerGapUs': operationMaxTimerGapUs,
+  };
+}
+
+var auditRun = 0;
+final auditFrames = <Map<String, int>>[];
+void main() {
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
+  void timings(List<ui.FrameTiming> frames) {
+    auditFrames.addAll(
+      frames.map(
+        (f) => {
+          'buildUs': f.buildDuration.inMicroseconds,
+          'rasterUs': f.rasterDuration.inMicroseconds,
+          'totalUs': f.totalSpan.inMicroseconds,
+        },
+      ),
+    );
+  }
+
+  binding.addTimingsCallback(timings);
+  testWidgets('PNG file assembly matched whole-export audit', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(body: Center(child: CircularProgressIndicator())),
+      ),
+    );
+    final results = <Map<String, Object?>>[];
+    final specs = const bool.fromEnvironment('PNG_FILE_EXTENDED')
+        ? [(1920, 12.0, true), (3840, 2.0, true)]
+        : [(1280, 2.0, false), (1280, 2.0, true), (1280, 12.0, true)];
+    for (final spec in specs) {
+      auditFrames.clear();
+      final r = await run(spec.$1, spec.$2, spec.$3, 'success');
+      results.add(r);
+      results.last['afterDroppedScope'] = await memory(gc: true);
+      print('PNG_FILE_RESULT ${spec} ${r['status']}');
+    }
+    binding.removeTimingsCallback(timings);
+    await tester.pumpWidget(const SizedBox());
+    binding.reportData = {
+      'runs': results,
+      'platform': Platform.operatingSystem,
+      'build': 'Profile',
+      'viewport': {
+        'width': tester.view.physicalSize.width,
+        'height': tester.view.physicalSize.height,
+        'dpr': tester.view.devicePixelRatio,
+      },
+    };
+  }, timeout: const Timeout(Duration(minutes: 25)));
+}

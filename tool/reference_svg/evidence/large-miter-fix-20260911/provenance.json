@@ -1,0 +1,6 @@
+{
+  "version": "0.8.19+84",
+  "referenceRun": 34636983593,
+  "referenceCommit": "1fe5499",
+  "scope": "18 straight identity cases: stroke width 1, effective miter 2/4/10, three caps and repeated/plain vertices. Actual ArtworkStore PNGs; nonzero raster differences remain."
+}

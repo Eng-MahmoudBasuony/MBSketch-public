@@ -1,0 +1,3 @@
+These fixtures reproduce the occluded server and `company_ui` dialog reported in Hosted Repositories. Original PNG and approved SVG are copied from the unmodified project. Proposal PNGs contain the previously reviewed local completions; they are deterministic stand-ins for the nondeterministic image service, not proof that hidden details match an unavailable original.
+
+Tests use the production composition, bundled vectorizer, shared artwork loader, timeline and preview/export renderer. Existing nontransparent pixels and approved SVG paths must survive, metadata must roundtrip, and intermediate reveal frames must agree. Runtime code contains no fixture names, coordinates or asset exceptions.

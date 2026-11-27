@@ -1,0 +1,139 @@
+{
+  "scope": "Captured 122.6667-second automatic narration clock; original private audio bytes omitted",
+  "scenes": [
+    {
+      "duration": 11.008,
+      "audio": [
+        {
+          "id": "1792252381225653-2",
+          "clip": {
+            "name": "1path.m4a",
+            "data": "",
+            "trimStart": 0.0,
+            "trimEnd": 11.008,
+            "volume": 1.0,
+            "drawingOnly": false
+          },
+          "start": 0.0,
+          "sourceDuration": 11.008
+        }
+      ]
+    },
+    {
+      "duration": 27.11466666666667,
+      "audio": [
+        {
+          "id": "1792252381225894-3",
+          "clip": {
+            "name": "2path.m4a",
+            "data": "",
+            "trimStart": 0.0,
+            "trimEnd": 27.11466666666667,
+            "volume": 1.0,
+            "drawingOnly": false
+          },
+          "start": 0.0,
+          "sourceDuration": 27.11466666666667
+        }
+      ]
+    },
+    {
+      "duration": 41.74533333333334,
+      "audio": [
+        {
+          "id": "1792252381225985-4",
+          "clip": {
+            "name": "3path.m4a",
+            "data": "",
+            "trimStart": 0.0,
+            "trimEnd": 35.605333333333334,
+            "volume": 1.0,
+            "drawingOnly": false
+          },
+          "start": 0.0,
+          "sourceDuration": 35.605333333333334
+        },
+        {
+          "id": "1792252381226055-5",
+          "clip": {
+            "name": "4path.m4a",
+            "data": "",
+            "trimStart": 0.0,
+            "trimEnd": 6.140000000000001,
+            "volume": 1.0,
+            "drawingOnly": false
+          },
+          "start": 35.60533333333334,
+          "sourceDuration": 32.23466666666667
+        }
+      ]
+    },
+    {
+      "duration": 6.8799999999999955,
+      "audio": [
+        {
+          "id": "1792252381226130-6",
+          "clip": {
+            "name": "4path.m4a",
+            "data": "",
+            "trimStart": 6.140000000000001,
+            "trimEnd": 13.019999999999996,
+            "volume": 1.0,
+            "drawingOnly": false
+          },
+          "start": 0.0,
+          "sourceDuration": 32.23466666666667
+        }
+      ]
+    },
+    {
+      "duration": 27.534666666666666,
+      "audio": [
+        {
+          "id": "1792252381226200-7",
+          "clip": {
+            "name": "4path.m4a",
+            "data": "",
+            "trimStart": 13.019999999999996,
+            "trimEnd": 32.23466666666667,
+            "volume": 1.0,
+            "drawingOnly": false
+          },
+          "start": 0.0,
+          "sourceDuration": 32.23466666666667
+        },
+        {
+          "id": "1792252381226223-8",
+          "clip": {
+            "name": "5path.m4a",
+            "data": "",
+            "trimStart": 0.0,
+            "trimEnd": 8.32,
+            "volume": 1.0,
+            "drawingOnly": false
+          },
+          "start": 19.214666666666673,
+          "sourceDuration": 8.32
+        }
+      ]
+    },
+    {
+      "duration": 8.384,
+      "audio": [
+        {
+          "id": "1792252381226267-9",
+          "clip": {
+            "name": "6path.m4a",
+            "data": "",
+            "trimStart": 0.0,
+            "trimEnd": 8.384,
+            "volume": 1.0,
+            "drawingOnly": false
+          },
+          "start": 0.0,
+          "sourceDuration": 8.384
+        }
+      ]
+    }
+  ]
+}

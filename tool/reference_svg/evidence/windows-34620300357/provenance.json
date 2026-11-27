@@ -1,0 +1,9 @@
+{
+  "runId": 34620300357,
+  "url": "https://github.com/Eng-MahmoudBasuony/MBSketch/actions/runs/34620300357",
+  "headSha": "e5debfae52e925df32a9ab87e7473856c74a4d8e",
+  "conclusion": "failure",
+  "scope": "Real SharpVectors/WPF captures. Strict paint-bound comparison fails; no parity claim. Flutter PNGs captured locally using the same four inputs.",
+  "flutterVersion": "0.8.14+79",
+  "inputSha256": "2d9b6e875ff4e346fb6e6a56882f5f0afe89a08f3c066d7c170331d5a712a10c"
+}

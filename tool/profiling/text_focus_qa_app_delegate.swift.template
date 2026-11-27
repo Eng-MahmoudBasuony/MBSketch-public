@@ -1,0 +1,128 @@
+import Cocoa
+import FlutterMacOS
+
+// QA only: selected local key-down events are observed unchanged; none are synthesized.
+struct FocusQAResizeRequest: Codable {
+  let sequence: Int
+  let width: Int
+  let epochUs: Int64
+}
+struct FocusQAResizeGate {
+  private(set) var lastSequence = 0
+  private(set) var attempts = 0
+  mutating func consume(_ request: FocusQAResizeRequest, nowUs: Int64) -> String? {
+    guard request.sequence > lastSequence else { return "duplicate-or-out-of-order" }
+    lastSequence = request.sequence
+    attempts += 1
+    guard attempts <= 64 else { return "request-limit" }
+    guard request.width == 560 || request.width == 1360 else { return "unsupported-width" }
+    guard nowUs >= request.epochUs && nowUs - request.epochUs <= 5_000_000 else { return "expired-request" }
+    return nil
+  }
+}
+
+func focusQAResizeMatches(requestedWidth: Double, requestedHeight: Double,
+    observedWidth: Double, observedHeight: Double, active: Bool, key: Bool) -> Bool {
+  return requestedHeight.isFinite && requestedHeight > 0 && active && key
+    && abs(observedWidth - requestedWidth) < 0.5
+    && abs(observedHeight - requestedHeight) < 0.5
+}
+
+func focusQAObservedKey(_ keyCode: UInt16) -> Bool {
+  return keyCode == 48 || keyCode == 36 || keyCode == 49
+}
+
+@main
+class AppDelegate: FlutterAppDelegate {
+  private var keyboardMonitor: Any?
+  private var pollTimer: Timer?
+  private var gate = FocusQAResizeGate()
+  private var lastRequestData: Data?
+  private var inFlight = false
+  private let routeID = "__QA_ROUTE_ID__"
+  private var directory: URL {
+    FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+      .appendingPathComponent("FocusResizeQA").appendingPathComponent(routeID)
+  }
+  private func epochUs() -> Int64 { Int64(Date().timeIntervalSince1970 * 1_000_000) }
+  override func applicationDidFinishLaunching(_ notification: Notification) {
+    // FlutterAppDelegate does not implement this optional delegate selector.
+    // Its lifecycleRegistrar independently observes launch/termination notifications.
+    NSLog("FOCUS_QA_ROUTE_ENTER delegate=%@ bundle=%@ route=%@ directory=%@",
+      NSStringFromClass(type(of: self)), Bundle.main.bundleIdentifier ?? "unknown", routeID, directory.path)
+    do {
+      try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+      let ready: [String: Any] = ["routeID": routeID, "pid": ProcessInfo.processInfo.processIdentifier,
+        "epochUs": epochUs(), "directory": directory.path, "bundleIdentifier": Bundle.main.bundleIdentifier ?? "unknown"]
+      try JSONSerialization.data(withJSONObject: ready).write(to: directory.appendingPathComponent("ready.json"), options: .atomic)
+      NSLog("FOCUS_QA_ROUTE_READY path=%@ pid=%d", directory.appendingPathComponent("ready.json").path, ProcessInfo.processInfo.processIdentifier)
+      keyboardMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
+        if focusQAObservedKey(event.keyCode), let self = self {
+          self.record(["epochUs": self.epochUs(), "keyCode": Int(event.keyCode),
+            "rawModifierFlags": event.modifierFlags.rawValue,
+            "shift": event.modifierFlags.contains(.shift), "active": NSApp.isActive,
+            "key": event.window?.isKeyWindow ?? false, "windowNumber": event.windowNumber],
+            filename: "keyboard-events.jsonl")
+        }
+        return event
+      }
+      pollTimer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in self?.poll() }
+    } catch { NSLog("FOCUS_QA_ROUTE_SETUP_ERROR %@", String(describing: error)) }
+  }
+  private func record(_ value: [String: Any], filename: String = "observations.jsonl") {
+    do {
+      var data = try JSONSerialization.data(withJSONObject: value)
+      data.append(0x0a)
+      let url = directory.appendingPathComponent(filename)
+      if !FileManager.default.fileExists(atPath: url.path) { try Data().write(to: url, options: .withoutOverwriting) }
+      let file = try FileHandle(forWritingTo: url)
+      defer { try? file.close() }
+      try file.seekToEnd(); try file.write(contentsOf: data)
+    } catch { NSLog("FOCUS_QA_ROUTE_LOG_ERROR %@", String(describing: error)) }
+  }
+  private func poll() {
+    guard !inFlight else { return }
+    let url = directory.appendingPathComponent("request.json")
+    guard let data = try? Data(contentsOf: url), data != lastRequestData else { return }
+    lastRequestData = data
+    guard data.count <= 1024, let request = try? JSONDecoder().decode(FocusQAResizeRequest.self, from: data) else {
+      record(["epochUs": epochUs(), "status": "malformed-request"]); return
+    }
+    var entry: [String: Any] = ["epochUs": epochUs(), "sequence": request.sequence, "requestedWidth": request.width]
+    if let reason = gate.consume(request, nowUs: epochUs()) { entry["status"] = reason; record(entry); return }
+    guard NSApp.isActive, let window = NSApp.keyWindow, window.isKeyWindow else {
+      entry["status"] = "inactive-or-no-key-window"; record(entry); return
+    }
+    let before = window.contentView?.bounds.size ?? .zero
+    guard before.height.isFinite, before.height > 0 else {
+      entry["status"] = "invalid-content-height"; record(entry); return
+    }
+    let responder = window.firstResponder
+    entry["beforeWidth"] = before.width; entry["beforeHeight"] = before.height
+    entry["requestedHeight"] = before.height
+    entry["heightPolicy"] = "preserve-current-content-height"
+    // The sole native mutation. No activation or first-responder/focus request.
+    inFlight = true
+    window.setContentSize(NSSize(width: CGFloat(request.width), height: before.height))
+    DispatchQueue.main.async { [weak self, weak window] in
+      guard let self = self else { return }
+      defer { self.inFlight = false }
+      guard let window = window else { entry["status"] = "window-closed"; self.record(entry); return }
+      let after = window.contentView?.bounds.size ?? .zero
+      entry["observedEpochUs"] = self.epochUs()
+      entry["afterWidth"] = after.width; entry["afterHeight"] = after.height
+      entry["nativeFirstResponderUnchanged"] = window.firstResponder === responder
+      entry["active"] = NSApp.isActive; entry["key"] = window.isKeyWindow
+      entry["status"] = focusQAResizeMatches(requestedWidth: Double(request.width), requestedHeight: Double(before.height), observedWidth: Double(after.width), observedHeight: Double(after.height), active: NSApp.isActive, key: window.isKeyWindow) ? "width-observed" : "conditions-or-size-mismatch"
+      self.record(entry)
+    }
+  }
+  override func applicationWillTerminate(_ notification: Notification) {
+    pollTimer?.invalidate(); pollTimer = nil
+    if let monitor = keyboardMonitor { NSEvent.removeMonitor(monitor) }
+    keyboardMonitor = nil
+    // Notification-based plugin lifecycle forwarding remains owned by Flutter.
+  }
+  override func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+  override func applicationSupportsSecureRestorableState(_ app: NSApplication) -> Bool { true }
+}

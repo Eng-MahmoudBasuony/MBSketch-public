@@ -1,0 +1,22 @@
+{
+  "kind": "file",
+  "title": "Inside pubspec.yaml",
+  "filename": "pubspec.yaml",
+  "files": [
+    "lib/",
+    "android/",
+    "ios/",
+    "pubspec.yaml"
+  ],
+  "source": "name: my_app\nenvironment:\n  sdk: '^3.13.2'\ndependencies:\n  company_ui:\n    path: ../company_ui",
+  "annotations": [
+    {
+      "quote": "'^3.13.2'",
+      "label": "Dart SDK constraint"
+    },
+    {
+      "quote": "../company_ui",
+      "label": "Local package path"
+    }
+  ]
+}
