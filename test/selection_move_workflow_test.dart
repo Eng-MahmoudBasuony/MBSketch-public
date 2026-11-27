@@ -142,29 +142,33 @@ void main() {
           RepaintBoundary(key: snapshot, child: const MBSketchApp()),
         );
         Future<void> settle() async {
-          await tester.runAsync(() async {
+          await (() async {
             for (var i = 0; i < 10; i++) {
-              await Future<void>.delayed(const Duration(milliseconds: 30));
+              await tester.runAsync(
+                () => Future<void>.delayed(const Duration(milliseconds: 30)),
+              );
               await tester.pump();
             }
-          });
+          })();
           await tester.pumpAndSettle();
         }
 
         String tr(String s) =>
             config.locale == 'ar' ? arabicStrings[s] ?? s : s;
-        await tester.runAsync(() async {
+        await (() async {
           for (
             var i = 0;
             i < 100 && find.text('Move regression').evaluate().isEmpty;
             i++
           ) {
-            await Future<void>.delayed(const Duration(milliseconds: 50));
+            await tester.runAsync(
+              () => Future<void>.delayed(const Duration(milliseconds: 50)),
+            );
             // Advance the virtual frame clock too: the opening now completes
             // one finite cycle before exposing recent-project controls.
             await tester.pump(const Duration(milliseconds: 50));
           }
-        });
+        })();
         expect(find.text('Move regression'), findsOneWidget);
         await tester.ensureVisible(find.text('Move regression'));
         await tester.pumpAndSettle();

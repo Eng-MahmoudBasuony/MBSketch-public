@@ -11,7 +11,7 @@ const graphicSynchronizationKey = 'FlutterGraphicSync';
 
 class Graphic {
   Graphic({
-    this.sourceJson = const {},
+    Map<String, dynamic> sourceJson = const {},
     String? id,
     this.name = 'Graphic',
     this.svg,
@@ -36,7 +36,8 @@ class Graphic {
     this.fontData,
     this.languageFonts = const TextLanguageFonts(),
     List<TextFormatRun> formatRuns = const [],
-  }) : formatRuns = List.unmodifiable(formatRuns),
+  }) : sourceJson = freezeSource(sourceJson),
+       formatRuns = List.unmodifiable(formatRuns),
        id = id ?? newId();
   final Map<String, dynamic> sourceJson;
   final List<TextFormatRun> formatRuns;

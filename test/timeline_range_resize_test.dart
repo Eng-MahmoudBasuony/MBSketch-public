@@ -96,25 +96,30 @@ void main() {
               RepaintBoundary(key: boundary, child: const MBSketchApp()),
             );
             Future<void> settle() async {
-              await tester.runAsync(() async {
+              await (() async {
                 for (var i = 0; i < 12; i++) {
-                  await Future<void>.delayed(const Duration(milliseconds: 30));
+                  await tester.runAsync(
+                    () =>
+                        Future<void>.delayed(const Duration(milliseconds: 30)),
+                  );
                   await tester.pump();
                 }
-              });
+              })();
               await tester.pumpAndSettle();
             }
 
-            await tester.runAsync(() async {
+            await (() async {
               for (
                 var i = 0;
                 i < 120 && find.text(project.title).evaluate().isEmpty;
                 i++
               ) {
-                await Future<void>.delayed(const Duration(milliseconds: 50));
+                await tester.runAsync(
+                  () => Future<void>.delayed(const Duration(milliseconds: 50)),
+                );
                 await tester.pump(const Duration(milliseconds: 50));
               }
-            });
+            })();
             await tester.ensureVisible(find.text(project.title));
             await tester.pumpAndSettle();
             await tester.tap(find.text(project.title));

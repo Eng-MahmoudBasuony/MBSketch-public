@@ -10,7 +10,6 @@ import 'artwork.dart';
 import 'reference_compositing.dart';
 import 'stroke_reveal.dart';
 import 'parchment_background.dart';
-import 'brand_signature.dart';
 
 /// A superseded editor build stops at the next bounded batch boundary.
 class PlanBuildCancelled implements Exception {
@@ -254,7 +253,6 @@ class ProjectPlan {
   }) async {
     _checkBuild(isCurrent);
     if (store.isDisposed) throw StateError('Artwork store is closed');
-    if (project.settings.showBrand) await BrandSignature.ensureLoaded();
     if (project.settings.boardBackground == BoardBackground.parchment) {
       await ParchmentBackground.ensureLoaded();
     }

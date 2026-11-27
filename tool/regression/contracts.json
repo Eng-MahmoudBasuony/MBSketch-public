@@ -1054,12 +1054,13 @@
     },
     {
       "id": "product-identity-and-legacy-storage",
-      "behavior": "The active Flutter application uses MBSketch naming and invalid-document feedback. Source attribution and AGPL notices remain available through Open-source licenses in English and Arabic, while About branding focuses on MBSketch. Recovery and recent-project preferences retain their existing keys and document payloads, including unknown fields. Existing project formats remain importable. Rendering, export timing and document order are unchanged.",
+      "behavior": "The active Flutter application uses MBSketch naming and invalid-document feedback. Source attribution and AGPL notices remain available through Open-source licenses in English and Arabic, while About branding focuses on MBSketch. Recovery and recent-project preferences retain their existing keys and document payloads, including unknown fields. Existing project formats remain importable. Rendering, export timing and document order are unchanged. Maintained QA source templates instantiate MBSketchApp, and native export cleanup checks follow the MBSketch staging directory.",
       "tests": [
         "test/project_identity_compatibility_test.dart",
         "test/app_info_test.dart",
         "test/startup_demo_recovery_test.dart",
-        "test/platform_export_native_test.dart"
+        "test/platform_export_native_test.dart",
+        "test/export_test.dart"
       ],
       "fixtures": [
         "assets/releases/history.json"
@@ -1071,13 +1072,19 @@
     },
     {
       "id": "widget-real-io-frame-scheduling",
-      "behavior": "Widget regression drivers yield real I/O separately from pumping the fake Flutter clock. Fake-zone operation completion and errors are observed with bounded pumping, avoiding runAsync/pump deadlocks and teardown cascades. Existing preview state, drawing order, Undo/Redo and pixel assertions remain enforced.",
+      "behavior": "Widget regression drivers yield real I/O separately from pumping the fake Flutter clock. Fake-zone operation completion and errors are observed with bounded pumping, avoiding runAsync/pump deadlocks and teardown cascades. Existing preview state, drawing order, Undo/Redo and pixel assertions remain enforced. Dialog drivers wait for actual audio-preparation readiness before editing disabled controls; each editor owns its waveform future cache.",
       "tests": [
         "test/async_test_driver_test.dart",
         "test/appearance_board_surround_test.dart",
         "test/playback_reconciliation_widget_test.dart",
         "test/drawing_order_visual_test.dart",
-        "test/drawing_order_consumer_test.dart"
+        "test/drawing_order_consumer_test.dart",
+        "test/camera_audio_settings_workflow_test.dart",
+        "test/template_addition_workflow_test.dart",
+        "test/image_operation_widget_test.dart",
+        "test/image_edit_await_test.dart",
+        "test/svg_import_widget_test.dart",
+        "test/text_operation_widget_test.dart"
       ],
       "fixtures": [
         "test/support/async_test_driver.dart",
@@ -1086,6 +1093,148 @@
       "nativeTests": [],
       "manualChecks": [
         "Run the affected real-consumer widget tests sequentially and the full native-export-enabled suite. Preserve all existing pixel comparisons and operation assertions; do not increase timeouts or skip scenarios to accommodate a stalled fake/real-clock boundary."
+      ]
+    },
+    {
+      "id": "video-without-personal-logo",
+      "behavior": "Owner-requested removal of automatic personal logos from shared video rendering: ignore legacy showBrand/corner flags for video preview, PNG sequences, MP4 and ProRes. Parchment samples only its unchanged unbranded paper interior and never composites its source logo. Preserve project serialization, original asset bytes, artwork colors, hand/camera behavior and snapshot-only branding. AI detail/qualifier placement no longer reserves invisible video watermark space. Do not alter golden reference files.",
+      "tests": [
+        "test/brand_signature_test.dart",
+        "test/parchment_background_test.dart",
+        "test/personal_brand_assets_test.dart",
+        "test/scene_snapshot_test.dart",
+        "test/video_director_detail_test.dart",
+        "test/director_example_qualification_test.dart",
+        "test/project_settings/project_settings_cubit_test.dart",
+        "test/project_settings/project_settings_dialog_test.dart",
+        "test/export_test.dart",
+        "test/video_logo_export_native_test.dart"
+      ],
+      "fixtures": [
+        "assets/branding/mb-signature.svg",
+        "assets/backgrounds/branded-parchment.png"
+      ],
+      "nativeTests": [],
+      "manualChecks": [
+        "Open an isolated native editor with an old showBrand=true project and parchment; inspect early/middle/final preview and decoded MOV/MP4 frames at 1080p and 4K. Verify original project/assets unchanged, snapshot-only logo controls localized, and unchanged golden files. Run full sequential native-export tests and macOS Release build before publication."
+      ]
+    },
+    {
+      "id": "ordered-recovery-save-sessions",
+      "behavior": "Recovery retains its two-second debounce and selection/launcher timing, serializes dispatched writes and bounds eligible waiting work to the newest snapshot. Delayed or failed writes cannot reorder later recovery. Save completions are generation-scoped to the attached session; stale/closed results cannot restore a destination or emit state. Preserve errors, safe file updates, original document data and Undo.",
+      "tests": [
+        "test/recovery_save_debounce_test.dart",
+        "test/recovery_lifecycle_widget_test.dart",
+        "test/project_save_cubit_test.dart",
+        "test/project_save_widget_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [],
+      "manualChecks": [
+        "Delay actual storage while editing/closing/reopening an isolated project. Verify latest recovery, failed-save retry, original file contents and no owner-close errors."
+      ]
+    },
+    {
+      "id": "library-paged-mutation-consistency",
+      "behavior": "Paged library mutations keep an authoritative ordered prefix and storage count. Upserts preserve unique IDs, ordering, filtered membership and existing/nonpaged repository behavior. Unloaded pages cannot be skipped or duplicated after add/rename/remove.",
+      "tests": [
+        "test/library_paging_mutation_test.dart",
+        "test/library_storage_paging_test.dart",
+        "test/library_cubit_test.dart",
+        "test/library_sidebar_workflow_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [],
+      "manualChecks": [
+        "In a library larger than one page, add/update/filter/rename/remove then load every page. Verify exact saved IDs/order and unchanged source artwork."
+      ]
+    },
+    {
+      "id": "committed-metadata-immutability",
+      "behavior": "Direct Graphic/CameraMove/Scene/DoodleProject construction snapshots nested caller-owned metadata. Committed settings are normalized without breaking the const-compatible settings input API. Unknown fields survive JSON and Undo; safe frozen descendants and unchanged copies share immutable metadata without repeated deep copies.",
+      "tests": [
+        "test/constructor_metadata_immutability_test.dart",
+        "test/project_decode_test.dart",
+        "test/source_compatibility_test.dart",
+        "test/incremental_timeline_plan_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [],
+      "manualChecks": [
+        "Open/save/reopen a genuine large project, preserve unknown metadata/assets/timing and Undo; compare matched preparation/memory before claiming performance improvement. Standalone ProjectSettings remains a const-compatible input; committed snapshots must be protected."
+      ]
+    },
+    {
+      "id": "library-rename-journal-recovery",
+      "behavior": "Library item and index rename is one recoverable per-owner mutation. Interrupted or failed publication rolls back from its durable before-image journal; a fresh owner reconciles before reads/mutations. Preserve unrelated items/preferences and consistent old/new-name search. This is not a multiprocess preferences transaction.",
+      "tests": [
+        "test/library_rename_recovery_test.dart",
+        "test/library_migration_recovery_test.dart",
+        "test/library_storage_paging_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [],
+      "manualChecks": [
+        "Inject interruption at each write boundary in an isolated library, reopen from disk and verify no mixed item/index names, lost artwork or unrelated preference changes."
+      ]
+    },
+    {
+      "id": "rpc-startup-shutdown-ownership",
+      "behavior": "Closing an in-flight RPC connection invalidates its generation at every await boundary and owns late-process cleanup. Shutdown is idempotent; reconnect waits for cleanup, and stale startup/disconnect cannot stop a newer process. Preserve authentication, event filtering, errors and normal reconnect behavior.",
+      "tests": [
+        "test/codex_rpc_lifecycle_test.dart",
+        "test/script_studio_rpc_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [],
+      "manualChecks": [
+        "With an isolated app-owned connection, close during startup and initialization; verify no orphan child, late result or interference with another client/account. Fake protocol tests do not establish provider availability."
+      ]
+    },
+    {
+      "id": "waveform-session-owner-retry",
+      "behavior": "Waveform failures are evicted identity-safely so transient errors retry without removing a replacement request. Timeline/dialogs share an editor-session repository, not a process-global Future cache. Swapping a waveform owner closes the old view Cubit and rejects its late result. Preserve audio bytes, source peaks, timing and bounded cache policies.",
+      "tests": [
+        "test/waveform_test.dart",
+        "test/audio_waveform_owner_test.dart",
+        "test/audio_waveform_paint_test.dart",
+        "test/camera_audio_settings_workflow_test.dart",
+        "test/scene_audio_dialog_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [],
+      "manualChecks": [
+        "Open two successive native projects with the same narration, edit trim/gain and audition/export. Verify no stuck preparation, stale peaks, added decode per frame, altered audio or errors after closing."
+      ]
+    },
+    {
+      "id": "flutter-hand-color-page-validation",
+      "behavior": "Unavailable custom hands cannot be selected and expose disabled semantics; valid custom and other persisted IDs remain usable in RTL/LTR. Image RGB/ARGB text is validated before Apply with translated errors, preserving alpha/source/Undo/Cancel. Paging failures preserve rows, surface retry, reject duplicate intents and ignore late completion after disposal.",
+      "tests": [
+        "test/hand_gallery_test.dart",
+        "test/hand_gallery_availability_test.dart",
+        "test/image_color_validation_test.dart",
+        "test/image_settings_workflow_test.dart",
+        "test/paged_library_grid_error_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [],
+      "manualChecks": [
+        "Use native EN/AR light/dark dialogs and a narrow window: missing/valid custom hands, invalid/valid alpha colors, cancel/apply/Undo, page failure/retry. Existing image references remain unchanged."
+      ]
+    },
+    {
+      "id": "scene-settings-draft-identity",
+      "behavior": "Scene settings are an immutable draft borrowing the editor. Apply validates document epoch and selected scene ID, rejects conflicting owned fields, preserves current graphics/audio/unknown metadata and nested narration hold extensions, and commits once through existing Undo. Cancel/no-op does not mutate the document.",
+      "tests": [
+        "test/scene_settings_cubit_test.dart",
+        "test/scene_settings_widget_test.dart",
+        "test/camera_audio_settings_workflow_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [],
+      "manualChecks": [
+        "While scene settings are open, complete a template load or replace the document. Verify Apply cannot overwrite the newly selected scene; retain nested camera/audio changes, cancel behavior and atomic Undo in EN/AR."
       ]
     }
   ]

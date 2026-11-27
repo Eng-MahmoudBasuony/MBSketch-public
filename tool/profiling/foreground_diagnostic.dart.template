@@ -80,7 +80,7 @@ void main() {
     } else {
       for (final scenes in [2, 80]) {
         await mark('fixture.$scenes.mount.before');
-        await tester.pumpWidget(const OpenDoodlerApp(showDemo: true));
+        await tester.pumpWidget(const MBSketchApp(showDemo: true));
         dynamic window;
         for (var i = 0; i < 600; i++) {
           await Future<void>.delayed(const Duration(milliseconds: 16));

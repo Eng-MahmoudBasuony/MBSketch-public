@@ -4,15 +4,42 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../l10n/app_strings.dart';
 
 class LibraryBatchState {
-  const LibraryBatchState({this.visible = 20});
+  const LibraryBatchState({
+    this.visible = 20,
+    this.loading = false,
+    this.loadFailed = false,
+  });
   final int visible;
-  LibraryBatchState copyWith({int? visible}) =>
-      LibraryBatchState(visible: visible ?? this.visible);
+  final bool loading, loadFailed;
+  LibraryBatchState copyWith({int? visible, bool? loading, bool? loadFailed}) =>
+      LibraryBatchState(
+        visible: visible ?? this.visible,
+        loading: loading ?? this.loading,
+        loadFailed: loadFailed ?? this.loadFailed,
+      );
 }
 
 class LibraryBatchCubit extends Cubit<LibraryBatchState> {
   LibraryBatchCubit() : super(const LibraryBatchState());
-  void loadMore() => emit(state.copyWith(visible: state.visible + 20));
+  Future<void> loadMore({
+    int? itemCount,
+    Future<void> Function()? onLoadMore,
+  }) async {
+    if (isClosed || state.loading) return;
+    if (itemCount == null || state.visible < itemCount) {
+      emit(state.copyWith(visible: state.visible + 20, loadFailed: false));
+      return;
+    }
+    emit(state.copyWith(loading: true, loadFailed: false));
+    try {
+      await onLoadMore?.call();
+      if (!isClosed) {
+        emit(state.copyWith(visible: state.visible + 20, loading: false));
+      }
+    } catch (_) {
+      if (!isClosed) emit(state.copyWith(loading: false, loadFailed: true));
+    }
+  }
 }
 
 /// Changing the widget key resets both the batch and scroll position.
@@ -47,14 +74,25 @@ class PagedLibraryGrid extends StatelessWidget {
               itemBuilder: itemBuilder,
             ),
           ),
+          if (state.loadFailed)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+              child: Semantics(
+                liveRegion: true,
+                child: Text(
+                  context.tr('Could not load more graphics. Try again.'),
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              ),
+            ),
           if (state.visible < itemCount || hasMore)
             TextButton.icon(
-              onPressed: () async {
-                if (state.visible >= itemCount) await onLoadMore?.call();
-                if (context.mounted) {
-                  context.read<LibraryBatchCubit>().loadMore();
-                }
-              },
+              onPressed: state.loading
+                  ? null
+                  : () => context.read<LibraryBatchCubit>().loadMore(
+                      itemCount: itemCount,
+                      onLoadMore: onLoadMore,
+                    ),
               icon: const Icon(Icons.expand_more),
               label: Text(context.tr('Load more graphics')),
             ),

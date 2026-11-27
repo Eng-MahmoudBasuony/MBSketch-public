@@ -141,4 +141,83 @@ void main() {
     expect(cubit.state.canUpdate, false);
     expect(picks, 2);
   });
+  for (final updateExisting in [false, true]) {
+    test(
+      'detaching rejects delayed ${updateExisting ? 'update' : 'save-as'} completion',
+      () async {
+        final gate = Completer<void>();
+        final cubit = ProjectSaveCubit(
+          saveNew: (_, _) async {
+            await gate.future;
+            return (saved: true, path: '/A');
+          },
+          update: (_, _, _) => gate.future,
+        );
+        addTearDown(cubit.close);
+        if (updateExisting) cubit.attach(path: '/A', contents: 'old A');
+        final pending = cubit.save(DoodleProject());
+        cubit.attach(path: '/B', contents: 'B');
+        gate.complete();
+        expect(await pending, false);
+        expect(cubit.state.path, '/B');
+        expect(cubit.state.contents, 'B');
+        expect(cubit.state.saving, false);
+      },
+    );
+  }
+  test(
+    'late save success and failure never emit into a closed session',
+    () async {
+      for (final fail in [false, true]) {
+        final gate = Completer<void>();
+        final error = StateError('storage unavailable');
+        final cubit = ProjectSaveCubit(
+          saveNew: (_, _) async {
+            await gate.future;
+            return (saved: true, path: '/saved');
+          },
+          update: (_, _, _) async {},
+        );
+        final pending = cubit.save(DoodleProject());
+        final expectation = fail
+            ? expectLater(pending, throwsA(same(error)))
+            : null;
+        await cubit.close();
+        if (fail) {
+          gate.completeError(error);
+        } else {
+          gate.complete();
+        }
+        if (fail) {
+          await expectation;
+        } else {
+          expect(await pending, false);
+        }
+        expect(await cubit.save(DoodleProject()), false);
+      }
+    },
+  );
+  test('a stale save failure preserves a newly attached active save', () async {
+    final first = Completer<void>(), second = Completer<void>();
+    var calls = 0;
+    final cubit = ProjectSaveCubit(
+      saveNew: (_, _) async {
+        await (++calls == 1 ? first.future : second.future);
+        return (saved: true, path: '/new');
+      },
+      update: (_, _, _) async {},
+    );
+    addTearDown(cubit.close);
+    final old = cubit.save(DoodleProject());
+    final error = StateError('old failed');
+    final failed = expectLater(old, throwsA(same(error)));
+    cubit.attach();
+    final current = cubit.save(DoodleProject());
+    first.completeError(error);
+    await failed;
+    expect(cubit.state.saving, true);
+    second.complete();
+    expect(await current, true);
+    expect(cubit.state.path, '/new');
+  });
 }

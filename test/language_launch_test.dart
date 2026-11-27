@@ -15,16 +15,18 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(390, 844));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(const MBSketchApp());
-    await tester.runAsync(() async {
+    await (() async {
       for (
         var i = 0;
         i < 60 && find.text('مشروع جديد').evaluate().isEmpty;
         i++
       ) {
-        await Future<void>.delayed(const Duration(milliseconds: 50));
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)),
+        );
         await tester.pump();
       }
-    });
+    })();
     await tester.pumpAndSettle();
     expect(find.text('مشروع جديد'), findsOneWidget);
     expect(find.text('فتح مشروع'), findsOneWidget);

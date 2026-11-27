@@ -29,7 +29,7 @@ enum CameraEase { linear, easeIn, easeOut, easeInOut }
 
 class CameraMove {
   CameraMove({
-    this.sourceJson = const {},
+    Map<String, dynamic> sourceJson = const {},
     String? id,
     this.start = 0,
     this.end = 2,
@@ -40,7 +40,8 @@ class CameraMove {
     this.fromZoom = 1,
     this.toZoom = 1.5,
     this.ease = CameraEase.linear,
-  }) : id = id ?? newId();
+  }) : sourceJson = freezeSource(sourceJson),
+       id = id ?? newId();
   final Map<String, dynamic> sourceJson;
   final String id;
   final double start, end, fromX, fromY, toX, toY, fromZoom, toZoom;
@@ -161,7 +162,7 @@ String legacyVoiceoverClipId(String sceneId) =>
 
 class Scene {
   Scene({
-    this.sourceJson = const {},
+    Map<String, dynamic> sourceJson = const {},
     String? id,
     this.name = '1',
     List<Graphic> graphics = const [],
@@ -171,7 +172,8 @@ class Scene {
     AudioClip? voiceover,
     List<SceneAudioClip>? audioClips,
     this.audioSequential = true,
-  }) : audioClips = List.unmodifiable(
+  }) : sourceJson = freezeSource(sourceJson),
+       audioClips = List.unmodifiable(
          audioClips ??
              (voiceover == null
                  ? []
@@ -333,6 +335,8 @@ class ProjectSettings {
   final int board, strokeColor, hand, aspect;
   final BoardBackground boardBackground;
   final int backgroundColor;
+  // Snapshot branding metadata is retained for lossless project round trips.
+  // It never enables a personal overlay in video preview or video export.
   final bool showBrand;
   final String brandCorner;
   bool get isTransparent => boardBackground == BoardBackground.transparent;
@@ -387,7 +391,7 @@ class ProjectSettings {
     int? audioSampleRate,
     String? startTimecode,
   }) => ProjectSettings(
-    sourceJson: sourceJson,
+    sourceJson: freezeSource(sourceJson),
     board: board ?? this.board,
     boardBackground: boardBackground ?? this.boardBackground,
     backgroundColor: backgroundColor ?? this.backgroundColor,
@@ -502,16 +506,20 @@ class ProjectSettings {
 
 class DoodleProject {
   DoodleProject({
-    this.sourceJson = const {},
+    Map<String, dynamic> sourceJson = const {},
     String? id,
     this.title = 'Untitled Project',
     List<Scene>? scenes,
-    this.settings = const ProjectSettings(
+    ProjectSettings settings = const ProjectSettings(
       boardBackground: BoardBackground.quietPaper,
     ),
     this.music,
     List<OutputVariant> outputVariants = const [],
-  }) : outputVariants = List.unmodifiable(outputVariants),
+  }) : sourceJson = freezeSource(sourceJson),
+       settings = isFrozenSource(settings.sourceJson)
+           ? settings
+           : settings.copyWith(),
+       outputVariants = List.unmodifiable(outputVariants),
        id = id ?? newId(),
        scenes = List.unmodifiable(scenes ?? [Scene()]);
   final Map<String, dynamic> sourceJson;

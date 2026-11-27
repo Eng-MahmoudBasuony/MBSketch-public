@@ -50,9 +50,11 @@ void main() {
         final dynamic window = tester.state(find.byType(EditorWindow));
         final EditorCubit editor = window.editor;
         Future<void> settle() async {
-          await tester.runAsync(() async {
+          await (() async {
             for (var i = 0; i < 300; i++) {
-              await Future<void>.delayed(const Duration(milliseconds: 10));
+              await tester.runAsync(
+                () => Future<void>.delayed(const Duration(milliseconds: 10)),
+              );
               await tester.pump(const Duration(milliseconds: 30));
               final dialogs = find.byType(TextEditorDialog);
               final dynamic dialog = dialogs.evaluate().isEmpty
@@ -64,7 +66,7 @@ void main() {
                 break;
               }
             }
-          });
+          })();
           await tester.pumpAndSettle();
         }
 

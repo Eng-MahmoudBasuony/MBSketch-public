@@ -1,3 +1,5 @@
+import 'support/async_test_driver.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -55,9 +57,11 @@ void main() {
           Future<void> settleOperation([Future<void>? operation]) async {
             var done = operation == null;
             operation?.whenComplete(() => done = true);
-            await tester.runAsync(() async {
+            await (() async {
               for (var i = 0; i < 300; i++) {
-                await Future<void>.delayed(const Duration(milliseconds: 10));
+                await tester.runAsync(
+                  () => Future<void>.delayed(const Duration(milliseconds: 10)),
+                );
                 // Only startup needs clock advancement; preserve the operation's
                 // existing drain/gesture/playback timing once the UI is ready.
                 await tester.pump(
@@ -68,25 +72,27 @@ void main() {
                 if (done && !(editor.state.busy) && window.ready == true) break;
               }
               if (operation != null) {
-                await operation.timeout(const Duration(seconds: 5));
+                await pumpPendingOperation(tester, operation, maxFrames: 500);
               }
-            });
+            })();
             await tester.pumpAndSettle();
           }
 
           await settleOperation();
           Future<void> settleDialog() async {
             await tester.pump(const Duration(milliseconds: 250));
-            await tester.runAsync(() async {
+            await (() async {
               for (var i = 0; i < 300; i++) {
-                await Future<void>.delayed(const Duration(milliseconds: 10));
+                await tester.runAsync(
+                  () => Future<void>.delayed(const Duration(milliseconds: 10)),
+                );
                 await tester.pump();
                 final dynamic dialogState = tester.state(
                   find.byType(TextEditorDialog),
                 );
                 if (!dialogState.cubit.state.busy) break;
               }
-            });
+            })();
             await tester.pump(const Duration(milliseconds: 300));
           }
 

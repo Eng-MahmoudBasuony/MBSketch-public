@@ -74,10 +74,12 @@ void main() {
           await tester.pumpAndSettle();
           // The shared catalog's SVG thumbnail uses a bundled valid asset, while
           // the injected reader verifies the independent chosen payload.
-          await tester.runAsync(() async {
+          await (() async {
             await tester.tap(find.text('Test library mark'));
-            await Future<void>.delayed(const Duration(milliseconds: 100));
-          });
+            await tester.runAsync(
+              () => Future<void>.delayed(const Duration(milliseconds: 100)),
+            );
+          })();
           await tester.pumpAndSettle();
           final surface = tester.getRect(find.byType(DrawingSurface));
           await tester.dragFrom(

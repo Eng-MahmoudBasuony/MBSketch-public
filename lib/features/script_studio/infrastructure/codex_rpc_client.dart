@@ -30,6 +30,8 @@ class CodexRpcClient implements CodexRpc {
   final String? executable;
   Process? _process;
   Future<void>? _connecting;
+  Future<void>? _closing;
+  int _generation = 0;
   var _nextId = 0;
   final _pending = <int, Completer<Map<String, dynamic>>>{};
   final _events = StreamController<Map<String, dynamic>>.broadcast();
@@ -38,23 +40,32 @@ class CodexRpcClient implements CodexRpc {
   Stream<Map<String, dynamic>> get events => _events.stream;
 
   @override
-  Future<void> connect() => _connecting ??= _start();
+  Future<void> connect() {
+    final closing = _closing;
+    if (closing != null) return closing.then((_) => connect());
+    return _connecting ??= _start(++_generation);
+  }
 
-  Future<void> _start() async {
-    await home.create(recursive: true);
-    final resolvedExecutable = await findCodexExecutable(
-      codexExecutableCandidates(executable: executable),
-    );
-    if (resolvedExecutable == null) {
-      _connecting = null;
-      throw const CodexFailure('codexMissing');
-    }
-    final environment = Map<String, String>.from(Platform.environment)
-      ..removeWhere(
-        (key, _) => key.startsWith('OPENAI_') || key.startsWith('CODEX_'),
-      );
-    environment['CODEX_HOME'] = home.path;
+  void _checkCurrent(int generation) {
+    if (generation != _generation) throw const CodexFailure('connectionLost');
+  }
+
+  Future<void> _start(int generation) async {
     try {
+      await home.create(recursive: true);
+      _checkCurrent(generation);
+      final resolvedExecutable = await findCodexExecutable(
+        codexExecutableCandidates(executable: executable),
+      );
+      _checkCurrent(generation);
+      if (resolvedExecutable == null) {
+        throw const CodexFailure('codexMissing');
+      }
+      final environment = Map<String, String>.from(Platform.environment)
+        ..removeWhere(
+          (key, _) => key.startsWith('OPENAI_') || key.startsWith('CODEX_'),
+        );
+      environment['CODEX_HOME'] = home.path;
       final process = await Process.start(
         resolvedExecutable,
         [
@@ -90,13 +101,19 @@ class CodexRpcClient implements CodexRpc {
         environment: environment,
         includeParentEnvironment: false,
       );
+      if (generation != _generation) {
+        await _stopProcess(process);
+        throw const CodexFailure('connectionLost');
+      }
       _process = process;
       _subscriptions.add(
         process.stdout
             .transform(utf8.decoder)
             .transform(const LineSplitter())
             .listen(
-              _onLine,
+              (line) {
+                if (identical(_process, process)) _onLine(line);
+              },
               onError: (_) => _disconnected(process),
               onDone: () => _disconnected(process),
             ),
@@ -126,20 +143,22 @@ class CodexRpcClient implements CodexRpc {
         },
         'capabilities': {'experimentalApi': imageGeneration},
       });
+      _checkCurrent(generation);
       _send({'method': 'initialized', 'params': <String, dynamic>{}});
     } catch (_) {
-      await _stop();
-      _connecting = null;
+      if (generation == _generation) {
+        await _stop();
+        _connecting = null;
+      }
       rethrow;
     }
   }
 
   void _disconnected(Process process) {
     if (!identical(_process, process)) return;
-    _process = null;
-    _connecting = null;
-    process.kill();
-    _failPending('connectionLost');
+    // Reconnect waits for this generation's stream/process cleanup rather than
+    // allowing an older initialization failure to stop a replacement process.
+    unawaited(close());
   }
 
   void _onLine(String line) {
@@ -211,24 +230,40 @@ class CodexRpcClient implements CodexRpc {
   Future<void> _stop() async {
     final process = _process;
     _process = null;
-    for (final subscription in _subscriptions) {
+    final subscriptions = List.of(_subscriptions);
+    _subscriptions.clear();
+    for (final subscription in subscriptions) {
       await subscription.cancel();
     }
-    _subscriptions.clear();
     _failPending('connectionLost');
-    if (process != null) {
-      process.kill();
-      try {
-        await process.exitCode.timeout(const Duration(seconds: 2));
-      } on TimeoutException {
-        process.kill(ProcessSignal.sigkill);
-      }
+    if (process != null) await _stopProcess(process);
+  }
+
+  Future<void> _stopProcess(Process process) async {
+    process.kill();
+    try {
+      await process.exitCode.timeout(const Duration(seconds: 2));
+    } on TimeoutException {
+      process.kill(ProcessSignal.sigkill);
+      await process.exitCode;
     }
   }
 
   @override
-  Future<void> close() async {
-    await _stop();
+  Future<void> close() =>
+      _closing ??= _close().whenComplete(() => _closing = null);
+
+  Future<void> _close() async {
+    _generation++;
+    final connecting = _connecting;
     _connecting = null;
+    final settled = connecting?.then<void>(
+      (_) {},
+      onError: (Object _, StackTrace _) {},
+    );
+    await _stop();
+    // A process already being spawned is not cancellable. Its generation check
+    // kills it before adoption; wait for that cleanup before allowing reconnect.
+    await settled;
   }
 }

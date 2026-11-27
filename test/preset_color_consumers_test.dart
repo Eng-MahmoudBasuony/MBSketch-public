@@ -75,10 +75,12 @@ void main() {
               final EditorCubit editor = window.editor;
               Future<void> settle() async {
                 await tester.pump(const Duration(milliseconds: 300));
-                await tester.runAsync(() async {
+                await (() async {
                   for (var i = 0; i < 300; i++) {
-                    await Future<void>.delayed(
-                      const Duration(milliseconds: 10),
+                    await tester.runAsync(
+                      () => Future<void>.delayed(
+                        const Duration(milliseconds: 10),
+                      ),
                     );
                     await tester.pump(const Duration(milliseconds: 30));
                     final dialogs = find.byType(TextEditorDialog);
@@ -91,7 +93,7 @@ void main() {
                       break;
                     }
                   }
-                });
+                })();
                 if (find.byType(TextEditorDialog).evaluate().isNotEmpty) {
                   final dynamic dialog = tester.state(
                     find.byType(TextEditorDialog),
@@ -229,7 +231,7 @@ void main() {
               final swatch = square(0xffffffff, 36);
               await tester.ensureVisible(swatch);
               await tester.pumpAndSettle();
-              await tester.runAsync(() async => tester.tap(swatch));
+              await tester.tap(swatch);
               await settle();
               final dynamic dialog = tester.state(
                 find.byType(TextEditorDialog),
@@ -325,9 +327,7 @@ void main() {
               await settle();
               await tester.ensureVisible(square(0xffffffff, 36));
               await tester.pumpAndSettle();
-              await tester.runAsync(
-                () async => tester.tap(square(0xffffffff, 36)),
-              );
+              await tester.tap(square(0xffffffff, 36));
               await settle();
               await tester.tap(
                 find.descendant(

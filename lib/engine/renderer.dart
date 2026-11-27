@@ -1,7 +1,6 @@
 import '../domain/drawing_hands.dart';
 import 'stroke_reveal.dart';
 import 'board_background_painter.dart';
-import 'brand_signature.dart';
 
 import 'dart:ui' as ui;
 
@@ -214,7 +213,6 @@ class DoodleRenderer {
   }) {
     final size = settings.size;
     BoardBackgroundPainter.paint(canvas, size, settings);
-    BrandSignature.paint(canvas, size, settings);
     canvas.save();
     if (!editing) {
       final camera = scene.cameraTimeline.resolve(size, time);

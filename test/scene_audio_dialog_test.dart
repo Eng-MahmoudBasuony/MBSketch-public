@@ -87,17 +87,19 @@ void main() {
           ),
         );
         await tester.tap(find.text('open'));
-        await tester.runAsync(() async {
+        await (() async {
           await tester.pump();
           for (
             var i = 0;
             i < 100 && find.text('first${count - 1}.wav').evaluate().isEmpty;
             i++
           ) {
-            await Future<void>.delayed(const Duration(milliseconds: 10));
+            await tester.runAsync(
+              () => Future<void>.delayed(const Duration(milliseconds: 10)),
+            );
             await tester.pump();
           }
-        });
+        })();
         await tester.pumpAndSettle();
         expect(picker.calls, 1);
         for (var i = 0; i < count; i++) {

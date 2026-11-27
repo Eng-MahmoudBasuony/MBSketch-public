@@ -323,7 +323,7 @@ void main() {
     }
 
     try {
-      await tester.pumpWidget(const OpenDoodlerApp(showDemo: true));
+      await tester.pumpWidget(const MBSketchApp(showDemo: true));
       await ready();
       print('TEXT_AUDIT_PID=$pid');
       final initialized = await memory();

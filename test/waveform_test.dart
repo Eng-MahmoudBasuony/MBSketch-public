@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -78,4 +79,51 @@ void main() {
       await dir.delete(recursive: true);
     }
   }, skip: !const bool.fromEnvironment('NATIVE_EXPORT_TEST'));
+  for (final source in ['small', 'x' * (2 * 1024 * 1024 + 1)]) {
+    test(
+      'transient waveform failure can retry ${source.length} encoded units',
+      () async {
+        var calls = 0;
+        final result = Waveform([.4], 1);
+        final repository = WaveformRepository(
+          decode: (_) async {
+            if (++calls == 1) throw StateError('transient decoder failure');
+            return result;
+          },
+        );
+        await expectLater(repository.load(source), throwsStateError);
+        expect(await repository.load(source), same(result));
+        expect(await repository.load(source), same(result));
+        expect(calls, 2);
+      },
+    );
+  }
+  test(
+    'late failed eviction cannot evict a newer decode for the same key',
+    () async {
+      final first = Completer<Waveform>(), second = Completer<Waveform>();
+      var targetCalls = 0;
+      final repository = WaveformRepository(
+        decode: (source) {
+          if (source == 'target') {
+            return ++targetCalls == 1 ? first.future : second.future;
+          }
+          return Future.value(Waveform([], 0));
+        },
+      );
+      final old = repository.load('target');
+      final failed = expectLater(old, throwsStateError);
+      for (var i = 0; i < maxWaveformCacheEntries; i++) {
+        await repository.load('other $i');
+      }
+      final current = repository.load('target');
+      first.completeError(StateError('old request failed'));
+      await failed;
+      expect(repository.load('target'), same(current));
+      final result = Waveform([.6], 1);
+      second.complete(result);
+      expect(await current, same(result));
+      expect(targetCalls, 2);
+    },
+  );
 }

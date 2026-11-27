@@ -163,7 +163,7 @@ void main() {
       } finally { timer.cancel(); binding.removeTimingsCallback(collect); }
     }
     try {
-      await tester.pumpWidget(const OpenDoodlerApp(showDemo: true)); await ready();
+      await tester.pumpWidget(const MBSketchApp(showDemo: true)); await ready();
       await sample('initialized-demo');
       for (var n = 0; n < 6; n++) { await load(0, 'same-$n'); }
       editor.select('raster-0'); editor.copy();

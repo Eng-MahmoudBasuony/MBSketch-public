@@ -122,25 +122,45 @@ class LibraryCubit extends Cubit<LibraryState> {
     }
   });
 
+  // Paged results must remain an ordered prefix of the repository query. A
+  // newly appended row is not the next unread row when older pages remain.
+  // Re-read a bounded prefix after mutations rather than deriving cursor/count
+  // from optimistic rows or guessing whether an ID was inserted or updated.
+  Future<void> _refreshGraphicsPrefix(
+    PagedLibraryRepository paged, {
+    int additionalRows = 0,
+  }) async {
+    final page = await paged.libraryPage(
+      offset: 0,
+      limit: math.max(20, state.graphics.length + additionalRows),
+      query: state.graphicsQuery,
+    );
+    if (!isClosed) {
+      emit(state.copyWith(graphics: page.graphics, graphicsTotal: page.total));
+    }
+  }
+
   Future<void> addGraphic(Graphic graphic) => addGraphics([graphic]);
   Future<void> addGraphics(Iterable<Graphic> graphics) {
     final additions = List<Graphic>.unmodifiable(graphics);
     return _enqueue(() async {
+      if (additions.isEmpty) return;
       if (repository case final PagedLibraryRepository paged) {
         await paged.appendLibrary(additions);
-        final visible = additions.where(
-          (graphic) => graphic.name.toLowerCase().contains(state.graphicsQuery),
+        await _refreshGraphicsPrefix(
+          paged,
+          additionalRows: state.hasMoreGraphics ? 0 : additions.length,
         );
-        if (!isClosed) {
-          emit(
-            state.copyWith(
-              graphics: [...state.graphics, ...visible],
-              graphicsTotal: state.graphicsTotal + visible.length,
-            ),
-          );
-        }
       } else {
-        final next = [...state.graphics, ...additions];
+        // Match the paged repository's ID-based upsert contract, including
+        // repeated IDs in one batch: keep the original slot, last value wins.
+        final byId = {
+          for (final graphic in state.graphics) graphic.id: graphic,
+        };
+        for (final graphic in additions) {
+          byId[graphic.id] = graphic;
+        }
+        final next = byId.values.toList();
         await repository.saveLibrary(next);
         if (!isClosed) {
           emit(state.copyWith(graphics: next, graphicsTotal: next.length));
@@ -150,49 +170,32 @@ class LibraryCubit extends Cubit<LibraryState> {
   }
 
   Future<void> removeGraphic(String id) => _enqueue(() async {
-    final existed = state.graphics.any((graphic) => graphic.id == id);
     if (repository case final PagedLibraryRepository paged) {
       await paged.removeLibraryGraphic(id);
-    } else {
-      await repository.saveLibrary(
-        state.graphics.where((graphic) => graphic.id != id).toList(),
-      );
+      await _refreshGraphicsPrefix(paged);
+      return;
     }
+    final next = state.graphics.where((graphic) => graphic.id != id).toList();
+    await repository.saveLibrary(next);
     if (!isClosed) {
-      emit(
-        state.copyWith(
-          graphics: state.graphics.where((graphic) => graphic.id != id),
-          graphicsTotal: math.max(0, state.graphicsTotal - (existed ? 1 : 0)),
-        ),
-      );
+      emit(state.copyWith(graphics: next, graphicsTotal: next.length));
     }
   });
 
   Future<void> renameGraphic(String id, String name) => _enqueue(() async {
-    final old = state.graphics.where((graphic) => graphic.id == id).firstOrNull;
     if (repository case final PagedLibraryRepository paged) {
       await paged.renameLibraryGraphic(id, name);
-    } else {
-      await repository.saveLibrary([
-        for (final graphic in state.graphics)
-          graphic.id == id ? graphic.copyWith(name: name) : graphic,
-      ]);
+      await _refreshGraphicsPrefix(paged);
+      return;
     }
-    if (old == null || isClosed) return;
-    final renamed = old.copyWith(name: name);
-    final remainsVisible = name.toLowerCase().contains(state.graphicsQuery);
-    emit(
-      state.copyWith(
-        graphics: [
-          for (final graphic in state.graphics)
-            if (graphic.id != id) graphic else if (remainsVisible) renamed,
-        ],
-        graphicsTotal: math.max(
-          0,
-          state.graphicsTotal - (remainsVisible ? 0 : 1),
-        ),
-      ),
-    );
+    final next = [
+      for (final graphic in state.graphics)
+        graphic.id == id ? graphic.copyWith(name: name) : graphic,
+    ];
+    await repository.saveLibrary(next);
+    if (!isClosed) {
+      emit(state.copyWith(graphics: next, graphicsTotal: next.length));
+    }
   });
 
   Future<LibraryCleanupResult> cleanupInvalidGraphics(

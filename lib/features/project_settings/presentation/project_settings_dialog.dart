@@ -6,7 +6,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../application/editor_cubit.dart';
 import '../../../engine/renderer.dart';
 import '../../../engine/parchment_background.dart';
-import '../../../engine/brand_signature.dart';
 import '../../../infrastructure/file_picker_memory.dart';
 import '../../../infrastructure/project_store.dart';
 import '../../../l10n/app_strings.dart';
@@ -66,12 +65,9 @@ class _ProjectSettingsDialogState extends State<ProjectSettingsDialog> {
   @override
   void initState() {
     super.initState();
-    // Cached shared background/signature providers are loaded once, never per
+    // The shared background provider is loaded once, never per
     // field edit. The editor owns artwork and its plan; this session borrows them.
-    Future.wait([
-      ParchmentBackground.ensureLoaded(),
-      BrandSignature.ensureLoaded(),
-    ]).then((_) {
+    Future.wait([ParchmentBackground.ensureLoaded()]).then((_) {
       if (mounted) setState(() {});
     }, onError: (Object _) {});
   }

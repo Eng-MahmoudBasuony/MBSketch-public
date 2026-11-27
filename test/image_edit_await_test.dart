@@ -1,3 +1,5 @@
+import 'support/async_test_driver.dart';
+
 // Existing public dialog/store seam complements
 // the real EditorWindow consumer baseline without a production hook.
 import 'dart:async';
@@ -31,29 +33,33 @@ class PreparedImageStore extends ArtworkStore {
 void registerStoreCleanup(WidgetTester tester, PreparedImageStore store) {
   addTearDown(() async {
     if (!store.release.isCompleted) store.release.complete();
-    await tester.runAsync(() async {
+    await (() async {
       await tester.pumpWidget(const SizedBox());
       for (var i = 0; i < 20; i++) {
-        await Future<void>.delayed(const Duration(milliseconds: 10));
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        );
         await tester
             .pump(const Duration(milliseconds: 40))
             .timeout(const Duration(seconds: 3));
       }
-      await store.dispose().timeout(const Duration(seconds: 3));
-    });
+      await pumpPendingOperation(tester, store.dispose(), maxFrames: 300);
+    })();
   });
 }
 
 Future<void> boundedUntil(WidgetTester tester, bool Function() done) async =>
-    tester.runAsync(() async {
+    (() async {
       for (var i = 0; i < 300 && !done(); i++) {
-        await Future<void>.delayed(const Duration(milliseconds: 10));
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        );
         await tester
             .pump(const Duration(milliseconds: 40))
             .timeout(const Duration(seconds: 3));
       }
       expect(done(), isTrue, reason: 'Image preparation boundary timeout');
-    });
+    })();
 Future<void> installImageDialog(
   WidgetTester tester,
   PreparedImageStore store,
@@ -83,7 +89,7 @@ Future<void> installImageDialog(
       ),
     ),
   );
-  await tester.runAsync(() => tester.tap(find.text('Open image')));
+  await tester.tap(find.text('Open image'));
   await boundedUntil(
     tester,
     () =>
@@ -99,11 +105,9 @@ Future<void> applyDelayedImage(WidgetTester tester) async {
     matching: find.byType(TextField),
   );
   await tester.ensureVisible(field);
-  await tester.runAsync(() => tester.enterText(field, '2'));
+  await tester.enterText(field, '2');
   await tester.pump();
-  await tester.runAsync(
-    () => tester.tap(find.widgetWithText(FilledButton, 'Apply')),
-  );
+  await tester.tap(find.widgetWithText(FilledButton, 'Apply'));
 }
 
 void main() {
@@ -170,9 +174,7 @@ void main() {
         isNotNull,
       );
       store.fail = false;
-      await tester.runAsync(
-        () => tester.tap(find.widgetWithText(FilledButton, 'Apply')),
-      );
+      await tester.tap(find.widgetWithText(FilledButton, 'Apply'));
       await boundedUntil(tester, () => completed);
       expect(result!.delay, 2);
       expect(result!.height, 60);
@@ -198,18 +200,20 @@ void main() {
         () => find.byType(ImageElementDialog).evaluate().isEmpty,
       );
       expect(result, isNull);
-      await tester.runAsync(() => tester.tap(find.text('Open image')));
+      await tester.tap(find.text('Open image'));
       await boundedUntil(
         tester,
         () => find.byType(ImageElementDialog).evaluate().isNotEmpty,
       );
       store.release.complete();
-      await tester.runAsync(() async {
+      await (() async {
         for (var i = 0; i < 20; i++) {
-          await Future<void>.delayed(const Duration(milliseconds: 10));
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 10)),
+          );
           await tester.pump();
         }
-      });
+      })();
       expect(find.byType(ImageElementDialog), findsOneWidget);
       expect(tester.takeException(), isNull);
     },

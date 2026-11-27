@@ -89,7 +89,7 @@ Finder header(String id) => find.byWidgetPredicate((w) => w is LayerHeader && w.
 Future<void> cycle(WidgetTester tester, DoodleProject project, int cycle, double budget) async {
   SharedPreferencesAsyncPlatform.instance = InMemorySharedPreferencesAsync.empty();
   await ProjectStore().writeRecentProjects([project]);
-  await tester.pumpWidget(const OpenDoodlerApp());
+  await tester.pumpWidget(const MBSketchApp());
   await pumpUntil(tester, () => find.byType(EditorWindow).evaluate().isNotEmpty);
   dynamic window = tester.state(find.byType(EditorWindow));
   await pumpUntil(tester, () => window.ready == true);
@@ -140,7 +140,7 @@ Future<void> cycle(WidgetTester tester, DoodleProject project, int cycle, double
 Future<void> automatic(WidgetTester tester, DoodleProject project) async {
   SharedPreferencesAsyncPlatform.instance = InMemorySharedPreferencesAsync.empty();
   await ProjectStore().writeRecentProjects([project]);
-  await tester.pumpWidget(const OpenDoodlerApp());
+  await tester.pumpWidget(const MBSketchApp());
   await pumpUntil(tester, () => find.byType(EditorWindow).evaluate().isNotEmpty);
   dynamic window = tester.state(find.byType(EditorWindow));
   await pumpUntil(tester, () => window.ready == true);

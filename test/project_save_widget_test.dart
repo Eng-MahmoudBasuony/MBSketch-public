@@ -45,16 +45,18 @@ void main() {
       ),
     );
     await tester.pumpWidget(const MBSketchApp());
-    await tester.runAsync(() async {
+    await (() async {
       for (
         var i = 0;
         i < 40 && find.text('Saved lesson').evaluate().isEmpty;
         i++
       ) {
-        await Future<void>.delayed(const Duration(milliseconds: 50));
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)),
+        );
         await tester.pump();
       }
-    });
+    })();
     await tester.pumpAndSettle();
     await tester.tap(find.text('Saved lesson'));
     await tester.pumpAndSettle();

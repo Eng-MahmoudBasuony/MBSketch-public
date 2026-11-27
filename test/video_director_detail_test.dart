@@ -5,7 +5,6 @@ import 'dart:ui';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/domain/project.dart';
 import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/brand_signature.dart';
 import 'package:mbsketch/engine/timeline.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_composition.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_document.dart';
@@ -105,7 +104,7 @@ void main() {
   late ArtworkStore art;
   setUp(() => art = ArtworkStore());
   tearDown(() => art.dispose());
-  test('native detail quotes timed source words, preserves originals and duration, and protects the brand', () async {
+  test('native detail quotes timed source words, preserves originals and duration, ignoring legacy watermark placement', () async {
     final words = speech(), source = fixture(speech());
     final encoded = source.toJson();
     final settings = ProjectSettings(showBrand: true);
@@ -155,13 +154,18 @@ void main() {
         in plan.graphics.where((g) => g.graphic.text != null).indexed) {
       expect(entry.$2.start, closeTo(words.words[entry.$1].start - .25, 1e-9));
       expect(entry.$2.graphic.rect.overlaps(source.graphics.first.rect), false);
-      expect(
-        entry.$2.graphic.rect.overlaps(
-          BrandSignature.bounds(settings.size, settings.brandCorner),
-        ),
-        false,
-      );
     }
+    final unbranded = await DirectorDetailCard(art).prepare(
+      scene: source,
+      settings: settings.copyWith(showBrand: false),
+      transcript: words,
+      args: detailArgs(),
+      active: () => true,
+    );
+    expect(
+      unbranded.scene.graphics.map((g) => g.rect),
+      next.scene.graphics.map((g) => g.rect),
+    );
     final project = DoodleProject(scenes: [next.scene]);
     expect(DoodleProject.decode(project.encode()).encode(), project.encode());
     expect(source.toJson(), encoded);

@@ -82,10 +82,12 @@ void main() {
           tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
           isNull,
         );
-        await tester.runAsync(() async {
+        await (() async {
           await tester.tap(find.text('Analyse interval'));
-          await Future<void>.delayed(const Duration(milliseconds: 50));
-        });
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 50)),
+          );
+        })();
         await tester.pumpAndSettle();
         expect(session.document.state.revision, 0);
         expect(

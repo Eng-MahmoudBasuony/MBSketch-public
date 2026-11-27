@@ -56,16 +56,73 @@ void main() {
       expect(writes, hasLength(1));
     },
   );
-  testWidgets('in-flight saves overlap and callbacks continue after close', (
+  testWidgets(
+    'eligible writes are ordered and failure callbacks continue after close',
+    (tester) async {
+      final pending = <Completer<void>>[];
+      final errors = <Object>[];
+      final save = RecoverySaveDebounce(
+        save: (p) {
+          final gate = Completer<void>();
+          pending.add(gate);
+          return gate.future;
+        },
+        onError: errors.add,
+      );
+      addTearDown(save.close);
+      save.observe(DoodleProject(), launched: true);
+      await tester.pump(const Duration(seconds: 2));
+      save.observe(DoodleProject(), launched: true);
+      await tester.pump(const Duration(seconds: 2));
+      expect(pending, hasLength(1));
+      save.close();
+      final error = StateError('storage failed');
+      pending[0].completeError(error);
+      await tester.pump();
+      expect(errors.single, same(error));
+      expect(pending, hasLength(2));
+      pending[1].complete();
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+    },
+  );
+  testWidgets('slow old recovery cannot overwrite a newer snapshot', (
     tester,
   ) async {
     final pending = <Completer<void>>[];
-    final errors = <Object>[];
+    String? persisted;
     final save = RecoverySaveDebounce(
-      save: (p) {
+      save: (project) async {
         final gate = Completer<void>();
         pending.add(gate);
-        return gate.future;
+        await gate.future;
+        persisted = project.title;
+      },
+      onError: (e) => fail('$e'),
+    );
+    addTearDown(save.close);
+    save.observe(DoodleProject(title: 'old'), launched: true);
+    await tester.pump(const Duration(seconds: 2));
+    save.observe(DoodleProject(title: 'new'), launched: true);
+    await tester.pump(const Duration(seconds: 2));
+    expect(pending, hasLength(1));
+    pending[0].complete();
+    await tester.pump();
+    expect(persisted, 'old');
+    expect(pending, hasLength(2));
+    pending[1].complete();
+    await tester.pump();
+    expect(persisted, 'new');
+  });
+  testWidgets('synchronous storage failure does not poison subsequent writes', (
+    tester,
+  ) async {
+    var calls = 0;
+    final errors = <Object>[];
+    final save = RecoverySaveDebounce(
+      save: (_) {
+        if (++calls == 1) throw StateError('synchronous storage failure');
+        return Future.value();
       },
       onError: errors.add,
     );
@@ -74,13 +131,35 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
     save.observe(DoodleProject(), launched: true);
     await tester.pump(const Duration(seconds: 2));
-    expect(pending, hasLength(2));
-    save.close();
-    pending[1].complete();
-    final error = StateError('storage failed');
-    pending[0].completeError(error);
-    await tester.pump();
-    expect(errors.single, same(error));
-    expect(tester.takeException(), isNull);
+    expect(calls, 2);
+    expect(errors, hasLength(1));
   });
+  testWidgets(
+    'slow recovery retains only the newest eligible waiting snapshot',
+    (tester) async {
+      final pending = <Completer<void>>[];
+      final titles = <String>[];
+      final save = RecoverySaveDebounce(
+        save: (project) {
+          titles.add(project.title);
+          final gate = Completer<void>();
+          pending.add(gate);
+          return gate.future;
+        },
+        onError: (e) => fail('$e'),
+      );
+      addTearDown(save.close);
+      for (final title in ['first', 'superseded', 'latest']) {
+        save.observe(DoodleProject(title: title), launched: true);
+        await tester.pump(const Duration(seconds: 2));
+      }
+      expect(titles, ['first']);
+      save.close();
+      pending[0].complete();
+      await tester.pump();
+      expect(titles, ['first', 'latest']);
+      pending[1].complete();
+      await tester.pump();
+    },
+  );
 }

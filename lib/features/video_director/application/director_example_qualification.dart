@@ -2,7 +2,6 @@ import 'dart:ui';
 
 import '../../../domain/project.dart';
 import '../../../engine/artwork.dart';
-import '../../../engine/brand_signature.dart';
 import '../../../engine/text/text_direction.dart';
 import '../../../engine/timeline.dart';
 import '../../scene_sync/domain/sync_document.dart';
@@ -82,9 +81,6 @@ class DirectorExampleQualification {
     }
     final coverage = await buildSyncInkClearance(scene, art, settings, active);
     check();
-    final brand = settings.showBrand
-        ? BrandSignature.bounds(settings.size, settings.brandCorner)
-        : null;
     final related = selected
         .map((g) => g.rect)
         .reduce((a, b) => a.expandToInclude(b));
@@ -93,15 +89,13 @@ class DirectorExampleQualification {
       card: measured.size,
       relatedPoint: related.center,
       active: active,
-      occupied: (p, radius) =>
-          (brand?.inflate(radius).contains(p) ?? false) ||
-          scene.graphics
-              .where((g) => g.visible)
-              .any(
-                (g) =>
-                    g.rect.inflate(radius).contains(p) ||
-                    coverage.intersects(g, p, radius),
-              ),
+      occupied: (p, radius) => scene.graphics
+          .where((g) => g.visible)
+          .any(
+            (g) =>
+                g.rect.inflate(radius).contains(p) ||
+                coverage.intersects(g, p, radius),
+          ),
     );
     check();
     if (bounds == null) {

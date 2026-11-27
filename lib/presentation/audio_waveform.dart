@@ -22,12 +22,15 @@ class AudioWaveform extends StatefulWidget {
 }
 
 class _AudioWaveformState extends State<AudioWaveform> {
-  late final WaveformCubit cubit = WaveformCubit(widget.repository)
+  late WaveformCubit cubit = WaveformCubit(widget.repository)
     ..load(widget.region.clip.data);
   @override
   void didUpdateWidget(AudioWaveform oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.region.clip.data != widget.region.clip.data) {
+    if (!identical(oldWidget.repository, widget.repository)) {
+      cubit.close();
+      cubit = WaveformCubit(widget.repository)..load(widget.region.clip.data);
+    } else if (oldWidget.region.clip.data != widget.region.clip.data) {
       cubit.load(widget.region.clip.data);
     }
   }

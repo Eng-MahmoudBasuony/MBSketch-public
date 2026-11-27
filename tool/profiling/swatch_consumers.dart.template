@@ -68,7 +68,7 @@ void main() {
     dynamic window, editor, store;
     try {
       for (final scenario in ['settings', 'plainText', 'richText']) {
-        await tester.pumpWidget(const OpenDoodlerApp(showDemo: true));
+        await tester.pumpWidget(const MBSketchApp(showDemo: true));
         window = tester.state(find.byType(EditorWindow));
         editor = window.editor;
         store = window.art;

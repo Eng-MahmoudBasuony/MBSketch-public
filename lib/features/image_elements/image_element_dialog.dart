@@ -52,6 +52,7 @@ class _ImageElementDialogState extends State<ImageElementDialog> {
   Offset? anchor;
   bool applying = false;
   String? error;
+  final invalidColors = <String>{};
 
   Graphic draft() => widget.graphic.copyWith(
     delay: delay,
@@ -66,6 +67,7 @@ class _ImageElementDialogState extends State<ImageElementDialog> {
     }),
   );
   Future<void> apply() async {
+    if (applying || invalidColors.isNotEmpty) return;
     setState(() {
       applying = true;
       error = null;
@@ -92,22 +94,27 @@ class _ImageElementDialogState extends State<ImageElementDialog> {
         onChanged: (v) => setState(() => changed(v)),
       );
   Widget color(String label, String field, int fallback) => TextFormField(
+    key: ValueKey('image-color-$field'),
     initialValue:
         '#${((style[field] as int?) ?? fallback).toRadixString(16).padLeft(8, '0')}',
     textDirection: TextDirection.ltr,
+    autovalidateMode: AutovalidateMode.onUserInteraction,
+    validator: (text) => _parseImageColor(text ?? '') == null
+        ? context.tr('Enter six or eight HEX digits.')
+        : null,
     decoration: InputDecoration(
       labelText: context.tr(label),
       helperText: '#RRGGBB / #AARRGGBB',
     ),
-    onChanged: (text) {
-      final hex = text.replaceFirst('#', '');
-      final value = int.tryParse(hex, radix: 16);
-      if (value != null && (hex.length == 6 || hex.length == 8)) {
-        setState(
-          () => style[field] = hex.length == 6 ? value | 0xff000000 : value,
-        );
+    onChanged: (text) => setState(() {
+      final value = _parseImageColor(text);
+      if (value == null) {
+        invalidColors.add(field);
+      } else {
+        invalidColors.remove(field);
+        style[field] = value;
       }
-    },
+    }),
   );
   @override
   Widget build(BuildContext context) => SettingsDialog(
@@ -325,9 +332,10 @@ class _ImageElementDialogState extends State<ImageElementDialog> {
               SwitchListTile(
                 title: Text(context.tr('Image background')),
                 value: style['backgroundColor'] != null,
-                onChanged: (v) => setState(
-                  () => style['backgroundColor'] = v ? 0xffffffff : null,
-                ),
+                onChanged: (v) => setState(() {
+                  style['backgroundColor'] = v ? 0xffffffff : null;
+                  invalidColors.remove('backgroundColor');
+                }),
               ),
               if (style['backgroundColor'] != null)
                 color('Background color', 'backgroundColor', 0xffffffff),
@@ -347,7 +355,7 @@ class _ImageElementDialogState extends State<ImageElementDialog> {
         child: Text(context.tr('Cancel')),
       ),
       FilledButton(
-        onPressed: applying ? null : apply,
+        onPressed: applying || invalidColors.isNotEmpty ? null : apply,
         child: Text(context.tr('Apply')),
       ),
     ],
@@ -383,4 +391,15 @@ class _CropPainter extends CustomPainter {
   @override
   bool shouldRepaint(_CropPainter old) =>
       crop != old.crop || color != old.color;
+}
+
+/// Parse a complete color buffer only; partial/invalid edits never replace
+/// the last valid draft color or silently allow Apply.
+int? _parseImageColor(String text) {
+  final hex = text.trim().replaceFirst(RegExp(r'^#'), '');
+  if (!RegExp(r'^(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$').hasMatch(hex)) {
+    return null;
+  }
+  final value = int.parse(hex, radix: 16);
+  return hex.length == 6 ? value | 0xff000000 : value;
 }

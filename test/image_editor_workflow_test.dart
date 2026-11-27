@@ -62,12 +62,14 @@ void main() {
         RepaintBoundary(key: boundary, child: const MBSketchApp()),
       );
       Future<void> settle() async {
-        await tester.runAsync(() async {
+        await (() async {
           for (var i = 0; i < 20; i++) {
-            await Future<void>.delayed(const Duration(milliseconds: 30));
+            await tester.runAsync(
+              () => Future<void>.delayed(const Duration(milliseconds: 30)),
+            );
             await tester.pump();
           }
-        });
+        })();
         await tester.pumpAndSettle();
       }
 

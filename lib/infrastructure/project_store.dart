@@ -33,6 +33,46 @@ class ProjectStore implements LibraryRepository, PagedLibraryRepository {
   static const _legacyLibraryKey = 'opendoodler.library';
   static const _libraryIndexKey = 'mbsketch.library.index.v1';
   static const _libraryItemPrefix = 'mbsketch.library.item.v1.';
+  static const _libraryRenameJournalKey = 'mbsketch.library.rename.v1';
+  Future<void> _libraryPending = Future.value();
+
+  Future<T> _libraryOperation<T>(Future<T> Function() action) {
+    final result = _libraryPending.then((_) async {
+      await _recoverLibraryRename();
+      return action();
+    });
+    _libraryPending = result.then<void>(
+      (_) {},
+      onError: (Object _, StackTrace _) {},
+    );
+    return result;
+  }
+
+  /// A rename publishes two preferences. Until its journal is removed, a
+  /// restarted reader restores both originals instead of exposing mixed names.
+  Future<void> _recoverLibraryRename() async {
+    final raw = await prefs.getString(_libraryRenameJournalKey);
+    if (raw == null) return;
+    final value = jsonDecode(raw);
+    if (value is! Map<String, dynamic> ||
+        value['id'] is! String ||
+        value['item'] is! String ||
+        (value['index'] != null && value['index'] is! String)) {
+      throw const FormatException('Invalid library rename recovery data.');
+    }
+    await prefs.setString(
+      '$_libraryItemPrefix${value['id']}',
+      value['item'] as String,
+    );
+    final index = value['index'] as String?;
+    if (index == null) {
+      await prefs.remove(_libraryIndexKey);
+    } else {
+      await prefs.setString(_libraryIndexKey, index);
+    }
+    await prefs.remove(_libraryRenameJournalKey);
+  }
+
   List<String> importWarnings = const [];
   final SharedPreferencesAsync prefs = SharedPreferencesAsync();
   Future<void> autosave(DoodleProject project) =>
@@ -247,25 +287,25 @@ class ProjectStore implements LibraryRepository, PagedLibraryRepository {
   );
 
   @override
-  Future<List<Graphic>> library() async {
+  Future<List<Graphic>> library() => _libraryOperation(() async {
     final index = await _libraryIndex();
     return _readIndexed(index);
-  }
+  });
 
   @override
-  Future<void> saveLibrary(List<Graphic> values) async {
+  Future<void> saveLibrary(List<Graphic> values) => _libraryOperation(() async {
     for (final graphic in values) {
       await _writeLibraryGraphic(graphic);
     }
     await _writeLibraryIndex(values);
-  }
+  });
 
   @override
   Future<LibraryPage> libraryPage({
     required int offset,
     required int limit,
     String query = '',
-  }) async {
+  }) => _libraryOperation(() async {
     final normalized = query.trim().toLowerCase();
     final index = (await _libraryIndex())
         .where(
@@ -280,49 +320,69 @@ class ProjectStore implements LibraryRepository, PagedLibraryRepository {
       graphics: await _readIndexed(index.sublist(start, end)),
       total: index.length,
     );
-  }
+  });
 
   @override
-  Future<void> appendLibrary(Iterable<Graphic> values) async {
-    final additions = List<Graphic>.unmodifiable(values);
-    if (additions.isEmpty) return;
-    final index = await _libraryIndex();
-    final positions = {for (final item in index.indexed) item.$2.id: item.$1};
-    for (final graphic in additions) {
-      await _writeLibraryGraphic(graphic);
-      final entry = _LibraryIndexEntry(graphic.id, graphic.name);
-      final position = positions[graphic.id];
-      if (position == null) {
-        positions[graphic.id] = index.length;
-        index.add(entry);
-      } else {
-        index[position] = entry;
+  Future<void> appendLibrary(Iterable<Graphic> values) => _libraryOperation(
+    () async {
+      final additions = List<Graphic>.unmodifiable(values);
+      if (additions.isEmpty) return;
+      final index = await _libraryIndex();
+      final positions = {for (final item in index.indexed) item.$2.id: item.$1};
+      for (final graphic in additions) {
+        await _writeLibraryGraphic(graphic);
+        final entry = _LibraryIndexEntry(graphic.id, graphic.name);
+        final position = positions[graphic.id];
+        if (position == null) {
+          positions[graphic.id] = index.length;
+          index.add(entry);
+        } else {
+          index[position] = entry;
+        }
       }
-    }
-    await _writeIndexEntries(index);
-  }
+      await _writeIndexEntries(index);
+    },
+  );
 
   @override
-  Future<void> removeLibraryGraphic(String id) async {
+  Future<void> removeLibraryGraphic(String id) => _libraryOperation(() async {
     final index = await _libraryIndex();
     final next = index.where((item) => item.id != id).toList();
     if (next.length == index.length) return;
     await _writeIndexEntries(next);
     await prefs.remove('$_libraryItemPrefix$id');
-  }
+  });
 
   @override
-  Future<void> renameLibraryGraphic(String id, String name) async {
+  Future<void> renameLibraryGraphic(
+    String id,
+    String name,
+  ) => _libraryOperation(() async {
     final raw = await prefs.getString('$_libraryItemPrefix$id');
     if (raw == null) return;
     final graphic = Graphic.fromJson(jsonDecode(raw)).copyWith(name: name);
-    await _writeLibraryGraphic(graphic);
     final index = await _libraryIndex();
-    await _writeIndexEntries([
-      for (final item in index)
-        item.id == id ? _LibraryIndexEntry(id, name) : item,
-    ]);
-  }
+    final previousIndex = await prefs.getString(_libraryIndexKey);
+    await prefs.setString(
+      _libraryRenameJournalKey,
+      jsonEncode({'id': id, 'item': raw, 'index': previousIndex}),
+    );
+    try {
+      await _writeLibraryGraphic(graphic);
+      await _writeIndexEntries([
+        for (final item in index)
+          item.id == id ? _LibraryIndexEntry(id, name) : item,
+      ]);
+      await prefs.remove(_libraryRenameJournalKey);
+    } catch (_) {
+      // Best-effort immediate rollback. Keep the journal if storage is still
+      // unavailable; every subsequent read/mutation retries recovery first.
+      try {
+        await _recoverLibraryRename();
+      } catch (_) {}
+      rethrow;
+    }
+  });
 
   Future<List<_LibraryIndexEntry>> _libraryIndex() async {
     final indexed = await prefs.getString(_libraryIndexKey);

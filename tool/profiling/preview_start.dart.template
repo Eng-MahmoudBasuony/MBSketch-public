@@ -99,7 +99,7 @@ Future<void> audit(
   }
 
   try {
-    await tester.pumpWidget(const OpenDoodlerApp(showDemo: true));
+    await tester.pumpWidget(const MBSketchApp(showDemo: true));
     await ready();
     ByteData? pencil = await rootBundle.load(
       'assets/sounds/writing_pencil.wav',

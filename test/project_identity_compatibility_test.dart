@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/domain/project.dart';
 import 'package:mbsketch/infrastructure/project_store.dart';
@@ -6,6 +8,20 @@ import 'package:shared_preferences_platform_interface/shared_preferences_async_p
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('QA templates instantiate the current MBSketch application', () {
+    final templates = Directory('tool/profiling')
+        .listSync(recursive: true)
+        .whereType<File>()
+        .where((file) => file.path.endsWith('.template'));
+    var applicationTemplates = 0;
+    for (final template in templates) {
+      final source = template.readAsStringSync();
+      expect(source, isNot(contains('OpenDoodlerApp')), reason: template.path);
+      if (source.contains('MBSketchApp')) applicationTemplates++;
+    }
+    expect(applicationTemplates, greaterThan(0));
+  });
+
   test(
     'invalid document identifies MBSketch without changing format validation',
     () {

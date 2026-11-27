@@ -77,16 +77,18 @@ void main() {
       await tester.binding.setSurfaceSize(const Size(1360, 850));
       addTearDown(() => tester.binding.setSurfaceSize(null));
       await tester.pumpWidget(const MBSketchApp(showDemo: true));
-      await tester.runAsync(() async {
+      await (() async {
         for (
           var i = 0;
           i < 80 && find.text('Project Settings').evaluate().isEmpty;
           i++
         ) {
-          await Future<void>.delayed(const Duration(milliseconds: 50));
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 50)),
+          );
           await tester.pump();
         }
-      });
+      })();
       await tester.pumpAndSettle();
       expect(find.text('Project Settings'), findsOneWidget);
       ScenePainter painter() => tester

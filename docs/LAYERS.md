@@ -1,6 +1,6 @@
 # Layers
 
-The Action panel lists frontmost graphics first, matching OpenDoodler’s reversed Items list. The top layer draws last; dragging the handle updates both scene timing and canvas stacking through EditorCubit, including undo/redo.
+The Action panel lists frontmost graphics first, with the layer list displayed in reverse drawing order. The top layer draws last; dragging the handle updates both scene timing and canvas stacking through EditorCubit, including undo/redo.
 
 Each outlined card shows the actual cached artwork (including shaped text), with separate bordered visibility, lock, and drag controls. Hidden artwork retains a subdued thumbnail. Labels support English and Arabic; colors follow the active theme.
 

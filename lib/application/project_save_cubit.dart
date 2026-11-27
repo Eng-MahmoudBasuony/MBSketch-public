@@ -20,12 +20,18 @@ class ProjectSaveCubit extends Cubit<ProjectSaveState> {
   saveNew;
   final Future<void> Function(String, String, String) update;
 
+  int _generation = 0;
+
   void attach({String? path, String? contents}) {
+    if (isClosed) return;
+    _generation++;
     emit(ProjectSaveState(path: path, contents: contents));
   }
 
   Future<bool> save(DoodleProject project, {bool asCopy = false}) async {
-    if (state.saving) return false;
+    if (isClosed || state.saving) return false;
+    final generation = _generation;
+    bool current() => !isClosed && generation == _generation;
     final before = state;
     final contents = project.encode();
     emit(
@@ -38,10 +44,12 @@ class ProjectSaveCubit extends Cubit<ProjectSaveState> {
     try {
       if (!asCopy && before.canUpdate) {
         await update(before.path!, before.contents!, contents);
+        if (!current()) return false;
         emit(ProjectSaveState(path: before.path, contents: contents));
         return true;
       }
       final result = await saveNew(project, contents);
+      if (!current()) return false;
       if (!result.saved) {
         emit(before);
         return false;
@@ -49,7 +57,7 @@ class ProjectSaveCubit extends Cubit<ProjectSaveState> {
       emit(ProjectSaveState(path: result.path, contents: contents));
       return true;
     } catch (_) {
-      emit(before);
+      if (current()) emit(before);
       rethrow;
     }
   }

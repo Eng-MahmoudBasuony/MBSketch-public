@@ -101,25 +101,29 @@ void main() {
             });
         await tester.pumpWidget(const MBSketchApp());
         Future<void> settle() async {
-          await tester.runAsync(() async {
+          await (() async {
             for (var i = 0; i < 10; i++) {
-              await Future<void>.delayed(const Duration(milliseconds: 30));
+              await tester.runAsync(
+                () => Future<void>.delayed(const Duration(milliseconds: 30)),
+              );
               await tester.pump();
             }
-          });
+          })();
           await tester.pumpAndSettle();
         }
 
-        await tester.runAsync(() async {
+        await (() async {
           for (
             var i = 0;
             i < 100 && find.text(project.title).evaluate().isEmpty;
             i++
           ) {
-            await Future<void>.delayed(const Duration(milliseconds: 30));
+            await tester.runAsync(
+              () => Future<void>.delayed(const Duration(milliseconds: 30)),
+            );
             await tester.pump(const Duration(milliseconds: 30));
           }
-        });
+        })();
         await tester.ensureVisible(find.text(project.title));
         await tester.pumpAndSettle();
         await tester.tap(find.text(project.title));

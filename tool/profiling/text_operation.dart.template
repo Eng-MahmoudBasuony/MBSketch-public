@@ -111,7 +111,7 @@ void main() {
     }
 
     try {
-      await tester.pumpWidget(const OpenDoodlerApp(showDemo: true));
+      await tester.pumpWidget(const MBSketchApp(showDemo: true));
       await ready();
       for (var repetition = 0; repetition < 3; repetition++) {
         const large = bool.fromEnvironment('MBSKETCH_TEXT_LARGE');

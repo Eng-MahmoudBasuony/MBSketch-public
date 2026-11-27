@@ -33,7 +33,7 @@ class ImageSettingsFixture {
   );
   Future<void> number(String label, String value) async {
     await tester.ensureVisible(field(label));
-    await tester.runAsync(() => tester.enterText(field(label), value));
+    await tester.enterText(field(label), value);
     await base.settle();
   }
 

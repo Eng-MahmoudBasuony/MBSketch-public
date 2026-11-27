@@ -72,7 +72,21 @@ void main() {
         ),
         findsOneWidget,
       );
-      for (final choice in {'None': 4, 'Custom': 5}.entries) {
+      final customCard = cards[HandGallery.displayOrder.indexOf(5)];
+      expect(customCard.onTap, isNull);
+      final customSemantics = find.ancestor(
+        of: find.byWidget(customCard),
+        matching: find.byWidgetPredicate(
+          (w) => w is Semantics && w.properties.enabled == false,
+        ),
+      );
+      expect(customSemantics, findsOneWidget);
+      await tester.ensureVisible(find.text('Custom'));
+      await tester.tap(find.text('Custom'));
+      await tester.pumpAndSettle();
+      expect(result, isNull);
+      expect(find.byType(HandGallery), findsOneWidget);
+      for (final choice in {'None': 4}.entries) {
         await tester.ensureVisible(find.text(choice.key));
         await tester.tap(find.text(choice.key));
         await tester.pumpAndSettle();

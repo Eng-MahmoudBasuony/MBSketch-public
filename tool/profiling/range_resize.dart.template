@@ -102,7 +102,7 @@ void main() {
       TextEditingController? controller;
       FocusNode? focus;
       await resize(tester, 1360);
-      await tester.pumpWidget(const OpenDoodlerApp(showDemo: true));
+      await tester.pumpWidget(const MBSketchApp(showDemo: true));
       for (var i = 0; i < 600; i++) {
         await Future<void>.delayed(const Duration(milliseconds: 16));
         await tester.pump();

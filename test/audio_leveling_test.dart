@@ -445,14 +445,16 @@ void main() {
       );
       await tester.tap(find.text('Open review'));
       await tester.pumpAndSettle();
-      await tester.runAsync(() async {
+      await (() async {
         await tester.tap(find.byIcon(Icons.equalizer));
         final deadline = Stopwatch()..start();
         while (f.cubit.state.busy &&
             deadline.elapsed < const Duration(seconds: 2)) {
-          await Future<void>.delayed(const Duration(milliseconds: 1));
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 1)),
+          );
         }
-      });
+      })();
       await tester.pumpAndSettle();
       expect(f.cubit.state.canApply, true, reason: f.cubit.state.error);
       expect(f.editor.state.project, same(original));
@@ -465,9 +467,7 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(review);
         await tester.pumpAndSettle();
-        await tester.runAsync(
-          () => tester.tap(find.widgetWithText(FilledButton, 'Apply')),
-        );
+        await tester.tap(find.widgetWithText(FilledButton, 'Apply'));
       } else {
         await tester.tap(find.widgetWithText(TextButton, 'Cancel'));
       }

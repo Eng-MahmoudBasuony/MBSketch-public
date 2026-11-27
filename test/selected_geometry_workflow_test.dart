@@ -128,7 +128,7 @@ class SelectedGeometryFixture {
           : LayerInspectorTab.position,
     );
     await tester.ensureVisible(field(label, id: id));
-    await tester.runAsync(() => tester.enterText(field(label, id: id), text));
+    await tester.enterText(field(label, id: id), text);
     await settle();
   }
 

@@ -60,7 +60,6 @@ Widget sceneAudioLane(
 );
 
 class TimelineStrip extends StatefulWidget {
-  static final waveforms = WaveformRepository();
   const TimelineStrip({
     super.key,
     required this.project,
@@ -68,6 +67,7 @@ class TimelineStrip extends StatefulWidget {
     required this.renderer,
     required this.zoom,
     this.view,
+    this.waveforms,
     this.clock,
     this.clockOffset = 0,
     this.previewRange,
@@ -94,6 +94,7 @@ class TimelineStrip extends StatefulWidget {
   final DoodleProject project;
   final ProjectPlan? plan;
   final DoodleRenderer renderer;
+  final WaveformRepository? waveforms;
   final double zoom;
   final TimelineViewCubit? view;
   final ValueListenable<double>? clock;
@@ -125,6 +126,8 @@ class _SceneDrag {
 
 class _TimelineStripState extends State<TimelineStrip> {
   final filmstripCache = FilmstripCache();
+  final _ownedWaveforms = WaveformRepository();
+  WaveformRepository get _waveforms => widget.waveforms ?? _ownedWaveforms;
 
   final _scroll = ScrollController();
   final _vertical = ScrollController();
@@ -388,7 +391,7 @@ class _TimelineStripState extends State<TimelineStrip> {
                 Expanded(
                   child: AudioWaveform(
                     region: audio,
-                    repository: TimelineStrip.waveforms,
+                    repository: _waveforms,
                     color: TimelineColors.wave(Theme.of(context), music: music),
                   ),
                 ),

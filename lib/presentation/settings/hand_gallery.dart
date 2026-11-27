@@ -104,6 +104,8 @@ class HandGallery extends StatelessWidget {
                   return SizedBox(
                     width: width,
                     child: Semantics(
+                      button: true,
+                      enabled: enabled,
                       selected: active,
                       child: Material(
                         color: active
@@ -120,7 +122,9 @@ class HandGallery extends StatelessWidget {
                         ),
                         clipBehavior: Clip.antiAlias,
                         child: InkWell(
-                          onTap: () => Navigator.of(context).pop(index),
+                          onTap: enabled
+                              ? () => Navigator.of(context).pop(index)
+                              : null,
                           child: Padding(
                             padding: const EdgeInsets.all(12),
                             child: Column(

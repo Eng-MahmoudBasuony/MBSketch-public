@@ -363,7 +363,7 @@ void main() {
       );
       await f.until(() => paths.requested!.isCompleted);
       expect(find.byType(ReferenceDialog), findsNothing);
-      await tester.runAsync(() => tester.pumpWidget(const SizedBox()));
+      await tester.pumpWidget(const SizedBox());
       expect(editor.isClosed, isTrue);
       paths.pause!.complete(support.path);
       await f.until(() => completed);

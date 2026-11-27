@@ -193,7 +193,7 @@ void main() {
       const captureCpu = bool.fromEnvironment('MBSKETCH_CPU_PROFILE');
       try {
         final launch = Stopwatch()..start();
-        await tester.pumpWidget(const OpenDoodlerApp(showDemo: true));
+        await tester.pumpWidget(const MBSketchApp(showDemo: true));
         EditorCubit? editor;
         Future<void> ready() async {
           final deadline = DateTime.now().add(const Duration(seconds: 90));

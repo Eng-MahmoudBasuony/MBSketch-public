@@ -1,3 +1,5 @@
+import 'support/async_test_driver.dart';
+
 import 'dart:async';
 import 'dart:io';
 
@@ -78,12 +80,14 @@ void main() {
         final dynamic window = tester.state(find.byType(EditorWindow));
         final EditorCubit editor = window.editor;
         final LibraryCubit library = window.libraryCubit;
-        await tester.runAsync(() async {
+        await (() async {
           for (var i = 0; i < 200 && !(window.ready as bool); i++) {
-            await Future<void>.delayed(const Duration(milliseconds: 20));
+            await tester.runAsync(
+              () => Future<void>.delayed(const Duration(milliseconds: 20)),
+            );
             await tester.pump(const Duration(milliseconds: 20));
           }
-        });
+        })();
         expect(window.ready, true);
         await tester.pump();
         final original = editor.state.project;
@@ -91,7 +95,7 @@ void main() {
         response = [
           {'name': 'fixture.svg', 'path': good.path, 'size': good.lengthSync()},
         ];
-        await tester.runAsync(() async {
+        await (() async {
           if (config.locale == 'en') {
             await tester.tap(find.text('Import SVG'));
             for (
@@ -99,7 +103,9 @@ void main() {
               i < 200 && library.state.graphics.length == libraryCount;
               i++
             ) {
-              await Future<void>.delayed(const Duration(milliseconds: 10));
+              await tester.runAsync(
+                () => Future<void>.delayed(const Duration(milliseconds: 10)),
+              );
               await tester.pump();
             }
             expect(library.state.graphics.length, libraryCount + 1);
@@ -109,12 +115,14 @@ void main() {
               () => done = true,
             );
             for (var i = 0; i < 200 && !done; i++) {
-              await Future<void>.delayed(const Duration(milliseconds: 10));
+              await tester.runAsync(
+                () => Future<void>.delayed(const Duration(milliseconds: 10)),
+              );
               await tester.pump();
             }
-            await operation.timeout(const Duration(seconds: 5));
+            await pumpPendingOperation(tester, operation, maxFrames: 500);
           }
-        });
+        })();
         await tester.pump();
         final added = editor.state.scene.graphics.last;
         expect(added.svg, importSvgFixture);
@@ -124,12 +132,14 @@ void main() {
         expect(library.state.graphics.length, libraryCount + 1);
         expect(library.state.graphics.last.id, isNot(added.id));
         expect(editor.canUndo, true);
-        await tester.runAsync(() async {
+        await (() async {
           for (var i = 0; i < 200 && editor.state.busy; i++) {
-            await Future<void>.delayed(const Duration(milliseconds: 10));
+            await tester.runAsync(
+              () => Future<void>.delayed(const Duration(milliseconds: 10)),
+            );
             await tester.pump();
           }
-        });
+        })();
         await tester.pumpAndSettle();
         await expectLater(
           find.byType(MBSketchApp),
@@ -141,17 +151,19 @@ void main() {
         expect(editor.state.scene.graphics.last.id, added.id);
         final afterImport = editor.state.project;
         response = null;
-        await tester.runAsync(() async {
+        await (() async {
           var done = false;
           final operation = (window.importSvg() as Future<void>).whenComplete(
             () => done = true,
           );
           for (var i = 0; i < 200 && !done; i++) {
-            await Future<void>.delayed(const Duration(milliseconds: 10));
+            await tester.runAsync(
+              () => Future<void>.delayed(const Duration(milliseconds: 10)),
+            );
             await tester.pump();
           }
-          await operation.timeout(const Duration(seconds: 5));
-        });
+          await pumpPendingOperation(tester, operation, maxFrames: 500);
+        })();
         expect(editor.state.project, same(afterImport));
         expect(library.state.graphics.length, libraryCount + 1);
         expect((calls.first.arguments as Map)['allowedExtensions'], ['svg']);
@@ -211,12 +223,14 @@ void main() {
       final dynamic window = tester.state(find.byType(EditorWindow));
       final EditorCubit editor = window.editor;
       final LibraryCubit library = window.libraryCubit;
-      await tester.runAsync(() async {
+      await (() async {
         for (var i = 0; i < 200 && !(window.ready as bool); i++) {
-          await Future<void>.delayed(const Duration(milliseconds: 20));
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 20)),
+          );
           await tester.pump(const Duration(milliseconds: 20));
         }
-      });
+      })();
       expect(window.ready, true);
 
       editor.load(
@@ -233,10 +247,12 @@ void main() {
       ];
       final libraryCount = library.state.graphics.length;
       pickerGate = Completer<List<Map<String, Object>>?>();
-      await tester.runAsync(() async {
+      await (() async {
         final pending = window.importSvg() as Future<void>;
         for (var i = 0; i < 200 && !picked; i++) {
-          await Future<void>.delayed(const Duration(milliseconds: 10));
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 10)),
+          );
           await tester.pump();
         }
         expect(picked, true);
@@ -258,11 +274,13 @@ void main() {
         var done = false;
         final completed = pending.whenComplete(() => done = true);
         for (var i = 0; i < 300 && !done; i++) {
-          await Future<void>.delayed(const Duration(milliseconds: 10));
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 10)),
+          );
           await tester.pump();
         }
-        await completed.timeout(const Duration(seconds: 5));
-      });
+        await pumpPendingOperation(tester, completed, maxFrames: 500);
+      })();
       final kept = action != 'close' && action != 'cancel';
       expect(library.state.graphics.length, libraryCount + (kept ? 1 : 0));
       expect(editor.state.scene.graphics.length, action == 'edit' ? 1 : 0);

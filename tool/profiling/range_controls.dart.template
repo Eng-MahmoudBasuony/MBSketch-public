@@ -78,7 +78,7 @@ void main() {
           rootBundle.clear();
           print('W11 cycle $scenes/$cycle');
           dynamic window, editor;
-          await tester.pumpWidget(const OpenDoodlerApp(showDemo: true));
+          await tester.pumpWidget(const MBSketchApp(showDemo: true));
           for (var wait = 0; wait < 600; wait++) {
             await Future<void>.delayed(const Duration(milliseconds: 16));
             await tester.pump();

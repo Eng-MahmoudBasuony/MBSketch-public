@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../domain/project.dart';
-import '../engine/brand_signature.dart';
-import '../engine/board_background_painter.dart';
 import '../l10n/app_strings.dart';
 
 class BrandControls extends StatelessWidget {
@@ -19,9 +17,9 @@ class BrandControls extends StatelessWidget {
     children: [
       SwitchListTile.adaptive(
         contentPadding: EdgeInsets.zero,
-        title: const LText('Show my logo'),
+        title: const LText('Show my logo in snapshots'),
         subtitle: const LText(
-          'A subtle signature in preview and export. Artwork stays above it.',
+          'Applies to saved snapshots only. Videos do not include a personal logo.',
         ),
         value: settings.showBrand,
         onChanged: (value) => onChanged(settings.copyWith(showBrand: value)),
@@ -42,37 +40,7 @@ class BrandControls extends StatelessWidget {
             if (value != null) onChanged(settings.copyWith(brandCorner: value));
           },
         ),
-        FutureBuilder<void>(
-          future: BrandSignature.ensureLoaded(),
-          builder: (context, snapshot) => AspectRatio(
-            aspectRatio: settings.size.aspectRatio,
-            child: CustomPaint(
-              painter: _BrandPreview(
-                settings,
-                snapshot.connectionState == ConnectionState.done,
-              ),
-            ),
-          ),
-        ),
       ],
     ],
   );
-}
-
-class _BrandPreview extends CustomPainter {
-  _BrandPreview(this.settings, this.ready);
-  final ProjectSettings settings;
-  final bool ready;
-  @override
-  void paint(Canvas canvas, Size size) {
-    if (settings.isTransparent) {
-      BoardBackgroundPainter.checkerboard(canvas, size);
-    }
-    BoardBackgroundPainter.paint(canvas, size, settings);
-    if (ready) BrandSignature.paint(canvas, size, settings);
-  }
-
-  @override
-  bool shouldRepaint(_BrandPreview old) =>
-      old.settings != settings || old.ready != ready;
 }

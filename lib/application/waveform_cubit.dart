@@ -54,10 +54,10 @@ class WaveformRepository {
     // use digests for large recordings, including those above the cache budget.
     future.then<void>(
       (_) {
-        _pending.remove(data);
+        if (identical(_pending[data], future)) _pending.remove(data);
       },
       onError: (Object _, StackTrace _) {
-        _pending.remove(data);
+        if (identical(_pending[data], future)) _pending.remove(data);
       },
     );
     return future;
@@ -82,6 +82,14 @@ class WaveformRepository {
     }
     final future = _decode(data);
     _cache[key] = (future, charge);
+    // Failures are not reusable results. Keep the original future/error for its
+    // callers, but permit a later request to retry a transient decoder failure.
+    future.then<void>(
+      (_) {},
+      onError: (Object _, StackTrace _) {
+        if (identical(_cache[key]?.$1, future)) _cache.remove(key);
+      },
+    );
     return future;
   }
 }

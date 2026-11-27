@@ -84,12 +84,14 @@ void main() {
         fail = false;
         await tester.tap(find.text('Retry'));
         await tester.pump();
-        await tester.runAsync(() async {
+        await (() async {
           for (var i = 0; i < 500 && !window.ready; i++) {
-            await Future<void>.delayed(const Duration(milliseconds: 10));
+            await tester.runAsync(
+              () => Future<void>.delayed(const Duration(milliseconds: 10)),
+            );
             await tester.pump(const Duration(milliseconds: 10));
           }
-        });
+        })();
         await tester.pumpAndSettle();
         expect(window.ready, true);
         expect(find.byType(StartupView), findsNothing);

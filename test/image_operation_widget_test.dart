@@ -1,3 +1,5 @@
+import 'support/async_test_driver.dart';
+
 import 'dart:async';
 import 'dart:io';
 
@@ -60,7 +62,9 @@ Future<void> _until(
   bool advanceStartupClock = false,
 }) async {
   for (var i = 0; i < 250 && !condition(); i++) {
-    await Future<void>.delayed(const Duration(milliseconds: 10));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
+    );
     await tester
         .pump(
           advanceStartupClock
@@ -127,10 +131,7 @@ void main() {
     });
     await tester.pumpWidget(const MBSketchApp(showDemo: true));
     final dynamic window = tester.state(find.byType(EditorWindow));
-    await tester.runAsync(
-      () =>
-          _until(tester, () => window.ready as bool, advanceStartupClock: true),
-    );
+    await _until(tester, () => window.ready as bool, advanceStartupClock: true);
     return window;
   }
 
@@ -154,19 +155,19 @@ void main() {
             observed.add(window.preview as bool);
           }
         });
-        await tester.runAsync(() async {
+        await (() async {
           debugPrint('IMAGE_QA step preview');
           var started = false;
           final startup = (window.startPreview() as Future<void>).whenComplete(
             () => started = true,
           );
           await _until(tester, () => started);
-          await startup.timeout(const Duration(seconds: 5));
+          await pumpPendingOperation(tester, startup, maxFrames: 500);
           debugPrint('IMAGE_QA step preview started');
           expect(window.preview, isTrue);
-        });
+        })();
         await tester.pump();
-        await tester.runAsync(() async {
+        await (() async {
           debugPrint('IMAGE_QA step tap');
           await tester.tap(
             find.text(
@@ -187,7 +188,7 @@ void main() {
           debugPrint('IMAGE_QA step graphic added');
           await _until(tester, () => observed.isNotEmpty);
           debugPrint('IMAGE_QA step observer received');
-        });
+        })();
         final added = editor.state.scene.graphics.last;
         expect(added.name, 'transparent.png');
         expect(added.duration, 5);
@@ -206,7 +207,7 @@ void main() {
         editor.redo();
         expect(editor.state.scene.graphics.last.id, added.id);
         debugPrint('IMAGE_QA step assertions complete');
-        await tester.runAsync(() => _finish(tester, subscription.cancel()));
+        await _finish(tester, subscription.cancel());
         debugPrint('IMAGE_QA step subscription closed');
         expect(tester.takeException(), isNull);
       },
@@ -244,7 +245,7 @@ void main() {
         final libraryCount = window.libraryCubit.state.graphics.length;
         final file = _ReadFile('pending.png');
         final Uint8List png = (await tester.runAsync(docsPng))!;
-        await tester.runAsync(() async {
+        await (() async {
           await _until(tester, () => !editor.state.busy);
           final pending = window.importImage() as Future<void>;
           await _until(tester, () => picker.pending.isNotEmpty);
@@ -299,7 +300,7 @@ void main() {
           } else {
             await _finish(tester, pending);
           }
-        });
+        })();
         final accepted = [
           'roundtrip',
           'same-id-load',
@@ -335,7 +336,7 @@ void main() {
     final dynamic window = await open(tester, picker, 'en');
     final EditorCubit editor = window.editor;
     final original = editor.state.project;
-    await tester.runAsync(() async {
+    await (() async {
       final broken = _ReadFile('broken.png');
       final failed = window.guarded(
         () => window.importImage() as Future<void>,
@@ -345,14 +346,14 @@ void main() {
       await _until(tester, () => broken.readStarted.isCompleted);
       broken.bytes.complete(Uint8List.fromList([1, 2, 3]));
       await _finish(tester, failed);
-    });
+    })();
     await tester.pump();
     expect(editor.state.project, same(original));
     expect(find.text('Expected a valid PNG or JPEG image'), findsOneWidget);
     final jpeg = (await tester.runAsync(
       () => File('test/fixtures/images/blue.jpg').readAsBytes(),
     ))!;
-    await tester.runAsync(() async {
+    await (() async {
       final good = _ReadFile('blue.jpg');
       final retry = window.importImage() as Future<void>;
       await _until(tester, () => picker.pending.length == 2);
@@ -366,7 +367,7 @@ void main() {
       picker.pending[2].complete(null);
       await _finish(tester, cancelled);
       expect(editor.state.project, same(after));
-    });
+    })();
     final added = editor.state.scene.graphics.last;
     expect(added.name, 'blue.jpg');
     expect(rasterBytes(rasterArtwork(added)!), jpeg);
@@ -387,7 +388,7 @@ void main() {
       );
       editor.load(project);
       final Uint8List png = (await tester.runAsync(docsPng))!;
-      await tester.runAsync(() async {
+      await (() async {
         await _until(tester, () => !editor.state.busy);
         final first = window.importImage() as Future<void>;
         await _until(tester, () => picker.pending.length == 1);
@@ -403,7 +404,7 @@ void main() {
         await _finish(tester, second);
         firstFile.bytes.complete(png);
         await _finish(tester, first);
-      });
+      })();
       expect(editor.state.scene.graphics.map((g) => g.name), [
         'second.png',
         'first.png',

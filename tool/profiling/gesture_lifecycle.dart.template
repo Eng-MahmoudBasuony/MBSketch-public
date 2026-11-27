@@ -89,7 +89,7 @@ void main() {
       ],
     );
     try {
-      await tester.pumpWidget(const OpenDoodlerApp(showDemo: true));
+      await tester.pumpWidget(const MBSketchApp(showDemo: true));
       await ready();
       final initialReadyMicros = auditClock.elapsedMicroseconds;
       for (var rep = 0; rep < 3; rep++) {

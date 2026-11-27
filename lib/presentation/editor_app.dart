@@ -1,3 +1,4 @@
+import '../application/scene_settings_cubit.dart';
 import '../features/reference_studio/animation/artwork_separation_dialog.dart';
 import '../features/design_profiles/domain/project_design_profiles.dart';
 import '../features/video_director/presentation/director_dialog.dart';
@@ -309,6 +310,7 @@ class _EditorWindowState extends State<EditorWindow>
     palettesStore: LocalDrawingPalettesStore(),
   );
   late final renderer = DoodleRenderer(art);
+  final waveforms = WaveformRepository();
   late final Ticker ticker = createTicker(tick);
   late final snapshots = SnapshotCubit(
     renderer: renderer,
@@ -3651,6 +3653,7 @@ class _EditorWindowState extends State<EditorWindow>
         onAdjustRange: () => guarded(adjustPreviewRange),
       ),
       tracks: (view) => TimelineStrip(
+        waveforms: waveforms,
         project: s.project,
         plan: plan,
         renderer: renderer,
@@ -3804,12 +3807,12 @@ class _EditorWindowState extends State<EditorWindow>
       showProjectSettingsDialog(context, editor: editor, picker: pickerMemory);
 
   Future<void> sceneSettings() async {
-    var scene = editor.state.scene;
-    final originalHoldDuration = scene.holdDuration;
-    final result = await showDialog<bool>(
+    final draft = SceneSettingsCubit(editor);
+    final route = DialogRoute<void>(
       context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, refresh) => SettingsDialog(
+      builder: (ctx) => BlocBuilder<SceneSettingsCubit, SceneSettingsState>(
+        bloc: draft,
+        builder: (ctx, state) => SettingsDialog(
           title: const LText('Scene Settings'),
           content: SizedBox(
             width: 460,
@@ -3819,30 +3822,35 @@ class _EditorWindowState extends State<EditorWindow>
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   TextFormField(
-                    initialValue: scene.name,
+                    initialValue: state.scene.name,
                     decoration: InputDecoration(labelText: tr('Scene name')),
-                    onChanged: (v) => scene = scene.copyWith(name: v),
+                    onChanged: (v) =>
+                        draft.update(state.scene.copyWith(name: v)),
                   ),
                   const SizedBox(height: 12),
                   choice(
                     'Outgoing Transition',
-                    scene.transitionOverride,
+                    state.scene.transitionOverride,
                     ['Inherit', 'None', 'Crossfade', 'Wipe'],
-                    (v) => refresh(
-                      () => scene = scene.copyWith(transitionOverride: v),
+                    (v) => draft.update(
+                      state.scene.copyWith(transitionOverride: v),
                     ),
                   ),
                   numberField(
                     'Hold after drawing (s)',
-                    scene.holdDuration,
-                    (v) =>
-                        refresh(() => scene = scene.copyWith(holdDuration: v)),
+                    state.scene.holdDuration,
+                    (v) => draft.update(state.scene.copyWith(holdDuration: v)),
                   ),
                   const LText(
                     'Keep the completed scene visible while narration continues. 0 adds no extra time.',
                   ),
+                  if (state.error != null)
+                    Text(
+                      tr(state.error!),
+                      style: TextStyle(color: Theme.of(ctx).colorScheme.error),
+                    ),
                   const SettingsSection('Camera and voice'),
-                  for (final camera in scene.cameras.where(
+                  for (final camera in state.scene.cameras.where(
                     (c) => FocusEffect.of(c) == null || FocusEffect.isFirst(c),
                   ))
                     Padding(
@@ -3873,37 +3881,41 @@ class _EditorWindowState extends State<EditorWindow>
                         trailing: IconButton(
                           tooltip: tr('Delete'),
                           icon: const Icon(Icons.delete_outline),
-                          onPressed: () => refresh(
-                            () => scene = scene.copyWith(
+                          onPressed: () => draft.update(
+                            state.scene.copyWith(
                               cameras: FocusEffect.of(camera) == null
-                                  ? scene.cameras
+                                  ? state.scene.cameras
                                         .where((c) => c.id != camera.id)
                                         .toList()
                                   : FocusEffect.remove(
-                                      scene,
+                                      state.scene,
                                       FocusEffect.of(camera)!.id,
                                     ),
                             ),
                           ),
                         ),
                         onTap: () async {
-                          final original = scene;
+                          final original = draft.state.scene;
                           final updated = await openCameraDraft(
-                            scene,
+                            state.scene,
                             original: camera,
                             modal: true,
                           );
-                          if (updated != null && identical(original, scene)) {
-                            refresh(() => scene = updated);
+                          if (updated != null &&
+                              identical(original, draft.state.scene)) {
+                            draft.update(updated);
                           }
                         },
                       ),
                     ),
                   SettingsAction(
                     onTap: () async {
-                      final updated = await openCameraDraft(scene, modal: true);
+                      final updated = await openCameraDraft(
+                        state.scene,
+                        modal: true,
+                      );
                       if (updated != null && ctx.mounted) {
-                        refresh(() => scene = updated);
+                        draft.update(updated);
                       }
                     },
                     icon: Icons.add_rounded,
@@ -3912,7 +3924,7 @@ class _EditorWindowState extends State<EditorWindow>
                   SettingsAction(
                     onTap: () async {
                       await guarded(() => audioSettings(true));
-                      if (ctx.mounted) refresh(() {});
+                      if (ctx.mounted) draft.update(draft.state.scene);
                     },
                     icon: Icons.mic_none_rounded,
                     label:
@@ -3925,28 +3937,24 @@ class _EditorWindowState extends State<EditorWindow>
           ),
           actions: [
             TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
+              onPressed: () => Navigator.pop(ctx),
               child: const LText('Cancel'),
             ),
             FilledButton(
-              onPressed: () => Navigator.pop(ctx, true),
+              onPressed: () {
+                if (draft.apply()) Navigator.pop(ctx);
+              },
               child: const LText('Apply'),
             ),
           ],
         ),
       ),
     );
-    if (result == true) {
-      editor.replaceScene(
-        scene.copyWith(
-          audioClips: editor.state.scene.audioClips,
-          audioSequential: editor.state.scene.audioSequential,
-          holdDuration:
-              scene.holdDuration +
-              editor.state.scene.holdDuration -
-              originalHoldDuration,
-        ),
-      );
+    try {
+      await Navigator.of(context).push(route);
+      await route.completed;
+    } finally {
+      await draft.close();
     }
   }
 
@@ -4070,7 +4078,7 @@ class _EditorWindowState extends State<EditorWindow>
     await showSceneAudioDialog(
       context,
       editor: editor,
-      waveforms: TimelineStrip.waveforms,
+      waveforms: waveforms,
       picker: pickerMemory,
       initialClipId: initialClipId,
       pickWhenEmpty: true,
@@ -4081,11 +4089,7 @@ class _EditorWindowState extends State<EditorWindow>
 
   Future<void> levelNarration() async {
     stop(resetTime: false);
-    await showAudioLeveling(
-      context,
-      editor: editor,
-      waveforms: TimelineStrip.waveforms,
-    );
+    await showAudioLeveling(context, editor: editor, waveforms: waveforms);
   }
 
   Future<void> synchronizeScene() async {
@@ -4093,7 +4097,7 @@ class _EditorWindowState extends State<EditorWindow>
     await showSceneSynchronization(
       context,
       editor: editor,
-      waveforms: TimelineStrip.waveforms,
+      waveforms: waveforms,
       picker: pickerMemory,
     );
   }

@@ -1,6 +1,14 @@
 import 'package:flutter/material.dart';
 
 const arabicStrings = <String, String>{
+  'Invalid library rename recovery data.':
+      'بيانات استرجاع تغيير اسم عنصر المكتبة غير صالحة.',
+  'Enter six or eight HEX digits.': 'أدخل ست أو ثماني خانات لكود HEX.',
+  'Could not load more graphics. Try again.':
+      'تعذر تحميل المزيد من الرسومات. حاول مرة أخرى.',
+  'Scene settings changed. Reopen this dialog to review the latest values.':
+      'تغيرت إعدادات المشهد. افتح الحوار مجددًا لمراجعة القيم الحالية.',
+
   "Saved generation session": "جلسة توليد محفوظة",
   "Stage: {stage}": "المرحلة: {stage}",
   "Completed images: {images}. Review and planning requests: {turns}.":
@@ -1721,15 +1729,15 @@ const arabicStrings = <String, String>{
   'Linen': 'نسيج كتاني',
   'Branded paper': 'ورق الهوية',
   'Soft paper': 'ورق هادئ',
-  'Show my logo': 'إظهار شعاري',
-  'A subtle signature in preview and export. Artwork stays above it.':
-      'توقيع هادئ في المعاينة والتصدير. الرسومات تظهر فوقه.',
+  'Show my logo in snapshots': 'إظهار شعاري في اللقطات المحفوظة',
+  'Applies to saved snapshots only. Videos do not include a personal logo.':
+      'يُطبق على اللقطات المحفوظة فقط. الفيديوهات لا تحتوي على شعار شخصي.',
   'Bottom right': 'أسفل اليمين',
   'Bottom left': 'أسفل اليسار',
   'Top right': 'أعلى اليمين',
   'Top left': 'أعلى اليسار',
-  'Paper fills the canvas. Artwork keeps its colors and draws above the logo.':
-      'الورقة تملأ مساحة الرسم. العناصر تحتفظ بألوانها وتظهر فوق الشعار.',
+  'Paper fills the canvas. Artwork keeps its original colors.':
+      'الورقة تملأ مساحة الرسم. العناصر تحتفظ بألوانها الأصلية.',
   'Checkerboard is a preview guide only. Export ProRes 4444 MOV for Final Cut, or PNG frames to keep transparency. MP4 cannot retain alpha.': 'المربعات دليل للمعاينة فقط. اختر MOV بترميز ProRes 4444 لاستخدامه في Final Cut، أو إطارات PNG للاحتفاظ بالشفافية. صيغة MP4 لا تحفظ الشفافية.',
   'Aspect Ratio': 'نسبة الأبعاد',
   'YouTube · 1920 × 1080': 'يوتيوب · \u20661920 × 1080\u2069',

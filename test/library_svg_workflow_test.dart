@@ -85,23 +85,27 @@ class BatchFixture {
   final dynamic window;
   final BatchPicker picker;
   final BatchPrefs prefs;
-  Future<void> until(bool Function() done) async => tester.runAsync(() async {
+  Future<void> until(bool Function() done) async => (() async {
     for (var i = 0; i < 300 && !done(); i++) {
-      await Future<void>.delayed(const Duration(milliseconds: 10));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
       await tester
           .pump(const Duration(milliseconds: 10))
           .timeout(const Duration(seconds: 3));
     }
     expect(done(), isTrue, reason: 'Batch consumer boundary timed out');
-  });
-  Future<void> settle() async => tester.runAsync(() async {
+  })();
+  Future<void> settle() async => (() async {
     for (var i = 0; i < 10; i++) {
-      await Future<void>.delayed(const Duration(milliseconds: 10));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
       await tester.pump(const Duration(milliseconds: 40));
     }
-  });
+  })();
   Future<void> tap(Finder finder) async {
-    await tester.runAsync(() => tester.tap(finder));
+    await tester.tap(finder);
     await settle();
   }
 
@@ -324,7 +328,7 @@ void main() {
       of: f.manager,
       matching: find.byType(TextField),
     );
-    await tester.runAsync(() => tester.enterText(input, 'keep'));
+    await tester.enterText(input, 'keep');
     await f.until(() => f.window.libraryCubit.state.graphicsQuery == 'keep');
     final keep = BatchFile('keep.svg'), other = BatchFile('other.svg');
     await f.importViaButton();

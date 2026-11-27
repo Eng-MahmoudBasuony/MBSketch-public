@@ -1,3 +1,13 @@
+# 0.8.175
+
+- Protect delayed scene-settings and save sessions from replacing newer document data. Order recovery writes and make library paging, upserts and rename recovery consistent.
+- Freeze committed project metadata; safely stop in-flight AI connections, retry transient waveform failures and scope audio caches to their editor session.
+- Validate image colors, disable unavailable custom hands, and show retryable library-page failures. Refresh public documentation and bilingual editor screenshots.
+
+# 0.8.174
+
+- Remove the personal video signature and parchment logo from preview and export, including projects with legacy watermark settings. Keep original artwork and saved project data intact.
+
 # 0.8.173
 
 - Use MBSketch naming for the application entry point, invalid-project feedback and export temporary folders. Keep source attribution accessible in Open-source licenses, with existing project data and legacy preference keys preserved.

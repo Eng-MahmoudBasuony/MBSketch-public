@@ -4,7 +4,6 @@ import 'dart:ui';
 import '../../../domain/project.dart';
 import '../../../engine/artwork.dart';
 import '../../../domain/graphic_connections.dart';
-import '../../../engine/brand_signature.dart';
 import '../../../engine/graphic_transform.dart';
 import '../../../engine/text/text_direction.dart';
 import '../../../engine/timeline.dart';
@@ -180,9 +179,6 @@ class DirectorDetailCard {
     );
     final coverage = await buildSyncInkClearance(scene, art, settings, active);
     check();
-    final brand = settings.showBrand
-        ? BrandSignature.bounds(settings.size, settings.brandCorner)
-        : null;
     final visible = scene.graphics
         .where((g) => g.visible)
         .toList(growable: false);
@@ -195,7 +191,6 @@ class DirectorDetailCard {
         relatedPoint: related,
         active: active,
         occupied: (p, radius) =>
-            (brand?.inflate(radius).contains(p) ?? false) ||
             visible.any((g) => coverage.intersects(g, p, radius)),
       );
       if (bounds != null) {

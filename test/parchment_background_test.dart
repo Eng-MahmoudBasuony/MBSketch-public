@@ -88,11 +88,9 @@ void main() {
         }
       }
       expect(red, greaterThan(100));
-      // Compare the same compositing path before/after camera movement, rather
-      // than the bare background (which omits the feathered brand overlay).
+      // Paper remains anchored while the camera moves the artwork.
       final base = await DoodleRenderer(store).frame(plan, 0, scale: 1);
-      final logo = ParchmentBackground.logoBounds(const ui.Size(960, 540))
-          .center;
+      const logo = ui.Offset(900, 500);
       expect(
         await pixel(frame, logo.dx.round(), logo.dy.round()),
         await pixel(base, logo.dx.round(), logo.dy.round()),
@@ -140,7 +138,7 @@ void main() {
     source.dispose();
     codec.dispose();
   });
-  test('paper and original logo remain visible without stretching logo across aspect ratios', () async {
+  test('paper fills every aspect ratio without the personal logo', () async {
     for (final size in [
       const ui.Size(960, 540),
       const ui.Size(540, 960),
@@ -153,33 +151,48 @@ void main() {
       final middle = await pixel(image, image.width ~/ 2, image.height ~/ 2);
       expect(middle[0], greaterThan(200));
       expect(middle[3], 255);
-      final logo = ParchmentBackground.logoBounds(size);
-      expect(
-        logo.width / logo.height,
-        closeTo(
-          ParchmentBackground.logoSource.width /
-              ParchmentBackground.logoSource.height,
-          1e-9,
-        ),
+      // The whole rendered paper must match a direct crop of the unchanged
+      // unbranded source texture, including the former logo area.
+      final codec = await ui.instantiateImageCodec(
+        await File(ParchmentBackground.asset).readAsBytes(),
       );
-      expect(logo.right, lessThanOrEqualTo(size.width));
-      expect(logo.bottom, lessThanOrEqualTo(size.height));
-      final bytes = (await image.toByteData())!.buffer.asUint8List();
-      var colored = 0;
-      for (var y = logo.top.ceil(); y < logo.bottom.floor(); y++) {
-        for (var x = logo.left.ceil(); x < logo.right.floor(); x++) {
-          final i = (y * image.width + x) * 4;
-          if (bytes[i + 2] > bytes[i] + 25 ||
-              (bytes[i] > 150 && bytes[i + 1] < 150 && bytes[i + 2] < 110)) {
-            colored++;
-          }
-        }
-      }
-      expect(colored, greaterThan(150));
+      final original = (await codec.getNextFrame()).image;
+      final recorder = ui.PictureRecorder();
+      final canvas = ui.Canvas(recorder);
+      canvas.scale(size.height / 720);
+      final designSize = ui.Size(size.width * 720 / size.height, 720);
+      final scale =
+          designSize.width / ParchmentBackground.paperSource.width >
+              designSize.height / ParchmentBackground.paperSource.height
+          ? designSize.width / ParchmentBackground.paperSource.width
+          : designSize.height / ParchmentBackground.paperSource.height;
+      canvas.drawImageRect(
+        original,
+        ui.Rect.fromCenter(
+          center: ParchmentBackground.paperSource.center,
+          width: designSize.width / scale,
+          height: designSize.height / scale,
+        ),
+        ui.Offset.zero & designSize,
+        ui.Paint()..filterQuality = ui.FilterQuality.high,
+      );
+      final picture = recorder.endRecording();
+      final expected = await picture.toImage(
+        size.width.round(),
+        size.height.round(),
+      );
+      expect(
+        (await image.toByteData())!.buffer.asUint8List(),
+        (await expected.toByteData())!.buffer.asUint8List(),
+      );
+      expected.dispose();
+      picture.dispose();
+      original.dispose();
+      codec.dispose();
       image.dispose();
     }
   });
-  test('artwork keeps exact colors at all edges and over the background logo', () async {
+  test('artwork keeps exact colors at all edges and the former logo area', () async {
     final store = ArtworkStore();
     addTearDown(store.dispose);
     Future<ui.Image> frame(String fill) async {
@@ -221,9 +234,7 @@ void main() {
     ]) {
       expect(await pixel(black, point[0], point[1]), [0, 0, 0, 255]);
     }
-    final logo = ParchmentBackground.logoBounds(const ui.Size(960, 540));
-    final x = (logo.left + logo.width * .72).round(),
-        y = (logo.top + logo.height * .6).round();
+    const x = 900, y = 500;
     expect(await pixel(black, x, y), [0, 0, 0, 255]);
     final blue = await frame("#2878cc");
     expect(await pixel(blue, x, y), [40, 120, 204, 255]);

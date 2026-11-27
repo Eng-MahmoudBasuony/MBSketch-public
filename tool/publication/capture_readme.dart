@@ -12,7 +12,12 @@ import 'package:shared_preferences_platform_interface/shared_preferences_async_p
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SharedPreferencesAsyncPlatform.instance =
-      InMemorySharedPreferencesAsync.empty();
+      InMemorySharedPreferencesAsync.withData({
+        'mbsketch.language': const String.fromEnvironment(
+          'CAPTURE_LOCALE',
+          defaultValue: 'en',
+        ),
+      });
   final key = GlobalKey();
   runApp(
     RepaintBoundary(
@@ -36,9 +41,12 @@ Future<void> main() async {
       '${Directory.systemTemp.path}/mbsketch-publication',
     );
     await output.create(recursive: true);
-    await File('${output.path}/editor-en.png')
-        .writeAsBytes(bytes!.buffer.asUint8List());
-    stdout.writeln('README screenshot: ${output.path}/editor-en.png');
+    await File(
+      '${output.path}/editor-${const String.fromEnvironment('CAPTURE_LOCALE', defaultValue: 'en')}.png',
+    ).writeAsBytes(bytes!.buffer.asUint8List());
+    stdout.writeln(
+      'README screenshot: ${output.path}/editor-${const String.fromEnvironment('CAPTURE_LOCALE', defaultValue: 'en')}.png',
+    );
   } finally {
     image.dispose();
   }

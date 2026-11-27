@@ -192,7 +192,7 @@ void main() {
         expect(frame[pixel + 1], lessThan(10));
         expect(frame[pixel + 3], closeTo(128, 2));
         expect(
-          Directory('${sandbox.path}/opendoodler-exports').listSync(),
+          Directory('${sandbox.path}/mbsketch-exports').listSync(),
           isEmpty,
         );
       } finally {
@@ -208,7 +208,7 @@ void main() {
     'cancelling export stops frame production and removes the staging session',
     () async {
       final sandbox = await Directory.systemTemp.createTemp(
-        'opendoodler-cancel-test-',
+        'mbsketch-cancel-test-',
       );
       final previous = PathProviderPlatform.instance;
       PathProviderPlatform.instance = _Paths(sandbox.path);
@@ -233,7 +233,7 @@ void main() {
         );
         expect(delivered, lessThan(5));
         expect(
-          Directory('${sandbox.path}/opendoodler-exports').listSync(),
+          Directory('${sandbox.path}/mbsketch-exports').listSync(),
           isEmpty,
         );
       } finally {
@@ -248,9 +248,7 @@ void main() {
   test(
     'FFmpeg export creates missing cache root and produces exact frame count',
     () async {
-      final sandbox = await Directory.systemTemp.createTemp(
-        'opendoodler-test-',
-      );
+      final sandbox = await Directory.systemTemp.createTemp('mbsketch-test-');
       final original = PathProviderPlatform.instance;
       PathProviderPlatform.instance = _Paths('${sandbox.path}/missing-cache');
       final art = ArtworkStore();
@@ -292,7 +290,7 @@ void main() {
         expect(stream['r_frame_rate'], '30/1');
         expect(stream['nb_frames'], '45');
         expect(
-          Directory('${sandbox.path}/missing-cache/opendoodler-exports')
+          Directory('${sandbox.path}/missing-cache/mbsketch-exports')
               .listSync(),
           isEmpty,
         );

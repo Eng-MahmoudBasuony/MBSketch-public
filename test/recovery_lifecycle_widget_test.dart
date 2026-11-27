@@ -145,12 +145,14 @@ void main() {
     });
     await tester.pumpWidget(const MBSketchApp());
     final dynamic window = tester.state(find.byType(EditorWindow));
-    await tester.runAsync(() async {
+    await (() async {
       for (var i = 0; i < 250 && !(window.ready as bool); i++) {
-        await Future<void>.delayed(const Duration(milliseconds: 10));
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        );
         await tester.pump(const Duration(milliseconds: 10));
       }
-    });
+    })();
     expect(window.ready, true);
     // The intro emits transition at the end of its frame; render the destination
     // without advancing the recovery timer before returning to interactions.
@@ -160,10 +162,12 @@ void main() {
 
   Future<void> drain(WidgetTester tester) async {
     await tester.pump();
-    await tester.runAsync(() async {
-      await Future<void>.delayed(const Duration(milliseconds: 30));
+    await (() async {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 30)),
+      );
       await tester.pump();
-    });
+    })();
   }
 
   for (final entry in ['New', 'Open', 'Recent', 'Recover']) {
@@ -225,12 +229,14 @@ void main() {
             await tester.tap(find.text('Open Project').last);
         }
         await drain(tester);
-        await tester.runAsync(() async {
+        await (() async {
           for (var i = 0; i < 250 && !(window.launched as bool); i++) {
-            await Future<void>.delayed(const Duration(milliseconds: 10));
+            await tester.runAsync(
+              () => Future<void>.delayed(const Duration(milliseconds: 10)),
+            );
             await tester.pump();
           }
-        });
+        })();
         expect(window.launched, true);
         expect(editor.state.project.title, project.title);
         expect(prefs.writes, isEmpty);
@@ -294,7 +300,7 @@ void main() {
   );
 
   testWidgets(
-    'in-flight recovery writes overlap and complete out of order; late errors are guarded',
+    'in-flight recovery writes remain ordered; late errors are guarded',
     (tester) async {
       final project = DoodleProject(title: 'Recovery original');
       final prefs = _Preferences({
@@ -309,7 +315,19 @@ void main() {
       editor.change(editor.state.project.copyWith(title: 'Second'));
       await tester.pump();
       await tester.pump(const Duration(seconds: 2));
+      expect(prefs.pending, hasLength(1));
+      prefs.pending[0].complete();
+      await tester.pump();
       expect(prefs.pending, hasLength(2));
+      expect(
+        DoodleProject.decode(
+          (await prefs.getString(
+            'opendoodler.recovery',
+            const SharedPreferencesOptions(),
+          ))!,
+        ).title,
+        project.title,
+      );
       prefs.pending[1].complete();
       await tester.pump();
       expect(
@@ -320,17 +338,6 @@ void main() {
           ))!,
         ).title,
         'Second',
-      );
-      prefs.pending[0].complete();
-      await tester.pump();
-      expect(
-        DoodleProject.decode(
-          (await prefs.getString(
-            'opendoodler.recovery',
-            const SharedPreferencesOptions(),
-          ))!,
-        ).title,
-        project.title,
       );
       editor.change(editor.state.project.copyWith(title: 'Fails'));
       await tester.pump();
@@ -348,8 +355,11 @@ void main() {
       );
       await tester.pump();
       await tester.pump(const Duration(seconds: 2));
-      expect(prefs.pending, hasLength(5));
+      expect(prefs.pending, hasLength(4));
       await tester.pumpWidget(const SizedBox());
+      prefs.pending[3].completeError(StateError('QA late recovery failure'));
+      await tester.pump();
+      expect(prefs.pending, hasLength(5));
       prefs.pending[4].complete();
       await tester.pump();
       expect(
@@ -361,7 +371,6 @@ void main() {
         ).title,
         'Succeeds after close',
       );
-      prefs.pending[3].completeError(StateError('QA late recovery failure'));
       await tester.pump();
       expect(tester.takeException(), isNull);
       expect(find.textContaining('Recovery save failed:'), findsNothing);

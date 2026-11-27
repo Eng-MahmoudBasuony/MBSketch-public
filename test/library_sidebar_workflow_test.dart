@@ -269,14 +269,12 @@ void main() {
           final after = f.editor.state.project;
           await f.tap(find.byTooltip(f.label('Manage library')));
           expect(find.byType(LibraryManager), findsOneWidget);
-          await tester.runAsync(
-            () => tester.enterText(
-              find.descendant(
-                of: find.byType(LibraryManager),
-                matching: f.search,
-              ),
-              'Saved Beta',
+          await tester.enterText(
+            find.descendant(
+              of: find.byType(LibraryManager),
+              matching: f.search,
             ),
+            'Saved Beta',
           );
           await f.until(() => f.library.state.graphicsQuery == 'saved beta');
           await f.tap(find.byTooltip(f.label('Close')));

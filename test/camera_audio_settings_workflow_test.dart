@@ -1,3 +1,5 @@
+import 'support/async_test_driver.dart';
+
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -49,8 +51,24 @@ class SettingsApplicationFixture {
     await base.settle();
   }
 
-  Future<void> open() async =>
-      base.until(() => find.byType(Dialog).evaluate().isNotEmpty);
+  Future<void> open() async {
+    await base.until(() => find.byType(Dialog).evaluate().isNotEmpty);
+    await base.settle();
+    // Scene-audio preparation disables edit controls while real decoding runs.
+    // Exercise user intents only after the existing UI is ready to accept them.
+    await base.until(
+      () => find
+          .descendant(
+            of: dialog,
+            matching: find.byWidgetPredicate(
+              (w) => w is AbsorbPointer && w.absorbing,
+            ),
+          )
+          .evaluate()
+          .isEmpty,
+    );
+  }
+
   static Future<SettingsApplicationFixture> create(
     WidgetTester tester, {
     String locale = 'en',
@@ -224,7 +242,7 @@ void main() {
             // Unified narration drafts reject intervening document edits.
             expect(f.editor.state.project, same(beforeApply));
             await f.action('Cancel');
-            await pending;
+            await pumpPendingOperation(tester, pending);
             final retry = f.window.audioSettings(true);
             await f.open();
             await f.number('Trim start (seconds)', .5);
@@ -234,9 +252,9 @@ void main() {
                 .onVolume(.6);
             await f.base.settle();
             await f.action('Apply');
-            await retry;
+            await pumpPendingOperation(tester, retry);
           } else {
-            await pending;
+            await pumpPendingOperation(tester, pending);
           }
           final next = voice
               ? f.editor.state.scene.voiceover as AudioClip
@@ -284,7 +302,7 @@ void main() {
           expect(tester.widget<FilledButton>(apply).onPressed, isNull);
           await f.action('Remove audio');
           if (voice) await f.action('Apply');
-          await pending;
+          await pumpPendingOperation(tester, pending);
           expect(
             voice
                 ? f.editor.state.scene.voiceover
@@ -319,12 +337,12 @@ void main() {
         if (voice) {
           expect(f.editor.state.project, same(target));
           await f.action('Cancel');
-          await pending;
+          await pumpPendingOperation(tester, pending);
           expect(f.editor.state.scene.audioClips, isEmpty);
           expect(tester.takeException(), isNull);
           return;
         }
-        await pending;
+        await pumpPendingOperation(tester, pending);
         expect(f.editor.state.project.id, target.id);
         expect(f.editor.state.scene.id, 'new-target-scene');
         final next = voice
@@ -425,7 +443,7 @@ void main() {
         '${target.settings.outputSize.width.round()}',
       );
       await f.action('Save changes');
-      await pending;
+      await pumpPendingOperation(tester, pending);
       expect(f.editor.state.project.id, target.id);
       expect(f.editor.state.project.title, 'Local project title');
       expect(f.editor.state.scene, same(target.scenes.single));
@@ -470,7 +488,7 @@ void main() {
       expect(f.editor.state.project, same(target));
       expect(f.editor.canUndo, isFalse);
       await f.action('Cancel');
-      await pending;
+      await pumpPendingOperation(tester, pending);
       expect(f.editor.state.project, same(target));
       expect(tester.takeException(), isNull);
     },
@@ -523,7 +541,7 @@ void main() {
       findsOneWidget,
     );
     await f.action('Cancel');
-    await pending;
+    await pumpPendingOperation(tester, pending);
     expect(f.editor.state.project, same(original));
     expect(tester.takeException(), isNull);
   });

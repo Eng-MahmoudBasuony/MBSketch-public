@@ -36,16 +36,18 @@ void main() {
         child: const MBSketchApp(showDemo: true),
       ),
     );
-    await tester.runAsync(() async {
+    await (() async {
       for (
         var i = 0;
         i < 80 && find.byType(LayerHeader).evaluate().isEmpty;
         i++
       ) {
-        await Future<void>.delayed(const Duration(milliseconds: 50));
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)),
+        );
         await tester.pump();
       }
-    });
+    })();
     await tester.pumpAndSettle();
     // Keep both drag endpoints inside the viewport of the taller tools panel.
     await tester.drag(

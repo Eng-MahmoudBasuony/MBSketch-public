@@ -1,3 +1,5 @@
+import 'support/async_test_driver.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
@@ -208,13 +210,15 @@ Future<LibrarySidebarFixture> openTemplateFixture(
   // Drain ordinary waveform loading/disposal before the widget test completes.
   // This does not replace the waveform decoder or weaken its error behavior.
   addTearDown(() async {
-    await tester.runAsync(() async {
+    await (() async {
       await tester.pumpWidget(const SizedBox());
       for (var i = 0; i < 20; i++) {
-        await Future<void>.delayed(const Duration(milliseconds: 10));
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        );
         await tester.pump().timeout(const Duration(seconds: 3));
       }
-    });
+    })();
   });
   return f;
 }
@@ -420,7 +424,7 @@ void main() {
       await tester.pumpWidget(const SizedBox());
       gate.release.complete();
       await f.until(() => done);
-      await tester.runAsync(() => pending.timeout(const Duration(seconds: 3)));
+      await pumpPendingOperation(tester, pending);
       expect(error, isStateError);
       expect(f.editor.isClosed, isTrue);
     },

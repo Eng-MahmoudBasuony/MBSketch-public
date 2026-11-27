@@ -176,7 +176,7 @@ class BackgroundPicker extends StatelessWidget {
           const Padding(
             padding: EdgeInsets.only(top: 8),
             child: LText(
-              'Paper fills the canvas. Artwork keeps its colors and draws above the logo.',
+              'Paper fills the canvas. Artwork keeps its original colors.',
             ),
           ),
       ],

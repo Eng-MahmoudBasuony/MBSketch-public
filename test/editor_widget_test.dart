@@ -44,16 +44,18 @@ void main() {
     SharedPreferencesAsyncPlatform.instance =
         InMemorySharedPreferencesAsync.empty();
     await tester.pumpWidget(const MBSketchApp());
-    await tester.runAsync(() async {
+    await (() async {
       for (
         var i = 0;
         i < 30 && find.text('New Project').evaluate().isEmpty;
         i++
       ) {
-        await Future<void>.delayed(const Duration(milliseconds: 50));
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)),
+        );
         await tester.pump();
       }
-    });
+    })();
     await tester.pumpAndSettle();
     expect(find.text('New Project'), findsOneWidget);
     expect(find.text('Open Project'), findsOneWidget);
