@@ -1121,7 +1121,7 @@
     },
     {
       "id": "ordered-recovery-save-sessions",
-      "behavior": "Recovery retains its two-second debounce and selection/launcher timing, serializes dispatched writes and bounds eligible waiting work to the newest snapshot. Delayed or failed writes cannot reorder later recovery. Save completions are generation-scoped to the attached session; stale/closed results cannot restore a destination or emit state. Preserve errors, safe file updates, original document data and Undo. Close authorization and outer save feedback remain document-epoch scoped. Recent metadata mutations, including native bookmark completion and manual list changes, preserve invocation order and allow progress after failure.",
+      "behavior": "Recovery retains its two-second debounce and selection/launcher timing, serializes dispatched writes and bounds eligible waiting work to the newest snapshot. Delayed or failed writes cannot reorder later recovery. Save completions are generation-scoped to the attached session; stale/closed results cannot restore a destination or emit state. Preserve errors, safe file updates, original document data and Undo. Close authorization and outer save feedback remain document-epoch scoped. Recent metadata mutations, including native bookmark completion and manual list changes, preserve invocation order and allow progress after failure. Dialog ownership ends after transition removal on both normal pop and Navigator disposal; disposal cannot strand a pending push Future or owned draft/session cleanup.",
       "tests": [
         "test/recovery_save_debounce_test.dart",
         "test/recovery_lifecycle_widget_test.dart",
@@ -1129,7 +1129,8 @@
         "test/project_save_widget_test.dart",
         "test/project_save_session_widget_test.dart",
         "test/window_async_operation_boundaries_test.dart",
-        "test/recent_metadata_ordering_test.dart"
+        "test/recent_metadata_ordering_test.dart",
+        "test/dialog_completion_test.dart"
       ],
       "fixtures": [],
       "nativeTests": [],
@@ -1230,11 +1231,12 @@
     },
     {
       "id": "scene-settings-draft-identity",
-      "behavior": "Scene settings are an immutable draft borrowing the editor. Apply validates document epoch and selected scene ID, rejects conflicting owned fields, preserves current graphics/audio/unknown metadata and nested narration hold extensions, and commits once through existing Undo. Cancel/no-op does not mutate the document. Applied/cancelled drafts are sealed: duplicate Apply cannot repeat camera holds or history.",
+      "behavior": "Scene settings are an immutable draft borrowing the editor. Apply validates document epoch and selected scene ID, rejects conflicting owned fields, preserves current graphics/audio/unknown metadata and nested narration hold extensions, and commits once through existing Undo. Cancel/no-op does not mutate the document. Applied/cancelled drafts are sealed: duplicate Apply cannot repeat camera holds or history. Dialog ownership ends after transition removal on both normal pop and Navigator disposal; disposal cannot strand a pending push Future or owned draft/session cleanup.",
       "tests": [
         "test/scene_settings_cubit_test.dart",
         "test/scene_settings_widget_test.dart",
-        "test/camera_audio_settings_workflow_test.dart"
+        "test/camera_audio_settings_workflow_test.dart",
+        "test/dialog_completion_test.dart"
       ],
       "fixtures": [],
       "nativeTests": [],
@@ -1244,7 +1246,7 @@
     },
     {
       "id": "native-file-export-session-ownership",
-      "behavior": "One export workflow owns encoding, delivery and temporary output. Native video delivery streams from an owned file without materializing the encoded file on the Dart heap; legacy byte APIs preserve decoded frames/audio and errors. Join cancelled encoder/FIFO work before deleting staging, retain primary failures and report cleanup failures separately. Save cancellation differs from successful delivery; committed destinations survive late cancellation. Path grants, temporary-source validation and atomic native replacement protect existing files; browser download initiation is not reported as a verified saved disk file. A synchronous whole-workflow latch covers chooser, preparation and batch work; duplicate export requests share one operation and stale or unmounted windows cannot start it.",
+      "behavior": "One export workflow owns encoding, delivery and temporary output. Native video delivery streams from an owned file without materializing the encoded file on the Dart heap; legacy byte APIs preserve decoded frames/audio and errors. Join cancelled encoder/FIFO work before deleting staging, retain primary failures and report cleanup failures separately. Save cancellation differs from successful delivery; committed destinations survive late cancellation. Path grants, temporary-source validation and atomic native replacement protect existing files; browser download initiation is not reported as a verified saved disk file. A synchronous whole-workflow latch covers chooser, preparation and batch work; duplicate export requests share one operation and stale or unmounted windows cannot start it. Dialog ownership ends after transition removal on both normal pop and Navigator disposal; disposal cannot strand a pending push Future or owned draft/session cleanup.",
       "tests": [
         "test/export_session_cubit_test.dart",
         "test/export_artifact_delivery_test.dart",
@@ -1258,7 +1260,8 @@
         "test/export_artifact_native_test.dart",
         "test/export_file_copy_native_test.dart",
         "test/video_logo_export_native_test.dart",
-        "test/window_async_operation_boundaries_test.dart"
+        "test/window_async_operation_boundaries_test.dart",
+        "test/dialog_completion_test.dart"
       ],
       "fixtures": [],
       "nativeTests": [],

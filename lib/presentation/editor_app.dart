@@ -97,6 +97,7 @@ import '../application/preview_start_operation.dart';
 import '../engine/library_graphic_validator.dart';
 import 'library/library_manager.dart';
 import 'svg_import_notice.dart';
+import 'dialog_completion.dart';
 import 'svg_guide_dialog.dart';
 import 'settings/audio_settings_content.dart';
 import 'settings/settings_widgets.dart';
@@ -817,8 +818,7 @@ class _EditorWindowState extends State<EditorWindow>
     final popped = navigator.push(route);
     // TransitionRoute.completed also settles if its Navigator is disposed,
     // unlike the popped Future alone. Keep the owner's dialog lifetime bounded.
-    final result = await Future.any<String?>([popped, route.completed]);
-    await route.completed;
+    final result = await waitForDialogCompletion(route, popped);
     if (!current()) return false;
     if (result == 'discard') return true;
     if (result == 'save') {
@@ -1359,7 +1359,10 @@ class _EditorWindowState extends State<EditorWindow>
 
   Future<void> addAsset(Map<String, dynamic> item) async {
     final source = await rootBundle.loadString(item['asset']);
-    final g = Graphic(name: item['name'], svg: prepareBuiltInArtwork(source, item));
+    final g = Graphic(
+      name: item['name'],
+      svg: prepareBuiltInArtwork(source, item),
+    );
     editor.add(g);
   }
 
@@ -1541,8 +1544,7 @@ class _EditorWindowState extends State<EditorWindow>
         ),
       );
       final popped = navigator.push(chooser);
-      format = await Future.any<String?>([popped, chooser.completed]);
-      await chooser.completed;
+      format = await waitForDialogCompletion(chooser, popped);
     } finally {
       await deliverySession.close();
     }
@@ -1664,8 +1666,7 @@ class _EditorWindowState extends State<EditorWindow>
     } finally {
       await session.close();
       if (route.isActive) route.navigator?.removeRoute(route);
-      await shown;
-      await route.completed;
+      await waitForDialogCompletion(route, shown);
       if (identical(_activeExportSession, session)) _activeExportSession = null;
       if (mounted) setState(() => exporting = false);
     }
@@ -4032,8 +4033,8 @@ class _EditorWindowState extends State<EditorWindow>
       ),
     );
     try {
-      await Navigator.of(context).push(route);
-      await route.completed;
+      final popped = Navigator.of(context).push(route);
+      await waitForDialogCompletion(route, popped);
     } finally {
       await draft.close();
     }
