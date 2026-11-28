@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.8.176",
+    "build": 241,
+    "en": [
+      "Use the black fineliner from the README preview as the drawing hand in the built-in demo."
+    ],
+    "ar": [
+      "استخدام اليد بالقلم الأسود الرفيع من معاينة README في المشهد التجريبي المدمج."
+    ]
+  },
+  {
     "version": "0.8.175",
     "build": 240,
     "en": [

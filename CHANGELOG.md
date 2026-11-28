@@ -1,3 +1,7 @@
+# 0.8.176
+
+- Use the black fineliner from the README preview as the drawing hand in the built-in demo.
+
 # 0.8.175
 
 - Protect delayed scene-settings and save sessions from replacing newer document data. Order recovery writes and make library paging, upserts and rename recovery consistent.
