@@ -8,6 +8,7 @@ import 'dart:ui' as ui;
 import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:mbsketch/application/default_demo_project.dart';
+import 'package:mbsketch/domain/drawing_hands.dart';
 import 'package:mbsketch/engine/artwork.dart';
 import 'package:mbsketch/engine/renderer.dart';
 import 'package:mbsketch/engine/timeline.dart';
@@ -54,10 +55,20 @@ Future<void> _run() async {
   var code = 0;
   try {
     final defaultProject = await createDefaultDemoProject();
-    // Only export resolution differs from the default; logical 960×540 layout,
-    // graphic identity, timing, artwork, hands and animation stay intact.
+    const handAsset = String.fromEnvironment('DEMO_HAND_ASSET');
+    final handIndex = additionalHands.indexWhere(
+      (hand) => hand.asset == handAsset,
+    );
+    if (handAsset.isNotEmpty && handIndex < 0) {
+      throw ArgumentError.value(
+        handAsset,
+        'DEMO_HAND_ASSET',
+        'Unknown drawing hand',
+      );
+    }
     final project = defaultProject.copyWith(
       settings: defaultProject.settings.copyWith(
+        hand: handAsset.isEmpty ? null : handIndex + 6,
         videoWidth: 1920,
         videoHeight: 1080,
       ),
