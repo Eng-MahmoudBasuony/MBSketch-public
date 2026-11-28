@@ -13,6 +13,8 @@ import 'package:mbsketch/features/audio_leveling/presentation/audio_leveling_dia
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:mbsketch/l10n/app_strings.dart';
 
+import 'support/async_test_driver.dart';
+
 class TestEngine implements LoudnessEngine {
   int measurements = 0, renders = 0;
   double verificationError = 0;
@@ -250,7 +252,7 @@ void main() {
         tester,
       ) async {
         final f = Fixture();
-        addTearDown(() => tester.runAsync(f.close));
+        addTearDown(() => pumpPendingOperation(tester, f.close()));
         await tester.runAsync(f.cubit.analyze);
         await tester.binding.setSurfaceSize(size);
         addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -372,7 +374,7 @@ void main() {
       tester,
     ) async {
       final f = Fixture();
-      addTearDown(() => tester.runAsync(f.close));
+      addTearDown(() => pumpPendingOperation(tester, f.close()));
       addTearDown(() => tester.binding.setSurfaceSize(null));
       await tester.binding.setSurfaceSize(const Size(900, 700));
       await tester.pumpWidget(
@@ -416,7 +418,7 @@ void main() {
       tester,
     ) async {
       final f = Fixture();
-      addTearDown(() => tester.runAsync(f.close));
+      addTearDown(() => pumpPendingOperation(tester, f.close()));
       addTearDown(() => tester.binding.setSurfaceSize(null));
       await tester.binding.setSurfaceSize(const Size(900, 700));
       final original = f.editor.state.project;
@@ -450,9 +452,7 @@ void main() {
         final deadline = Stopwatch()..start();
         while (f.cubit.state.busy &&
             deadline.elapsed < const Duration(seconds: 2)) {
-          await tester.runAsync(
-            () => Future<void>.delayed(const Duration(milliseconds: 1)),
-          );
+          await pumpRealIoFrame(tester);
         }
       })();
       await tester.pumpAndSettle();

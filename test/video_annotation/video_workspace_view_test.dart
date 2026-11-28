@@ -1,3 +1,5 @@
+import '../support/async_test_driver.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/video_annotation/application/video_workspace_session.dart';
@@ -55,7 +57,7 @@ void main() {
         expect(find.text('Tracking target 1'), findsNothing);
         expect(session.document.state.revision, 0);
         await tester.pumpWidget(const SizedBox());
-        await tester.runAsync(session.close);
+        await disposeWidgetFixture(tester, session.close);
         expect(tester.takeException(), isNull);
       },
     );
@@ -126,7 +128,7 @@ void main() {
         expect(session.document.state.revision, 0);
         expect(tester.takeException(), isNull);
         await tester.pumpWidget(const SizedBox());
-        await tester.runAsync(session.close);
+        await disposeWidgetFixture(tester, session.close);
       },
     );
   }
@@ -175,7 +177,7 @@ void main() {
       session.document.undo();
       expect(session.document.state.document, same(original));
       await tester.pumpWidget(const SizedBox());
-      await tester.runAsync(session.close);
+      await disposeWidgetFixture(tester, session.close);
       expect(tester.takeException(), isNull);
     },
   );
@@ -217,7 +219,7 @@ void main() {
       expect(session.document.state.document, same(original));
       expect(find.byType(ListTile), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
-      await tester.runAsync(session.close);
+      await disposeWidgetFixture(tester, session.close);
       expect(tester.takeException(), isNull);
     },
   );

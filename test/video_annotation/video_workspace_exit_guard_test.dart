@@ -1,3 +1,5 @@
+import '../support/async_test_driver.dart';
+
 import 'dart:ui' show AppExitResponse;
 
 import 'package:flutter/material.dart';
@@ -58,7 +60,8 @@ void main() {
       expect(primaryCalls, 2);
       listener.dispose();
       review.close();
-      await tester.runAsync(
+      await disposeWidgetFixture(
+        tester,
         () => Future.wait([files.close(), importer.close()]),
       );
     },
@@ -112,7 +115,8 @@ void main() {
         expect(find.text('Workspace'), findsNothing);
         expect(access.file, isNull);
         await tester.pumpWidget(const SizedBox());
-        await tester.runAsync(
+        await disposeWidgetFixture(
+          tester,
           () => Future.wait([files.close(), importer.close()]),
         );
       },
@@ -176,7 +180,8 @@ void main() {
         reason: 'application response must not pop only one route',
       );
       await tester.pumpWidget(const SizedBox());
-      await tester.runAsync(
+      await disposeWidgetFixture(
+        tester,
         () => Future.wait([files.close(), importer.close()]),
       );
       expect(
@@ -227,7 +232,10 @@ void main() {
     expect(find.text('Workspace'), findsNothing);
     expect(find.text('Home'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
-    await tester.runAsync(() => Future.wait([files.close(), importer.close()]));
+    await disposeWidgetFixture(
+      tester,
+      () => Future.wait([files.close(), importer.close()]),
+    );
   });
 
   testWidgets('cancelled save keeps route and document unsaved', (
@@ -273,7 +281,10 @@ void main() {
     expect(files.state.save!.state.error, isNull);
     expect(files.state.save!.hasUnsavedChanges, isTrue);
     await tester.pumpWidget(const SizedBox());
-    await tester.runAsync(() => Future.wait([files.close(), importer.close()]));
+    await disposeWidgetFixture(
+      tester,
+      () => Future.wait([files.close(), importer.close()]),
+    );
   });
   for (final outcome in ['success', 'failure', 'new-edit']) {
     testWidgets(
@@ -340,7 +351,8 @@ void main() {
           );
         }
         await tester.pumpWidget(const SizedBox());
-        await tester.runAsync(
+        await disposeWidgetFixture(
+          tester,
           () => Future.wait([files.close(), importer.close()]),
         );
       },

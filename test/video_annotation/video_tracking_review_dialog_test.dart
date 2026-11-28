@@ -1,3 +1,5 @@
+import '../support/async_test_driver.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/video_annotation/application/video_workspace_session.dart';
@@ -132,7 +134,7 @@ void main() {
           3,
         );
         await tester.pumpWidget(const SizedBox());
-        await tester.runAsync(session.close);
+        await disposeWidgetFixture(tester, session.close);
         expect(tester.takeException(), isNull);
       },
     );

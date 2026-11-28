@@ -9,6 +9,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/application/editor_cubit.dart';
 import 'package:mbsketch/application/library_cubit.dart';
+import 'package:mbsketch/engine/flutter_demo_artwork.dart'
+    show dashDemoAsset, flutterDemoAsset;
 import 'package:mbsketch/domain/project.dart';
 import 'package:mbsketch/presentation/editor_app.dart';
 import 'package:mbsketch/presentation/library/library_manager.dart';
@@ -28,8 +30,12 @@ const librarySidebarSvg =
 final class LibrarySidebarPreferences extends InMemorySharedPreferencesAsync {
   LibrarySidebarPreferences(super.data) : super.withData();
   bool failLibraryRead = false;
+  int libraryReads = 0;
   @override
   Future<String?> getString(String key, SharedPreferencesOptions options) {
+    if (key.startsWith('mbsketch.library.')) {
+      libraryReads++;
+    }
     if (failLibraryRead && key.startsWith('mbsketch.library.')) {
       throw StateError('QA library read failed');
     }
@@ -331,17 +337,42 @@ void main() {
     testWidgets('real library batch/page/key reset $width', (tester) async {
       final f = await LibrarySidebarFixture.open(tester, width: width);
       await f.tab('Graphics');
-      expect(f.tester.widget<PagedLibraryGrid>(f.grid).itemCount, 25);
+      final builtIns = (f.window.catalog as List<Map<String, dynamic>>)
+          .where((item) => item['category'] == 'Graphics')
+          .toList();
+      final builtInCount = builtIns.length;
+      expect(
+        builtIns.map((item) => item['asset']).toSet(),
+        hasLength(builtInCount),
+      );
+      for (final asset in [dashDemoAsset, flutterDemoAsset]) {
+        expect(builtIns.where((item) => item['asset'] == asset), hasLength(1));
+      }
+      expect(
+        f.tester.widget<PagedLibraryGrid>(f.grid).itemCount,
+        builtInCount + 20,
+      );
       expect(f.visibleCount, 20);
+      final savedFirstPage = f.library.state.graphics;
+      final readsBeforeLocalBatch = f.preferences.libraryReads;
       await f.tap(find.text(f.label('Load more graphics')));
-      expect(f.visibleCount, 25);
+      expect(f.visibleCount, builtInCount + 20);
+      expect(f.library.state.graphics, same(savedFirstPage));
+      expect(f.preferences.libraryReads, readsBeforeLocalBatch);
       expect(f.library.state.graphics.length, 20);
       await f.tap(find.text(f.label('Load more graphics')));
       await f.until(() => f.library.state.graphics.length == 40);
-      expect(f.visibleCount, 45);
+      expect(f.visibleCount, builtInCount + 40);
+      expect(f.library.state.graphics.map((g) => g.id).toSet(), hasLength(40));
       await f.tap(find.text(f.label('Load more graphics')));
       await f.until(() => !f.library.state.hasMoreGraphics);
-      expect(f.visibleCount, 47);
+      final totalSaved = LibrarySidebarFixture.graphics().length;
+      expect(f.visibleCount, builtInCount + totalSaved);
+      expect(f.library.state.graphics, hasLength(totalSaved));
+      expect(
+        f.library.state.graphics.map((g) => g.id).toSet(),
+        hasLength(totalSaved),
+      );
       final expanded = tester.state(
         find.descendant(of: f.grid, matching: find.byType(Scrollable)),
       );

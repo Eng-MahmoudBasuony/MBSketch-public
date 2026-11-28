@@ -71,12 +71,13 @@ This panel image is an automated UI reference fixture; the editor images above a
 - Flutter **3.47.9** with Dart **3.13.7** is the local validation toolchain. Check `pubspec.yaml` before using a different SDK.
 - Platform tooling for your target; macOS builds require Xcode and its command-line tools.
 - For native helper builds and export integration tests: **CMake**, **FFmpeg** and **FFprobe**.
+- **Node.js** on `PATH` for the bundled Web Arabic/HarfBuzz regression check.
 - The first macOS helper build downloads a pinned OpenCV source tree. Allow network access, disk space and build time.
 
 On macOS, install the additional build/test tools if needed:
 
 ```sh
-brew install cmake ffmpeg
+brew install cmake ffmpeg node
 ```
 
 ### Run the editor
@@ -100,7 +101,7 @@ For the browser target:
 flutter run -d chrome
 ```
 
-Node/npm are needed only when rebuilding the vendored web encoder with `tool/web_encoder/vendor.sh`.
+npm is needed when rebuilding the vendored web encoder with `tool/web_encoder/vendor.sh`; Node.js is also used by the Web Arabic shaping regression check.
 
 ### Create your first animation
 

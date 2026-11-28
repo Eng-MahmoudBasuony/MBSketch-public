@@ -1,3 +1,5 @@
+import 'support/async_test_driver.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -237,7 +239,7 @@ void main() {
           expect(audio.disposals, 0);
           expect(editor.isClosed, isFalse);
           expect(director.isClosed, isFalse);
-          await tester.runAsync(() async {
+          await disposeWidgetFixture(tester, () async {
             await director.close();
             await studio.close();
             await editor.close();

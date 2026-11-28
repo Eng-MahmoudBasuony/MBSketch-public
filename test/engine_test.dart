@@ -167,7 +167,35 @@ void main() {
     final catalog = jsonDecode(
       await rootBundle.loadString('assets/library/catalog.json'),
     ) as List;
-    expect(catalog.length, 15);
+    const legacyAssets = {
+      'assets/library/shape-Rectangle.svg',
+      'assets/library/shape-Rectangle-rounded.svg',
+      'assets/library/shape-Square.svg',
+      'assets/library/shape-Square-rounded.svg',
+      'assets/library/shape-Circle.svg',
+      'assets/library/shape-Ellipse-Vertical.svg',
+      'assets/library/shape-Line-Horizontal.svg',
+      'assets/library/shape-Triangle.svg',
+      'assets/library/shape-Speech-Bubble.svg',
+      'assets/library/shape-Thought-Bubble.svg',
+      'assets/library/peep-102.svg',
+      'assets/library/peep-43.svg',
+      'assets/library/peep-61.svg',
+      'assets/library/peep-64.svg',
+      'assets/library/undraw_love_is_in_the_air_4uud.svg',
+    };
+    const officialAssets = {
+      'assets/library/flutter-dash.svg',
+      'assets/library/flutter-logomark.svg',
+    };
+    final expectedAssets = {...legacyAssets, ...officialAssets};
+    final assetPaths = catalog.map((item) => item['asset']).toList();
+    expect(assetPaths, unorderedEquals(expectedAssets));
+    expect(
+      assetPaths.toSet(),
+      hasLength(assetPaths.length),
+      reason: 'Every legacy and official asset must appear exactly once',
+    );
     for (final item in catalog) {
       final svg = await rootBundle.loadString(item['asset']);
       final a = await art.load(Graphic(svg: svg));

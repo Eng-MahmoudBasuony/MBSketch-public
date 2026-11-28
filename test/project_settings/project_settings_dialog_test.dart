@@ -1,3 +1,5 @@
+import '../support/async_test_driver.dart';
+
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -220,7 +222,7 @@ void main() {
           expect(editor.state.plan, same(sharedPlan));
           expect(tester.takeException(), isNull);
           await tester.pumpWidget(const SizedBox());
-          await tester.runAsync(() async {
+          await disposeWidgetFixture(tester, () async {
             await cubit.close();
             await editor.close();
             await art.dispose();
@@ -315,7 +317,7 @@ void main() {
         expect(editor.canUndo, isFalse);
       }
       await tester.pumpWidget(const SizedBox());
-      await tester.runAsync(() async {
+      await disposeWidgetFixture(tester, () async {
         await editor.close();
         await art.dispose();
       });

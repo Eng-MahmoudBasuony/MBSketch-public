@@ -257,7 +257,7 @@
     },
     {
       "id": "narration-loudness",
-      "behavior": "Selected narration reaches the chosen reference, matching/silent clips remain valid, original backups persist, cancel changes nothing, and apply is one Undo operation. Shared leveling draft supports editor history and video audio drafts with identical prepared-payload validation, unchanged matched clips, stale cancellation and explicit borrowed ownership; video outer Apply remains one Undo. First-use sandbox caches are created before waveform or loudness codec jobs; both success and failure clean temporary children. Owner-specific validation rejection remains visible in review with results retained and no successful apply; retry requires a new analysis.",
+      "behavior": "Selected narration reaches the chosen reference, matching/silent clips remain valid, original backups persist, cancel changes nothing, and apply is one Undo operation. Shared leveling draft supports editor history and video audio drafts with identical prepared-payload validation, unchanged matched clips, stale cancellation and explicit borrowed ownership; video outer Apply remains one Undo. First-use sandbox caches are created before waveform or loudness codec jobs; both success and failure clean temporary children. Owner-specific validation rejection remains visible in review with results retained and no successful apply; retry requires a new analysis. Widget fixtures retain fake-clock ownership while advancing real I/O and fake callbacks during analysis and teardown; route cancel, apply and no-op must complete with unchanged document/history assertions.",
       "tests": [
         "test/audio_leveling_test.dart",
         "test/audio_leveling_hosted_test.dart",
@@ -1291,6 +1291,36 @@
       "manualChecks": [
         "Run the native QA tool tool/profiling/default_demo_visual.dart against the real createDefaultDemoProject factory. Inspect actual 1080p source-derived start/mid/final PNG stages and decoded MP4 frames: complete Dash bird, correct Flutter logomark colors/gradient/shadow, hand attached to visible source contours, no invisible viewport drawing, no clipped/merged layers. Record the actual command/artifacts and distinguish automated pixel tests from manual visual acceptance.",
         "In a normal launch, add the first Flutter + Dash starter template and both top Graphics items; select/move/edit them independently, Undo/Redo, save/reopen and confirm preexisting document/library entries remain. Check English/light and Arabic/dark layouts; original visual reference images must remain unchanged."
+      ]
+    },
+    {
+      "id": "widget-fixture-disposal-clock-ownership",
+      "behavior": "Widget fixtures unmount borrowers before disposing owned controllers, subscriptions and artwork. Disposal begins in the fake zone and advances real I/O plus fake callbacks; native/codec setup stays in its required execution zone. Preserve the original disposal failure, all product/history assertions and bounded test completion; no timeout increases or skipped tests.",
+      "tests": [
+        "test/widget_fixture_disposal_test.dart",
+        "test/artwork_completion_preview_test.dart",
+        "test/script_studio_widget_test.dart",
+        "test/project_settings/project_settings_dialog_test.dart",
+        "test/video_annotation/video_drawing_viewport_test.dart",
+        "test/video_annotation/video_tracking_review_dialog_test.dart",
+        "test/video_annotation/video_workspace_view_test.dart",
+        "test/video_annotation/video_target_selection_dialog_test.dart",
+        "test/video_annotation/video_workspace_exit_guard_test.dart",
+        "test/video_annotation/video_ink_viewport_test.dart",
+        "test/video_annotation/video_ink_viewport_seek_test.dart",
+        "test/video_annotation/video_transport_test.dart",
+        "test/video_annotation/video_tracking_outline_test.dart",
+        "test/video_annotation/video_library_dialog_test.dart",
+        "test/layers/layers_workspace_test.dart",
+        "test/director_spend_widget_test.dart",
+        "test/video_director_widget_test.dart"
+      ],
+      "fixtures": [
+        "test/support/async_test_driver.dart"
+      ],
+      "nativeTests": [],
+      "manualChecks": [
+        "Run the complete native-enabled suite under caffeinate with inherited PATH. Preserve logs and investigate any stall separately; passing this fixture contract does not establish a fix for an unreproduced native-codec or system-idle incident."
       ]
     }
   ]

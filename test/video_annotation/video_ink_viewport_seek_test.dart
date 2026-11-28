@@ -1,3 +1,5 @@
+import '../support/async_test_driver.dart';
+
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -68,11 +70,11 @@ void main() {
     }
     expect(captures[0], isNot(equals(captures[1])));
     await tester.pumpWidget(const SizedBox());
-    await tester.runAsync(() async {
+    await disposeWidgetFixture(tester, () async {
       await playback.close();
       await player.close();
       await ink.close();
-      store.dispose();
+      await store.dispose();
     });
   });
 }

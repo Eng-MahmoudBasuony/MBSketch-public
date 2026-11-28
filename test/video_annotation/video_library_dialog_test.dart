@@ -1,3 +1,5 @@
+import '../support/async_test_driver.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -107,7 +109,7 @@ void main() {
           expect(library.isClosed, isFalse);
           expect(tester.takeException(), isNull);
           await tester.pumpWidget(const SizedBox());
-          await tester.runAsync(() async {
+          await disposeWidgetFixture(tester, () async {
             await library.close();
             await session.close();
           });

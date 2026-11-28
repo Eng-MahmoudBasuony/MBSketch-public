@@ -1,3 +1,5 @@
+import 'support/async_test_driver.dart';
+
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -114,7 +116,7 @@ void main() {
       expect(operation.snapshot.newOperationRequested, true);
       expect(operation.snapshot.record!.used(DirectorSpendKind.text), 1);
       await tester.pumpWidget(const SizedBox.shrink());
-      await tester.runAsync(() async {
+      await disposeWidgetFixture(tester, () async {
         await director.close();
         await ai.close();
         await operation.close();

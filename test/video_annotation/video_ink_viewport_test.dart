@@ -1,3 +1,5 @@
+import '../support/async_test_driver.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/engine/artwork.dart';
@@ -67,11 +69,11 @@ void main() {
       );
       await tester.pump();
       expect(tester.takeException(), isNull);
-      await tester.runAsync(() async {
+      await disposeWidgetFixture(tester, () async {
         await playback.close();
         await player.close();
         await ink.close();
-        store.dispose();
+        await store.dispose();
       });
     },
   );

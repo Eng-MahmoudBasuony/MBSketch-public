@@ -1,3 +1,5 @@
+import '../support/async_test_driver.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/drawing/drawing_surface.dart';
@@ -77,7 +79,7 @@ void main() {
         expect(result!.target.viewport.toCoordinates(), [0, 0, 1920, 1080]);
         expect(session.document.state.revision, 0);
         await tester.pumpWidget(const SizedBox());
-        await tester.runAsync(session.close);
+        await disposeWidgetFixture(tester, session.close);
         expect(tester.takeException(), isNull);
       },
     );

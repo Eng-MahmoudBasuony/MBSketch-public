@@ -1,3 +1,5 @@
+import '../support/async_test_driver.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -246,7 +248,7 @@ void main() {
             await tester.pumpWidget(const SizedBox());
             await panel.close();
             await editor.close();
-            await tester.runAsync(art.dispose);
+            await disposeWidgetFixture(tester, art.dispose);
             reveal.dispose();
           },
 

@@ -1,3 +1,5 @@
+import 'support/async_test_driver.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/application/artwork_completion_preview.dart';
@@ -108,7 +110,7 @@ void main() {
         ),
       );
       expect(artwork!.size, const Size(10, 10));
-      await tester.runAsync(store.dispose);
+      await disposeWidgetFixture(tester, store.dispose);
     },
   );
 }

@@ -1,3 +1,5 @@
+import '../support/async_test_driver.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/video_annotation/application/video_playback_cubit.dart';
@@ -31,7 +33,7 @@ void main() {
     expect(playback.state.frame!.presentationTime, Duration.zero);
     await tester.pumpWidget(const SizedBox());
     expect(tester.takeException(), isNull);
-    await tester.runAsync(() async {
+    await disposeWidgetFixture(tester, () async {
       await playback.close();
       await player.close();
     });
@@ -86,7 +88,7 @@ void main() {
       await tester.pump();
       expect(seeks, 1);
       await tester.pumpWidget(const SizedBox());
-      await tester.runAsync(() async {
+      await disposeWidgetFixture(tester, () async {
         await playback.close();
         await player.close();
       });

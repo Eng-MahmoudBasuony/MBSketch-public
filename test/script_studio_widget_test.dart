@@ -1,3 +1,5 @@
+import 'support/async_test_driver.dart';
+
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -57,10 +59,10 @@ void main() {
           artworks: art,
         );
         addTearDown(() async {
-          if (!c.isClosed) {
-            await tester.runAsync(c.close);
-          }
-          await tester.runAsync(art.dispose);
+          await disposeWidgetFixture(tester, () async {
+            if (!c.isClosed) await c.close();
+            await art.dispose();
+          });
         });
         await tester.runAsync(() => art.load(Graphic(svg: a.svg)));
         List<Scene>? result;

@@ -156,10 +156,23 @@ void main() {
           find.descendant(of: row, matching: find.byType(LayerHeader)),
           findsOneWidget,
         );
-        await tester.tap(
-          find.descendant(of: row, matching: find.byType(LayerHeader)),
+        // Header centers may be occupied by accessible lock/visibility
+        // targets. Select through the actual layer label, as a user would.
+        final label = find.descendant(
+          of: row,
+          matching: find.text(graphic.name),
         );
+        expect(label, findsOneWidget);
+        await tester.ensureVisible(label);
+        await tester.tap(label);
         await settle();
+        final dynamic window = tester.state(find.byType(EditorWindow));
+        expect(window.editor.state.selection, {graphic.id});
+        final Graphic selected = window.editor.state.scene.graphics.singleWhere(
+          (Graphic current) => current.id == graphic.id,
+        );
+        expect(selected.locked, graphic.locked);
+        expect(selected.visible, graphic.visible);
         final tabs = find.byType(SegmentedButton<LayerInspectorTab>);
         await tester.tap(
           find.descendant(of: tabs, matching: find.text('Timing')),

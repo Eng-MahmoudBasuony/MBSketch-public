@@ -1,3 +1,5 @@
+import '../support/async_test_driver.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/drawing/drawing_stroke.dart';
@@ -73,7 +75,7 @@ void main() {
       expect(session.document.state.document, same(original));
       expect(session.drawing.state.points, isEmpty);
       await tester.pumpWidget(const SizedBox());
-      await tester.runAsync(session.close);
+      await disposeWidgetFixture(tester, session.close);
       expect(tester.takeException(), isNull);
     },
   );

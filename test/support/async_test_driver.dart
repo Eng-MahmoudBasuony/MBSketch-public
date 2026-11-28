@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Yield real I/O first, then drive Flutter's fake clock in the test zone.
@@ -45,4 +48,15 @@ Future<T> pumpPendingOperation<T>(
   );
   if (failure != null) Error.throwWithStackTrace(failure!, failureStack!);
   return result as T;
+}
+
+/// Release widget borrowers before their owner. Invoke disposal in the test's
+/// fake zone, then drive both clocks: runAsync must not await a close Future
+/// whose stream callbacks or planning work belong to the fake zone.
+Future<void> disposeWidgetFixture(
+  WidgetTester tester,
+  FutureOr<void> Function() dispose,
+) async {
+  await tester.pumpWidget(const SizedBox());
+  await pumpPendingOperation(tester, Future<void>.sync(dispose));
 }

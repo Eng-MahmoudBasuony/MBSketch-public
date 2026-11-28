@@ -1,3 +1,5 @@
+import '../support/async_test_driver.dart';
+
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -107,7 +109,7 @@ void main() {
       expect(ink(snapshots[1], 20, 30), isTrue);
       expect(ink(snapshots[2], 20, 30), isFalse);
       await tester.pumpWidget(const SizedBox());
-      await tester.runAsync(() async {
+      await disposeWidgetFixture(tester, () async {
         await clock.close();
         await player.close();
       });
