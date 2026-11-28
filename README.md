@@ -47,12 +47,12 @@ Arrange SVG artwork and text in scenes, control the drawing order and camera, an
 
 [GitHub Releases](https://github.com/Eng-MahmoudBasuony/MBSketch-public/releases) provides source archives. To try the editor, download the source and build or run it locally with Flutter.
 
-| Platform | What has been verified |
-| --- | --- |
-| macOS | Primary platform for editor, release build, and native export testing. |
-| Web | Release build and Chrome checks. ProRes MOV export requires the native encoder. |
-| Windows and Linux | Source targets are available for local evaluation. Editor, audio, file dialogs, and export need platform testing. |
-| Android and iOS | Source targets are available for device or emulator testing. Touch, permissions, and file delivery need physical-device testing. Running on an iPhone requires signing in Xcode. |
+| Platform | Status | Scope |
+| --- | --- | --- |
+| macOS | ✅ Tested | Editor, release build, and native export. |
+| Web | ✅ Tested in Chrome | Release build and browser checks. Transparent ProRes MOV export requires the native encoder. |
+| Windows and Linux | 🧪 Local evaluation | Editor, audio, file dialogs, and export still need platform testing. |
+| Android and iOS | 🧪 Local evaluation | Touch, permissions, and file delivery still need physical-device testing. A physical iPhone requires signing in Xcode. |
 
 See the [installation guide](docs/INSTALLATION.md) for setup and commands for each platform.
 
