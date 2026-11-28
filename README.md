@@ -14,6 +14,7 @@
 <p align="center">
   <a href="#key-features">Key Features</a> ·
   <a href="#how-to-use">How to Use</a> ·
+  <a href="#platform-support">Platform Support</a> ·
   <a href="#building-from-source">Building from Source</a> ·
   <a href="#export">Export</a> ·
   <a href="#development">Development</a> ·
@@ -42,6 +43,19 @@ Arrange SVG artwork and text in scenes, control the drawing order and camera, an
 3. Add narration or background audio on the timeline, then play the preview to check the drawing order and timing.
 4. Save the editable project as a `.mbsketch` file. Select **Export** and choose **MP4** to create a video with audio.
 
+## Platform Support
+
+[GitHub Releases](https://github.com/Eng-MahmoudBasuony/MBSketch-public/releases) provides source archives. To try the editor, download the source and build or run it locally with Flutter.
+
+| Platform | What has been verified |
+| --- | --- |
+| macOS | Primary platform for editor, release build, and native export testing. |
+| Web | Release build and Chrome checks. ProRes MOV export requires the native encoder. |
+| Windows and Linux | Source targets are available for local evaluation. Editor, audio, file dialogs, and export need platform testing. |
+| Android and iOS | Source targets are available for device or emulator testing. Touch, permissions, and file delivery need physical-device testing. Running on an iPhone requires signing in Xcode. |
+
+See the [installation guide](docs/INSTALLATION.md) for setup and commands for each platform.
+
 ## Building from Source
 
 On macOS, install Flutter 3.47.9, Xcode with its command-line tools, and CMake. The first native build downloads a pinned OpenCV source tree, so it requires an internet connection. FFmpeg and FFprobe are required for native export tests.
@@ -62,8 +76,6 @@ flutter build macos --release
 ```
 
 The application bundle is written to `build/macos/Build/Products/Release/MBSketch.app`. To launch the included demo in development, use `flutter run -d macos --dart-define=DEMO=true`.
-
-See the [installation guide](docs/INSTALLATION.md) for source downloads, setup on other platforms, and current support status.
 
 ## Export
 
