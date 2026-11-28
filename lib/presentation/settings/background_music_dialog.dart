@@ -1,0 +1,94 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../../application/audio_edit_application.dart';
+import '../../application/editor_cubit.dart';
+import '../../domain/project.dart';
+import '../../infrastructure/file_picker_memory.dart';
+import '../../infrastructure/project_store.dart';
+import '../../l10n/app_strings.dart';
+import 'audio_preset_dialog.dart';
+import 'audio_settings_content.dart';
+import 'settings_widgets.dart';
+
+Future<void> showBackgroundMusicDialog(
+  BuildContext context, {
+  required EditorCubit editor,
+  required FilePickerMemory pickerMemory,
+}) async {
+  var clip = editor.state.project.music;
+  if (clip == null) {
+    final preset = await showDialog<String>(
+      context: context,
+      builder: (_) => const AudioPresetDialog(),
+    );
+    if (preset == null) return;
+    if (preset != 'file') {
+      final bytes = await rootBundle.load('assets/sounds/writing_$preset.wav');
+      clip = AudioClip(
+        name: 'writing_$preset.wav',
+        data: base64Encode(
+          bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes),
+        ),
+        volume: .35,
+      );
+    }
+  }
+  if (clip == null) {
+    final file = await pickBytes(
+      ['mp3', 'wav', 'm4a', 'aac', 'ogg'],
+      memory: pickerMemory,
+      location: PickerLocation.audio,
+    );
+    if (file == null) return;
+    clip = AudioClip(name: file.$1, data: base64Encode(file.$2));
+  }
+  double start = clip.trimStart, end = clip.trimEnd, volume = clip.volume;
+  final original = clip;
+  var drawingOnly = clip.drawingOnly;
+  if (!context.mounted) return;
+  final result = await showDialog<String>(
+    context: context,
+    builder: (ctx) => StatefulBuilder(
+      builder: (ctx, refresh) => SettingsDialog(
+        title: const LText('Background Music'),
+        content: AudioSettingsContent(
+          drawingOnly: drawingOnly,
+          onDrawingOnly: (value) => refresh(() => drawingOnly = value),
+          name: original.name,
+          start: start,
+          end: end,
+          volume: volume,
+          onStart: (v) => refresh(() => start = v),
+          onEnd: (v) => refresh(() => end = v),
+          onVolume: (v) => refresh(() => volume = v),
+          onRemove: () => Navigator.pop(ctx, 'remove'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, 'cancel'),
+            child: const LText('Cancel'),
+          ),
+          FilledButton(
+            onPressed: start >= 0 && (end == 0 || end > start)
+                ? () => Navigator.pop(ctx, 'apply')
+                : null,
+            child: const LText('Apply'),
+          ),
+        ],
+      ),
+    ),
+  );
+  applyAudioEdit(
+    editor,
+    original: original,
+    result: result,
+    voice: false,
+    start: start,
+    end: end,
+    volume: volume,
+    drawingOnly: drawingOnly,
+  );
+}

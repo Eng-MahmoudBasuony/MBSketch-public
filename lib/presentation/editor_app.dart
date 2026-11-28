@@ -1,3 +1,6 @@
+import 'settings/background_music_dialog.dart';
+import 'settings/camera_effect_dialog.dart';
+import '../features/export_session/presentation/export_session_progress_dialog.dart';
 import '../application/default_demo_project.dart';
 import '../features/export_session/presentation/export_error_text.dart';
 import '../features/reference_studio/animation/artwork_separation_dialog.dart';
@@ -79,7 +82,6 @@ import '../features/drawing/drawing_element_editor.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 
 import '../features/script_studio/presentation/studio_dialog.dart';
-import 'settings/audio_preset_dialog.dart';
 import 'library/library_catalog_grid.dart';
 import 'library/library_templates_list.dart';
 import '../infrastructure/startup_intro_audio.dart';
@@ -89,8 +91,6 @@ import '../application/startup_intro_cubit.dart';
 import '../application/svg_batch_import.dart';
 import '../application/svg_import.dart';
 import '../application/text_operation.dart';
-import '../application/camera_edit_validation.dart';
-import '../application/audio_edit_application.dart';
 import '../application/template_addition_operation.dart';
 import '../application/preview_start_operation.dart';
 import '../engine/library_graphic_validator.dart';
@@ -98,8 +98,6 @@ import 'library/library_manager.dart';
 import 'svg_import_notice.dart';
 import 'dialog_completion.dart';
 import 'svg_guide_dialog.dart';
-import 'settings/audio_settings_content.dart';
-import 'settings/settings_widgets.dart';
 import 'menus/app_menu.dart';
 import 'menus/project_file_menu.dart';
 import '../engine/export_timeline.dart';
@@ -132,10 +130,8 @@ import '../application/editor_cubit.dart';
 import '../application/startup_cubit.dart';
 import 'startup/startup_view.dart';
 import 'settings/scene_settings_dialog.dart';
-import 'settings/settings_form_fields.dart';
 import 'timeline_strip.dart';
 import 'text_editor/text_editor_dialog.dart';
-import 'camera_frame_editor.dart';
 import '../domain/project.dart';
 import '../engine/artwork.dart';
 import '../engine/graphic_file_export.dart';
@@ -1635,30 +1631,7 @@ class _EditorWindowState extends State<EditorWindow>
     final route = DialogRoute<void>(
       context: context,
       barrierDismissible: false,
-      builder: (_) => BlocBuilder<ExportSessionCubit, ExportSessionState>(
-        bloc: session,
-        builder: (_, state) => PopScope(
-          canPop: false,
-          child: AlertDialog(
-            title: LText(
-              state.phase == ExportSessionPhase.delivering
-                  ? 'Saving export'
-                  : 'Exporting video',
-            ),
-            content: ExportProgressContent(progress: state.progress),
-            actions: [
-              TextButton(
-                onPressed:
-                    state.phase == ExportSessionPhase.encoding &&
-                        !state.cancelRequested
-                    ? session.cancel
-                    : null,
-                child: const LText('Cancel export'),
-              ),
-            ],
-          ),
-        ),
-      ),
+      builder: (_) => ExportSessionProgressDialog(session: session),
     );
     final shown = navigator.push(route);
     try {
@@ -3893,105 +3866,13 @@ class _EditorWindowState extends State<EditorWindow>
   Future<CameraMove?> cameraDialog([
     CameraMove? original,
     Scene? sceneOverride,
-  ]) async {
-    final size = editor.state.project.settings.size;
-    final c =
-        original ??
-        CameraMove(
-          fromX: size.width / 2,
-          fromY: size.height / 2,
-          toX: size.width / 2,
-          toY: size.height / 2,
-        );
-    final values = c.toJson();
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, refresh) => AlertDialog(
-          title: const LText('Camera Effect'),
-          content: SizedBox(
-            width: 400,
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (editor.state.plan != null) ...[
-                    const LText('Start frame · drag to set focus'),
-                    CameraFrameEditor(
-                      plan: editor.state.plan!,
-                      renderer: renderer,
-                      sceneIndex: editor.state.sceneIndex,
-                      focus: Offset(
-                        number(values['StartFocusX']),
-                        number(values['StartFocusY']),
-                      ),
-                      zoom: number(values['StartZoom'], 1),
-                      onChanged: (p) => refresh(() {
-                        values['StartFocusX'] = p.dx;
-                        values['StartFocusY'] = p.dy;
-                      }),
-                    ),
-                    const SizedBox(height: 12),
-                    const LText('End frame · drag to set focus'),
-                    CameraFrameEditor(
-                      plan: editor.state.plan!,
-                      renderer: renderer,
-                      sceneIndex: editor.state.sceneIndex,
-                      focus: Offset(
-                        number(values['EndFocusX']),
-                        number(values['EndFocusY']),
-                      ),
-                      zoom: number(values['EndZoom'], 1),
-                      onChanged: (p) => refresh(() {
-                        values['EndFocusX'] = p.dx;
-                        values['EndFocusY'] = p.dy;
-                      }),
-                    ),
-                  ],
-                  for (final (key, label) in [
-                    ('StartTime', 'Start time (s)'),
-                    ('EndTime', 'End time (s)'),
-                    ('StartFocusX', 'Start focus X'),
-                    ('StartFocusY', 'Start focus Y'),
-                    ('StartZoom', 'Start zoom'),
-                    ('EndFocusX', 'End focus X'),
-                    ('EndFocusY', 'End focus Y'),
-                    ('EndZoom', 'End zoom'),
-                  ])
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: settingsNumberField(
-                        label,
-                        number(values[key]),
-                        (v) => values[key] = v,
-                      ),
-                    ),
-                  SettingsIndexedChoice('Easing', values['Easing'], [
-                    'Linear',
-                    'Ease In',
-                    'Ease Out',
-                    'Ease In Out',
-                  ], (v) => refresh(() => values['Easing'] = v)),
-                ],
-              ),
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: const LText('Cancel'),
-            ),
-            ElevatedButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: const LText('Apply'),
-            ),
-          ],
-        ),
-      ),
-    );
-    if (ok != true) return null;
-    return validateCameraEdit(values, sceneOverride ?? editor.state.scene);
-  }
+  ]) => showCameraEffectDialog(
+    context,
+    editor: editor,
+    renderer: renderer,
+    original: original,
+    sceneOverride: sceneOverride,
+  );
 
   Future<void> editSceneNarration(int index, {String? clipId}) async {
     stop(resetTime: false);
@@ -4039,80 +3920,10 @@ class _EditorWindowState extends State<EditorWindow>
       await manageSceneAudio();
       return;
     }
-    var clip = editor.state.project.music;
-    if (clip == null) {
-      final preset = await showDialog<String>(
-        context: context,
-        builder: (_) => const AudioPresetDialog(),
-      );
-      if (preset == null) return;
-      if (preset != 'file') {
-        final bytes = await rootBundle.load(
-          'assets/sounds/writing_$preset.wav',
-        );
-        clip = AudioClip(
-          name: 'writing_$preset.wav',
-          data: base64Encode(
-            bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes),
-          ),
-          volume: .35,
-        );
-      }
-    }
-    if (clip == null) {
-      final file = await pickBytes(
-        ['mp3', 'wav', 'm4a', 'aac', 'ogg'],
-        memory: pickerMemory,
-        location: PickerLocation.audio,
-      );
-      if (file == null) return;
-      clip = AudioClip(name: file.$1, data: base64Encode(file.$2));
-    }
-    double start = clip.trimStart, end = clip.trimEnd, volume = clip.volume;
-    final original = clip;
-    var drawingOnly = clip.drawingOnly;
-    if (!mounted) return;
-    final result = await showDialog<String>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, refresh) => SettingsDialog(
-          title: Text(tr('Background Music')),
-          content: AudioSettingsContent(
-            drawingOnly: drawingOnly,
-            onDrawingOnly: (value) => refresh(() => drawingOnly = value),
-            name: original.name,
-            start: start,
-            end: end,
-            volume: volume,
-            onStart: (v) => refresh(() => start = v),
-            onEnd: (v) => refresh(() => end = v),
-            onVolume: (v) => refresh(() => volume = v),
-            onRemove: () => Navigator.pop(ctx, 'remove'),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, 'cancel'),
-              child: const LText('Cancel'),
-            ),
-            FilledButton(
-              onPressed: start >= 0 && (end == 0 || end > start)
-                  ? () => Navigator.pop(ctx, 'apply')
-                  : null,
-              child: const LText('Apply'),
-            ),
-          ],
-        ),
-      ),
-    );
-    applyAudioEdit(
-      editor,
-      original: original,
-      result: result,
-      voice: false,
-      start: start,
-      end: end,
-      volume: volume,
-      drawingOnly: drawingOnly,
+    await showBackgroundMusicDialog(
+      context,
+      editor: editor,
+      pickerMemory: pickerMemory,
     );
   }
 

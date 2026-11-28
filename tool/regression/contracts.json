@@ -1249,6 +1249,7 @@
       "behavior": "One export workflow owns encoding, delivery and temporary output. Native video delivery streams from an owned file without materializing the encoded file on the Dart heap; legacy byte APIs preserve decoded frames/audio and errors. Join cancelled encoder/FIFO work before deleting staging, retain primary failures and report cleanup failures separately. Save cancellation differs from successful delivery; committed destinations survive late cancellation. Path grants, temporary-source validation and atomic native replacement protect existing files; browser download initiation is not reported as a verified saved disk file. A synchronous whole-workflow latch covers chooser, preparation and batch work; duplicate export requests share one operation and stale or unmounted windows cannot start it. Dialog ownership ends after transition removal on both normal pop and Navigator disposal; disposal cannot strand a pending push Future or owned draft/session cleanup.",
       "tests": [
         "test/export_session_cubit_test.dart",
+        "test/export_session_progress_dialog_test.dart",
         "test/export_artifact_delivery_test.dart",
         "test/export_artifact_bytes_delivery_test.dart",
         "test/export_file_delivery_test.dart",
