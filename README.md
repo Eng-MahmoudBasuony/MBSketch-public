@@ -17,7 +17,6 @@
   <a href="#features">Features</a> ·
   <a href="#getting-started">Getting started</a> ·
   <a href="#documentation">Documentation</a> ·
-  <a href="CONTRIBUTING.md">Contributing</a> ·
   <a href="#license-and-attribution">License</a>
 </p>
 
@@ -158,7 +157,6 @@ Existing pixel references are preserved during ordinary fixes. Changes to render
 - [Regression protection](docs/quality/regression-protection.md)
 - [Release workflow](docs/RELEASING.md)
 - [Publication review and scope](docs/publication/review-2026-11-27.md)
-- [Contributing](CONTRIBUTING.md)
 
 ## Known limitations
 
@@ -168,6 +166,16 @@ Existing pixel references are preserved during ordinary fixes. Changes to render
 - Export encoding/delivery is coordinated by a separately owned session. Other editor composition boundaries can be extracted incrementally when there is a concrete benefit, preserving document data, Undo/Redo and shared preview/export behavior.
 
 See the [compatibility backlog](docs/REMAINING_PARITY.md). Experimental and unverified behavior is documented without claiming production readiness for every target.
+
+## Project maintenance
+
+MBSketch is independently maintained and is currently not accepting external pull requests. Thanks for taking an interest in the project. You're welcome to explore the source, try the editor, and build on the code in your own fork under the project's license.
+
+<div dir="rtl">
+
+أدير تطوير MBSketch بشكل مستقل، ولا أستقبل طلبات الدمج الخارجية حاليًا. شكرًا لاهتمامكم بالمشروع. يمكنكم الاطّلاع على الكود وتجربة المحرر وتطوير نسخكم الخاصة وفقًا لترخيص المشروع.
+
+</div>
 
 ## License and attribution
 
