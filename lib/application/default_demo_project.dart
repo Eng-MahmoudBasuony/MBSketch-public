@@ -15,9 +15,9 @@ Future<DoodleProject> createDefaultDemoProject({AssetBundle? assets}) async {
   if (handIndex < 0) {
     throw StateError('The demo drawing hand is missing from the catalog.');
   }
-  return DoodleProject(
+  final demo = DoodleProject(
     title: 'MBSketch — First scene',
-    settings: ProjectSettings(hand: 6 + handIndex),
     scenes: [await createFlutterDashScene(assets: assets)],
   );
+  return demo.copyWith(settings: demo.settings.copyWith(hand: 6 + handIndex));
 }

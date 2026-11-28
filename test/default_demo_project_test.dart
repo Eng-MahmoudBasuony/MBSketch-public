@@ -289,7 +289,9 @@ void main() {
           additionalHands[before.settings.hand - 6].asset,
           'wheat-black-fineliner-right-v1',
         );
-        expect(const ProjectSettings().hand, 0);
+        final blankSettings = DoodleProject().settings;
+        expect(blankSettings.hand, 0);
+        expect(before.settings.boardBackground, blankSettings.boardBackground);
         expect(before.scenes.single.graphics.map((g) => g.name), [
           'Your Title Here',
           'Dash',
