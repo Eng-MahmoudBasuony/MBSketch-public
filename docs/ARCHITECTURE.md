@@ -6,9 +6,7 @@
 
 **The application and rendering engine are written in Dart.** Flutter provides the UI, `dart:ui` canvas, paths, pictures, images and the Skia/Impeller rendering backend.
 
-<p dir="rtl" align="right">
-الـEngine ليس C# وليس C++ أو Swift. حسابات SVG، توزيع التوقيت، حركة اليد، الكاميرا، الانتقالات، الخلفيات وتجهيز كل Frame موجودة داخل <code>lib/engine</code> ومكتوبة Dart. نفس الكود يعمل للـCanvas والـPreview والـExport.
-</p>
+The Dart engine in `lib/engine` handles SVG geometry, drawing timing, hand movement, camera effects, transitions, backgrounds, and frame preparation. The canvas, preview, and export share this implementation.
 
 Native code is used only at integration boundaries:
 
@@ -21,10 +19,6 @@ Native code is used only at integration boundaries:
 | Web encoding | JavaScript bridge + FFmpeg WebAssembly | Local MP4 encoding inside the browser |
 | Platform runners | Swift/Objective-C, Kotlin/Java, C++ | Standard Flutter host applications and plugin registration |
 | Original C# code | Reference only | Formula comparison and port verification; not shipped in MBSketch |
-
-<p dir="rtl" align="right">
-إذًا المشروع ليس “Flutter UI فوق Native Engine”. هو Flutter/Dart product كامل، ويستدعي Native libraries فقط في المهام التي تحتاج codec أو text-shaping متخصص. لا يوجد MethodChannel مخصص لمحرك الرسم الحالي؛ الـFFI والـplugins يديرهم Flutter packages المذكورة بالأسفل.
-</p>
 
 ## Technology stack
 
@@ -63,9 +57,7 @@ Native code is used only at integration boundaries:
 | `crypto` | Content-derived names for staged audio |
 | `http` | Optional downloadable fonts |
 
-<p dir="rtl" align="right">
-كل dependency لها سبب مباشر. Flutter يرسم الـFrames؛ FFmpeg لا يرسم المشروع، بل يستقبل Raw RGBA Frames من Dart ثم يضغطها ويضيف الصوت.
-</p>
+Flutter renders each frame. FFmpeg receives raw RGBA frames from Dart, encodes them, and mixes in the audio.
 
 ## High-level architecture
 
@@ -93,9 +85,7 @@ files / preferences / audio / FFmpeg / platform APIs
 | `engine` | Pure geometry, timing, rendering and frame resolution | File picker and preferences |
 | `infrastructure` | Files, persistence, playback, codecs and platform differences | Product UI |
 
-<p dir="rtl" align="right">
-أهم architectural rule: أي behavior يؤثر على الفيديو يوضع في مسار مشترك. الـCanvas والـPreview والـExport يعتمدوا على نفس <code>ProjectPlan</code> و<code>DoodleRenderer</code> بدل وجود ثلاث implementations مختلفة.
-</p>
+Changes that affect video output belong in the shared pipeline. The canvas, preview, and export use the same `ProjectPlan` and `DoodleRenderer`.
 
 ## Source structure
 
@@ -187,9 +177,7 @@ Supporting files have one responsibility each:
 
 The native implementation calls HarfBuzz through `dart:ffi`; Web calls the bundled official `harfbuzzjs` WebAssembly module through a small JavaScript interop bridge. Flutter resolves visual BiDi runs, HarfBuzz applies GSUB/GPOS and returns positioned glyphs, and each backend converts glyph curves directly into Flutter `Path` objects. The same outline drives composer preview, canvas animation and export.
 
-<p dir="rtl" align="right">
-النص العربي لا يتحول إلى Screenshot ولا يُرسم كـText فوق الفيديو. هو Vector outlines حقيقية على Native وWeb، وتشغيل WebAssembly محلي داخل ملفات التطبيق ولا يحتاج اتصالًا بالإنترنت.
-</p>
+Both native and web targets render Arabic as vector outlines. The web build runs the bundled WebAssembly module locally.
 
 ### Runtime planning
 

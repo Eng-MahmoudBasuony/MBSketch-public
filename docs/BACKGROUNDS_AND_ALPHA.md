@@ -1,17 +1,17 @@
-# الخلفيات والتصدير الشفاف — MBSketch 0.2.0
+# Backgrounds and transparent export — MBSketch 0.2.0
 
-1. افتح **Project Settings → Canvas background**.
-2. اختر **Transparent** ثم **Apply**.
-3. من **Export** اختر **MOV · ProRes 4444 · Alpha · 30 fps**.
-4. استورد ملف MOV في Final Cut وضعه فوق فيديو أو خلفية أخرى.
+1. Open **Project Settings → Canvas background**.
+2. Select **Transparent**, then **Apply**.
+3. In **Export**, choose **MOV · ProRes 4444 · Alpha · 30 fps**.
+4. Import the MOV into Final Cut and place it above another video or background.
 
-الاختيار الافتراضي **Default board** يحافظ على WhiteBoard / Blackboard / Greenboard الحالية، بما فيها المشاريع القديمة. الخلفية تُحفظ داخل ملف المشروع وتشارك نفس محرك الرسم في المحرر والمعاينة والتصدير.
+**Default board** preserves the existing whiteboard, blackboard, or greenboard setting, including in older projects. The project stores the background setting and the editor, preview, and export use the same renderer.
 
-مربعات الشفافية تظهر داخل الواجهة فقط ولا تدخل في الملف. الشفافية تخص خلفية اللوحة؛ الأجزاء البيضاء المرسومة داخل SVG أو الصورة نفسها لا تُحذف. الانتقالات مع الخلفية الشفافة تمسح المحتوى تدريجيًا بدل إضافة مستطيل أبيض؛ انتقالات الوضع الافتراضي لم تتغير.
+The checkerboard appears only in the editor interface. Transparency applies to the canvas background and preserves white areas within SVG artwork and images. Transitions on transparent canvases fade the content without adding a white rectangle. Default board transitions retain their existing behavior.
 
-خيار **PNG frame sequence** يحفظ ألفا كذلك. MP4/H.264 لا يحتفظ بالشفافية، لذلك لا يُعرض عند اختيار خلفية شفافة. MOV متاح في نسخة الماك والتطبيقات الأصلية المدعومة؛ على الويب استخدم PNG أو انقل المشروع لنسخة الماك. ملفات ProRes عادة أكبر من MP4.
+**PNG frame sequence** also preserves alpha. H.264 MP4 is unavailable for transparent exports. Use the macOS or another supported native build for MOV export. On the web, export PNG frames or open the project on macOS. ProRes files are generally larger than MP4 files.
 
-الخلفيات المتاحة: لون ثابت، Notebook، Graph paper، Cream، Chalkboard، Soft gradient، Warm white، Blueprint، Kraft، Dark، Linen. الأنماط متجهية بارتفاع تصميم 720 وحدة للحفاظ على النسب بين المعاينة والتصدير، والشبكات تبقى مربعة في الأبعاد الرأسية والمربعة أيضًا.
+Background options include Solid color, Notebook, Graph paper, Cream, Chalkboard, Soft gradient, Warm white, Blueprint, Kraft, Dark, and Linen. The vector patterns use a design height of 720 units to preserve their proportions across preview and export. Grid cells stay square in portrait and square layouts.
 
 ## Verification
 

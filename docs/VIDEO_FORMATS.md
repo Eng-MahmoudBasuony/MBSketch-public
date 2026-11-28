@@ -1,12 +1,8 @@
 # Project video formats — MBSketch 0.8.0
 
-<div dir="rtl">
+In **Project Settings**, choose a size preset or enter a custom width and height, then select the frame rate. Open **Editing & audio** to configure the MOV codec, audio, and timecode. Select **Apply** to save the settings or **Cancel** to keep the current values.
 
-من **إعدادات المشروع**، اختار مقاسًا جاهزًا أو اكتب العرض والارتفاع، ثم معدل الإطارات. افتح **المونتاج والصوت** لاختيار ترميز MOV والصوت والتايم كود. التغيير لا يُحفظ إلا بالضغط على **تطبيق**؛ إلغاء يحافظ على المشروع.
-
-دقة الفيديو مستقلة عن إحداثيات الرسم: الانتقال من HD إلى UHD بنفس النسبة يحافظ على أماكن العناصر وحجمها النسبي. تغيير النسبة يغير مساحة اللوحة الظاهرة ولا يعيد توزيع الرسومات تلقائيًا؛ راجع الكاميرا والتكوين قبل التصدير.
-
-</div>
+Output resolution is independent of drawing coordinates. Switching from HD to UHD at the same aspect ratio preserves relative element sizes and positions. Changing the aspect ratio changes the visible canvas area. Review the camera framing and composition before exporting.
 
 | Setting | Supported |
 | --- | --- |

@@ -69,14 +69,11 @@ identify every new bug, prevent an authorized user bypassing local checks, or
 promise no future regressions. Code review, maintained fixtures, explicit manual
 acceptance and required remote checks complement the automated guard.
 
-## شرح مختصر
+## Regression checklist
 
-كل مشكلة اتحلّت يبقى لها سلوك لازم نحافظ عليه، واختبار يعيد إنتاجها، وملفات
-تجربة ثابتة عند الحاجة. قبل قبول تعديل مرتبط بها نشغّل مجموعتها؛ ولو التعديل
-مشترك بين أجزاء البرنامج نشغّل الاختبارات الكاملة وبناء Release أيضًا.
-الفحص يرفض اختفاء ملفات الاختبار أو فشلها، وتجهيز الإصدار يتوقف عند الفشل.
-السماع والمعاينة وقياس الأداء لهم فحوص مستقلة؛ وجود الملف في السجل مش معناه
-إنها اتنفّذت. ما نحذفش اختبارًا أو نضعفه عشان تعديل جديد يعدّي.
+Record the behavior each fix must preserve, an automated test, and stable fixtures when needed. Run the relevant contracts before accepting a related change. Shared changes also require the full test suite and a release build.
+
+Missing test files or failed checks stop release preparation. Listening, visual review, and performance measurements require separate checks. Keep existing regression assertions intact when implementing a fix.
 
 ## Local tooling validation — 2026-10-11
 
