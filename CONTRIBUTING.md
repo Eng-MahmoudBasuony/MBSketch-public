@@ -22,7 +22,7 @@ checks are opt-in and can consume account allowance. Never commit credentials,
 personal projects, local output folders, failure artifacts or model downloads.
 Please use generated or suitably licensed fixtures for reported issues.
 
-Changes to application behavior follow AGENTS.md and docs/RELEASING.md. A source
+Changes to application behavior follow docs/ENGINEERING.md and docs/RELEASING.md. A source
 publication does not itself create a signed installer or a new application
 version. Contributions retain the repository's AGPL-3.0 license and applicable
 upstream notices.

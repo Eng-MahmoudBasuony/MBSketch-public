@@ -47,9 +47,9 @@ After source-check acceptance and exclusive SDK availability, run from the clean
 managed checkout. These commands prepare/build only; none launch or activate:
 
 ```sh
-python3 tool/qa/prepare_startup.py --output /Users/example/.codex/qa/reference-startup-03b3c54-20261007/slow-ar-built --language ar --theme dark --palette reference --reference-content-size --build
-python3 tool/qa/prepare_startup.py --output /Users/example/.codex/qa/reference-startup-03b3c54-20261007/persistent-fast-en-built --language en --theme dark --palette reference --persistent-preferences --no-stage-gate --reference-content-size --build
-python3 tool/qa/prepare_startup.py --output /Users/example/.codex/qa/reference-startup-03b3c54-20261007/reduced-muted-ar-built --language ar --theme dark --palette reference --reduce-motion --mute --reference-content-size --build
+python3 tool/qa/prepare_startup.py --output ./artifacts/qa/reference-startup-03b3c54-20261007/slow-ar-built --language ar --theme dark --palette reference --reference-content-size --build
+python3 tool/qa/prepare_startup.py --output ./artifacts/qa/reference-startup-03b3c54-20261007/persistent-fast-en-built --language en --theme dark --palette reference --persistent-preferences --no-stage-gate --reference-content-size --build
+python3 tool/qa/prepare_startup.py --output ./artifacts/qa/reference-startup-03b3c54-20261007/reduced-muted-ar-built --language ar --theme dark --palette reference --reduce-motion --mute --reference-content-size --build
 ```
 
 Stop a failed preparation/build and retain its output separately. Subsequent

@@ -58,7 +58,7 @@ not a shipped asset. This work changes no editor, project or rendering behavior.
 ## Repeat through GitHub Actions
 
 `.github/workflows/svg-wpf-reference.yml` runs only when test files are pushed to
-a `codex/svg-wpf-reference-*` branch. It uses read-only repository permissions,
+a `feature/svg-wpf-reference-*` or `fix/svg-wpf-reference-*` branch. It uses read-only repository permissions,
 a ten-minute timeout, and uploads results even when strict comparison fails.
 Regenerate `flutter-baseline.json` from the Flutter capture before changing the
 fixtures; `.gitattributes` preserves input bytes on Windows. No application code

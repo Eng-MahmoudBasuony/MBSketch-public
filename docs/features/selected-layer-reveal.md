@@ -24,7 +24,7 @@ Reorder deferral follows the actual overlay proxy lifetime. Flutter's onReorderE
 - [Native Release observations](selected-layer-reveal-native-qa.md) cover actual consumer navigation, grouped targets, manual scrolling, closed drawer/explicit action and Arabic/English light/dark cases. Distinct failed coordinate attempts are excluded.
 - [Proportional Profile comparison](selected-layer-reveal-profile.md): two independent pairs, three cycles per process, matched 1360×818 content viewport/DPR 2/120 Hz. Reviewer accepted the bounded no-material-repeated-regression gate; no RAM or speed improvement claimed. Readiness/double-dispose QA failures are preserved separately. Unexplained bounded residual owners and untested platforms/long sessions remain explicit.
 
-Raw attempts are retained under ignored `artifacts/review/layer-reveal`; final durable results and independent review will be added before adoption. An independently modified local AGENTS.md is excluded from this feature's commits.
+Raw attempts are retained under ignored `artifacts/review/layer-reveal`; final durable results and independent review will be added before adoption.
 
 ## Independent adoption review
 

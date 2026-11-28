@@ -1,6 +1,6 @@
 # Selected-layer navigation: native Release observations
 
-Candidate `0d767057cc51498ad239f68bfadfed1c798abf24`; macOS isolated Release `LayerRevealQA.app`, bundle `com.mbsketch.focusselectionqa.rbc860a61b7cc`. Prepared bundle at `/Users/example/.codex/qa/layer-reveal-20261005-finalization2`; ready record confirmed the candidate and contained support path. Fixture: 300 deterministic SVG layers in two scenes, SHA-256 `c6f80c8f6688c5c847d7f6367e018702e74c09fb7065f18fe3bf48eb0a458bc0`.
+Candidate `0d767057cc51498ad239f68bfadfed1c798abf24`; macOS isolated Release `LayerRevealQA.app`, bundle `com.mbsketch.focusselectionqa.rbc860a61b7cc`. Prepared bundle at `./artifacts/qa/layer-reveal-20261005-finalization2`; ready record confirmed the candidate and contained support path. Fixture: 300 deterministic SVG layers in two scenes, SHA-256 `c6f80c8f6688c5c847d7f6367e018702e74c09fb7065f18fe3bf48eb0a458bc0`.
 
 The actual application opened the generated recent project. Original application, projects, preferences and assets were preserved. Only QA preferences and disposable artwork positions/order were changed. QA was closed through its own discard-changes dialog afterward.
 

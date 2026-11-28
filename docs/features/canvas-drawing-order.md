@@ -35,7 +35,7 @@ The independent reviewer accepted the source/session boundary and the ten bounde
 
 The first device inventory failed because CUA reported a locked Mac. No QA application was launched; no actual UI result or memory/performance sample was collected. The lock was not bypassed. The temporary task-owned caffeinate process was terminated. Original installed apps, projects, assets and settings were not manipulated. The keyboard/pointer readiness and actual native scenario remain unverified.
 
-Prepared persistent inputs are outside the repository at `.codex/qa/drawing-order-8703064-native-20261005` and `.codex/qa/drawing-order-8703064-profile-20261005` under the user's Codex directory. Earlier blocked capture attempts and preflight differences remain independently preserved in ignored artifacts; valid 16 consumer captures are in `artifacts/review/drawing-order/visual-final`. Current source capture is restored with the feature branch/commit, not by overwriting user work or resetting a shared branch.
+Earlier blocked capture attempts and preflight differences remain independently preserved in ignored artifacts; valid 16 consumer captures are in `artifacts/review/drawing-order/visual-final`. Current source capture is restored with the feature branch/commit, not by overwriting user work or resetting a shared branch.
 
 ### Remaining acceptance session
 

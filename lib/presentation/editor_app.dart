@@ -1,6 +1,5 @@
 import '../application/default_demo_project.dart';
 import '../features/export_session/presentation/export_error_text.dart';
-import '../application/scene_settings_cubit.dart';
 import '../features/reference_studio/animation/artwork_separation_dialog.dart';
 import '../features/design_profiles/domain/project_design_profiles.dart';
 import '../features/video_director/presentation/director_dialog.dart';
@@ -132,7 +131,8 @@ import 'package:flutter_bloc/flutter_bloc.dart' hide Transition;
 import '../application/editor_cubit.dart';
 import '../application/startup_cubit.dart';
 import 'startup/startup_view.dart';
-import 'numeric_field.dart';
+import 'settings/scene_settings_dialog.dart';
+import 'settings/settings_form_fields.dart';
 import 'timeline_strip.dart';
 import 'text_editor/text_editor_dialog.dart';
 import 'camera_frame_editor.dart';
@@ -3882,163 +3882,13 @@ class _EditorWindowState extends State<EditorWindow>
   Future<void> projectSettings() =>
       showProjectSettingsDialog(context, editor: editor, picker: pickerMemory);
 
-  Future<void> sceneSettings() async {
-    final draft = SceneSettingsCubit(editor);
-    final route = DialogRoute<void>(
-      context: context,
-      builder: (ctx) => BlocBuilder<SceneSettingsCubit, SceneSettingsState>(
-        bloc: draft,
-        builder: (ctx, state) => SettingsDialog(
-          title: const LText('Scene Settings'),
-          content: SizedBox(
-            width: 460,
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.only(top: 6),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  TextFormField(
-                    initialValue: state.scene.name,
-                    decoration: InputDecoration(labelText: tr('Scene name')),
-                    onChanged: (v) =>
-                        draft.update(state.scene.copyWith(name: v)),
-                  ),
-                  const SizedBox(height: 12),
-                  choice(
-                    'Outgoing Transition',
-                    state.scene.transitionOverride,
-                    ['Inherit', 'None', 'Crossfade', 'Wipe'],
-                    (v) => draft.update(
-                      state.scene.copyWith(transitionOverride: v),
-                    ),
-                  ),
-                  numberField(
-                    'Hold after drawing (s)',
-                    state.scene.holdDuration,
-                    (v) => draft.update(state.scene.copyWith(holdDuration: v)),
-                  ),
-                  const LText(
-                    'Keep the completed scene visible while narration continues. 0 adds no extra time.',
-                  ),
-                  if (state.error != null)
-                    Text(
-                      tr(state.error!),
-                      style: TextStyle(color: Theme.of(ctx).colorScheme.error),
-                    ),
-                  const SettingsSection('Camera and voice'),
-                  for (final camera in state.scene.cameras.where(
-                    (c) => FocusEffect.of(c) == null || FocusEffect.isFirst(c),
-                  ))
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: ListTile(
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          side: BorderSide(
-                            color: Theme.of(ctx).colorScheme.outlineVariant,
-                          ),
-                        ),
-                        leading: const Icon(Icons.videocam_outlined),
-                        title: Text(
-                          FocusEffect.of(camera) != null
-                              ? tr(
-                                  camera.enabled
-                                      ? 'Focus on selection'
-                                      : 'Focus disabled',
-                                )
-                              : tr('Camera {start}s → {end}s', {
-                                  'start': camera.start,
-                                  'end': camera.end,
-                                }),
-                        ),
-                        subtitle: Text(
-                          '${camera.fromZoom}× → ${camera.toZoom}×',
-                        ),
-                        trailing: IconButton(
-                          tooltip: tr('Delete'),
-                          icon: const Icon(Icons.delete_outline),
-                          onPressed: () => draft.update(
-                            state.scene.copyWith(
-                              cameras: FocusEffect.of(camera) == null
-                                  ? state.scene.cameras
-                                        .where((c) => c.id != camera.id)
-                                        .toList()
-                                  : FocusEffect.remove(
-                                      state.scene,
-                                      FocusEffect.of(camera)!.id,
-                                    ),
-                            ),
-                          ),
-                        ),
-                        onTap: () async {
-                          final original = draft.state.scene;
-                          final updated = await openCameraDraft(
-                            state.scene,
-                            original: camera,
-                            modal: true,
-                          );
-                          if (updated != null &&
-                              identical(original, draft.state.scene)) {
-                            draft.update(updated);
-                          }
-                        },
-                      ),
-                    ),
-                  SettingsAction(
-                    onTap: () async {
-                      final updated = await openCameraDraft(
-                        state.scene,
-                        modal: true,
-                      );
-                      if (updated != null && ctx.mounted) {
-                        draft.update(updated);
-                      }
-                    },
-                    icon: Icons.add_rounded,
-                    label: tr('Add Camera Effect'),
-                  ),
-                  SettingsAction(
-                    onTap: () async {
-                      await guarded(() => audioSettings(true));
-                      if (ctx.mounted) draft.update(draft.state.scene);
-                    },
-                    icon: Icons.mic_none_rounded,
-                    label:
-                        editor.state.scene.voiceover?.name ??
-                        tr('Scene Voiceover'),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: state.finished
-                  ? null
-                  : () {
-                      if (draft.cancel()) Navigator.pop(ctx);
-                    },
-              child: const LText('Cancel'),
-            ),
-            FilledButton(
-              onPressed: state.finished
-                  ? null
-                  : () {
-                      if (draft.apply()) Navigator.pop(ctx);
-                    },
-              child: const LText('Apply'),
-            ),
-          ],
-        ),
-      ),
-    );
-    try {
-      final popped = Navigator.of(context).push(route);
-      await waitForDialogCompletion(route, popped);
-    } finally {
-      await draft.close();
-    }
-  }
+  Future<void> sceneSettings() => showSceneSettingsDialog(
+    context,
+    editor: editor,
+    openCamera: (scene, {original}) =>
+        openCameraDraft(scene, original: original, modal: true),
+    openVoiceover: () => guarded(() => audioSettings(true)),
+  );
 
   Future<CameraMove?> cameraDialog([
     CameraMove? original,
@@ -4110,13 +3960,13 @@ class _EditorWindowState extends State<EditorWindow>
                   ])
                     Padding(
                       padding: const EdgeInsets.only(bottom: 8),
-                      child: numberField(
+                      child: settingsNumberField(
                         label,
                         number(values[key]),
                         (v) => values[key] = v,
                       ),
                     ),
-                  choice('Easing', values['Easing'], [
+                  SettingsIndexedChoice('Easing', values['Easing'], [
                     'Linear',
                     'Ease In',
                     'Ease Out',
@@ -4292,38 +4142,6 @@ class _EditorWindowState extends State<EditorWindow>
           );
         },
       );
-  Widget numberField(
-    String label,
-    double value,
-    ValueChanged<double> onChanged,
-  ) => NumericField(
-    key: ValueKey(label),
-    label: label,
-    value: value,
-    onChanged: onChanged,
-  );
-  Widget choice(
-    String title,
-    int selected,
-    List<String> values,
-    ValueChanged<int> onChanged,
-  ) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 8),
-    child: AppMenuField<int>(
-      initialValue: selected,
-      decoration: InputDecoration(labelText: tr(title)),
-      items: [
-        for (final (i, v) in values.indexed)
-          DropdownMenuItem(
-            value: i,
-            child: Text(tr(v), overflow: TextOverflow.ellipsis),
-          ),
-      ],
-      onChanged: (v) {
-        if (v != null) onChanged(v);
-      },
-    ),
-  );
   Widget colorPicker(
     int selected,
     ValueChanged<int> onChanged, {

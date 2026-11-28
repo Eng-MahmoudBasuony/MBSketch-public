@@ -29,8 +29,7 @@ paint differences are separate open items. No claim of closing those items.
 
 Supersedes the quadratic fallback above: Q/T (including relative and mixed
 cubic/quadratic paths) now use the same subdivision. Fresh actual Windows
-run 34611869420 captured 14 identical SVG inputs on reference branch
-`codex/svg-wpf-reference-curves-20260911`, commit `cabdeb2`.
+run 34611869420 captured 14 identical SVG inputs at commit `cabdeb2`.
 Eight non-arc fixtures match within 0.00003 document units at 101 sampled
 positions. Six arc experiments differed by up to 0.016367 units, so production
 arc conversion remains unchanged. The candidate capture explicitly includes

@@ -79,7 +79,6 @@ included), analysis, catalog checks and universal macOS Release packaging.
 Native QA ran in a separate bundle/container using generated projects and
 in-memory preferences; original projects/settings were not modified.
 
-Evidence: `/Users/example/.codex/qa/focus-selection-20261005-attempt1/native-session-1/session-report.json`.
 The permanent folder includes native screenshots, the saved QA project, actual
 MOV and extracted hold/alpha frames. Native single/multi default timing, group
 selection, frozen framing after movement, explicit refresh Cancel/Apply,
@@ -122,7 +121,6 @@ English is cropped during entry/return in both; all targets fit during hold.
 This is not an exact-pixel or every-frame native comparison. Other platforms,
 devices and long sessions remain unverified. No performance/RAM claim.
 
-Evidence: `/Users/example/.codex/qa/focus-selection-20261005-attempt1/native-session-2/session-report.json`.
 The manifest explicitly excludes failed edge clicks/resize attempts despite their
 filenames. Independent technical reviewer inspected all29 hashes, key native
 screenshots and all five extracted frames, and closed the five prior native gates

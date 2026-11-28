@@ -68,7 +68,7 @@ For every user-visible change:
 
 ## Git and release policy
 
-- Use English names for all new branches, tags, commit subjects, pull requests and GitHub release titles. Use `feature/<short-name>` and `fix/<short-name>` for task branches; do not add assistant or tool branding.
+- Use English names for all new branches, tags, commit subjects, pull requests and GitHub release titles. Use `feature/<short-name>` and `fix/<short-name>` for task branches.
 - `main` holds validated stable source and is the default branch. `develop` holds integration work. Preserve existing branches and history; never force-push or delete historical branches as part of routine publication.
 - Publish stable versions with an annotated `v<version>` tag and a GitHub Release. Never create numbered stable branches or duplicate source folders for new releases.
 - Keep `assets/releases/history.json` as the version and release-notes source. Keep English and Arabic product release notes.
