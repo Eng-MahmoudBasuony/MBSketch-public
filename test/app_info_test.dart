@@ -73,6 +73,14 @@ void main() {
       await tester.tap(licenses);
       await tester.pumpAndSettle();
       expect(find.byType(LicensePage), findsOneWidget);
+      expect(
+        find.textContaining(
+          ar
+              ? 'تظهر بعض الأصول المرفقة أيضًا'
+              : 'Some bundled assets also appear',
+        ),
+        findsOneWidget,
+      );
       expect(find.textContaining('OpenDoodler'), findsOneWidget);
       expect(find.textContaining('AGPL-3.0'), findsOneWidget);
       expect(tester.takeException(), isNull);

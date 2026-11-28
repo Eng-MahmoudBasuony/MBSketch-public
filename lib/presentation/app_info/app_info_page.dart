@@ -152,8 +152,8 @@ class AppInfoPage extends StatelessWidget {
                     applicationName: 'MBSketch',
                     applicationVersion: '${current.version}+${current.build}',
                     applicationLegalese: t(
-                      'Based on the OpenDoodler project, with additional MBSketch development. Licensed under AGPL-3.0; upstream rights and notices are retained.',
-                      'بالاستناد إلى مشروع OpenDoodler مع تطويرات MBSketch الإضافية. مرخّص بموجب AGPL-3.0، مع الاحتفاظ بحقوق وإشعارات المصدر الأصلي.',
+                      'MBSketch is licensed under AGPL-3.0. Some bundled assets also appear in OpenDoodler. See the third-party notices for attribution.',
+                      'MBSketch مرخّص بموجب AGPL-3.0. تظهر بعض الأصول المرفقة أيضًا في OpenDoodler. راجع إشعارات الطرف الثالث للاطّلاع على الإسناد.',
                     ),
                   ),
                 ),

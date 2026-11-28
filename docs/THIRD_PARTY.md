@@ -1,6 +1,6 @@
 # Included third-party material
 
-- OpenDoodler: source reference and assets from Rsverma/OpenDoodler, AGPL-3.0. See root LICENSE and reference_manifest.json.
+- [OpenDoodler](https://github.com/Rsverma/OpenDoodler) by Rsverma (AGPL-3.0) is a Windows/WPF comparison reference. A comparison against revision `90b471d0df7034055c91f0ec263074e17b9743ad` found exact file matches for four hand images (`Cartoon.png`, `Dark-Skin.png`, `Light-Skin.png`, and `ScrapBook.png`) and five library graphics (`peep-43.svg`, `peep-61.svg`, `peep-64.svg`, `peep-102.svg`, and `undraw_love_is_in_the_air_4uud.svg`). The C# comparison tools also include matching copies of `CameraTransformMath.cs` and `ExportProgressMath.cs`. These matches document shared files, without assigning original authorship of each artwork. See [the comparison manifest](reference_manifest.json) and [the license](../LICENSE).
 - Noto Sans Regular/Bold: notofonts/noto-fonts, SIL Open Font License 1.1, bundled assets/fonts/OFL.txt.
 - FFmpeg WebAssembly core 0.12.10: @ffmpeg/core, GPL-2.0-or-later as declared by its package metadata. Upstream source/build recipes: https://github.com/ffmpegwasm/ffmpeg.wasm/tree/main/packages/core.
 - FFmpeg WebAssembly wrapper 0.12.15: @ffmpeg/ffmpeg, MIT. Upstream: https://github.com/ffmpegwasm/ffmpeg.wasm.

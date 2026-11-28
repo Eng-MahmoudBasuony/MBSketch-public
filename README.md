@@ -63,7 +63,7 @@ flutter build macos --release
 
 The application bundle is written to `build/macos/Build/Products/Release/MBSketch.app`. To launch the included demo in development, use `flutter run -d macos --dart-define=DEMO=true`.
 
-macOS is the primary test platform. The web build has separate browser checks. Windows, Linux, Android, and iOS need further runtime testing.
+See the [installation guide](docs/INSTALLATION.md) for source downloads, setup on other platforms, and current support status.
 
 ## Export
 

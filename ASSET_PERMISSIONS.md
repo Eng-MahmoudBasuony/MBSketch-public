@@ -4,7 +4,7 @@ On 2026-11-27, Mahmoud Basuony confirmed that his bundled hand images, recording
 and branding may be redistributed with MBSketch's public source. This permission
 applies to assets he owns and does not replace third-party license obligations.
 
-The application retains its AGPL-3.0 license and OpenDoodler attribution.
+The application retains its AGPL-3.0 license and applicable third-party notices.
 Consult `docs/THIRD_PARTY.md`, `docs/third_party/`, `assets/fonts/`, and the
 native-tool license/provenance files for the respective upstream terms.
 Third-party trademarks are not transferred by publishing this repository.
