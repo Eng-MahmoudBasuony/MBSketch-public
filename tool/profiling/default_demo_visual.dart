@@ -9,11 +9,14 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:mbsketch/application/default_demo_project.dart';
 import 'package:mbsketch/domain/drawing_hands.dart';
+import 'package:mbsketch/domain/project.dart';
 import 'package:mbsketch/engine/artwork.dart';
 import 'package:mbsketch/engine/renderer.dart';
 import 'package:mbsketch/engine/timeline.dart';
 import 'package:mbsketch/infrastructure/export_service.dart';
 import 'package:path_provider/path_provider.dart';
+
+import '../publication/pub_get_demo.dart';
 
 final _status = ValueNotifier<String>('Preparing actual default demo…');
 
@@ -54,7 +57,10 @@ Future<void> _run() async {
   };
   var code = 0;
   try {
-    final defaultProject = await createDefaultDemoProject();
+    const pubDemo = bool.fromEnvironment('README_PUB_DEMO');
+    final defaultProject = pubDemo
+        ? await createPubGetDemo()
+        : await createDefaultDemoProject();
     const handAsset = String.fromEnvironment('DEMO_HAND_ASSET');
     final handIndex = additionalHands.indexWhere(
       (hand) => hand.asset == handAsset,
@@ -77,20 +83,30 @@ Future<void> _run() async {
     final plan = await ProjectPlan.build(project, art);
     final renderer = DoodleRenderer(art);
     final segment = plan.segments.single;
-    final dash = segment.plan.graphics.singleWhere(
-      (g) => g.graphic.name == 'Dash',
+    final graphics = segment.plan.graphics;
+    final first = graphics.singleWhere(
+      (g) => g.graphic.name == (pubDemo ? "Manifest illustration" : "Dash"),
     );
-    final flutter = segment.plan.graphics.singleWhere(
-      (g) => g.graphic.name == 'Flutter logo',
+    final second = graphics.singleWhere(
+      (g) =>
+          g.graphic.name ==
+          (pubDemo ? "Lockfile illustration" : "Flutter logo"),
     );
     final samples = <String, double>{
       'before': 0,
-      'before-dash': segment.contentStart + dash.start,
-      'mid-dash': segment.contentStart + dash.start + dash.duration * .5,
-      'mid-flutter':
-          segment.contentStart + flutter.start + flutter.duration * .5,
+      'before-dash': segment.contentStart + first.start,
+      'mid-dash': segment.contentStart + first.start + first.duration * .5,
+      'mid-flutter': segment.contentStart + second.start + second.duration * .5,
       'final': plan.duration,
     };
+    if (pubDemo) {
+      final encoded = project.encode();
+      if (DoodleProject.decode(encoded).encode() != encoded) {
+        throw StateError('The editable sample did not survive a round trip.');
+      }
+      await File('${owned.path}/flutter-pub-get.mbsketch')
+          .writeAsString(encoded);
+    }
     final captures = <Map<String, Object?>>[];
     for (final sample in samples.entries) {
       _status.value = 'Capturing ${sample.key}…';

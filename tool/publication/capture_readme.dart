@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:mbsketch/application/appearance_cubit.dart';
+import 'package:mbsketch/domain/project.dart';
 import 'package:mbsketch/presentation/editor_app.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
@@ -33,13 +34,18 @@ Future<void> main() async {
           defaultValue: 'en',
         ),
       });
+  const projectPath = String.fromEnvironment('CAPTURE_PROJECT');
   final key = GlobalKey();
   runApp(
     RepaintBoundary(
       key: key,
-      child: const MBSketchApp(
+      child: MBSketchApp(
         showDemo: true,
-        initialAppearance: AppearanceState(mode: ThemeMode.dark),
+        demoProjectBuilder: projectPath.isEmpty
+            ? null
+            : () async =>
+                  DoodleProject.decode(await File(projectPath).readAsString()),
+        initialAppearance: const AppearanceState(mode: ThemeMode.dark),
         initialStartupSoundEnabled: false,
       ),
     ),
@@ -82,7 +88,7 @@ Future<void> main() async {
     element.visitChildren(chooseGraphics);
   }
 
-  chooseGraphics(key.currentContext! as Element);
+  if (projectPath.isEmpty) chooseGraphics(key.currentContext! as Element);
   await Future<void>.delayed(const Duration(milliseconds: 600));
   WidgetsBinding.instance.scheduleFrame();
   await WidgetsBinding.instance.endOfFrame;
@@ -95,12 +101,13 @@ Future<void> main() async {
       '${Directory.systemTemp.path}/mbsketch-publication',
     );
     await output.create(recursive: true);
-    await File(
-      '${output.path}/editor-${const String.fromEnvironment('CAPTURE_LOCALE', defaultValue: 'en')}.png',
-    ).writeAsBytes(bytes!.buffer.asUint8List());
-    stdout.writeln(
-      'README screenshot: ${output.path}/editor-${const String.fromEnvironment('CAPTURE_LOCALE', defaultValue: 'en')}.png',
-    );
+    const locale = String.fromEnvironment('CAPTURE_LOCALE', defaultValue: 'en');
+    final name = projectPath.isEmpty
+        ? 'editor-$locale.png'
+        : 'editor-sample.png';
+    final screenshot = File('${output.path}/$name');
+    await screenshot.writeAsBytes(bytes!.buffer.asUint8List());
+    stdout.writeln('README screenshot: ${screenshot.path}');
   } finally {
     image.dispose();
   }

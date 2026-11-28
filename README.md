@@ -21,9 +21,15 @@
   <a href="#maintenance-and-license">License</a>
 </p>
 
-Arrange SVG artwork and text in scenes, control the drawing order and camera, and export a video with narration. Save the editable project as a `.mbsketch` file.
+## See MBSketch in action
 
-![MBSketch editor on macOS](docs/images/editor-en.png)
+![A black fineliner draws an isometric explanation of flutter pub get](docs/examples/flutter-pub-get/flutter-pub-get.gif)
+
+[Watch the 1080p MP4](docs/examples/flutter-pub-get/flutter-pub-get.mp4?raw=true) · [Download the editable project](docs/examples/flutter-pub-get/flutter-pub-get.mbsketch?raw=true)
+
+This MBSketch export shows how Pub reads dependency constraints, resolves compatible versions, and records the result in the lockfile. The downloadable project includes the editable artwork, text, drawing timing, and camera moves. See the [Pub command reference](https://dart.dev/tools/pub/cmd/pub-get) for details, including how existing locked versions are reused.
+
+![The same Pub project open in the MBSketch editor](docs/examples/flutter-pub-get/editor.png)
 
 ## Key Features
 
@@ -33,8 +39,6 @@ Arrange SVG artwork and text in scenes, control the drawing order and camera, an
 - **Reusable artwork and templates.** Save graphics and scene templates in the library for use across projects.
 - **Bidirectional text.** Compose Arabic and English text with right-to-left and left-to-right layouts.
 - **Video and frame export.** Export H.264 MP4 with audio, transparent ProRes 4444 MOV through the native exporter, or a PNG frame sequence.
-
-![Dash and the Flutter logo drawn in an exported animation](docs/images/default-demo.gif)
 
 ## How to Use
 
