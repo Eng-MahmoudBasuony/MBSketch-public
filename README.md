@@ -13,6 +13,7 @@
 
 <p align="center">
   <a href="#key-features">Key Features</a> ·
+  <a href="#how-to-use">How to Use</a> ·
   <a href="#run-from-source">Run from source</a> ·
   <a href="#export">Export</a> ·
   <a href="#development">Development</a> ·
@@ -33,6 +34,13 @@ Arrange SVG artwork and text in scenes, control the drawing order and camera, an
 - **Video and frame export.** Export H.264 MP4 with audio, transparent ProRes 4444 MOV through the native exporter, or a PNG frame sequence.
 
 ![Dash and the Flutter logo drawn in an exported animation](docs/images/default-demo.gif)
+
+## How to Use
+
+1. Create a project. Import an SVG or add artwork from the library, then place it on the canvas. Add text if needed.
+2. Arrange the layers in drawing order and set their durations. Choose a drawing hand or add a camera move if the scene calls for one.
+3. Add narration or background audio on the timeline, then play the preview to check the drawing order and timing.
+4. Save the editable project as a `.mbsketch` file. Select **Export** and choose **MP4** to create a video with audio.
 
 ## Run from source
 
