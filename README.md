@@ -26,12 +26,6 @@
 ![Actual default Dash and Flutter drawing animation](docs/images/default-demo.gif)
 <p align="center"><em>Preview from an actual 1080p export. The original vectors remain separate editable layers.</em></p>
 
-<div dir="rtl">
-
-**MBSketch** محرر لعمل فيديوهات الرسم على السبورة، بواجهة تدعم العربية والإنجليزية. أضف الرسومات والنصوص، رتّب العناصر والمشاهد، واضبط حركة اليد والكاميرا والصوت، ثم صدّر الفيديو أو إطارات شفافة لاستخدامها في المونتاج.
-
-</div>
-
 ## Features
 
 | Create | Animate | Deliver |
@@ -50,9 +44,6 @@
 - **Videos without an added personal logo.** Preview and export do not automatically add an owner signature, including when opening older watermark settings. The optional logo setting applies only to saved snapshots.
 
 ## A look inside
-
-![Arabic MBSketch workspace](docs/images/editor-ar.png)
-<p align="center"><em>Arabic desktop workspace. Artwork text remains independently editable.</em></p>
 
 <details>
 <summary><strong>Layers and drawing controls</strong></summary>
@@ -170,12 +161,6 @@ See the [compatibility backlog](docs/REMAINING_PARITY.md). Experimental and unve
 ## Project maintenance
 
 MBSketch is independently maintained and is currently not accepting external pull requests. Thanks for taking an interest in the project. You're welcome to explore the source, try the editor, and build on the code in your own fork under the project's license.
-
-<div dir="rtl">
-
-أدير تطوير MBSketch بشكل مستقل، ولا أستقبل طلبات الدمج الخارجية حاليًا. شكرًا لاهتمامكم بالمشروع. يمكنكم الاطّلاع على الكود وتجربة المحرر وتطوير نسخكم الخاصة وفقًا لترخيص المشروع.
-
-</div>
 
 ## License and attribution
 
