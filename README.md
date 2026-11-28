@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="#features">Features</a> ·
+  <a href="#key-features">Key Features</a> ·
   <a href="#run-from-source">Run from source</a> ·
   <a href="#export">Export</a> ·
   <a href="#development">Development</a> ·
@@ -23,12 +23,14 @@ Arrange SVG artwork and text in scenes, control the drawing order and camera, an
 
 ![MBSketch editor on macOS](docs/images/editor-en.png)
 
-## Features
+## Key Features
 
-- Animate SVG artwork and text with a drawing hand. Set the order and duration of each layer.
-- Add camera moves, narration, and background audio on the timeline.
-- Save artwork and scene templates to reuse across projects.
-- Work with Arabic and English text, including right-to-left layouts.
+- **Editable scenes and layers.** Arrange SVG artwork and text in scenes, then save the project as a `.mbsketch` file for later editing.
+- **Drawing animation.** Control the drawing order and duration of each layer, with an optional hand animation.
+- **Camera and audio timeline.** Set camera moves and align narration and background audio with the animation.
+- **Reusable artwork and templates.** Save graphics and scene templates in the library for use across projects.
+- **Bidirectional text.** Compose Arabic and English text with right-to-left and left-to-right layouts.
+- **Video and frame export.** Export H.264 MP4 with audio, transparent ProRes 4444 MOV through the native exporter, or a PNG frame sequence.
 
 ![Dash and the Flutter logo drawn in an exported animation](docs/images/default-demo.gif)
 
