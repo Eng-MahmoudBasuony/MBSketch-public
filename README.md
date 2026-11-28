@@ -12,11 +12,10 @@
 </p>
 
 <p align="center">
-  <a href="#key-features">Key Features</a> ·
+  <a href="#see-mbsketch-in-action">Demo</a> ·
+  <a href="#getting-started">Getting Started</a> ·
   <a href="#how-to-use">How to Use</a> ·
-  <a href="#platform-support">Platform Support</a> ·
-  <a href="#building-from-source">Building from Source</a> ·
-  <a href="#export">Export</a> ·
+  <a href="#prepare-svg-artwork">SVG Guide</a> ·
   <a href="#development">Development</a> ·
   <a href="#maintenance-and-license">License</a>
 </p>
@@ -44,14 +43,9 @@ Mahmoud Basuony created this video in MBSketch, using the editor’s Codex-conne
 - **Bidirectional text.** Compose Arabic and English text with right-to-left and left-to-right layouts.
 - **Video and frame export.** Export H.264 MP4 with audio, transparent ProRes 4444 MOV through the native exporter, or a PNG frame sequence.
 
-## How to Use
+## Getting Started
 
-1. Create a project. Import an SVG or add artwork from the library, then place it on the canvas. Add text if needed.
-2. Arrange the layers in drawing order and set their durations. Choose a drawing hand or add a camera move if the scene calls for one.
-3. Add narration or background audio on the timeline, then play the preview to check the drawing order and timing.
-4. Save the editable project as a `.mbsketch` file. Select **Export** and choose **MP4** to create a video with audio.
-
-## Platform Support
+### Platform Support
 
 [GitHub Releases](https://github.com/Eng-MahmoudBasuony/MBSketch-public/releases) provides source archives. To try the editor, download the source and build or run it locally with Flutter.
 
@@ -64,7 +58,7 @@ Mahmoud Basuony created this video in MBSketch, using the editor’s Codex-conne
 
 See the [installation guide](docs/INSTALLATION.md) for setup and commands for each platform.
 
-## Building from Source
+### Building from Source
 
 On macOS, install Flutter 3.47.9, Xcode with its command-line tools, and CMake. The first native build downloads a pinned OpenCV source tree, so it requires an internet connection. FFmpeg and FFprobe are required for native export tests.
 
@@ -85,7 +79,35 @@ flutter build macos --release
 
 The application bundle is written to `build/macos/Build/Products/Release/MBSketch.app`. To launch the included demo in development, use `flutter run -d macos --dart-define=DEMO=true`.
 
-## Export
+## How to Use
+
+1. Create a project. Import an SVG or add artwork from the library, then place it on the canvas. Add text if needed.
+2. Arrange the layers in drawing order and set their durations. Choose a drawing hand or add a camera move if the scene calls for one.
+3. Add narration or background audio on the timeline, then play the preview to check the drawing order and timing.
+4. Save the editable project as a `.mbsketch` file. Select **Export** and choose **MP4** to create a video with audio.
+
+### Prepare SVG Artwork
+
+For a clean pen animation, start with an SVG that contains real vector paths. An embedded PNG or JPEG has no vector strokes for the pen to follow.
+
+- **Use one centerline path per continuous stroke.** Set `stroke` and `fill="none"` for line art. Expanding a stroke into a filled outline can make the pen trace both edges.
+- **Plan the order and direction.** Arrange paths in drawing order while preserving visual stacking. Each path's starting point and direction affect pen movement. Import parts as separate SVGs when they need independent timing on the timeline.
+- **Keep the file self-contained.** Use a valid `viewBox`, proportional dimensions, and explicit colors and stroke widths. Remove duplicate paths and stray points. Preview complex masks, filters, and shadows at the intended export size.
+- **Treat text and color separately.** Convert text to paths if you need to preserve its exact appearance, or use an editable text layer. Font outlines trace around letters. Ordinary imported SVGs use the project pen while drawing and show their original colors when complete.
+
+#### Example: A Single-Stroke Checkmark
+
+[Download the example SVG](docs/examples/svg/single-stroke-checkmark.svg?raw=true), import it as one layer, and play the preview. The pen starts at the left, follows the corner, and finishes at the upper right without lifting.
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="120" viewBox="0 0 160 120">
+  <path d="M24 61 L63 96 L137 23"
+        fill="none" stroke="#087f84" stroke-width="6"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+```
+
+### Export
 
 | Format | Output |
 | --- | --- |
