@@ -1,3 +1,7 @@
+# 0.8.177
+
+- Separate bundled font-license registration into a focused infrastructure function, preserving license names, text, order and on-demand loading.
+
 # 0.8.176
 
 - Use the black fineliner from the README preview as the drawing hand in the built-in demo.

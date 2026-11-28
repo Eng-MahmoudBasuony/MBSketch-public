@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.8.177",
+    "build": 242,
+    "en": [
+      "Separate bundled font-license registration into a focused infrastructure function, preserving license names, text, order and on-demand loading."
+    ],
+    "ar": [
+      "فصل تسجيل تراخيص الخطوط المضمّنة في دالة مستقلة داخل البنية التحتية، مع الحفاظ على أسماء التراخيص ونصوصها وترتيبها والتحميل عند الطلب."
+    ]
+  },
+  {
     "version": "0.8.176",
     "build": 241,
     "en": [
