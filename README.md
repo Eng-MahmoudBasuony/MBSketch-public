@@ -31,6 +31,10 @@ This MBSketch export shows how Pub reads dependency constraints, resolves compat
 
 ![The same Pub project open in the MBSketch editor](docs/examples/flutter-pub-get/editor.png)
 
+### Made with MBSketch
+
+Mahmoud Basuony created this video in MBSketch, using the editor’s Codex-connected image generation feature to create illustrations for the project. [Watch on YouTube](https://www.youtube.com/watch?v=HVDiug3OUhI&list=PLCDDayZXgZwc).
+
 ## Key Features
 
 - **Editable scenes and layers.** Arrange SVG artwork and text in scenes, then save the project as a `.mbsketch` file for later editing.
