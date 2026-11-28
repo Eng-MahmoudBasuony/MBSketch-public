@@ -1,6 +1,25 @@
-# MBSketch
+<p align="center">
+  <img src="assets/branding/mbsketch-symbol.png" width="160" alt="MBSketch logo">
+</p>
 
-MBSketch is a Flutter editor for creating whiteboard animations. Arrange SVG artwork and text in scenes, control the drawing order and camera, and export a video with narration. Save the editable project as a `.mbsketch` file.
+<h1 align="center">MBSketch</h1>
+
+<p align="center"><strong>A Flutter editor for creating editable whiteboard animations.</strong></p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="License: AGPL-3.0"></a>
+  <a href="https://github.com/Eng-MahmoudBasuony/MBSketch-public/releases/latest"><img src="https://img.shields.io/github/v/release/Eng-MahmoudBasuony/MBSketch-public?label=source%20release" alt="Latest source release"></a>
+</p>
+
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#run-from-source">Run from source</a> ·
+  <a href="#export">Export</a> ·
+  <a href="#development">Development</a> ·
+  <a href="#maintenance-and-license">License</a>
+</p>
+
+Arrange SVG artwork and text in scenes, control the drawing order and camera, and export a video with narration. Save the editable project as a `.mbsketch` file.
 
 ![MBSketch editor on macOS](docs/images/editor-en.png)
 
