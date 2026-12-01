@@ -1,9 +1,9 @@
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/renderer.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/renderer.dart';
 import 'package:mbsketch/features/video_annotation/application/video_drawing_audio_windows.dart';
 import 'package:mbsketch/features/video_annotation/application/video_ink_plan.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_annotation_document.dart';

@@ -1,5 +1,5 @@
-import '../../../domain/project.dart' show SceneAudioClip;
-import '../../../domain/scene_audio_rules.dart';
+import '../../../core/document/domain/project.dart' show SceneAudioClip;
+import '../../../core/document/domain/scene_audio_rules.dart';
 import '../domain/video_annotation_document.dart';
 
 /// Audio document intents retain annotation/target identity and never decode

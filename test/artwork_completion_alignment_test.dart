@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/reference_studio/artwork_completion_alignment.dart';
+import 'package:mbsketch/features/reference_studio/domain/artwork_completion_alignment.dart';
 
 void main() {
   Uint8List fixture(int width, int height, {int dx = 0, int dy = 0}) {

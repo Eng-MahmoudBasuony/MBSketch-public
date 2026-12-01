@@ -4,11 +4,11 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/features/reference_studio/reference_cubit.dart';
-import 'package:mbsketch/features/reference_studio/reference_document.dart';
-import 'package:mbsketch/features/reference_studio/reference_scene_repair.dart';
-import 'package:mbsketch/features/reference_studio/reference_vectorizer_io.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/features/reference_studio/application/reference_cubit.dart';
+import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';
+import 'package:mbsketch/features/reference_studio/domain/reference_scene_repair.dart';
+import 'package:mbsketch/features/reference_studio/data/reference_vectorizer_io.dart';
 
 import '../test/reference_studio_test.dart' as helpers;
 import '../test/script_studio_test.dart';

@@ -3,8 +3,8 @@ import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vector_math/vector_math_64.dart';
-import 'package:mbsketch/engine/svg_rect_bounds.dart';
-import 'package:mbsketch/engine/svg_contours.dart';
+import 'package:mbsketch/core/rendering/svg_rect_bounds.dart';
+import 'package:mbsketch/core/rendering/svg_contours.dart';
 
 void main() {
   test(

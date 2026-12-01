@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../infrastructure/export_cancellation.dart';
+import '../../../core/media/export_cancellation.dart';
 import '../domain/video_document_file.dart';
 import '../domain/video_package_name.dart';
 import 'video_portable_copy_access.dart';

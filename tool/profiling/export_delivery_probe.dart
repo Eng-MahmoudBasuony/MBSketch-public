@@ -10,13 +10,13 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/renderer.dart';
-import 'package:mbsketch/engine/timeline.dart';
-import 'package:mbsketch/infrastructure/desktop_export_file_delivery.dart';
-import 'package:mbsketch/infrastructure/export_service.dart';
-import 'package:mbsketch/features/export_session/domain/export_artifact.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/renderer.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
+import 'package:mbsketch/core/platform/export/desktop_export_file_delivery.dart';
+import 'package:mbsketch/core/media/export_service.dart';
+import 'package:mbsketch/core/media/export/export_artifact.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 
 const _fixtureBytes = 256 * 1024 * 1024;

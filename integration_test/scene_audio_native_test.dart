@@ -6,10 +6,10 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:mbsketch/application/audio_trim_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/timeline.dart';
-import 'package:mbsketch/infrastructure/audio_playback.dart';
+import 'package:mbsketch/features/scene_audio/presentation/audio_editor/audio_trim_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
+import 'package:mbsketch/core/media/audio_playback.dart';
 
 // Mute synthetic sources so the native smoke test does not play user recordings.
 String tone(int frequency) {

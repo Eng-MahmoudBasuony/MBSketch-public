@@ -4,8 +4,8 @@ import 'dart:io';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/infrastructure/audio_source.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/media/audio_source.dart';
 
 class _Paths extends PathProviderPlatform {
   _Paths(this.path);

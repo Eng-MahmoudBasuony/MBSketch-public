@@ -3,11 +3,11 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/features/reference_studio/animation/artwork_separation_cubit.dart';
-import 'package:mbsketch/features/reference_studio/animation/artwork_separation_dialog.dart';
-import 'package:mbsketch/features/reference_studio/animation/artwork_separation_policy.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/features/reference_studio/application/artwork_separation_cubit.dart';
+import 'package:mbsketch/features/reference_studio/presentation/artwork_separation/artwork_separation_dialog.dart';
+import 'package:mbsketch/features/reference_studio/domain/animation/artwork_separation_policy.dart';
 
 import 'reference_studio_test.dart' show FakeImages, FakeVectorizer;
 import 'script_studio_test.dart' show FakeStudioAi;

@@ -2,10 +2,10 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/renderer.dart';
-import 'package:mbsketch/infrastructure/export_cancellation.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/renderer.dart';
+import 'package:mbsketch/core/media/export_cancellation.dart';
 import 'package:mbsketch/features/video_annotation/application/video_export_frames.dart';
 import 'package:mbsketch/features/video_annotation/application/video_export_schedule.dart';
 import 'package:mbsketch/features/video_annotation/application/video_frame_decoder.dart';
@@ -14,8 +14,8 @@ import 'package:mbsketch/features/video_annotation/application/video_ink_rendere
 import 'package:mbsketch/features/video_annotation/domain/annotation_timing.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_annotation_document.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_source.dart';
-import 'package:mbsketch/features/drawing/drawing_geometry.dart';
-import 'package:mbsketch/features/drawing/drawing_stroke.dart';
+import 'package:mbsketch/features/drawing/domain/drawing_geometry.dart';
+import 'package:mbsketch/features/drawing/domain/drawing_stroke.dart';
 
 class Frames implements VideoFrameDecoder, VideoFrameReading {
   int reads = 0, closes = 0;

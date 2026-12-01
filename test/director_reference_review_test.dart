@@ -1,8 +1,8 @@
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/video_director/application/director_illustration_review.dart';
-import 'package:mbsketch/features/video_director/application/director_reference_review.dart';
+import 'package:mbsketch/features/reference_studio/application/reviews/illustration_review.dart';
+import 'package:mbsketch/features/reference_studio/application/reviews/reference_review.dart';
 
 import 'reference_studio_test.dart' show png;
 import 'video_director_tools_test.dart' show referenceStyleApproval;

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/engine/timeline.dart';
-import 'package:mbsketch/infrastructure/audio_playback.dart';
-import 'package:mbsketch/infrastructure/file_picker_memory.dart';
-import 'package:mbsketch/features/scene_sync/presentation/scene_sync_dialog.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
+import 'package:mbsketch/core/media/audio_playback.dart';
+import 'package:mbsketch/core/platform/file_picker_memory.dart';
+import 'package:mbsketch/features/scene_sync/presentation/scene_sync/scene_sync_dialog.dart';
 
 import 'scene_sync_cubit_test.dart' show SyncFixture;
 

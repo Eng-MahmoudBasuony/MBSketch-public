@@ -5,10 +5,10 @@ import 'package:file_picker_platform_interface/file_picker_platform_interface.da
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/project_save_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/presentation/export/export_dialog.dart';
-import 'package:mbsketch/presentation/export/platform_destination_dialog.dart';
+import 'package:mbsketch/features/project_files/application/project_save_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/features/export_session/presentation/export/export_dialog.dart';
+import 'package:mbsketch/features/platform_export/presentation/platform_destination/platform_destination_dialog.dart';
 
 import 'library_sidebar_workflow_test.dart' show LibrarySidebarFixture;
 import 'support/async_test_driver.dart';

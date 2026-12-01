@@ -5,22 +5,22 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/features/drawing/drawing_geometry.dart';
-import 'package:mbsketch/features/drawing/drawing_stroke.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/features/drawing/domain/drawing_geometry.dart';
+import 'package:mbsketch/features/drawing/domain/drawing_stroke.dart';
 import 'package:mbsketch/features/video_annotation/application/tracking_engine.dart';
-import 'package:mbsketch/features/video_annotation/application/video_export_operation.dart';
+import 'package:mbsketch/features/video_annotation/application/use_cases/video_export_operation.dart';
 import 'package:mbsketch/features/video_annotation/domain/annotation_timing.dart';
 import 'package:mbsketch/features/video_annotation/domain/tracking_path.dart';
 import 'package:mbsketch/features/video_annotation/domain/tracking_region.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_annotation_document.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_source.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_tracking_target.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/native_tracking_result.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/native_video_audio_mixer.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/native_video_frame_decoder.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/native_video_inspector.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/native_video_mp4_encoder.dart';
+import 'package:mbsketch/features/video_annotation/data/native_tracking_result.dart';
+import 'package:mbsketch/features/video_annotation/data/native_video_audio_mixer.dart';
+import 'package:mbsketch/features/video_annotation/data/native_video_frame_decoder.dart';
+import 'package:mbsketch/features/video_annotation/data/native_video_inspector.dart';
+import 'package:mbsketch/features/video_annotation/data/native_video_mp4_encoder.dart';
 
 final progress = ValueNotifier<String>('Preparing actual sandbox export');
 void main() {

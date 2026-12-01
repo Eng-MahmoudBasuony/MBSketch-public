@@ -4,8 +4,8 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/infrastructure/export_cancellation.dart';
-import 'package:mbsketch/infrastructure/frame_pipe_transfer.dart';
+import 'package:mbsketch/core/media/export_cancellation.dart';
+import 'package:mbsketch/core/media/frame_pipe_transfer.dart';
 
 void main() {
   late Directory directory;

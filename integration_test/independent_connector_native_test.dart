@@ -6,13 +6,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/export_timeline.dart';
-import 'package:mbsketch/engine/renderer.dart';
-import 'package:mbsketch/infrastructure/export_service.dart';
-import 'package:mbsketch/presentation/widgets/project_plan_preview.dart';
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/export_timeline.dart';
+import 'package:mbsketch/core/rendering/renderer.dart';
+import 'package:mbsketch/core/media/export_service.dart';
+import 'package:mbsketch/features/segment_preview/presentation/preview_range/widgets/project_plan_preview.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();

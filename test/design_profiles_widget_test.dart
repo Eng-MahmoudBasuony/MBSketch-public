@@ -3,10 +3,10 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/design_profiles/application/design_profile_draft_cubit.dart';
+import 'package:mbsketch/features/design_profiles/presentation/profiles/design_profile_draft_cubit.dart';
 import 'package:mbsketch/features/design_profiles/domain/design_profile.dart';
-import 'package:mbsketch/features/design_profiles/presentation/design_profiles_dialog.dart';
-import 'package:mbsketch/features/script_studio/domain/studio_design.dart';
+import 'package:mbsketch/features/design_profiles/presentation/profiles/design_profiles_dialog.dart';
+import 'package:mbsketch/core/generation/domain/studio_design.dart';
 
 import 'design_profiles_test.dart' show profile, profilePng, MemoryProfiles;
 

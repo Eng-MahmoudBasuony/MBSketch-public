@@ -2,10 +2,10 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/svg_batch_import.dart';
-import 'package:mbsketch/application/library_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
+import 'package:mbsketch/features/image_elements/application/use_cases/svg_batch_import.dart';
+import 'package:mbsketch/features/library/application/library_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
 
 import 'library_cubit_test.dart' show MemoryLibrary;
 

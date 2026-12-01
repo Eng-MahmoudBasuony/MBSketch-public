@@ -3,8 +3,8 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/custom_hand_placement.dart';
-import 'package:mbsketch/presentation/settings/custom_hand_alignment.dart';
+import 'package:mbsketch/core/document/domain/custom_hand_placement.dart';
+import 'package:mbsketch/features/hand_settings/presentation/hand_picker/widgets/custom_hand_alignment.dart';
 
 void main() {
   for (final direction in TextDirection.values) {

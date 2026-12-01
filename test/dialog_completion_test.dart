@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/presentation/dialog_completion.dart';
+import 'package:mbsketch/features/design_system/presentation/dialog_completion.dart';
 
 void main() {
   testWidgets(

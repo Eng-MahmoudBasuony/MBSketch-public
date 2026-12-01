@@ -3,17 +3,17 @@ import 'dart:developer' as developer;
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:mbsketch/engine/export_timeline.dart';
+import 'package:mbsketch/core/rendering/export_timeline.dart';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/renderer.dart';
-import 'package:mbsketch/engine/timeline.dart';
-import 'package:mbsketch/infrastructure/export_service.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/renderer.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
+import 'package:mbsketch/core/media/export_service.dart';
 
 /// Export an already committed QA result in a new native process. This does not
 /// rerun or replace automatic direction, model review, or subjective acceptance.

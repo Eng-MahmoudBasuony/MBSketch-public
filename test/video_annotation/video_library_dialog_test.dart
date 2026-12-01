@@ -4,11 +4,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/library_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/features/drawing/drawing_surface.dart';
+import 'package:mbsketch/features/library/application/library_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/features/drawing/presentation/drawing_canvas/drawing_surface.dart';
 import 'package:mbsketch/features/video_annotation/application/video_workspace_session.dart';
-import 'package:mbsketch/features/video_annotation/presentation/video_library_dialog.dart';
+import 'package:mbsketch/features/video_annotation/presentation/library/video_library_dialog.dart';
 
 import '../library_cubit_test.dart' show MemoryLibrary;
 import 'video_ink_plan_test.dart' as fixture;

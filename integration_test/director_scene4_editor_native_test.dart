@@ -8,17 +8,18 @@ import 'package:file_picker_platform_interface/file_picker_platform_interface.da
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mbsketch/presentation/export/export_dialog.dart';
+import 'package:mbsketch/features/export_session/presentation/export/export_dialog.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/presentation/editor_app.dart';
-import 'package:mbsketch/features/reference_studio/reference_writing_native.dart';
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/features/editor/presentation/editor_window/editor_app.dart';
+import 'package:mbsketch/app/bootstrap/mbsketch_app.dart';
+import 'package:mbsketch/features/reference_studio/data/native/reference_writing_native.dart';
 
 class _Paths extends PathProviderPlatform {
   _Paths(this.path);

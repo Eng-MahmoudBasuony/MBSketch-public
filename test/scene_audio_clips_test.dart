@@ -3,14 +3,14 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/application/scene_audio_cubit.dart';
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/application/waveform_cubit.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/audio_timeline.dart';
-import 'package:mbsketch/engine/timeline.dart';
-import 'package:mbsketch/engine/waveform.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/features/scene_audio/presentation/audio_editor/scene_audio_cubit.dart';
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/core/media/application/waveform_cubit.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/audio_timeline.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
+import 'package:mbsketch/core/rendering/waveform.dart';
 
 SceneAudioClip clip(
   String id, {

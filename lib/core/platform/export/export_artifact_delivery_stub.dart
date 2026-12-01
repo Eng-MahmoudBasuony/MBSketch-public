@@ -1,0 +1,10 @@
+import '../../media/export/export_delivery_result.dart';
+import '../../media/export_cancellation.dart';
+
+Future<({ExportDeliveryResult result, Uri? location})> deliverNativeFile({
+  required String sourcePath,
+  required String fileName,
+  required String mimeType,
+  String? initialDirectory,
+  ExportCancellation? cancellation,
+}) async => throw UnsupportedError('Native file delivery is unavailable.');

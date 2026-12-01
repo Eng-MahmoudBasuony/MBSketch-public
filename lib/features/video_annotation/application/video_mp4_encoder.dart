@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import '../../../infrastructure/export_cancellation.dart';
+import '../../../core/media/export_cancellation.dart';
 import 'video_export_schedule.dart';
 
 abstract interface class EncodedVideo {

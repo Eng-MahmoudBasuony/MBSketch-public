@@ -5,7 +5,7 @@ import 'package:mbsketch/features/video_annotation/application/video_media_acces
 import 'package:mbsketch/features/video_annotation/application/video_workspace_import_cubit.dart';
 import 'package:mbsketch/features/video_annotation/application/video_workspace_session.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_source.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/video_document_codec.dart';
+import 'package:mbsketch/features/video_annotation/data/video_document_codec.dart';
 
 import 'video_document_test.dart' as fixture;
 import 'video_import_test.dart' show Inspector;

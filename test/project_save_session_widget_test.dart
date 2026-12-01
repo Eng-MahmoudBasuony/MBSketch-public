@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/project_save_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/features/project_files/application/project_save_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
 
 import 'library_sidebar_workflow_test.dart' show LibrarySidebarFixture;
 import 'support/async_test_driver.dart';

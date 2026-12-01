@@ -1,4 +1,4 @@
-import '../../../infrastructure/export_cancellation.dart';
+import '../../../core/media/export_cancellation.dart';
 import '../domain/video_document_file.dart';
 
 /// Selected directory grants and streamed copy preparation are owned by desktop

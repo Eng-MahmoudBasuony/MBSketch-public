@@ -8,6 +8,7 @@ import argparse
 import hashlib
 import json
 import plistlib
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -17,6 +18,8 @@ import uuid
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE_PATHS = ['lib', 'assets', 'third_party', 'pubspec.yaml', 'pubspec.lock', 'macos']
 EXPORT_SHA = '737d63a1b7ab5c7a4a1fe813fe1caf86f1c57be728a1708f07d04247797f15dd'
+EXPORT_SOURCE = Path('lib/infrastructure/export_service.dart')
+TEXT_SOURCE = Path('lib/presentation/text_editor/text_editor_dialog.dart')
 PENDING_TEXT_SHA = '2d6f90e28f67dbf0de83446268408bcfd79d8ae6f697222b0b2ccc5604c505b4'
 
 
@@ -28,6 +31,26 @@ def run(argv, cwd, log):
     with log.open('w') as stream:
         subprocess.run(argv, cwd=cwd, stdout=stream, stderr=subprocess.STDOUT,
                        check=True)
+
+
+def render_historical_entrypoint(template, editor_source):
+    declarations = re.findall(r'^class (\w+App) extends StatefulWidget\s*\{', editor_source, re.MULTILINE)
+    if len(declarations) != 1 or declarations[0] not in {'MBSketchApp', 'OpenDoodlerApp'}:
+        raise ValueError('Unsupported historical application declaration')
+    if template.count('@QA_APPLICATION_CLASS@') != 1:
+        raise ValueError('Expected one historical application placeholder')
+    return template.replace('@QA_APPLICATION_CLASS@', declarations[0])
+
+
+def historical_guard_bytes(source, expected):
+    current = b"import 'package:mbsketch/features/script_studio/data/codex_executable.dart';"
+    legacy = b"import 'package:mbsketch/features/script_studio/infrastructure/codex_executable.dart';"
+    if source.count(current) + source.count(legacy) != 1:
+        raise ValueError('Expected one reviewed guard import')
+    candidate = source.replace(current, legacy)
+    if hashlib.sha256(candidate).hexdigest() != expected:
+        raise ValueError('Historical guard differs from passive proof')
+    return candidate
 
 
 def main():
@@ -74,7 +97,7 @@ def main():
     if args.guard_proof:
         guard_proof = json.loads(args.guard_proof.read_text())
         guard_source = ROOT / 'tool/profiling/combined_qa_logged_missing_codex.dart.template'
-        if guard_proof['version'] != 'global-logged-v2' or guard_proof['exitCode'] != 0 or guard_proof['passed'] != 3 or sha(guard_source) != guard_proof['guardSha256']:
+        if guard_proof['version'] != 'global-logged-v2' or guard_proof['exitCode'] != 0 or guard_proof['passed'] != 3 or hashlib.sha256(historical_guard_bytes(guard_source.read_bytes(), guard_proof['guardSha256'])).hexdigest() != guard_proof['guardSha256']:
             raise ValueError('New QA guard differs from explicit successful passive proof')
         raw = Path(guard_proof['rawLog'])
         if sha(raw) != guard_proof['rawSha256'] or 'All tests passed!' not in raw.read_text():
@@ -98,9 +121,9 @@ def main():
                 if target != source and source not in target.parents:
                     raise ValueError('Archive link escapes frozen source')
         packed.extractall(source)
-    if sha(source / 'lib/infrastructure/export_service.dart') != EXPORT_SHA:
+    if sha(source / EXPORT_SOURCE) != EXPORT_SHA:
         raise ValueError('Stable export fingerprint differs')
-    if sha(source / 'lib/presentation/text_editor/text_editor_dialog.dart') == PENDING_TEXT_SHA:
+    if sha(source / TEXT_SOURCE) == PENDING_TEXT_SHA:
         raise ValueError('Unaccepted S1-F1 repair must not enter accepted QA')
     bundle_id = 'com.mbsketch.refactorqa.combined.r' + uuid.uuid4().hex[:12]
     if args.source_ref:
@@ -141,6 +164,7 @@ dev_dependencies:
     shutil.copyfile(source / 'pubspec.lock', runner / 'pubspec.lock')
     container_data = Path.home() / 'Library/Containers' / bundle_id / 'Data'
     entry = (ROOT / 'tool/profiling/combined_refactor_manual.dart.template').read_text()
+    entry = render_historical_entrypoint(entry, (source / 'lib/presentation/editor_app.dart').read_text())
     entry = entry.replace('@QA_CONTAINER_DATA_LITERAL@',
                           json.dumps(str(container_data)).replace('$', chr(92) + '$'))
     entry = entry.replace('@QA_GUARD_AUDIT_ATTACH@', 'host.attachAudit(paths.support); await host.preflight("startup-file-ready");' if guard_proof else '')
@@ -148,8 +172,10 @@ dev_dependencies:
     (runner / 'lib/main.dart').write_text(entry)
     shutil.copyfile(ROOT / 'tool/profiling/combined_qa_paths.dart.template',
                     runner / 'lib/combined_qa_paths.dart')
-    shutil.copyfile(guard_source,
-                    runner / 'lib/combined_qa_missing_codex.dart')
+    guard_bytes = guard_source.read_bytes()
+    if guard_proof:
+        guard_bytes = historical_guard_bytes(guard_bytes, guard_proof['guardSha256'])
+    (runner / 'lib/combined_qa_missing_codex.dart').write_bytes(guard_bytes)
     qa_dir = runner / 'qa_inputs'
     qa_dir.mkdir()
     model_names = ['qa-combined-a.mbsketch', 'qa-combined-b.mbsketch',

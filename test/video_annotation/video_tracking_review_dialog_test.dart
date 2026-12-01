@@ -7,9 +7,9 @@ import 'package:mbsketch/features/video_annotation/application/video_tracking_re
 import 'package:mbsketch/features/video_annotation/application/tracking_engine.dart';
 import 'package:mbsketch/features/video_annotation/domain/tracking_path.dart';
 import 'package:mbsketch/features/video_annotation/domain/frame_transform.dart';
-import 'package:mbsketch/features/video_annotation/presentation/video_tracking_review_dialog.dart';
-import 'package:mbsketch/features/drawing/drawing_surface.dart';
-import 'package:mbsketch/features/drawing/drawing_stroke.dart';
+import 'package:mbsketch/features/video_annotation/presentation/tracking_review/video_tracking_review_dialog.dart';
+import 'package:mbsketch/features/drawing/presentation/drawing_canvas/drawing_surface.dart';
+import 'package:mbsketch/features/drawing/domain/drawing_stroke.dart';
 
 import 'video_ink_plan_test.dart' as fixture;
 import 'video_playback_cubit_test.dart' as fake;

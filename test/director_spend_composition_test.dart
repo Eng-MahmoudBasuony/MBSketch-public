@@ -4,14 +4,14 @@ import 'dart:io';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/features/reference_studio/reference_document.dart';
-import 'package:mbsketch/features/reference_studio/reference_production.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';
+import 'package:mbsketch/features/reference_studio/application/reference_production.dart';
 import 'package:mbsketch/features/technical_studio/application/technical_board_composer.dart';
 import 'package:mbsketch/features/technical_studio/application/technical_board_production.dart';
 import 'package:mbsketch/features/video_director/domain/director_spend.dart';
-import 'package:mbsketch/features/video_director/infrastructure/director_generation_services_io.dart';
-import 'package:mbsketch/features/video_director/infrastructure/director_spend_io.dart';
+import 'package:mbsketch/features/video_director/data/director_generation_services_io.dart';
+import 'package:mbsketch/features/video_director/data/director_spend_io.dart';
 
 import 'reference_studio_test.dart' show png, FakeVectorizer;
 import 'script_studio_rpc_test.dart' show FakeRpc;

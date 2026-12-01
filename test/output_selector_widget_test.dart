@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/features/output_variants/output_composition.dart';
-import 'package:mbsketch/presentation/export/export_dialog.dart';
-import 'package:mbsketch/presentation/export/output_version_selector.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/features/output_variants/domain/output_composition.dart';
+import 'package:mbsketch/features/export_session/presentation/export/export_dialog.dart';
+import 'package:mbsketch/features/export_session/presentation/export/widgets/output_version_selector.dart';
 
 void main() {
   for (final ar in [false, true]) {

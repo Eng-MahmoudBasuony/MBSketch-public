@@ -1,16 +1,16 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
-import '../../../domain/project.dart';
-import '../../../engine/artwork.dart';
-import '../../../domain/graphic_connections.dart';
-import '../../../engine/graphic_transform.dart';
-import '../../../engine/text/text_direction.dart';
-import '../../../engine/timeline.dart';
+import '../../../core/document/domain/project.dart';
+import '../../../core/rendering/artwork.dart';
+import '../../../core/document/domain/graphic_connections.dart';
+import '../../../core/rendering/graphic_transform.dart';
+import '../../../core/rendering/text/text_direction.dart';
+import '../../../core/rendering/timeline.dart';
 import '../../scene_sync/domain/sync_composition.dart';
 import '../../scene_sync/domain/sync_document.dart';
 import '../../scene_sync/domain/sync_scheduler.dart';
-import '../../scene_sync/infrastructure/sync_clearance_builder.dart';
+import '../../scene_sync/data/sync_clearance_builder.dart';
 import '../domain/director_detail.dart';
 import '../../script_studio/domain/studio_document.dart';
 

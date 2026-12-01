@@ -7,15 +7,15 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/features/video_annotation/application/video_playback_cubit.dart';
 import 'package:mbsketch/features/video_annotation/application/video_workspace_session.dart';
 import 'package:mbsketch/features/video_annotation/domain/annotation_timing.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_annotation_document.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_source.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/native_video_audio_mixer.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/native_video_playback.dart';
-import 'package:mbsketch/features/video_annotation/presentation/video_workspace_view.dart';
+import 'package:mbsketch/features/video_annotation/data/native_video_audio_mixer.dart';
+import 'package:mbsketch/features/video_annotation/data/native_video_playback.dart';
+import 'package:mbsketch/features/video_annotation/presentation/workspace/video_workspace_view.dart';
 
 const annotationCount = 100;
 const pathSegments = 256;

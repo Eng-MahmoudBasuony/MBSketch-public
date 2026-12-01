@@ -1,6 +1,8 @@
 """Read-only text-cache observations in separate QA checkouts; no production probes."""
 from pathlib import Path
 import preview_cleanup_observer
+from qa_source_layout import resolve_source_file
+
 ROOT = Path(__file__).resolve().parents[2]
 
 ADDITION = r'''
@@ -28,7 +30,7 @@ def install(checkout):
     checkout = Path(checkout).resolve()
     if checkout == ROOT or ROOT in checkout.parents:
         raise ValueError('Separate QA checkout required')
-    path = checkout / 'lib/engine/artwork.dart'
+    path = resolve_source_file(checkout, 'lib/core/rendering/artwork.dart', 'lib/engine/artwork.dart')
     source = path.read_text()
     anchor = '  Future<void> dispose() => _disposal ??= _dispose();'
     if source.count(anchor) != 1 or 'auditTextCacheKey' in source:

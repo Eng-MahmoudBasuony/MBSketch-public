@@ -5,14 +5,14 @@ import 'package:crypto/crypto.dart';
 import 'package:path_drawing/path_drawing.dart';
 import 'package:xml/xml.dart';
 
-import '../../../engine/svg_contours.dart';
+import '../../../core/rendering/svg_contours.dart';
 
-import '../../../domain/project.dart';
-import 'studio_design.dart';
+import '../../../core/document/domain/project.dart';
+import '../../../core/generation/domain/studio_design.dart';
 import '../../design_profiles/domain/design_profile.dart';
 import 'studio_composition.dart';
 export 'studio_composition.dart';
-export 'studio_design.dart';
+export '../../../core/generation/domain/studio_design.dart';
 
 const studioStyle = classicStudioStyle;
 const studioCategories = [

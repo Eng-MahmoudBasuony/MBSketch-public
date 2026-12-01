@@ -3,10 +3,10 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/reference_studio/reference_cubit.dart';
-import 'package:mbsketch/features/reference_studio/reference_dialog.dart';
-import 'package:mbsketch/features/reference_studio/reference_document.dart';
-import 'package:mbsketch/features/script_studio/infrastructure/codex_failure.dart';
+import 'package:mbsketch/features/reference_studio/application/reference_cubit.dart';
+import 'package:mbsketch/features/reference_studio/presentation/reference_editor/reference_dialog.dart';
+import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';
+import 'package:mbsketch/core/generation/contracts/codex_failure.dart';
 
 import 'design_profile_ai_test.dart' show ProfileImages;
 import 'design_profiles_test.dart' show profile;

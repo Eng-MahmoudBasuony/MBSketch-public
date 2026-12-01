@@ -11,21 +11,6 @@ release = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(release)
 
 
-class Process:
-    def __init__(self, text, code=0):
-        self.stdout = io.StringIO(text)
-        self.code = code
-
-    def __enter__(self):
-        return self
-
-    def __exit__(self, *_):
-        self.stdout.close()
-
-    def wait(self):
-        return self.code
-
-
 class ReleasePreparationTests(unittest.TestCase):
     def test_complete_report_with_existing_skips_qualifies(self):
         for line in ['40:00 +2030 ~9: All tests passed!',
@@ -41,30 +26,45 @@ class ReleasePreparationTests(unittest.TestCase):
             with self.subTest(line=line):
                 self.assertFalse(release.flutter_suite_completed(line))
 
+    def validation(self, *, passed=True, line='00:01 +2030 ~9: All tests passed!', code=0):
+        return ({'passed': passed, 'checks': [{
+            'passed': passed, 'lastNonemptyLine': line, 'exitCode': code,
+            'command': ['flutter', 'test'],
+        }]}, Path('/ignored/validation/attempt'))
+
     def test_interrupted_zero_exit_rejected_even_after_earlier_summary(self):
-        text = ('00:00 +3: All tests passed!\n'
-                '15:40 +989 ~7 -1: loading fixture [E]\n')
-        with patch.object(release.subprocess, 'Popen', return_value=Process(text)):
-            with patch('sys.stdout', new=io.StringIO()):
-                with self.assertRaises(SystemExit):
-                    release.run_flutter_tests()
+        with patch.object(release, 'validate', return_value=self.validation(
+                passed=False, line='15:40 +989 ~7 -1: loading fixture [E]')):
+            with self.assertRaises(SystemExit):
+                release.run_flutter_tests()
 
     def test_nonzero_exit_rejected_even_with_complete_report(self):
-        with patch.object(release.subprocess, 'Popen', return_value=Process(
-                '00:01 +3: All tests passed!\n', code=1)):
-            with patch('sys.stdout', new=io.StringIO()):
-                with self.assertRaises(release.subprocess.CalledProcessError):
-                    release.run_flutter_tests()
-
-    def test_complete_success_is_accepted_and_native_tests_are_enabled(self):
-        with patch.object(release.subprocess, 'Popen', return_value=Process(
-                '00:01 +2030 ~9: All tests passed!\n')) as start:
-            with patch('sys.stdout', new=io.StringIO()):
+        with patch.object(release, 'validate', return_value=self.validation(passed=False, code=1)):
+            with self.assertRaises(release.subprocess.CalledProcessError):
                 release.run_flutter_tests()
-        args = start.call_args.args[0]
-        self.assertIn('--dart-define=NATIVE_EXPORT_TEST=true', args)
-        self.assertIn('--concurrency=1', args)
-        self.assertIn('--reporter=expanded', args)
+
+    def test_complete_success_delegates_to_bounded_source_qualified_suite(self):
+        with patch.object(release, 'validate', return_value=self.validation()) as start:
+            release.run_flutter_tests()
+        self.assertEqual(start.call_args.args, (
+            release.ROOT, release.ROOT / 'artifacts/architecture-validation/release',
+            'flutter', ['tests'],
+        ))
+        self.assertEqual(start.call_args.kwargs['suite_seconds'], release.DEFAULT_SUITE_SECONDS)
+        self.assertEqual(start.call_args.kwargs['no_progress_seconds'], release.DEFAULT_NO_PROGRESS_SECONDS)
+
+    def test_source_drift_and_missing_result_are_rejected(self):
+        for summary in [self.validation(passed=False)[0], {'passed': True, 'checks': []},
+                        {'passed': False, 'sourceCaptureError': 'missing repository'}]:
+            with self.subTest(summary=summary):
+                with patch.object(release, 'validate', return_value=(summary, Path('/evidence'))):
+                    with self.assertRaises(SystemExit):
+                        release.run_flutter_tests()
+
+    def test_defensive_final_report_check_remains_mandatory(self):
+        with patch.object(release, 'validate', return_value=self.validation(line='partial')):
+            with self.assertRaises(SystemExit):
+                release.run_flutter_tests()
 
 
 if __name__ == '__main__':

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/graphic.dart';
+import 'package:mbsketch/core/document/domain/graphic.dart';
 import 'package:mbsketch/features/layers/application/layer_catalog.dart';
 
 void main() {

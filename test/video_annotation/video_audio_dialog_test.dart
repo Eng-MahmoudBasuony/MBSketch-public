@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/audio_file_reader.dart';
-import 'package:mbsketch/application/waveform_cubit.dart';
+import 'package:mbsketch/core/media/application/audio_file_reader.dart';
+import 'package:mbsketch/core/media/application/waveform_cubit.dart';
 import 'package:mbsketch/features/video_annotation/application/video_document_cubit.dart';
-import 'package:mbsketch/features/video_annotation/presentation/video_audio_dialog.dart';
-import 'package:mbsketch/presentation/numeric_field.dart';
+import 'package:mbsketch/features/video_annotation/presentation/audio_editor/video_audio_dialog.dart';
+import 'package:mbsketch/features/design_system/presentation/fields/numeric_field.dart';
 
 import 'video_audio_plan_test.dart' as fixture;
 

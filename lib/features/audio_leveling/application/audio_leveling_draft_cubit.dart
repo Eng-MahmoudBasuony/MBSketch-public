@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../application/waveform_cubit.dart';
-import '../../../domain/project.dart';
+import '../../../core/media/application/waveform_cubit.dart';
+import '../../../core/document/domain/project.dart';
 import 'narration_leveling_document.dart';
 import '../domain/audio_leveling.dart';
-import '../infrastructure/loudness_engine.dart';
+import '../data/loudness_engine.dart';
 
 class AudioLevelingState {
   AudioLevelingState({

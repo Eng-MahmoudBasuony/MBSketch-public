@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/presentation/library/paged_library_grid.dart';
+import 'package:mbsketch/features/library/presentation/library_manager/widgets/paged_library_grid.dart';
 
 void main() {
   testWidgets('builds lazily, expands batches and resets after search', (

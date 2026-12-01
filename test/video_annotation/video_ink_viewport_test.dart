@@ -2,13 +2,13 @@ import '../support/async_test_driver.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/renderer.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/renderer.dart';
 import 'package:mbsketch/features/video_annotation/application/video_ink_cubit.dart';
 import 'package:mbsketch/features/video_annotation/application/video_ink_renderer.dart';
 import 'package:mbsketch/features/video_annotation/application/video_playback.dart';
 import 'package:mbsketch/features/video_annotation/application/video_playback_cubit.dart';
-import 'package:mbsketch/features/video_annotation/presentation/video_ink_viewport.dart';
+import 'package:mbsketch/features/video_annotation/presentation/widgets/video_ink_viewport.dart';
 
 import 'video_ink_plan_test.dart' as fixture;
 import 'video_playback_cubit_test.dart' show Player;

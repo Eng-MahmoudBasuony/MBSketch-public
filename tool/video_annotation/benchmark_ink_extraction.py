@@ -7,6 +7,8 @@ Run after other builds/tests finish. Outputs remain private ignored artifacts.
 import argparse
 import hashlib
 import json
+import posixpath
+import re
 from pathlib import Path
 import subprocess
 import zipfile
@@ -17,10 +19,10 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/timeline.dart';
-import 'package:mbsketch/engine/renderer.dart' as current;
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
+import 'package:mbsketch/core/rendering/renderer.dart' as current;
 import 'before_renderer.dart' as before;
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -67,6 +69,71 @@ void main() {
 '''
 
 
+def prepare_renderer(archive, output):
+    """Rebind frozen Dart imports while retaining original archive keys/hashes."""
+    manifest = json.loads((archive.parent / 'manifest.json').read_text())
+    prepared = {}
+    source_hashes = {}
+    directive = re.compile(r"(?m)^(import\s+['\"])([^'\"]+)(['\"][^;]*;)")
+
+    def source_member(packed, key):
+        matches = [name for name in packed.namelist() if name == key or name.endswith('/' + key)]
+        if len(matches) != 1:
+            raise ValueError('Missing or ambiguous archived renderer dependency: ' + key)
+        data = packed.read(matches[0])
+        digest = hashlib.sha256(data).hexdigest()
+        if manifest['files'].get(key) != digest:
+            raise ValueError('Frozen renderer hash mismatch: ' + key)
+        source_hashes[key] = digest
+        return data.decode('utf-8')
+
+    def current_member(key):
+        if key.startswith('lib/domain/'):
+            return 'lib/core/document/domain/' + key[len('lib/domain/'):]
+        if key.startswith('lib/engine/'):
+            return 'lib/core/rendering/' + key[len('lib/engine/'):]
+        if key == 'lib/infrastructure/personal_brand_assets.dart':
+            return 'lib/core/rendering/assets/personal_brand_assets.dart'
+        return key
+
+    with zipfile.ZipFile(archive) as packed:
+        def prepare(key):
+            filename = 'before_' + Path(key).name
+            if filename in prepared:
+                return filename
+            original = source_member(packed, key)
+            prepared[filename] = None  # Detect cycles without rewriting bodies.
+
+            def rebind(match):
+                uri = match[2]
+                if ':' in uri:
+                    return match[0]
+                dependency = posixpath.normpath(posixpath.join(posixpath.dirname(key), uri))
+                if not dependency.startswith('lib/'):
+                    raise ValueError('Archived renderer dependency escapes lib: ' + uri)
+                current = current_member(dependency)
+                if (ROOT / current).is_file():
+                    binding = 'package:mbsketch/' + current[len('lib/'):]
+                elif dependency in manifest['files']:
+                    binding = prepare(dependency)
+                else:
+                    raise ValueError('Missing current renderer dependency: ' + current)
+                return match[1] + binding + match[3]
+
+            prepared[filename] = directive.sub(rebind, original)
+            return filename
+        prepare('lib/engine/renderer.dart')
+    # Reject every bad source/dependency before writing any generated Dart.
+    for name, source in prepared.items():
+        (output / name).write_text(source)
+    return {
+        'baselineRendererSha256': source_hashes['lib/engine/renderer.dart'],
+        'baselineSourceHashes': source_hashes,
+        'currentRendererSha256': hashlib.sha256((ROOT / 'lib/core/rendering/renderer.dart').read_bytes()).hexdigest(),
+        'qualification': 'same prepared plans and store; alternating order after warmup',
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
@@ -77,21 +144,9 @@ def main():
         parser.error('Use a fresh private output directory.')
     output.mkdir(parents=True)
     archive = ROOT / 'artifacts/video-annotation/baseline/source-before.zip'
-    with zipfile.ZipFile(archive) as source:
-        name = next(n for n in source.namelist() if n.endswith('lib/engine/renderer.dart'))
-        old = source.read(name).decode()
-    manifest = json.loads((archive.parent / 'manifest.json').read_text())
-    assert hashlib.sha256(old.encode()).hexdigest() == manifest['files']['lib/engine/renderer.dart']
-    before = old.replace("'../domain/", "'package:mbsketch/domain/")
-    for file in (ROOT / 'lib/engine').glob('*.dart'):
-        before = before.replace(f"'{file.name}'", f"'package:mbsketch/engine/{file.name}'")
-    (output / 'before_renderer.dart').write_text(before)
+    provenance = prepare_renderer(archive, output)
     (output / 'benchmark_test.dart').write_text(DART.replace('__OUTPUT__', str(output / 'results.json')))
-    (output / 'provenance.json').write_text(json.dumps({
-        'baselineRendererSha256': manifest['files']['lib/engine/renderer.dart'],
-        'currentRendererSha256': hashlib.sha256((ROOT / 'lib/engine/renderer.dart').read_bytes()).hexdigest(),
-        'qualification': 'same prepared plans and store; alternating order after warmup',
-    }, indent=2) + '\n')
+    (output / 'provenance.json').write_text(json.dumps(provenance, indent=2) + '\n')
     if not args.generate_only:
         subprocess.run(['flutter', 'test', '--no-pub', str(output / 'benchmark_test.dart')], cwd=ROOT, check=True)
 

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/presentation/settings/audio_settings_content.dart';
+import 'package:mbsketch/features/scene_audio/presentation/audio_editor/widgets/audio_settings_content.dart';
 
 void main() {
   testWidgets(

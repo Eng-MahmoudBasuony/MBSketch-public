@@ -1,13 +1,13 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:mbsketch/features/reference_studio/reference_document.dart';
+import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/features/reference_studio/reference_cubit.dart';
-import 'package:mbsketch/features/reference_studio/reference_dialog.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/features/reference_studio/application/reference_cubit.dart';
+import 'package:mbsketch/features/reference_studio/presentation/reference_editor/reference_dialog.dart';
 
 import 'reference_studio_test.dart' as helpers;
 import 'script_studio_test.dart';

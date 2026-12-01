@@ -8,6 +8,8 @@ import subprocess
 
 import png_zip_observer
 
+from qa_source_layout import write_qa_template, resolve_source_file
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -43,7 +45,7 @@ def main():
             raise ValueError('Unexpected runner dependency; refusing ambiguous replacement')
         path.write_text(original.replace(anchor, f'    path: {checkout}\n', 1))
         subprocess.run(['flutter', 'pub', 'get'], cwd=runner, check=True)
-        shutil.copyfile(ROOT / 'tool/profiling/png_zip.dart.template', runner / 'integration_test/png_zip_test.dart')
+        write_qa_template(ROOT / 'tool/profiling/png_zip.dart.template', runner / 'integration_test/png_zip_test.dart', checkout)
         driver = runner / 'test_driver/png_zip_driver.dart'
         output.parent.mkdir(parents=True, exist_ok=True)
         driver.write_text(

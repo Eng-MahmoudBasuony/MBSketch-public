@@ -1,9 +1,9 @@
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/svg_wpf_joins.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/svg_wpf_joins.dart';
 import 'package:vector_graphics_compiler/vector_graphics_compiler.dart' as parser;
 
 const examples = <String, List<double>>{

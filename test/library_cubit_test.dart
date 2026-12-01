@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/library_cubit.dart';
-import 'package:mbsketch/domain/library_repository.dart';
-import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/features/library/application/library_cubit.dart';
+import 'package:mbsketch/core/document/domain/library_repository.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
 
 class MemoryLibrary implements LibraryRepository {
   List<Graphic> graphics = [];

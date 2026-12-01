@@ -4,10 +4,10 @@ import 'dart:ui' show AppExitResponse;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/application_exit_review.dart';
+import 'package:mbsketch/app/lifecycle/application_exit_review.dart';
 import 'package:mbsketch/features/video_annotation/application/video_workspace_files.dart';
 import 'package:mbsketch/features/video_annotation/application/video_workspace_import_cubit.dart';
-import 'package:mbsketch/features/video_annotation/presentation/video_workspace_exit_guard.dart';
+import 'package:mbsketch/features/video_annotation/presentation/workspace/video_workspace_exit_guard.dart';
 
 import 'video_workspace_files_test.dart' show FileAccess, readyFiles;
 

@@ -3,12 +3,12 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/features/script_studio/infrastructure/studio_ai.dart';
-import 'package:mbsketch/features/video_director/application/director_illustration_review.dart';
-import 'package:mbsketch/features/video_director/domain/director_visual_direction.dart';
-import 'package:mbsketch/features/video_director/domain/director_visual_claims.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/generation/contracts/studio_ai.dart';
+import 'package:mbsketch/features/reference_studio/application/reviews/illustration_review.dart';
+import 'package:mbsketch/features/reference_studio/domain/illustration_visual_direction.dart';
+import 'package:mbsketch/features/reference_studio/domain/visual_content_contract.dart';
 
 import 'script_studio_test.dart' show FakeStudioAi;
 

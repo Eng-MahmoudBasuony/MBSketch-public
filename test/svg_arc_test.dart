@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vector_math/vector_math_64.dart';
-import 'package:mbsketch/engine/svg_flattened_path.dart';
+import 'package:mbsketch/core/rendering/svg_flattened_path.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

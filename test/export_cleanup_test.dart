@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/export_session/domain/export_artifact.dart';
-import 'package:mbsketch/features/export_session/domain/export_delivery_result.dart';
-import 'package:mbsketch/infrastructure/export_cancellation.dart';
-import 'package:mbsketch/infrastructure/export_cleanup.dart';
+import 'package:mbsketch/core/media/export/export_artifact.dart';
+import 'package:mbsketch/core/media/export/export_delivery_result.dart';
+import 'package:mbsketch/core/media/export_cancellation.dart';
+import 'package:mbsketch/core/media/export_cleanup.dart';
 
 void main() {
   test(

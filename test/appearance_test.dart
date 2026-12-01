@@ -3,10 +3,10 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/appearance_cubit.dart';
-import 'package:mbsketch/infrastructure/appearance_store.dart';
-import 'package:mbsketch/presentation/branding/brand_logo.dart';
-import 'package:mbsketch/presentation/theme/mbsketch_themes.dart';
+import 'package:mbsketch/features/appearance/application/appearance_cubit.dart';
+import 'package:mbsketch/features/appearance/data/appearance_store.dart';
+import 'package:mbsketch/features/design_system/presentation/branding/brand_logo.dart';
+import 'package:mbsketch/features/design_system/presentation/theme/mbsketch_themes.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';

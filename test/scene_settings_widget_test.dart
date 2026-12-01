@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/scene_settings_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/features/scene_settings/presentation/scene_settings/scene_settings_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
 
 import 'camera_audio_settings_workflow_test.dart'
     show SettingsApplicationFixture;

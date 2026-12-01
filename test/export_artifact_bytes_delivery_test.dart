@@ -1,10 +1,10 @@
 import 'package:file_picker_platform_interface/file_picker_platform_interface.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/export_session/domain/export_artifact.dart';
-import 'package:mbsketch/features/export_session/domain/export_delivery_result.dart';
-import 'package:mbsketch/infrastructure/export_cancellation.dart';
-import 'package:mbsketch/infrastructure/file_picker_memory.dart';
+import 'package:mbsketch/core/media/export/export_artifact.dart';
+import 'package:mbsketch/core/media/export/export_delivery_result.dart';
+import 'package:mbsketch/core/media/export_cancellation.dart';
+import 'package:mbsketch/core/platform/file_picker_memory.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 

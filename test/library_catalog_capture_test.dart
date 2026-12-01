@@ -9,7 +9,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mbsketch/presentation/library/paged_library_grid.dart';
+import 'package:mbsketch/features/library/presentation/library_manager/widgets/paged_library_grid.dart';
 
 import 'library_sidebar_workflow_test.dart' show LibrarySidebarFixture;
 
@@ -41,8 +41,8 @@ void main() {
     }
     final source = <String, String>{};
     for (final path in [
-      'lib/presentation/editor_app.dart',
-      'lib/presentation/library/paged_library_grid.dart',
+      'lib/features/editor/presentation/editor_window/editor_app.dart',
+      'lib/features/library/presentation/library_manager/widgets/paged_library_grid.dart',
       'test/library_sidebar_workflow_test.dart',
       'test/library_catalog_capture_test.dart',
     ]) {

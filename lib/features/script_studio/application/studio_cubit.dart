@@ -3,19 +3,19 @@ import 'dart:convert';
 import 'dart:ui';
 
 import '../../design_profiles/domain/design_profile.dart';
-import '../../design_profiles/infrastructure/profile_ai_generation.dart';
+import '../../design_profiles/data/profile_ai_generation.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../domain/project.dart';
-import '../../../engine/artwork.dart';
+import '../../../core/document/domain/project.dart';
+import '../../../core/rendering/artwork.dart';
 import '../domain/studio_document.dart';
 import '../domain/studio_starter_art.dart';
 import 'studio_artwork_validation.dart';
 import '../domain/studio_schema.dart';
-import '../infrastructure/studio_ai.dart';
-import '../infrastructure/studio_repository.dart';
-import '../infrastructure/studio_preferences.dart';
+import '../../../core/generation/contracts/studio_ai.dart';
+import '../data/studio_repository.dart';
+import '../data/studio_preferences.dart';
 
 class StudioState {
   StudioState({

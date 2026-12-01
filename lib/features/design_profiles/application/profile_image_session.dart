@@ -3,11 +3,11 @@ import 'dart:typed_data';
 import '../domain/design_profile.dart';
 import '../domain/profile_generation_snapshot.dart';
 import '../domain/profile_generation_failure.dart';
-import '../infrastructure/profile_ai_generation.dart';
-import '../infrastructure/profile_generation_errors.dart';
-import '../../script_studio/domain/studio_generation_stopped.dart';
-import '../../script_studio/infrastructure/studio_ai.dart';
-import '../../reference_studio/reference_image_ai.dart';
+import '../data/profile_ai_generation.dart';
+import '../data/profile_generation_errors.dart';
+import '../../../core/generation/contracts/studio_generation_stopped.dart';
+import '../../../core/generation/contracts/studio_ai.dart';
+import '../../../core/generation/contracts/reference_image_ai.dart';
 import 'profile_generation_journal.dart';
 
 /// Owns at most one working checkpoint; providers/repository are borrowed.

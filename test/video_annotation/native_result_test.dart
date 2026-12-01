@@ -3,7 +3,7 @@ import 'package:mbsketch/features/video_annotation/application/tracking_engine.d
 import 'package:mbsketch/features/video_annotation/domain/tracking_path.dart';
 import 'package:mbsketch/features/video_annotation/domain/frame_transform.dart';
 import 'package:mbsketch/features/video_annotation/domain/tracking_region.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/native_tracking_result.dart';
+import 'package:mbsketch/features/video_annotation/data/native_tracking_result.dart';
 
 void main() {
   final identity = TrackingIdentity(

@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import '../../../domain/project.dart';
+import '../../../core/document/domain/project.dart';
 import 'sync_document.dart';
 
 /// Pure scheduling policy. It produces one pen lane and never fabricates speech

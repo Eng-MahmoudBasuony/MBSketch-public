@@ -1,14 +1,14 @@
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/domain/element_exit.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/renderer.dart';
-import 'package:mbsketch/engine/timeline.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/document/domain/element_exit.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/renderer.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
 import 'package:mbsketch/features/video_director/application/director_example_qualification.dart';
 import 'package:mbsketch/features/video_director/domain/director_example_qualification.dart';
-import 'package:mbsketch/features/video_director/domain/director_visual_claims.dart';
+import 'package:mbsketch/features/reference_studio/domain/visual_content_contract.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

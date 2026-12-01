@@ -1,4 +1,4 @@
-import '../../../domain/project.dart';
+import '../../../core/document/domain/project.dart';
 
 typedef AudioLevelKey = (String sceneId, String clipId);
 

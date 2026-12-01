@@ -3,10 +3,10 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/infrastructure/export_cancellation.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/native_video_document_access.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/video_document_codec.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/video_portable_store.dart';
+import 'package:mbsketch/core/media/export_cancellation.dart';
+import 'package:mbsketch/features/video_annotation/data/native_video_document_access.dart';
+import 'package:mbsketch/features/video_annotation/data/video_document_codec.dart';
+import 'package:mbsketch/features/video_annotation/data/video_portable_store.dart';
 
 import 'video_portable_store_test.dart' as fixture;
 

@@ -6,10 +6,14 @@ from pathlib import Path
 import plistlib
 import shutil
 import subprocess
+import sys
 import tarfile
 import uuid
 
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from tool.profiling.qa_source_layout import adapt_dart_template, write_qa_template
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -100,7 +104,7 @@ def main():
     native_host = {name: sha(source / 'macos' / name) for name in host_names}
     config.write_text(config.read_text().replace('PRODUCT_NAME = MBSketch', 'PRODUCT_NAME = ' + args.app_name).replace('PRODUCT_BUNDLE_IDENTIFIER = com.mbsketch.app', 'PRODUCT_BUNDLE_IDENTIFIER = ' + bundle_id))
     shutil.copyfile(ROOT / 'tool/qa/focus_qa_paths.dart', source / 'lib/focus_qa_paths.dart')
-    shutil.copyfile(ROOT / 'tool/profiling/combined_qa_logged_missing_codex.dart.template', source / 'lib/focus_qa_guard.dart')
+    write_qa_template(ROOT / 'tool/profiling/combined_qa_logged_missing_codex.dart.template', source / 'lib/focus_qa_guard.dart', source)
     container = Path.home() / 'Library/Containers' / bundle_id / 'Data'
     if container.parent.exists():
         raise ValueError('Fresh QA container already exists')
@@ -116,9 +120,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
-import 'domain/project.dart';
-import 'infrastructure/project_store.dart';
-import 'presentation/editor_app.dart';
+import 'core/document/domain/project.dart';
+import 'features/project_files/data/project_store.dart';
+import 'app/bootstrap/mbsketch_app.dart';
 import 'focus_qa_paths.dart';
 import 'focus_qa_guard.dart';
 Future<void> main() => runCombinedQaWithoutCodex((host) async {
@@ -151,7 +155,7 @@ Future<void> main() => runCombinedQaWithoutCodex((host) async {
   });
 });
 '''.replace('@CONTAINER@', json.dumps(str(container))).replace('@BUNDLE@', bundle_id).replace('@COMMIT@', commit)
-    (source / 'lib/main.dart').write_text(main_source)
+    (source / 'lib/main.dart').write_text(adapt_dart_template(source, main_source))
     for name, command in [('pub.log', ['flutter', 'pub', 'get']), ('analyze.log', ['flutter', 'analyze', '--no-pub']), ('release.log', ['flutter', 'build', 'macos', '--release', '--no-pub'])]:
         with (out / name).open('w') as log:
             subprocess.run(command, cwd=source, stdout=log, stderr=subprocess.STDOUT, check=True)

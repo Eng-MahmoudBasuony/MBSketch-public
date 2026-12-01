@@ -4,14 +4,14 @@ import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
-import 'package:mbsketch/domain/image_element.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/domain/raster_artwork.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/timeline.dart';
-import 'package:mbsketch/engine/renderer.dart';
-import 'package:mbsketch/features/image_elements/image_import.dart';
-import 'package:mbsketch/infrastructure/export_service.dart';
+import 'package:mbsketch/core/document/domain/image_element.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/document/domain/raster_artwork.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
+import 'package:mbsketch/core/rendering/renderer.dart';
+import 'package:mbsketch/features/image_elements/application/image_import.dart';
+import 'package:mbsketch/core/media/export_service.dart';
 
 import 'image_elements_test.dart' show docsPng, underline;
 

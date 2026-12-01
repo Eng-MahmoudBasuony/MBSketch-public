@@ -1,4 +1,4 @@
-import '../../script_studio/domain/studio_generation_stopped.dart';
+import '../../../core/generation/contracts/studio_generation_stopped.dart';
 
 import 'dart:convert';
 

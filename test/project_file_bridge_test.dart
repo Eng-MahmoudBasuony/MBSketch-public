@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/infrastructure/project_file.dart';
+import 'package:mbsketch/features/project_files/data/project_file.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

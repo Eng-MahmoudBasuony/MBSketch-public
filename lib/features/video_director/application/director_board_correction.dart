@@ -2,10 +2,10 @@ import 'dart:convert';
 import 'dart:typed_data';
 import 'dart:ui';
 
-import '../../../domain/project.dart';
-import '../../reference_studio/reference_document.dart';
-import '../../reference_studio/reference_production.dart';
-import '../domain/director_visual_claims.dart';
+import '../../../core/document/domain/project.dart';
+import '../../reference_studio/domain/reference_document.dart';
+import '../../reference_studio/application/reference_production.dart';
+import '../../reference_studio/domain/visual_content_contract.dart';
 import '../domain/director_preparation.dart';
 import '../../technical_studio/domain/technical_board.dart';
 

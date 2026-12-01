@@ -12,11 +12,15 @@ import plistlib
 import re
 import shutil
 import subprocess
+import sys
 import tarfile
 import uuid
 from urllib.parse import urlparse, unquote
 
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from tool.profiling.qa_source_layout import detect_source_layout, adapt_dart_template
 
 
 def sha(path):
@@ -139,10 +143,10 @@ Future<void> startupQaGate(bool Function() active) async {
 MAIN = r'''// Isolated actual startup presentation; no automated editor/UI actions.
 import 'package:flutter/material.dart';
 @PREFERENCE_IMPORTS@
-import 'presentation/editor_app.dart';
-import 'infrastructure/appearance_store.dart';
-import 'infrastructure/startup_sound_preferences.dart';
-import 'infrastructure/startup_artwork_assets.dart';
+import 'app/bootstrap/mbsketch_app.dart';
+import 'features/appearance/data/appearance_store.dart';
+import 'features/startup/data/startup_sound_preferences.dart';
+import 'features/startup/data/startup_artwork_assets.dart';
 import 'focus_qa_paths.dart';
 import 'startup_qa_gate.dart';
 Future<void> main() async {
@@ -514,7 +518,7 @@ def render_gate(bundle_id, source_commit, nonce, reference_content_size=False, i
     if reference_content_size or intro_diagnostics:
         declarations += "import 'package:flutter/services.dart';\n"
     if intro_diagnostics:
-        declarations += "import 'dart:async';\nimport 'dart:developer' show Timeline;\nimport 'dart:ui' show FrameTiming, FramePhase;\nimport 'application/startup_intro_cubit.dart';\nimport 'application/startup_cubit.dart';\n"
+        declarations += "import 'dart:async';\nimport 'dart:developer' show Timeline;\nimport 'dart:ui' show FrameTiming, FramePhase;\nimport 'features/startup/application/startup_intro_cubit.dart';\nimport 'features/startup/application/startup_cubit.dart';\n"
     if reference_content_size: declarations += VIEWPORT_HELPER
     if intro_diagnostics: declarations += DIAGNOSTIC_DART
     return (GATE.replace('@BUNDLE@',json.dumps(bundle_id)).replace('@COMMIT@',json.dumps(source_commit))
@@ -543,10 +547,23 @@ def render_main(container, language, theme, palette, mute, persistent_preference
         .replace('@DIAGNOSTIC_START@\n','  startupQaBeginDiagnostics();\n' if intro_diagnostics else ''))
 
 
-def patch_editor(original, theme, reduce_motion, stage_gate=True, intro_diagnostics=False):
+def patch_application(original, reduce_motion):
+    if not reduce_motion:
+        return original, []
+    before = "          title: 'MBSketch',"
+    after = "          builder: (context, child) => MediaQuery(data: MediaQuery.of(context).copyWith(disableAnimations: true), child: child!),\n" + before
+    if original.count(before) != 1:
+        raise ValueError('QA application patch target missing/ambiguous')
+    patched = original.replace(before, after, 1)
+    if patched.replace(after, before, 1) != original:
+        raise ValueError('QA application patch inverse does not match original')
+    return patched, [(before, after)]
+
+
+def patch_editor(original, theme, reduce_motion, stage_gate=True, intro_diagnostics=False, gate_import="../startup_qa_gate.dart"):
     replacements = []
     if stage_gate or intro_diagnostics:
-        replacements.append(("import 'dart:async';","import 'dart:async';\nimport '../startup_qa_gate.dart';"))
+        replacements.append(("import 'dart:async';","import 'dart:async';\nimport '" + gate_import + "';"))
     if intro_diagnostics:
         replacements.extend([
             ('    exitListener = AppLifecycleListener(', '    startupQaAttachIntro(intro, startup);\n    exitListener = AppLifecycleListener('),
@@ -614,17 +631,27 @@ def main():
     config.write_text(config.read_text().replace('PRODUCT_NAME = MBSketch', 'PRODUCT_NAME = StartupQA').replace('PRODUCT_BUNDLE_IDENTIFIER = com.mbsketch.app', 'PRODUCT_BUNDLE_IDENTIFIER = ' + bid))
     shutil.copyfile(ROOT / 'tool/qa/focus_qa_paths.dart', source / 'lib/focus_qa_paths.dart')
     nonce = uuid.uuid4().hex + uuid.uuid4().hex
-    (source / 'lib/startup_qa_gate.dart').write_text(render_gate(bid,commit,nonce,args.reference_content_size,args.intro_diagnostics))
-    (source / 'lib/main.dart').write_text(render_main(container,args.language,args.theme,args.palette,args.mute,args.persistent_preferences,bid,commit,not args.no_stage_gate,args.reference_content_size,args.intro_diagnostics))
-    editor = source / 'lib/presentation/editor_app.dart'
+    (source / 'lib/startup_qa_gate.dart').write_text(adapt_dart_template(source, render_gate(bid,commit,nonce,args.reference_content_size,args.intro_diagnostics)))
+    layout = detect_source_layout(source)
+    entry = render_main(container,args.language,args.theme,args.palette,args.mute,args.persistent_preferences,bid,commit,not args.no_stage_gate,args.reference_content_size,args.intro_diagnostics)
+    (source / 'lib/main.dart').write_text(adapt_dart_template(source, entry))
+    editor = layout.editor
     original = editor.read_text()
-    patched, replacements = patch_editor(original, args.theme, args.reduce_motion, not args.no_stage_gate,args.intro_diagnostics)
+    gate_import = Path(os.path.relpath(source / 'lib/startup_qa_gate.dart', editor.parent)).as_posix()
+    patched, replacements = patch_editor(original, args.theme, args.reduce_motion if layout.legacy else False, not args.no_stage_gate,args.intro_diagnostics, gate_import)
     editor.write_text(patched)
+    application_replacements = []
+    if not layout.legacy:
+        application = source / 'lib/app/bootstrap/mbsketch_app.dart'
+        patched_application, application_replacements = patch_application(application.read_text(), args.reduce_motion)
+        application.write_text(patched_application)
     native = source/'macos/Runner/MainFlutterWindow.swift'
     native_original = native.read_text()
     native_patched, native_replacements = patch_native_window(native_original,args.reference_content_size,args.intro_diagnostics)
     native.write_text(native_patched)
-    allowed = ['lib/main.dart', 'lib/presentation/editor_app.dart', 'macos/Runner/Configs/AppInfo.xcconfig']
+    allowed = ['lib/main.dart', layout.editor_relative.as_posix(), 'macos/Runner/Configs/AppInfo.xcconfig']
+    if application_replacements:
+        allowed.append('lib/app/bootstrap/mbsketch_app.dart')
     if args.reference_content_size or args.intro_diagnostics:
         allowed.append('macos/Runner/MainFlutterWindow.swift')
     for name, expected in inputs.items():
@@ -634,7 +661,7 @@ def main():
         'toolSha256':sha(Path(__file__)), 'sourceArchiveSha256':sha(archive), 'source':str(source),
         'bundleId':bid, 'controlNonce':nonce, 'appName':'StartupQA', 'expectedContainer':str(container),
         'productionInputs':inputs, 'allowedQaChanges':allowed,
-        'exactReplacements':replacements, 'editorInverseMatchesOriginal':True,
+        'exactReplacements':replacements, 'applicationExactReplacements':application_replacements, 'editorInverseMatchesOriginal':True,
         'generatedQaInputs':{name:sha(source/name) for name in ['lib/main.dart','lib/focus_qa_paths.dart','lib/startup_qa_gate.dart']},
         'language':args.language, 'theme':args.theme, 'palette':args.palette, 'startupSoundEnabled':not args.mute, 'reducedMotion':args.reduce_motion,
         'stageGateEnabled':not args.no_stage_gate,

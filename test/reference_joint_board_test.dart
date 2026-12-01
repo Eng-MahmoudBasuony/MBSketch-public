@@ -3,10 +3,10 @@ import 'dart:io';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/reference_studio/reference_cubit.dart';
-import 'package:mbsketch/features/reference_studio/reference_cutout.dart';
-import 'package:mbsketch/features/reference_studio/reference_document.dart';
-import 'package:mbsketch/features/reference_studio/reference_vectorizer_io.dart';
+import 'package:mbsketch/features/reference_studio/application/reference_cubit.dart';
+import 'package:mbsketch/features/reference_studio/application/processing/reference_cutout.dart';
+import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';
+import 'package:mbsketch/features/reference_studio/data/reference_vectorizer_io.dart';
 
 import 'reference_cutout_test.dart' show RecordingTracer;
 import 'reference_studio_test.dart' as helpers;

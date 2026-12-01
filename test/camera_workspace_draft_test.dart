@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/timeline.dart';
-import 'package:mbsketch/features/focus/focus_effect.dart';
-import 'package:mbsketch/features/focus/focus_targets.dart';
-import 'package:mbsketch/features/camera_workspace/camera_draft_cubit.dart';
-import 'package:mbsketch/features/timeline_view/scene_filmstrip.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
+import 'package:mbsketch/features/focus/domain/focus_effect.dart';
+import 'package:mbsketch/features/focus/domain/focus_targets.dart';
+import 'package:mbsketch/features/camera_workspace/presentation/camera_editor/camera_draft_cubit.dart';
+import 'package:mbsketch/features/timeline_view/presentation/timeline/widgets/scene_filmstrip.dart';
 
 void main() {
   final settings = ProjectSettings();

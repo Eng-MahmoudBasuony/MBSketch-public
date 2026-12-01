@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/video_annotation/application/video_export_cubit.dart';
 import 'package:mbsketch/features/video_annotation/application/video_export_work.dart';
 import 'package:mbsketch/features/video_annotation/application/video_mp4_encoder.dart';
-import 'package:mbsketch/infrastructure/export_cancellation.dart';
+import 'package:mbsketch/core/media/export_cancellation.dart';
 
 import 'video_ink_plan_test.dart' as fixture;
 

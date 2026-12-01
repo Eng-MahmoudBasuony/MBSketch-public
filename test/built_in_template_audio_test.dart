@@ -2,12 +2,12 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/audio_timeline.dart';
-import 'package:mbsketch/engine/built_in_templates.dart';
-import 'package:mbsketch/engine/export_timeline.dart';
-import 'package:mbsketch/engine/timeline.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/audio_timeline.dart';
+import 'package:mbsketch/features/library/data/built_in_templates.dart';
+import 'package:mbsketch/core/rendering/export_timeline.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

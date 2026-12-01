@@ -4,10 +4,10 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/scheduler.dart';
 
-import '../../../domain/project.dart';
-import '../../../engine/artwork.dart';
-import '../../../engine/renderer.dart';
-import '../../../engine/timeline.dart';
+import '../../../core/document/domain/project.dart';
+import '../../../core/rendering/artwork.dart';
+import '../../../core/rendering/renderer.dart';
+import '../../../core/rendering/timeline.dart';
 
 /// Sequential, bounded derived images. Each job owns and releases its artwork;
 /// no editor plan or document resource is retained by the thumbnail cache.

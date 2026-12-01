@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_source.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/native_video_playback.dart';
+import 'package:mbsketch/features/video_annotation/data/native_video_playback.dart';
 
 import 'video_document_test.dart' as fixture;
 

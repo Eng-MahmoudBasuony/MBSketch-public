@@ -7,9 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:mbsketch/application/appearance_cubit.dart';
-import 'package:mbsketch/presentation/app_info/app_info_page.dart';
-import 'package:mbsketch/presentation/theme/mbsketch_themes.dart';
+import 'package:mbsketch/features/appearance/application/appearance_cubit.dart';
+import 'package:mbsketch/features/app_info/presentation/app_info/app_info_page.dart';
+import 'package:mbsketch/features/design_system/presentation/theme/mbsketch_themes.dart';
 
 void visit(Element node, void Function(Element) action) {
   if (node.widget case Offstage(offstage: true)) return;

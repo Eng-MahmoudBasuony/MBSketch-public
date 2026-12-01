@@ -3,9 +3,9 @@ import 'dart:convert';
 import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/timeline.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
 import 'package:mbsketch/features/video_annotation/application/video_ink_plan.dart';
 import 'package:mbsketch/features/video_annotation/domain/annotation_timing.dart';
 import 'package:mbsketch/features/video_annotation/domain/frame_transform.dart';

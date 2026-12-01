@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/features/platform_export/platform_export_cubit.dart';
-import 'package:mbsketch/features/output_variants/output_composition.dart';
-import 'package:mbsketch/presentation/export/platform_destination_dialog.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/features/platform_export/presentation/platform_destination/platform_export_cubit.dart';
+import 'package:mbsketch/features/output_variants/domain/output_composition.dart';
+import 'package:mbsketch/features/platform_export/presentation/platform_destination/platform_destination_dialog.dart';
 
 void main() {
   testWidgets(

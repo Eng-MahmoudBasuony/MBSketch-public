@@ -7,15 +7,15 @@ import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/audio_timeline.dart';
-import 'package:mbsketch/engine/export_timeline.dart';
-import 'package:mbsketch/engine/renderer.dart';
-import 'package:mbsketch/engine/timeline.dart';
-import 'package:mbsketch/engine/timeline_layout.dart';
-import 'package:mbsketch/presentation/timeline_strip.dart';
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/audio_timeline.dart';
+import 'package:mbsketch/core/rendering/export_timeline.dart';
+import 'package:mbsketch/core/rendering/renderer.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
+import 'package:mbsketch/core/rendering/timeline_layout.dart';
+import 'package:mbsketch/features/timeline_view/presentation/timeline/widgets/timeline_strip.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

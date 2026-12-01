@@ -2,17 +2,17 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/features/layers/application/layer_move_cubit.dart';
-import 'package:mbsketch/features/layers/application/layer_panel_cubit.dart';
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/features/layers/presentation/layer_move/layer_move_cubit.dart';
+import 'package:mbsketch/features/layers/presentation/layer_panel/layer_panel_cubit.dart';
 import 'package:mbsketch/features/layers/domain/layer_operations.dart';
-import 'package:mbsketch/features/layers/presentation/layer_artwork_preview.dart';
-import 'package:mbsketch/presentation/layers/layer_reveal_intent.dart';
-import 'package:mbsketch/presentation/layers/layer_header.dart';
-import 'package:mbsketch/presentation/library/library_catalog_grid.dart';
-import 'package:mbsketch/features/timeline_view/timeline_panel.dart';
+import 'package:mbsketch/features/layers/presentation/layer_panel/widgets/layer_artwork_preview.dart';
+import 'package:mbsketch/features/layers/presentation/layer_panel/layer_reveal_intent.dart';
+import 'package:mbsketch/features/layers/presentation/layer_panel/widgets/layer_header.dart';
+import 'package:mbsketch/features/library/presentation/library_manager/widgets/library_catalog_grid.dart';
+import 'package:mbsketch/features/timeline_view/presentation/timeline/timeline_panel.dart';
 
 import '../selected_geometry_workflow_test.dart' show SelectedGeometryFixture;
 

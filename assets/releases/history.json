@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.8.178",
+    "build": 243,
+    "en": [
+      "Organize source by feature with screen-owned presentation, shared document/rendering services and explicit data adapters. Reuse existing workflows and add validated editor context, preparation and commit use cases without changing saved project formats.",
+      "Share accessible split-panel resizing while retaining timeline sizing preferences, keyboard controls and Arabic/English layout behavior.",
+      "Keep localization discovery active across all feature folders and translate the drawing-background Done action into Arabic."
+    ],
+    "ar": [
+      "تنظيم الكود حسب الميزة، مع تجميع واجهة كل شاشة وخدمات المستند والرسم المشتركة ومحولات البيانات الواضحة. إعادة استخدام العمليات الحالية وإضافة حالات استخدام لقراءة سياق المحرر وتجهيز التعديلات وتطبيقها بعد التحقق، دون تغيير صيغة المشاريع المحفوظة.",
+      "مشاركة منطق تغيير حجم اللوحات مع الحفاظ على إعدادات ارتفاع الخط الزمني والتحكم بلوحة المفاتيح واتجاه الواجهة بالعربية والإنجليزية.",
+      "استمرار فحص الترجمة في جميع مجلدات الميزات وإضافة الترجمة العربية لزر إتمام اختيار خلفية الرسم."
+    ]
+  },
+  {
     "version": "0.8.177",
     "build": 242,
     "en": [

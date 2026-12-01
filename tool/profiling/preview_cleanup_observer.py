@@ -1,6 +1,8 @@
 """Observe existing dispose Futures only in a separate, disposable QA checkout."""
 from pathlib import Path
 
+from qa_source_layout import resolve_source_file
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -8,13 +10,24 @@ def install(checkout):
     checkout = Path(checkout).resolve()
     if checkout == ROOT or ROOT in checkout.parents:
         raise ValueError('Cleanup observation requires a separate QA checkout')
-    path = checkout / 'lib/presentation/editor_app.dart'
+    path = resolve_source_file(checkout, 'lib/features/editor/presentation/editor_window/editor_app.dart', 'lib/presentation/editor_app.dart')
     source = path.read_text()
-    anchor = '  void dispose() {\n    selectionDrag.reset();'
-    if source.count(anchor) != 1:
+    anchor = '  void dispose() {'
+    selection = '    selectionDrag.reset();'
+    candidates = []
+    offset = 0
+    while True:
+        start = source.find(anchor, offset)
+        if start < 0:
+            break
+        end = source.find('\n    super.dispose();', start)
+        next_dispose = source.find(anchor, start + len(anchor))
+        if end >= 0 and (next_dispose < 0 or end < next_dispose) and selection in source[start:end]:
+            candidates.append((start, end))
+        offset = start + len(anchor)
+    if len(candidates) != 1:
         raise ValueError('Expected editor disposal boundary was not found')
-    start = source.index(anchor)
-    end = source.index('\n    super.dispose();', start)
+    start, end = candidates[0]
     block = source[start:end]
     if 'previewAuditCleanup' in block:
         raise ValueError('Observer already installed')
@@ -24,8 +37,7 @@ def install(checkout):
         final sink = previewAuditCleanup;
         if (sink is Map<String, Future<dynamic>>) sink[name] = pending;
       }
-    }
-    selectionDrag.reset();''')
+    }''', 1)
     calls = {
         'saveSubscription?.cancel();': "observe('saveSubscription', saveSubscription?.cancel());",
         'projectSave.close();': "observe('projectSave', projectSave.close());",
@@ -48,7 +60,8 @@ def install(checkout):
         matches = [i for i, line in enumerate(lines) if line.strip() == old]
         if len(matches) != 1:
             raise ValueError(f'Expected one disposal call: {old}')
-        lines[matches[0]] = '    ' + new
+        line = lines[matches[0]]
+        lines[matches[0]] = line[:len(line) - len(line.lstrip())] + new
     updated = source[:start] + '\n'.join(lines) + source[end:]
     declaration = 'class EditorWindow extends StatefulWidget {'
     if updated.count(declaration) != 1:

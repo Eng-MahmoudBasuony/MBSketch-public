@@ -7,11 +7,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
-import 'package:mbsketch/application/language_cubit.dart';
+import 'package:mbsketch/app/bootstrap/mbsketch_app.dart';
+import 'package:mbsketch/features/appearance/application/language_cubit.dart';
 import 'package:mbsketch/l10n/app_strings.dart';
-import 'package:mbsketch/presentation/editor_app.dart';
-import 'package:mbsketch/presentation/timeline_strip.dart';
-import 'package:mbsketch/engine/renderer.dart';
+import 'package:mbsketch/features/timeline_view/presentation/timeline/widgets/timeline_strip.dart';
+import 'package:mbsketch/core/rendering/renderer.dart';
 
 class MemoryLanguage implements LanguageStore {
   String? code;
@@ -55,14 +55,20 @@ void main() {
     await cubit.close();
   });
   test('static localized text has Arabic dictionary entries', () {
-    for (final file in Directory(
-      'lib/presentation',
-    ).listSync().whereType<File>().where((f) => f.path.endsWith('.dart'))) {
+    final sources = Directory('lib')
+        .listSync(recursive: true, followLinks: false)
+        .whereType<File>()
+        .where((file) => file.path.endsWith('.dart'))
+        .toList();
+    expect(sources, isNotEmpty, reason: 'The localization scan needs sources.');
+    final checkedKeys = <String>{};
+    for (final file in sources) {
       for (final match in RegExp(
         r"LText\(\s*'([^'\n]*)'",
       ).allMatches(file.readAsStringSync())) {
         final key = match[1]!;
         if (key == 'MBSketch') continue;
+        checkedKeys.add(key);
         expect(
           arabicStrings.containsKey(key),
           isTrue,
@@ -70,6 +76,8 @@ void main() {
         );
       }
     }
+    expect(checkedKeys, containsAll(['Project Settings', 'Cancel', 'Done']));
+    expect(arabicStrings['Done'], 'تم');
   });
   testWidgets(
     'Arabic mirrors interface but preserves timeline direction and project content',
@@ -127,6 +135,14 @@ void main() {
       expect(find.text('خلفية اللوحة'), findsOneWidget);
       expect(find.text('الفيديو واللوحة'), findsOneWidget);
       expect(find.text('شفافة'), findsOneWidget);
+      await tester.ensureVisible(find.text('عرض الكل'));
+      await tester.tap(find.text('عرض الكل'));
+      await tester.pumpAndSettle();
+      expect(find.text('تم'), findsOneWidget);
+      expect(find.text('Done'), findsNothing);
+      await tester.tap(find.text('تم'));
+      await tester.pumpAndSettle();
+      expect(painter().plan.project.encode(), before);
       await tester.tap(find.text('إلغاء'));
       await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('أدوات'));

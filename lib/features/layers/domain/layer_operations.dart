@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
-import '../../../domain/project.dart';
-import '../../../domain/image_element.dart';
-import '../../drawing_order/drawing_order_policy.dart';
+import '../../../core/document/domain/project.dart';
+import '../../../core/document/domain/image_element.dart';
+import '../../drawing_order/domain/drawing_order_policy.dart';
 
 enum LayerPlacement { before, after, first, last, position }
 

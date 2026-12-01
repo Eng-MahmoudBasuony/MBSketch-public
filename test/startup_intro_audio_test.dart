@@ -5,13 +5,13 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/widgets.dart';
 import 'package:audioplayers_platform_interface/audioplayers_platform_interface.dart';
-import 'package:mbsketch/application/startup_cubit.dart';
-import 'package:mbsketch/application/startup_intro_cubit.dart';
+import 'package:mbsketch/features/startup/application/startup_cubit.dart';
+import 'package:mbsketch/features/startup/application/startup_intro_cubit.dart';
 
 import 'template_addition_workflow_test.dart' show TemplatePreparedAudio;
 import 'preview_start_widget_test.dart' show SilentAudioGlobal;
 
-import 'package:mbsketch/infrastructure/startup_intro_audio.dart';
+import 'package:mbsketch/features/startup/data/startup_intro_audio.dart';
 
 class OpeningPlayer implements AudioPlayer {
   OpeningPlayer(this.name, this.events);

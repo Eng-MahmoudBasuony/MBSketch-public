@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/timeline.dart';
-import 'package:mbsketch/features/focus/focus_dialog.dart';
-import 'package:mbsketch/features/segment_preview/preview_range.dart';
-import 'package:mbsketch/features/segment_preview/preview_range_dialog.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
+import 'package:mbsketch/features/focus/presentation/focus_editor/focus_dialog.dart';
+import 'package:mbsketch/features/segment_preview/domain/preview_range.dart';
+import 'package:mbsketch/features/segment_preview/presentation/preview_range/preview_range_dialog.dart';
 import 'package:mbsketch/l10n/app_strings.dart';
 
 void main() {

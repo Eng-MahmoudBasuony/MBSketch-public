@@ -4,24 +4,24 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/application/waveform_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/domain/raster_artwork.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/features/drawing/drawing_geometry.dart';
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/core/media/application/waveform_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/document/domain/raster_artwork.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/features/drawing/domain/drawing_geometry.dart';
 import 'package:mbsketch/features/script_studio/application/studio_cubit.dart';
-import 'package:mbsketch/features/script_studio/infrastructure/studio_ai.dart';
-import 'package:mbsketch/features/video_director/application/director_cubit.dart';
+import 'package:mbsketch/core/generation/contracts/studio_ai.dart';
+import 'package:mbsketch/features/video_director/presentation/director/director_cubit.dart';
 import 'package:mbsketch/features/video_director/application/director_tools.dart';
 import 'package:mbsketch/features/video_director/application/director_artwork_revision.dart';
 import 'package:mbsketch/features/video_director/application/project_director_tools.dart';
 import 'package:mbsketch/features/video_director/domain/director_reference.dart';
 import 'package:mbsketch/features/video_director/domain/director_protocol.dart';
-import 'package:mbsketch/features/video_director/infrastructure/director_images.dart';
-import 'package:mbsketch/features/reference_studio/reference_image_ai.dart';
+import 'package:mbsketch/features/video_director/data/director_images.dart';
+import 'package:mbsketch/core/generation/contracts/reference_image_ai.dart';
 
-import 'package:mbsketch/features/reference_studio/reference_production.dart';
+import 'package:mbsketch/features/reference_studio/application/reference_production.dart';
 
 import 'reference_studio_test.dart' show FakeVectorizer;
 

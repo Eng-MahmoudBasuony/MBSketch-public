@@ -1,5 +1,5 @@
-import '../../../application/editor_cubit.dart';
-import '../../../domain/project.dart';
+import '../../editor/application/editor_cubit.dart';
+import '../../../core/document/domain/project.dart';
 import '../domain/audio_leveling.dart';
 import 'narration_leveling_document.dart';
 

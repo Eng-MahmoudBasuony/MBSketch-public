@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/export_clock.dart';
+import 'package:mbsketch/core/document/domain/export_clock.dart';
 
 void main() {
   test(

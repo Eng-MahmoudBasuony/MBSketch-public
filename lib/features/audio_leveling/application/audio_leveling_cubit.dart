@@ -1,10 +1,10 @@
 export 'audio_leveling_draft_cubit.dart'
     show AudioLevelingDraftCubit, AudioLevelingState;
 
-import '../../../application/editor_cubit.dart';
-import '../../../application/waveform_cubit.dart';
-import '../../../domain/project.dart';
-import '../infrastructure/loudness_engine.dart';
+import '../../editor/application/editor_cubit.dart';
+import '../../../core/media/application/waveform_cubit.dart';
+import '../../../core/document/domain/project.dart';
+import '../data/loudness_engine.dart';
 import 'audio_leveling_draft_cubit.dart';
 import 'editor_narration_leveling_document.dart';
 

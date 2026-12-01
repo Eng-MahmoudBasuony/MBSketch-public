@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/infrastructure/startup_artwork_assets.dart';
+import 'package:mbsketch/features/startup/data/startup_artwork_assets.dart';
 
 Future<ui.Image> makeImage() async {
   final recorder = ui.PictureRecorder();

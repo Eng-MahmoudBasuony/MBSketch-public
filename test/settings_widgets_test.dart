@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/presentation/settings/settings_widgets.dart';
-import 'package:mbsketch/presentation/background_picker.dart';
-import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/features/design_system/presentation/settings/settings_widgets.dart';
+import 'package:mbsketch/features/project_settings/presentation/project_settings/widgets/background_picker.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
 
 void main() {
   testWidgets(

@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import '../../../domain/project.dart';
+import '../../../core/document/domain/project.dart';
 import 'sync_document.dart';
 
 /// Resolve the draft to ordinary persisted graphics. Committed graphic order is

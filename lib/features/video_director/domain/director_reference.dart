@@ -1,3 +1,5 @@
+import '../../../core/media/images/reference_analysis_image_limits.dart';
+
 import 'dart:typed_data';
 
 enum DirectorImageRole { target, style }
@@ -15,7 +17,7 @@ class DirectorReference {
   final Uint8List png;
 }
 
-const directorImageByteLimit = 10 * 1024 * 1024;
-const directorImagePixelLimit = 16000000;
-const directorAnalysisEdge = 1024;
+const directorImageByteLimit = referenceAnalysisImageByteLimit;
+const directorImagePixelLimit = referenceAnalysisImagePixelLimit;
+const directorAnalysisEdge = referenceAnalysisImageEdge;
 const directorRevisionLimit = 40;

@@ -4,11 +4,11 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/domain/raster_artwork.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/renderer.dart';
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/document/domain/raster_artwork.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/renderer.dart';
 
 // Current-policy characterization, not a requirement to retain unused entries
 // forever. A future evidenced policy may revise identity expectations explicitly.

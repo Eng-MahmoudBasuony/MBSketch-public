@@ -5,10 +5,10 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/features/reference_studio/reference_dialog.dart';
-import 'package:mbsketch/features/reference_studio/reference_scene_repair.dart';
-import 'package:mbsketch/features/script_studio/infrastructure/codex_executable.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/features/reference_studio/presentation/reference_editor/reference_dialog.dart';
+import 'package:mbsketch/features/reference_studio/domain/reference_scene_repair.dart';
+import 'package:mbsketch/features/script_studio/data/codex_executable.dart';
 
 import 'script_discovery_safety_test.dart'
     show MissingExecutablesOnly, isolatedMissingExecutables;

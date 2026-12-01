@@ -7,9 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/presentation/settings/video_settings_panel.dart';
-import 'package:mbsketch/presentation/settings/settings_widgets.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/features/project_settings/presentation/project_settings/widgets/video_settings_panel.dart';
+import 'package:mbsketch/features/design_system/presentation/settings/settings_widgets.dart';
 
 void main() {
   for (final ar in [false, true]) {

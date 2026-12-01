@@ -4,17 +4,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/application/waveform_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/core/media/application/waveform_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/features/scene_sync/application/scene_sync_cubit.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_document.dart';
-import 'package:mbsketch/features/scene_sync/infrastructure/speech_engine_io.dart';
-import 'package:mbsketch/features/scene_sync/infrastructure/scene_linker.dart';
-import 'package:mbsketch/features/scene_sync/presentation/scene_sync_dialog.dart';
-import 'package:mbsketch/infrastructure/audio_playback.dart';
-import 'package:mbsketch/infrastructure/file_picker_memory.dart';
+import 'package:mbsketch/features/scene_sync/data/speech_engine_io.dart';
+import 'package:mbsketch/features/scene_sync/data/scene_linker.dart';
+import 'package:mbsketch/features/scene_sync/presentation/scene_sync/scene_sync_dialog.dart';
+import 'package:mbsketch/core/media/audio_playback.dart';
+import 'package:mbsketch/core/platform/file_picker_memory.dart';
 
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/presentation/menus/app_menu.dart';
+import 'package:mbsketch/features/design_system/presentation/menus/app_menu.dart';
 
 void main() {
   testWidgets('form menu reflects selection and external value changes', (

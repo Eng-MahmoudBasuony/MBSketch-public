@@ -3,7 +3,7 @@ import 'dart:isolate';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:path/path.dart' as paths;
 
-import '../../../domain/project_json_values.dart' show newId;
+import '../../../core/document/domain/project_json_values.dart' show newId;
 import '../domain/video_annotation_document.dart';
 import 'video_import_cubit.dart';
 import 'video_inspector.dart';

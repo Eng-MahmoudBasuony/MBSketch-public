@@ -4,7 +4,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/features/video_annotation/application/tracking_engine.dart';
 import 'package:mbsketch/features/video_annotation/application/video_audio_mixer.dart';
 import 'package:mbsketch/features/video_annotation/application/video_audio_plan.dart';
@@ -16,10 +16,10 @@ import 'package:mbsketch/features/video_annotation/domain/tracking_region.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_annotation_document.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_source.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_tracking_target.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/native_tracking_result.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/native_video_audio_mixer.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/native_video_playback.dart';
-import 'package:mbsketch/features/video_annotation/presentation/video_workspace_view.dart';
+import 'package:mbsketch/features/video_annotation/data/native_tracking_result.dart';
+import 'package:mbsketch/features/video_annotation/data/native_video_audio_mixer.dart';
+import 'package:mbsketch/features/video_annotation/data/native_video_playback.dart';
+import 'package:mbsketch/features/video_annotation/presentation/workspace/video_workspace_view.dart';
 
 final active = ValueNotifier<VideoWorkspaceSession?>(null);
 final resultLabel = ValueNotifier<String>('Preparing drawing audio proof');

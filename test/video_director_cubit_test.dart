@@ -3,17 +3,17 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/script_studio/infrastructure/studio_ai.dart';
-import 'package:mbsketch/features/video_director/application/director_cubit.dart';
+import 'package:mbsketch/core/generation/contracts/studio_ai.dart';
+import 'package:mbsketch/features/video_director/presentation/director/director_cubit.dart';
 import 'package:mbsketch/features/video_director/application/director_tools.dart';
 import 'package:mbsketch/features/video_director/domain/director_protocol.dart';
 import 'package:mbsketch/features/video_director/domain/director_session.dart';
 import 'package:mbsketch/features/video_director/domain/director_review_budget.dart';
-import 'package:mbsketch/features/video_director/infrastructure/director_repository.dart';
+import 'package:mbsketch/features/video_director/data/director_repository.dart';
 
 import 'script_studio_test.dart' show FakeStudioAi;
 
-import 'package:mbsketch/domain/connection_clearance.dart';
+import 'package:mbsketch/core/document/domain/connection_clearance.dart';
 import 'package:mbsketch/l10n/app_strings.dart';
 
 Map<String, dynamic> answer(

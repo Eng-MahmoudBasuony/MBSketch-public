@@ -1,7 +1,7 @@
-import '../../../domain/graphic.dart';
-import '../../../domain/project_json_values.dart' show freezeSource;
-import '../../../domain/project.dart' show AudioClip, ProjectSettings;
-import '../../../domain/element_exit.dart' show ExitMotion, ExitDirection;
+import '../../../core/document/domain/graphic.dart';
+import '../../../core/document/domain/project_json_values.dart' show freezeSource;
+import '../../../core/document/domain/project.dart' show AudioClip, ProjectSettings;
+import '../../../core/document/domain/element_exit.dart' show ExitMotion, ExitDirection;
 import 'annotation_timing.dart';
 import 'video_source.dart';
 import 'tracking_path.dart';

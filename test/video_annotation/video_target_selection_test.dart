@@ -1,7 +1,7 @@
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/drawing/drawing_stroke.dart';
-import 'package:mbsketch/features/video_annotation/application/video_target_selection_cubit.dart';
+import 'package:mbsketch/features/drawing/domain/drawing_stroke.dart';
+import 'package:mbsketch/features/video_annotation/presentation/target_selection/video_target_selection_cubit.dart';
 
 import 'video_document_test.dart' as fixture;
 

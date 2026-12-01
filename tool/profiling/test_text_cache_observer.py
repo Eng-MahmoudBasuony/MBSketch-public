@@ -9,12 +9,12 @@ class ObserverTests(unittest.TestCase):
         with self.assertRaises(ValueError): observer.install(observer.ROOT)
         with tempfile.TemporaryDirectory(prefix='mbsketch-text-key-qa-') as tmp:
             root = Path(tmp)
-            for f in ['lib/engine/artwork.dart','lib/presentation/editor_app.dart']:
+            for f in ['lib/core/rendering/artwork.dart','lib/features/editor/presentation/editor_window/editor_app.dart']:
                 target = root / f; target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text((observer.ROOT / f).read_text())
-            original = (root / 'lib/engine/artwork.dart').read_text()
+            original = (root / 'lib/core/rendering/artwork.dart').read_text()
             observer.install(root)
-            observed = (root / 'lib/engine/artwork.dart').read_text()
+            observed = (root / 'lib/core/rendering/artwork.dart').read_text()
             addition = observer.ADDITION.replace('ACTUAL_KEY', '_cacheKey')
             self.assertEqual(observed.replace(addition+'\n','',1),original)
             with self.assertRaises(ValueError): observer.install(root)
@@ -22,12 +22,12 @@ class ObserverTests(unittest.TestCase):
     def test_legacy_source_observes_actual_string_key(self):
         with tempfile.TemporaryDirectory(prefix='mbsketch-text-key-qa-') as tmp:
             root=Path(tmp)
-            for f in ['lib/engine/artwork.dart','lib/presentation/editor_app.dart']:
+            for f in ['lib/core/rendering/artwork.dart','lib/features/editor/presentation/editor_window/editor_app.dart']:
                 target=root/f;target.parent.mkdir(parents=True,exist_ok=True)
                 text=(observer.ROOT/f).read_text()
                 if f.endswith('artwork.dart'):text=text.replace('Object _cacheKey(Graphic g)', 'Object otherName(Graphic g)')
                 target.write_text(text)
             observer.install(root)
-            self.assertIn('auditTextCacheKey(Graphic g) => key(g)',(root/'lib/engine/artwork.dart').read_text())
+            self.assertIn('auditTextCacheKey(Graphic g) => key(g)',(root/'lib/core/rendering/artwork.dart').read_text())
 
 if __name__ == '__main__': unittest.main()

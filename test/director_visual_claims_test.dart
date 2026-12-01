@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/video_director/application/director_illustration_review.dart';
-import 'package:mbsketch/features/video_director/domain/director_visual_claims.dart';
+import 'package:mbsketch/features/reference_studio/application/reviews/illustration_review.dart';
+import 'package:mbsketch/features/reference_studio/domain/visual_content_contract.dart';
 
 void main() {
   final fixture = jsonDecode(

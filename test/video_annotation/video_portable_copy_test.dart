@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/infrastructure/export_cancellation.dart';
+import 'package:mbsketch/core/media/export_cancellation.dart';
 import 'package:mbsketch/features/video_annotation/application/video_portable_copy_access.dart';
 import 'package:mbsketch/features/video_annotation/application/video_portable_copy_cubit.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_document_file.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_package_name.dart';
-import 'package:mbsketch/features/video_annotation/presentation/video_portable_copy_dialog.dart';
+import 'package:mbsketch/features/video_annotation/presentation/portable_copy/video_portable_copy_dialog.dart';
 
 import 'video_document_test.dart' as fixture;
 

@@ -8,16 +8,16 @@ import 'package:file_picker/file_picker.dart';
 import 'package:file_picker_darwin/file_picker_darwin.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/application/waveform_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/waveform.dart';
-import 'package:mbsketch/infrastructure/file_picker_memory.dart';
-import 'package:mbsketch/presentation/settings/scene_audio_dialog.dart';
-import 'package:mbsketch/presentation/settings/audio_settings_content.dart';
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/core/media/application/waveform_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/waveform.dart';
+import 'package:mbsketch/core/platform/file_picker_memory.dart';
+import 'package:mbsketch/features/scene_audio/presentation/audio_editor/scene_audio_dialog.dart';
+import 'package:mbsketch/features/scene_audio/presentation/audio_editor/widgets/audio_settings_content.dart';
 import 'package:mbsketch/l10n/app_strings.dart';
-import 'package:mbsketch/presentation/numeric_field.dart';
+import 'package:mbsketch/features/design_system/presentation/fields/numeric_field.dart';
 
 class Editor extends EditorCubit {
   Editor(super.artworks, {super.project});

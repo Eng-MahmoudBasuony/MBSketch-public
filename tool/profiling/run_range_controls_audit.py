@@ -10,27 +10,33 @@ from pathlib import Path
 import shutil
 import subprocess
 
+from qa_source_layout import write_qa_template, resolve_source_file
+
 ROOT = Path(__file__).resolve().parents[2]
 
 def instrument(checkout):
     checkout = checkout.resolve()
     if checkout == ROOT or ROOT in checkout.parents:
         raise ValueError('Separate QA snapshot required')
-    path = checkout / 'lib/presentation/editor_app.dart'
+    path = resolve_source_file(checkout, 'lib/features/editor/presentation/editor_window/editor_app.dart', 'lib/presentation/editor_app.dart')
+    editor_relative = path.relative_to(checkout / 'lib').as_posix()
     text = path.read_text()
     if 'w11BuildCounts' in text or text.count('  Widget timeline(EditorState s) {') != 1:
         raise ValueError('Unexpected or already instrumented source')
     # Counters are QA-only and identical at the owner boundary in both versions.
-    text = text.replace('class MBSketchApp extends StatefulWidget {',
-        "final w11BuildCounts = <String,int>{};\nvoid w11Build(String name) => w11BuildCounts.update(name,(n)=>n+1,ifAbsent:()=>1);\n\nclass MBSketchApp extends StatefulWidget {",1)
+    text = text.replace('class EditorWindow extends StatefulWidget {',
+        "final w11BuildCounts = <String,int>{};\nvoid w11Build(String name) => w11BuildCounts.update(name,(n)=>n+1,ifAbsent:()=>1);\n\nclass EditorWindow extends StatefulWidget {",1)
     text = text.replace('  Widget timeline(EditorState s) {',
                         "  Widget timeline(EditorState s) {\n    w11Build('rangeOwner');",1)
     path.write_text(text)
     for relative, marker in [('lib/features/timeline_view/timeline_panel.dart','panel'),
                               ('lib/features/segment_preview/preview_range_dialog.dart','dialog')]:
-        path = checkout / relative
+        path = resolve_source_file(checkout, {
+            'lib/features/timeline_view/timeline_panel.dart': 'lib/features/timeline_view/presentation/timeline/timeline_panel.dart',
+            'lib/features/segment_preview/preview_range_dialog.dart': 'lib/features/segment_preview/presentation/preview_range/preview_range_dialog.dart',
+        }[relative], relative)
         text = path.read_text()
-        text = "import '../../presentation/editor_app.dart' show w11Build;\n" + text
+        text = "import 'package:mbsketch/" + str(editor_relative) + "' show w11Build;\n" + text
         anchor = 'Widget build(BuildContext context)'
         idx = text.index(anchor)
         if text[idx:].startswith(anchor + ' =>'):
@@ -41,10 +47,12 @@ def instrument(checkout):
             text = text[:brace+1] + f"\n    w11Build('{marker}');" + text[brace+1:]
         path.write_text(text)
 
-    path = checkout / 'lib/features/timeline_view/timeline_range_controls.dart'
-    if path.exists():
+    current_range = 'lib/features/timeline_view/presentation/timeline/widgets/timeline_range_controls.dart'
+    legacy_range = 'lib/features/timeline_view/timeline_range_controls.dart'
+    if (checkout / current_range).exists() or (checkout / legacy_range).exists():
+        path = resolve_source_file(checkout, current_range, legacy_range)
         text = path.read_text()
-        text = "import '../../presentation/editor_app.dart' show w11Build;\n" + text
+        text = "import 'package:mbsketch/" + str(editor_relative) + "' show w11Build;\n" + text
         text = text.replace('  Widget build(BuildContext context) {',
                             "  Widget build(BuildContext context) {\n    w11Build('rangeWidget');",1)
         path.write_text(text)
@@ -121,7 +129,7 @@ def main():
 """
             window.write_text(window_original.replace('    RegisterGeneratedPlugins(registry: flutterViewController)',adapter+'\n    RegisterGeneratedPlugins(registry: flutterViewController)',1))
         template='range_resize.dart.template' if a.resize else 'range_controls.dart.template'
-        shutil.copyfile(ROOT/'tool/profiling'/template,runner/'integration_test/range_controls_test.dart')
+        write_qa_template(ROOT/'tool/profiling'/template,runner/'integration_test/range_controls_test.dart', checkout)
         driver=runner/'test_driver/range_controls_driver.dart'
         output.parent.mkdir(parents=True,exist_ok=True)
         driver.write_text("import 'dart:convert';\nimport 'dart:io';\nimport 'package:integration_test/integration_test_driver.dart';\n"

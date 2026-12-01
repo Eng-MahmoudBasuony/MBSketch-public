@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/renderer.dart';
-import 'package:mbsketch/engine/timeline.dart';
-import 'package:mbsketch/presentation/timeline_strip.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/renderer.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
+import 'package:mbsketch/features/timeline_view/presentation/timeline/widgets/timeline_strip.dart';
 
 void main() {
   for (final direction in TextDirection.values) {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/video_annotation/presentation/video_dialog_viewport.dart';
+import 'package:mbsketch/features/video_annotation/presentation/widgets/video_dialog_viewport.dart';
 
 void main() {
   for (final aspect in [16 / 9, 1182 / 960, 9 / 16]) {

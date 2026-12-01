@@ -4,9 +4,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/l10n/app_strings.dart';
-import 'package:mbsketch/infrastructure/startup_artwork_assets.dart';
-import 'package:mbsketch/presentation/startup/startup_illustration.dart';
-import 'package:mbsketch/presentation/startup/startup_view.dart';
+import 'package:mbsketch/features/startup/data/startup_artwork_assets.dart';
+import 'package:mbsketch/features/startup/presentation/startup/widgets/startup_illustration.dart';
+import 'package:mbsketch/features/startup/presentation/startup/startup_view.dart';
 
 late StartupArtworkAssets artwork;
 

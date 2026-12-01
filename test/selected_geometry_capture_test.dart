@@ -39,8 +39,8 @@ void main() {
     }
     final source = <String, String>{};
     for (final path in [
-      'lib/presentation/editor_app.dart',
-      'lib/presentation/numeric_field.dart',
+      'lib/features/editor/presentation/editor_window/editor_app.dart',
+      'lib/features/design_system/presentation/fields/numeric_field.dart',
       'test/selected_geometry_workflow_test.dart',
       'test/selected_geometry_capture_test.dart',
     ]) {

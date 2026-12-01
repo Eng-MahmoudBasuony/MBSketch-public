@@ -6,6 +6,8 @@ from pathlib import Path
 import shutil
 import subprocess
 
+from qa_source_layout import write_qa_template, resolve_source_file
+
 ROOT = Path(__file__).resolve().parents[2]
 ADAPTER = '''
     var qaLosses = 0
@@ -59,7 +61,7 @@ def main():
         pubspec.write_text(original.replace(f'    path: {ROOT}\n', f'    path: {checkout}\n', 1))
         subprocess.run(['flutter', 'pub', 'get'], cwd=runner, check=True)
         window.write_text(native.replace('    RegisterGeneratedPlugins(registry: flutterViewController)', ADAPTER + '\n    RegisterGeneratedPlugins(registry: flutterViewController)', 1))
-        shutil.copyfile(ROOT / 'tool/profiling/swatch_consumers.dart.template', runner / 'integration_test/swatch_consumers_test.dart')
+        write_qa_template(ROOT / 'tool/profiling/swatch_consumers.dart.template', runner / 'integration_test/swatch_consumers_test.dart', checkout)
         output.parent.mkdir(parents=True, exist_ok=True)
         (runner / 'test_driver/swatch_driver.dart').write_text("import 'dart:convert';\nimport 'dart:io';\nimport 'package:integration_test/integration_test_driver.dart';\nFuture<void> main()=>integrationDriver(writeResponseOnFailure:true,responseDataCallback:(data)async{await File.fromUri(Uri.parse(" + json.dumps(output.as_uri()) + ")).writeAsString(jsonEncode(data));});\n")
         subprocess.run(['flutter', 'drive', '--profile', '--dart-define=SWATCH_RESIZE=' + str(args.resize).lower(), '-d', 'macos', '--driver=test_driver/swatch_driver.dart', '--target=integration_test/swatch_consumers_test.dart'], cwd=runner, check=True)

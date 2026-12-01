@@ -2,7 +2,7 @@
 // does not log in, send prompts, read the user's auth files or spend tokens.
 import 'dart:io';
 
-import 'package:mbsketch/features/script_studio/infrastructure/codex_rpc_client.dart';
+import 'package:mbsketch/features/script_studio/data/codex_rpc_client.dart';
 
 Future<void> main() async {
   final home = await Directory.systemTemp.createTemp('mbsketch-studio-probe-');

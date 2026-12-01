@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/native_video_media_access.dart';
+import 'package:mbsketch/features/video_annotation/data/native_video_media_access.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

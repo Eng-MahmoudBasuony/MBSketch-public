@@ -1,3 +1,5 @@
+export '../../reference_studio/domain/illustration_review_contract.dart';
+
 import 'dart:convert';
 
 import '../../script_studio/domain/studio_document.dart';
@@ -10,10 +12,6 @@ const directorAutomaticFailedMessage =
     'Automatic direction stopped before rebuilding the project. The original project was kept.';
 const directorConnectionRoutingRejected =
     'Automatic direction could not route every required arrow safely between scene elements. The original project and manual edits were kept.';
-const directorSeparationRejected =
-    'Generated artwork cannot be animated as independent complete elements. The original project was kept.';
-const directorArtworkReviewUnavailable =
-    'Could not complete the artwork integrity review. The original project was kept.';
 const directorMaxSteps = 16;
 const directorMaxMessages = 64;
 const directorConversationBudget = 64000;

@@ -1,7 +1,7 @@
 // Editable README example rendered through MBSketch.
-import 'package:mbsketch/application/default_demo_project.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/local_trace_svg.dart';
+import 'package:mbsketch/features/library/application/default_demo_project.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/local_trace_svg.dart';
 
 const _navy = 0xff102443;
 const _teal = 0xff087f84;

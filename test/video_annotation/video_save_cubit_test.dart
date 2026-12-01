@@ -6,7 +6,7 @@ import 'package:mbsketch/features/video_annotation/application/video_document_cu
 import 'package:mbsketch/features/video_annotation/application/video_document_persistence.dart';
 import 'package:mbsketch/features/video_annotation/application/video_save_cubit.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_document_file.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/video_document_store.dart';
+import 'package:mbsketch/features/video_annotation/data/video_document_store.dart';
 
 import 'video_document_test.dart' as fixture;
 import 'video_workspace_import_test.dart' show movedSource;

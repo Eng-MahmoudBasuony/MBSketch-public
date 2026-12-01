@@ -3,10 +3,10 @@ import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/reference_studio/reference_cutout.dart';
-import 'package:mbsketch/features/reference_studio/reference_cubit.dart';
-import 'package:mbsketch/features/reference_studio/reference_document.dart';
-import 'package:mbsketch/features/reference_studio/reference_vectorizer.dart';
+import 'package:mbsketch/features/reference_studio/application/processing/reference_cutout.dart';
+import 'package:mbsketch/features/reference_studio/application/reference_cubit.dart';
+import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';
+import 'package:mbsketch/features/reference_studio/application/ports/reference_vectorizer.dart';
 
 import 'reference_studio_test.dart' as helpers;
 import 'script_studio_test.dart';

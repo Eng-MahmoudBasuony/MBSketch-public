@@ -1,13 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/audio_timeline.dart';
-import 'package:mbsketch/engine/timeline.dart';
-import 'package:mbsketch/features/focus/focus_effect.dart';
-import 'package:mbsketch/features/segment_preview/preview_range.dart';
-import 'package:mbsketch/features/timeline_view/playback_scope_cubit.dart';
-import 'package:mbsketch/features/timeline_view/timeline_view_cubit.dart';
-import 'package:mbsketch/features/timeline_view/timeline_time_label.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/audio_timeline.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
+import 'package:mbsketch/features/focus/domain/focus_effect.dart';
+import 'package:mbsketch/features/segment_preview/domain/preview_range.dart';
+import 'package:mbsketch/features/timeline_view/application/playback_scope_cubit.dart';
+import 'package:mbsketch/features/timeline_view/presentation/timeline/timeline_view_cubit.dart';
+import 'package:mbsketch/features/timeline_view/presentation/timeline/timeline_time_label.dart';
 
 void main() {
   test('selected narration follows its shared region through trim reorder and removal', () async {

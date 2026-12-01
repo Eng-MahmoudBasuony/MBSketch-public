@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import '../../../application/native_command_scope_cubit.dart';
+import '../../../app/lifecycle/native_command_scope_cubit.dart';
 import 'video_document_cubit.dart';
 import 'video_save_cubit.dart';
 import 'video_workspace_files.dart';

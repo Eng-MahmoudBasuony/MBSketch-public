@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/script_studio/infrastructure/codex_executable.dart';
+import 'package:mbsketch/features/script_studio/data/codex_executable.dart';
 
 void main() {
   test(

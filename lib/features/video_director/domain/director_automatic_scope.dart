@@ -1,4 +1,4 @@
-import '../../../domain/project.dart';
+import '../../../core/document/domain/project.dart';
 
 /// Only truly empty holds may extend an all-narration selection at its edges.
 /// Silent artwork/camera scenes inside the selected range are replaced as part

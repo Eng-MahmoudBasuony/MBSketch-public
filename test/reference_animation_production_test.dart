@@ -10,16 +10,16 @@ import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/features/reference_studio/animation/reference_animation_preparer.dart';
-import 'package:mbsketch/features/reference_studio/animation/reference_animation_production.dart';
-import 'package:mbsketch/features/reference_studio/animation/reference_animation_checkpoint.dart';
-import 'package:mbsketch/features/reference_studio/reference_cubit.dart';
-import 'package:mbsketch/features/reference_studio/reference_document.dart';
-import 'package:mbsketch/features/reference_studio/reference_image_ai.dart';
-import 'package:mbsketch/features/reference_studio/reference_vectorizer.dart';
-import 'package:mbsketch/features/script_studio/infrastructure/studio_ai.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/features/reference_studio/application/ports/reference_animation_preparer.dart';
+import 'package:mbsketch/features/reference_studio/application/animation/reference_animation_production.dart';
+import 'package:mbsketch/features/reference_studio/domain/animation/reference_animation_checkpoint.dart';
+import 'package:mbsketch/features/reference_studio/application/reference_cubit.dart';
+import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';
+import 'package:mbsketch/core/generation/contracts/reference_image_ai.dart';
+import 'package:mbsketch/features/reference_studio/application/ports/reference_vectorizer.dart';
+import 'package:mbsketch/core/generation/contracts/studio_ai.dart';
 
 import 'script_studio_test.dart' show FakeStudioAi;
 

@@ -1323,6 +1323,60 @@
       "manualChecks": [
         "Run the complete native-enabled suite under caffeinate with inherited PATH. Preserve logs and investigate any stall separately; passing this fixture contract does not establish a fix for an unreproduced native-codec or system-idle incident."
       ]
+    },
+    {
+      "id": "feature-localization-discovery",
+      "behavior": "Static LText labels are discovered recursively across the current lib tree without following links. The gate requires real source files and known non-brand labels, and rejects missing Arabic dictionary entries. The existing background picker Done action displays تم in Arabic; language preference ordering, RTL shell, LTR timeline and unchanged project content remain covered.",
+      "tests": [
+        "test/language_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [
+        "integration_test/feature_structure_native_test.dart"
+      ],
+      "manualChecks": [
+        "Open Project Settings and its drawing-background picker in Arabic and English; inspect the Done action and retained project settings. Confirm RTL chrome with an LTR timeline and unchanged canvas content."
+      ]
+    },
+    {
+      "id": "feature-first-editor-ownership",
+      "behavior": "The public feature-first source retains shared generation type identity, deterministic Reference cutout geometry/serialization and separate full-resolution versus bounded-analysis image policies. Editor context/preparation/commit operations borrow existing owners, reject stale/reloaded/cancelled/invalid proposals, leave preparation uncommitted, retain existing validation and planning, create one accepted Undo step and no history for a no-op. Public default artwork, source narration and saved formats remain intact.",
+      "tests": [
+        "test/architecture/reference_domain_contract_test.dart",
+        "test/architecture/shared_generation_contract_test.dart",
+        "test/architecture/reference_image_normalizer_contract_test.dart",
+        "test/editor/document_edit_use_cases_test.dart",
+        "test/video_director_tools_test.dart",
+        "test/source_compatibility_test.dart",
+        "test/default_demo_project_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [
+        "integration_test/feature_structure_native_test.dart"
+      ],
+      "manualChecks": [
+        "Open a representative real project in an isolated native app, edit/Undo/Redo/save/reopen and compare document IDs, assets, order, timing and audio. Inspect intermediate shared preview/export frames and keep the original user project unchanged.",
+        "Review generation without performing paid model requests: provider factories stay feature-owned, Reference source/full-resolution policy and public checkpoint defaults remain unchanged. Actual model generation and visual acceptance are not established by type/fixture tests."
+      ]
+    },
+    {
+      "id": "shared-split-bootstrap-ownership",
+      "behavior": "The extracted bootstrap retains application/font startup order and locale/theme changes keep editor, artwork, audio and store identity. Screen State parts preserve type identity. The controlled shared split owns only focus/pointer/key/semantics interaction; the timeline adapter retains the existing sizing preference, finite-load bounds, edited-wins load policy, captured ordered writes, keyboard behavior and viewport layout. RTL shell keeps LTR canvas/timeline and unrelated document state.",
+      "tests": [
+        "test/app/bootstrap/mbsketch_app_test.dart",
+        "test/features/design_system/resizable_split_view_test.dart",
+        "test/features/design_system/workspace_split_adapter_test.dart",
+        "test/timeline_workspace_test.dart",
+        "test/language_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [
+        "integration_test/feature_structure_native_test.dart"
+      ],
+      "manualChecks": [
+        "Use the isolated native editor in English/light and Arabic/dark; resize the timeline with pointer and focused arrow keys, switch panels/theme/language, save/reopen a project and confirm no overflow, focus theft or document/timing mutation. Check a compact viewport with readable controls and LTR timeline.",
+        "Use matched before/after real and larger projects to measure native Profile frame distributions/outliers, interaction latency and memory if performance acceptance is claimed. Widget tests and a Release build do not qualify physical latency."
+      ]
     }
   ]
 }

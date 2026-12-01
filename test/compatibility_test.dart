@@ -2,12 +2,12 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/export_timeline.dart';
-import 'package:mbsketch/engine/timeline.dart';
-import 'package:mbsketch/engine/snapping.dart';
-import 'package:mbsketch/engine/graphic_transform.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/export_timeline.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
+import 'package:mbsketch/core/rendering/snapping.dart';
+import 'package:mbsketch/core/rendering/graphic_transform.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

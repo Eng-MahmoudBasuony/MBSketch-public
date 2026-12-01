@@ -2,13 +2,13 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/renderer.dart';
-import 'package:mbsketch/engine/timeline.dart';
-import 'package:mbsketch/infrastructure/export_service.dart';
-import 'package:mbsketch/features/audio_leveling/infrastructure/loudness_engine.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/renderer.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
+import 'package:mbsketch/core/media/export_service.dart';
+import 'package:mbsketch/features/audio_leveling/data/loudness_engine.dart';
 
 class _Paths extends PathProviderPlatform {
   _Paths(this.path);

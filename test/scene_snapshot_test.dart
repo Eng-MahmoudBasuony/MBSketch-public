@@ -3,13 +3,13 @@ import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/services.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/renderer.dart';
-import 'package:mbsketch/engine/timeline.dart';
-import 'package:mbsketch/features/snapshot/scene_snapshot.dart';
-import 'package:mbsketch/features/snapshot/snapshot_brand.dart';
-import 'package:mbsketch/features/snapshot/snapshot_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/renderer.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
+import 'package:mbsketch/features/snapshot/application/scene_snapshot.dart';
+import 'package:mbsketch/features/snapshot/application/snapshot_brand.dart';
+import 'package:mbsketch/features/snapshot/application/snapshot_cubit.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

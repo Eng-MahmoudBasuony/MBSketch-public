@@ -2,12 +2,12 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/application/waveform_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/core/media/application/waveform_cubit.dart';
 import 'package:mbsketch/features/audio_leveling/application/audio_leveling_cubit.dart';
-import 'package:mbsketch/features/audio_leveling/infrastructure/loudness_engine.dart';
+import 'package:mbsketch/features/audio_leveling/data/loudness_engine.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

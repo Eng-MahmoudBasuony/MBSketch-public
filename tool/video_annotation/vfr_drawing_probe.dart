@@ -4,15 +4,15 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:mbsketch/features/drawing/drawing_stroke.dart';
+import 'package:mbsketch/features/drawing/domain/drawing_stroke.dart';
 import 'package:mbsketch/features/video_annotation/application/video_playback_cubit.dart';
 import 'package:mbsketch/features/video_annotation/application/video_workspace_session.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_annotation_document.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_source.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/native_video_audio_mixer.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/native_video_playback.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/video_document_codec.dart';
-import 'package:mbsketch/features/video_annotation/presentation/video_ink_viewport.dart';
+import 'package:mbsketch/features/video_annotation/data/native_video_audio_mixer.dart';
+import 'package:mbsketch/features/video_annotation/data/native_video_playback.dart';
+import 'package:mbsketch/features/video_annotation/data/video_document_codec.dart';
+import 'package:mbsketch/features/video_annotation/presentation/widgets/video_ink_viewport.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();

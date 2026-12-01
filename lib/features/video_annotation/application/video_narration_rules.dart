@@ -1,4 +1,4 @@
-import '../../../domain/project.dart' show SceneAudioClip;
+import '../../../core/document/domain/project.dart' show SceneAudioClip;
 import '../../audio_leveling/domain/audio_leveling.dart';
 import '../domain/video_annotation_document.dart';
 import 'video_audio_edits.dart';

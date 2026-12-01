@@ -4,14 +4,14 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/local_trace_svg.dart';
-import 'package:mbsketch/features/reference_studio/animation/artwork_separation_cubit.dart';
-import 'package:mbsketch/features/reference_studio/reference_image_ai.dart';
-import 'package:mbsketch/features/reference_studio/reference_vectorizer.dart';
-import 'package:mbsketch/features/reference_studio/reference_color_trace.dart';
-import 'package:mbsketch/features/script_studio/infrastructure/studio_ai.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/local_trace_svg.dart';
+import 'package:mbsketch/features/reference_studio/application/artwork_separation_cubit.dart';
+import 'package:mbsketch/core/generation/contracts/reference_image_ai.dart';
+import 'package:mbsketch/features/reference_studio/application/ports/reference_vectorizer.dart';
+import 'package:mbsketch/features/reference_studio/application/processing/reference_color_trace.dart';
+import 'package:mbsketch/core/generation/contracts/studio_ai.dart';
 
 import 'script_studio_test.dart' show FakeStudioAi;
 

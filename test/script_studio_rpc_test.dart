@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/script_studio/infrastructure/codex_rpc_client.dart';
-import 'package:mbsketch/features/script_studio/infrastructure/studio_ai_io.dart';
+import 'package:mbsketch/features/script_studio/data/codex_rpc_client.dart';
+import 'package:mbsketch/features/script_studio/data/studio_ai_io.dart';
 
 class FakeRpc implements CodexRpc {
   final controller = StreamController<Map<String, dynamic>>.broadcast();

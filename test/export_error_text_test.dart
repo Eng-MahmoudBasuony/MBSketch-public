@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/export_session/presentation/export_error_text.dart';
+import 'package:mbsketch/features/export_session/presentation/export/export_error_text.dart';
 import 'package:mbsketch/l10n/app_strings.dart';
 
 void main() {

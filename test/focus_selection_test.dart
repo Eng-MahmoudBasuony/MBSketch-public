@@ -1,13 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/graphic_transform.dart';
-import 'package:mbsketch/engine/timeline.dart';
-import 'package:mbsketch/features/focus/focus_draft_cubit.dart';
-import 'package:mbsketch/features/focus/focus_effect.dart';
-import 'package:mbsketch/features/focus/focus_targets.dart';
-import 'package:mbsketch/features/timeline_view/playback_scope_cubit.dart';
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/graphic_transform.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
+import 'package:mbsketch/features/focus/presentation/focus_editor/focus_draft_cubit.dart';
+import 'package:mbsketch/features/focus/domain/focus_effect.dart';
+import 'package:mbsketch/features/focus/domain/focus_targets.dart';
+import 'package:mbsketch/features/timeline_view/application/playback_scope_cubit.dart';
 
 const svg = '<svg width="100" height="60"><path d="M0 0L100 60"/></svg>';
 Graphic graphic(

@@ -1,5 +1,6 @@
 """Prepare/build QA-only file route tests and isolated Release. Never launches QA."""
 import argparse,hashlib,json,pathlib,plistlib,shutil,subprocess,uuid
+from prepare_combined_refactor_qa import render_historical_entrypoint
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 FILE='lib/presentation/text_editor/text_editor_dialog.dart'
 EXPECTED='2d6f90e28f67dbf0de83446268408bcfd79d8ae6f697222b0b2ccc5604c505b4'
@@ -81,7 +82,8 @@ dev_dependencies:
 '''+text[start:end]+overrides
  (run/'pubspec.yaml').write_text(spec);shutil.copyfile(SOURCE/'pubspec.lock',run/'pubspec.lock')
  (run/'assets').symlink_to(SOURCE/'assets',target_is_directory=True)
- shutil.copyfile(ROOT/'tool/profiling/text_focus_manual.dart.template',run/'lib/main.dart')
+ entry=(ROOT/'tool/profiling/text_focus_manual.dart.template').read_text()
+ (run/'lib/main.dart').write_text(render_historical_entrypoint(entry,(SOURCE/'lib/presentation/editor_app.dart').read_text()))
  (run/'macos/Runner/AppDelegate.swift').write_text(template)
  config=run/'macos/Runner/Configs/AppInfo.xcconfig'
  config.write_text(config.read_text().replace('PRODUCT_BUNDLE_IDENTIFIER = com.mbsketch.focusqa.focusResizeQa','PRODUCT_BUNDLE_IDENTIFIER = '+bundle_id))

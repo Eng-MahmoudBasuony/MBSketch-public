@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_document.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_composition.dart';
 import 'package:mbsketch/features/video_director/domain/director_edits.dart';

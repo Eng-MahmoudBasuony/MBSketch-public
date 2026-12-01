@@ -1,4 +1,4 @@
-import '../../../domain/project.dart';
+import '../../../core/document/domain/project.dart';
 
 const sceneSyncKey = 'FlutterSceneSync';
 const graphicSyncKey = graphicSynchronizationKey;

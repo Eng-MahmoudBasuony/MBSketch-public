@@ -8,6 +8,8 @@ import subprocess
 import preview_cleanup_observer
 
 HERE = pathlib.Path(__file__).resolve()
+from qa_source_layout import write_qa_template, resolve_source_file
+
 ROOT = HERE.parents[2]
 if not (ROOT / 'pubspec.yaml').exists():
     raise SystemExit('Run from the MBSketch repository')
@@ -38,7 +40,7 @@ def main():
         spec_path.write_text(spec_text)
         subprocess.run(['flutter', 'pub', 'get'], cwd=runner, check=True)
         template = HERE.with_name('preview_start.dart.template')
-        shutil.copyfile(template, runner / 'integration_test/preview_start_test.dart')
+        write_qa_template(template, runner / 'integration_test/preview_start_test.dart', args.checkout.resolve())
         output.parent.mkdir(parents=True, exist_ok=True)
         driver = runner / 'test_driver/preview_start_driver.dart'
         # URI percent encoding avoids Dart interpolation in output paths.

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/video_annotation/application/video_document_cubit.dart';
-import 'package:mbsketch/features/video_annotation/presentation/video_geometry_dialog.dart';
-import 'package:mbsketch/presentation/numeric_field.dart';
+import 'package:mbsketch/features/video_annotation/presentation/geometry_editor/video_geometry_dialog.dart';
+import 'package:mbsketch/features/design_system/presentation/fields/numeric_field.dart';
 
 import 'video_ink_plan_test.dart' as fixture;
 

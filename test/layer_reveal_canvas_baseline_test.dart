@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/features/drawing/drawing_surface.dart';
-import 'package:mbsketch/presentation/layers/layer_header.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/features/drawing/presentation/drawing_canvas/drawing_surface.dart';
+import 'package:mbsketch/features/layers/presentation/layer_panel/widgets/layer_header.dart';
 
 import 'library_sidebar_workflow_test.dart';
 

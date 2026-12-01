@@ -4,9 +4,9 @@ import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/infrastructure/waveform_decoder_io.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/features/audio_leveling/infrastructure/loudness_engine.dart';
+import 'package:mbsketch/core/media/waveform_decoder_io.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/features/audio_leveling/data/loudness_engine.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 
 class _FreshPaths extends PathProviderPlatform {

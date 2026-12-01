@@ -1,4 +1,4 @@
-import '../../../domain/project_json_values.dart' show freezeSource;
+import '../../../core/document/domain/project_json_values.dart' show freezeSource;
 import 'video_annotation_document.dart';
 
 /// Immutable envelope retains unknown extension fields across edited saves.

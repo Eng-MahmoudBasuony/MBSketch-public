@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import '../../../infrastructure/export_cancellation.dart';
+import '../../../core/media/export_cancellation.dart';
 import 'video_export_schedule.dart';
 import 'video_frame_decoder.dart';
 import 'video_ink_plan.dart';

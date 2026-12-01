@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/l10n/app_strings.dart';
-import 'package:mbsketch/presentation/svg_guide_dialog.dart';
+import 'package:mbsketch/features/image_elements/presentation/svg_guide/svg_guide_dialog.dart';
 
 void main() {
   for (final language in ['en', 'ar']) {

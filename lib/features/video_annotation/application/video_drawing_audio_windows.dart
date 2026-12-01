@@ -1,4 +1,4 @@
-import '../../../engine/renderer.dart';
+import '../../../core/rendering/renderer.dart';
 import '../domain/tracking_path.dart';
 import '../domain/video_annotation_document.dart';
 import 'video_ink_plan.dart';

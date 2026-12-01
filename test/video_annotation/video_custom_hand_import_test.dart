@@ -3,7 +3,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/video_custom_hand_import.dart';
+import 'package:mbsketch/features/video_annotation/data/video_custom_hand_import.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

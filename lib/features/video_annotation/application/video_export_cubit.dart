@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../infrastructure/export_cancellation.dart';
+import '../../../core/media/export_cancellation.dart';
 import '../domain/video_annotation_document.dart';
 import 'video_export_work.dart';
 import 'video_mp4_encoder.dart';

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:mbsketch/features/reference_studio/reference_cutout_dialog.dart';
+import 'package:mbsketch/features/reference_studio/presentation/cutout_editor/reference_cutout_dialog.dart';
 
 import 'reference_cutout_test.dart' as h;
 

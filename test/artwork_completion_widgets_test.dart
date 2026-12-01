@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/reference_studio/artwork_completion_cubit.dart';
-import 'package:mbsketch/features/reference_studio/artwork_completion_dialog.dart';
+import 'package:mbsketch/features/reference_studio/application/artwork_completion_cubit.dart';
+import 'package:mbsketch/features/reference_studio/presentation/artwork_completion/artwork_completion_dialog.dart';
 import 'package:mbsketch/l10n/app_strings.dart';
 
 import 'artwork_completion_test.dart' as helpers;

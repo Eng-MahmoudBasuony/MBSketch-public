@@ -14,7 +14,7 @@ class ObserverTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'lib/infrastructure/export_service.dart'
             path.parent.mkdir(parents=True)
-            original = (audit.ROOT / 'lib/infrastructure/export_service.dart').read_text()
+            original = (audit.ROOT / 'lib/core/media/export_service.dart').read_text()
             path.write_text(original)
             audit.install(Path(directory), False)
             text = path.read_text()
@@ -30,7 +30,7 @@ class ObserverTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'lib/infrastructure/export_service.dart'
             path.parent.mkdir(parents=True)
-            original = (audit.ROOT / 'lib/infrastructure/export_service.dart').read_text()
+            original = (audit.ROOT / 'lib/core/media/export_service.dart').read_text()
             path.write_text(original.replace('return Uint8List.fromList(ZipEncoder().encode(archive));',
                                              'return await encodePngArchive(archive);'))
             audit.install(Path(directory), True)

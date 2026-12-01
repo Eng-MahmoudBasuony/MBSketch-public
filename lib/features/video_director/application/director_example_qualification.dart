@@ -1,14 +1,14 @@
 import 'dart:ui';
 
-import '../../../domain/project.dart';
-import '../../../engine/artwork.dart';
-import '../../../engine/text/text_direction.dart';
-import '../../../engine/timeline.dart';
+import '../../../core/document/domain/project.dart';
+import '../../../core/rendering/artwork.dart';
+import '../../../core/rendering/text/text_direction.dart';
+import '../../../core/rendering/timeline.dart';
 import '../../scene_sync/domain/sync_document.dart';
-import '../../scene_sync/infrastructure/sync_clearance_builder.dart';
+import '../../scene_sync/data/sync_clearance_builder.dart';
 import '../domain/director_detail.dart';
 import '../domain/director_example_qualification.dart';
-import 'director_illustration_review.dart';
+import '../../reference_studio/application/reviews/illustration_review.dart';
 
 const directorExampleQualificationTextPixels = 12.0;
 const directorExampleQualificationReviewWidth = 480.0;

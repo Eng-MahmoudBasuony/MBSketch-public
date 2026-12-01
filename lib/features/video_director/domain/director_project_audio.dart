@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
-import '../../../domain/project.dart';
-import '../../../domain/scene_audio_rules.dart';
-import '../../../engine/audio_timeline.dart';
-import '../../../engine/timeline.dart';
+import '../../../core/document/domain/project.dart';
+import '../../../core/document/domain/scene_audio_rules.dart';
+import '../../../core/rendering/audio_timeline.dart';
+import '../../../core/rendering/timeline.dart';
 import '../../scene_sync/domain/sync_document.dart';
 
 const directorProjectAudioChanged =

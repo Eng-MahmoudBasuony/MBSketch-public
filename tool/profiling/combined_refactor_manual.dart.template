@@ -43,5 +43,5 @@ Future<void> main() => runCombinedQaWithoutCodex((host) async {
     @QA_GUARD_FIRST_FRAME@
     debugPrint('COMBINED_QA_FIRST_FRAME: actual app tree; editor/native readiness still UNVERIFIED');
   });
-  runApp(const MBSketchApp());
+  runApp(const @QA_APPLICATION_CLASS@());
 });

@@ -2,12 +2,12 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart' show AudioClip;
+import 'package:mbsketch/core/document/domain/project.dart' show AudioClip;
 import 'package:mbsketch/features/video_annotation/domain/tracking_path.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_source.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_annotation_document.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/video_document_codec.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/video_document_store.dart';
+import 'package:mbsketch/features/video_annotation/data/video_document_codec.dart';
+import 'package:mbsketch/features/video_annotation/data/video_document_store.dart';
 
 import 'video_document_test.dart' as fixture;
 

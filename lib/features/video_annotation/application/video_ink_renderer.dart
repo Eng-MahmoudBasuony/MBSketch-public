@@ -1,7 +1,7 @@
 import 'dart:ui';
 import 'dart:typed_data';
 
-import '../../../engine/renderer.dart';
+import '../../../core/rendering/renderer.dart';
 import '../domain/frame_transform.dart';
 import 'video_ink_plan.dart';
 

@@ -6,8 +6,8 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 
-import '../../reference_studio/reference_document.dart';
-import '../../../domain/project.dart';
+import '../../reference_studio/domain/reference_document.dart';
+import '../../../core/document/domain/project.dart';
 import 'director_storyboard.dart';
 
 const directorPreparationRevision = 2;

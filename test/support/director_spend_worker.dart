@@ -2,7 +2,7 @@
 import 'dart:io';
 
 import 'package:mbsketch/features/video_director/domain/director_spend.dart';
-import 'package:mbsketch/features/video_director/infrastructure/director_spend_io.dart';
+import 'package:mbsketch/features/video_director/data/director_spend_io.dart';
 
 Future<void> main(List<String> args) async {
   final repository = FileDirectorSpendRepository(Directory(args[0]));

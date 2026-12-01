@@ -1,11 +1,11 @@
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/infrastructure/export_cancellation.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/media/export_cancellation.dart';
 import 'package:mbsketch/features/video_annotation/application/video_audio_mixer.dart';
 import 'package:mbsketch/features/video_annotation/application/video_audio_plan.dart';
-import 'package:mbsketch/features/video_annotation/application/video_export_operation.dart';
+import 'package:mbsketch/features/video_annotation/application/use_cases/video_export_operation.dart';
 import 'package:mbsketch/features/video_annotation/application/video_export_schedule.dart';
 import 'package:mbsketch/features/video_annotation/application/video_inspector.dart';
 import 'package:mbsketch/features/video_annotation/application/video_mp4_encoder.dart';

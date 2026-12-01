@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/native_command_scope_cubit.dart';
+import 'package:mbsketch/app/lifecycle/native_command_scope_cubit.dart';
 import 'package:mbsketch/features/video_annotation/application/video_native_commands.dart';
 import 'package:mbsketch/features/video_annotation/application/video_document_cubit.dart';
 

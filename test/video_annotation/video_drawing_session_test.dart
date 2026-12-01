@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/drawing/drawing_cubit.dart';
-import 'package:mbsketch/features/drawing/drawing_stroke.dart';
+import 'package:mbsketch/features/drawing/application/drawing_cubit.dart';
+import 'package:mbsketch/features/drawing/domain/drawing_stroke.dart';
 import 'package:mbsketch/features/video_annotation/application/video_document_cubit.dart';
 import 'package:mbsketch/features/video_annotation/application/video_drawing_session.dart';
 import 'package:mbsketch/features/video_annotation/application/video_playback_cubit.dart';

@@ -3,7 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
-import 'package:mbsketch/features/reference_studio/reference_region_policy.dart';
+import 'package:mbsketch/features/reference_studio/domain/reference_region_policy.dart';
 
 /// QA only. Proposals belong to the exact normalized pixels sent to region
 /// inference, not the differently compressed raw PNG returned by generation.

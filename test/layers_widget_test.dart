@@ -10,9 +10,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
-import 'package:mbsketch/presentation/editor_app.dart';
-import 'package:mbsketch/presentation/layers/layer_header.dart';
-import 'package:mbsketch/engine/renderer.dart';
+import 'package:mbsketch/app/bootstrap/mbsketch_app.dart';
+import 'package:mbsketch/features/layers/presentation/layer_panel/widgets/layer_header.dart';
+import 'package:mbsketch/core/rendering/renderer.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

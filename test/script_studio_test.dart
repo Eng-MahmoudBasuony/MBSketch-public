@@ -4,14 +4,14 @@ import 'dart:io';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/features/script_studio/application/studio_cubit.dart';
 import 'package:mbsketch/features/script_studio/domain/studio_document.dart';
-import 'package:mbsketch/features/script_studio/infrastructure/studio_ai.dart';
-import 'package:mbsketch/features/script_studio/infrastructure/studio_repository.dart';
-import 'package:mbsketch/features/script_studio/infrastructure/studio_repository_io.dart';
+import 'package:mbsketch/core/generation/contracts/studio_ai.dart';
+import 'package:mbsketch/features/script_studio/data/studio_repository.dart';
+import 'package:mbsketch/features/script_studio/data/studio_repository_io.dart';
 
 Map<String, dynamic> elementJson({
   String concept = 'cloud-storage',

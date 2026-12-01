@@ -8,11 +8,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/features/script_studio/application/studio_cubit.dart';
 import 'package:mbsketch/features/script_studio/domain/studio_document.dart';
-import 'package:mbsketch/features/script_studio/presentation/studio_dialog.dart';
+import 'package:mbsketch/features/script_studio/presentation/studio/studio_dialog.dart';
 import 'package:mbsketch/l10n/app_strings.dart';
 
 import 'script_studio_test.dart';

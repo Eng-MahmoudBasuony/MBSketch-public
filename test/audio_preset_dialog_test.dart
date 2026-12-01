@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/presentation/settings/audio_preset_dialog.dart';
+import 'package:mbsketch/features/scene_audio/presentation/preset_picker/audio_preset_dialog.dart';
 
 void main() {
   for (final direction in TextDirection.values) {

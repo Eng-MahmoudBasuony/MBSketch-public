@@ -1,4 +1,4 @@
-import '../../../domain/project.dart';
+import '../../../core/document/domain/project.dart';
 import 'design_profile.dart';
 
 const projectDesignProfilesKey = 'FlutterDesignProfiles';

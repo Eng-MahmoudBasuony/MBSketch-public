@@ -4,14 +4,14 @@ import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/local_trace_svg.dart';
-import 'package:mbsketch/features/reference_studio/artwork_completion_cubit.dart';
-import 'package:mbsketch/features/reference_studio/artwork_completion_pixels.dart';
-import 'package:mbsketch/features/reference_studio/reference_image_ai.dart';
-import 'package:mbsketch/features/reference_studio/reference_vectorizer.dart';
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/local_trace_svg.dart';
+import 'package:mbsketch/features/reference_studio/application/artwork_completion_cubit.dart';
+import 'package:mbsketch/features/reference_studio/application/processing/artwork_completion_pixels.dart';
+import 'package:mbsketch/core/generation/contracts/reference_image_ai.dart';
+import 'package:mbsketch/features/reference_studio/application/ports/reference_vectorizer.dart';
 
 class Images implements ReferenceImageAi {
   Images(this.output);

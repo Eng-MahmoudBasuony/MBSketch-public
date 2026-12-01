@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import '../../../domain/project.dart';
+import '../../../core/document/domain/project.dart';
 
 enum ProjectSettingsSection { video, drawing, audio, brand }
 

@@ -5,17 +5,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/appearance_cubit.dart';
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/features/layers/presentation/layers_workspace.dart';
-import 'package:mbsketch/features/layers/presentation/layer_move_dialog.dart';
-import 'package:mbsketch/presentation/layers/layer_reveal_intent.dart';
-import 'package:mbsketch/presentation/layers/revealable_layer_list.dart';
-import 'package:mbsketch/presentation/theme/mbsketch_themes.dart';
-import 'package:mbsketch/presentation/numeric_field.dart';
-import 'package:mbsketch/features/layers/application/layer_panel_cubit.dart';
+import 'package:mbsketch/features/appearance/application/appearance_cubit.dart';
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/features/layers/presentation/layer_panel/layers_workspace.dart';
+import 'package:mbsketch/features/layers/presentation/layer_move/layer_move_dialog.dart';
+import 'package:mbsketch/features/layers/presentation/layer_panel/layer_reveal_intent.dart';
+import 'package:mbsketch/features/layers/presentation/layer_panel/widgets/revealable_layer_list.dart';
+import 'package:mbsketch/features/design_system/presentation/theme/mbsketch_themes.dart';
+import 'package:mbsketch/features/design_system/presentation/fields/numeric_field.dart';
+import 'package:mbsketch/features/layers/presentation/layer_panel/layer_panel_cubit.dart';
 
 import 'layer_operations_test.dart' show svg;
 

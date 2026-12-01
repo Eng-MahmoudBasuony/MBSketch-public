@@ -6,9 +6,9 @@ import 'package:mbsketch/features/video_annotation/application/video_target_draf
 import 'package:mbsketch/features/video_annotation/domain/tracking_region.dart';
 import 'package:mbsketch/features/video_annotation/domain/tracking_path.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_annotation_document.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/native_tracking_review_factory.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/native_video_inspector.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/video_document_codec.dart';
+import 'package:mbsketch/features/video_annotation/data/native_tracking_review_factory.dart';
+import 'package:mbsketch/features/video_annotation/data/native_video_inspector.dart';
+import 'package:mbsketch/features/video_annotation/data/video_document_codec.dart';
 
 void main() {
   test(

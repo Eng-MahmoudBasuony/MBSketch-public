@@ -9,7 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/video_annotation/application/video_playback_cubit.dart';
 import 'package:mbsketch/features/video_annotation/domain/frame_transform.dart';
 import 'package:mbsketch/features/video_annotation/domain/tracking_path.dart';
-import 'package:mbsketch/features/video_annotation/presentation/video_tracking_outline.dart';
+import 'package:mbsketch/features/video_annotation/presentation/widgets/video_tracking_outline.dart';
 
 import 'video_document_test.dart' as fixture;
 import 'video_playback_cubit_test.dart' show Player;

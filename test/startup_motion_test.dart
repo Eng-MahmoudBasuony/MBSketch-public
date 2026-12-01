@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/startup_motion.dart';
-import 'package:mbsketch/presentation/startup/startup_illustration.dart';
+import 'package:mbsketch/features/startup/application/startup_motion.dart';
+import 'package:mbsketch/features/startup/presentation/startup/widgets/startup_illustration.dart';
 
 void main() {
   test('slow displayed motion has no easing plateaus', () {

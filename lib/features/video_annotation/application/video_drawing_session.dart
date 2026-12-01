@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../drawing/drawing_cubit.dart';
-import '../../drawing/drawing_stroke.dart';
+import '../../drawing/application/drawing_cubit.dart';
+import '../../drawing/domain/drawing_stroke.dart';
 import '../domain/annotation_timing.dart';
 import 'video_annotation_edits.dart';
 import 'video_document_cubit.dart';

@@ -9,12 +9,13 @@ import 'package:file_picker_platform_interface/file_picker_platform_interface.da
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/application/appearance_cubit.dart';
-import 'package:mbsketch/application/library_cubit.dart';
-import 'package:mbsketch/presentation/editor_app.dart';
-import 'package:mbsketch/presentation/layers/layer_header.dart';
-import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/features/appearance/application/appearance_cubit.dart';
+import 'package:mbsketch/features/library/application/library_cubit.dart';
+import 'package:mbsketch/features/editor/presentation/editor_window/editor_app.dart';
+import 'package:mbsketch/app/bootstrap/mbsketch_app.dart';
+import 'package:mbsketch/features/layers/presentation/layer_panel/widgets/layer_header.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 

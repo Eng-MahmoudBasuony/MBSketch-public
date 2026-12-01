@@ -2,16 +2,16 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/application/waveform_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/waveform.dart';
-import 'package:mbsketch/application/scene_audio_cubit.dart';
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/core/media/application/waveform_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/waveform.dart';
+import 'package:mbsketch/features/scene_audio/presentation/audio_editor/scene_audio_cubit.dart';
 import 'package:mbsketch/features/scene_sync/application/scene_sync_cubit.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_document.dart';
-import 'package:mbsketch/features/scene_sync/infrastructure/speech_engine.dart';
-import 'package:mbsketch/features/scene_sync/infrastructure/scene_linker.dart';
+import 'package:mbsketch/features/scene_sync/data/speech_engine.dart';
+import 'package:mbsketch/features/scene_sync/data/scene_linker.dart';
 
 class FakeSpeech implements SpeechTimingEngine {
   int analyses = 0, cancellations = 0;

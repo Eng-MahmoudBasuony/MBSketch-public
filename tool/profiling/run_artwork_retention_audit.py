@@ -7,6 +7,8 @@ import shutil
 import subprocess
 import artwork_retention_observer
 
+from qa_source_layout import write_qa_template, resolve_source_file
+
 ROOT = Path(__file__).resolve().parents[2]
 
 def main():
@@ -32,7 +34,7 @@ def main():
         path = runner / 'pubspec.yaml'; original = path.read_text()
         path.write_text(original.replace(f'    path: {ROOT}\n', f'    path: {checkout}\n', 1))
         subprocess.run(['flutter', 'pub', 'get'], cwd=runner, check=True)
-        shutil.copyfile(ROOT / 'tool/profiling/artwork_retention.dart.template', runner / 'integration_test/artwork_retention_test.dart')
+        write_qa_template(ROOT / 'tool/profiling/artwork_retention.dart.template', runner / 'integration_test/artwork_retention_test.dart', checkout)
         output.parent.mkdir(parents=True, exist_ok=True)
         driver = runner / 'test_driver/artwork_retention_driver.dart'
         driver.write_text("import 'dart:convert';\nimport 'dart:io';\nimport 'package:integration_test/integration_test_driver.dart';\n"

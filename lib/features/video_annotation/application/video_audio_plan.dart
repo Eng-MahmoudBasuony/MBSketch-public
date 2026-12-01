@@ -1,5 +1,5 @@
-import '../../../domain/project.dart' show AudioClip;
-import '../../../engine/audio_timeline.dart';
+import '../../../core/document/domain/project.dart' show AudioClip;
+import '../../../core/rendering/audio_timeline.dart';
 import '../domain/video_annotation_document.dart';
 import 'video_audio_edits.dart';
 

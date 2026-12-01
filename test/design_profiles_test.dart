@@ -5,10 +5,10 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/design_profiles/domain/design_profile.dart';
-import 'package:mbsketch/features/design_profiles/application/design_profiles_cubit.dart';
-import 'package:mbsketch/features/design_profiles/infrastructure/design_profiles_store.dart';
-import 'package:mbsketch/features/design_profiles/infrastructure/design_profiles_store_io.dart';
-import 'package:mbsketch/features/script_studio/domain/studio_design.dart';
+import 'package:mbsketch/features/design_profiles/presentation/profiles/design_profiles_cubit.dart';
+import 'package:mbsketch/features/design_profiles/data/design_profiles_store.dart';
+import 'package:mbsketch/features/design_profiles/data/design_profiles_store_io.dart';
+import 'package:mbsketch/core/generation/domain/studio_design.dart';
 
 Uint8List profilePng() => base64Decode(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGPQKFn2HwAETAJCh5qHyAAAAABJRU5ErkJggg==',

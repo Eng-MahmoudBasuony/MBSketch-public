@@ -3,7 +3,7 @@
 import 'dart:io';
 import 'dart:convert';
 
-import 'package:mbsketch/features/script_studio/infrastructure/codex_executable.dart';
+import 'package:mbsketch/features/script_studio/data/codex_executable.dart';
 
 const blockedQaExecutables = <String>{
   '/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex',

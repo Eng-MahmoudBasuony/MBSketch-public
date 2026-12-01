@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/timeline.dart';
-import 'package:mbsketch/features/camera_workspace/camera_draft_cubit.dart';
-import 'package:mbsketch/features/camera_workspace/camera_panel.dart';
-import 'package:mbsketch/features/camera_workspace/camera_actions.dart';
-import 'package:mbsketch/features/focus/focus_effect.dart';
-import 'package:mbsketch/presentation/widgets/timing_field.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
+import 'package:mbsketch/features/camera_workspace/presentation/camera_editor/camera_draft_cubit.dart';
+import 'package:mbsketch/features/camera_workspace/presentation/camera_editor/camera_panel.dart';
+import 'package:mbsketch/features/camera_workspace/presentation/camera_editor/camera_actions.dart';
+import 'package:mbsketch/features/focus/domain/focus_effect.dart';
+import 'package:mbsketch/features/design_system/presentation/widgets/timing_field.dart';
 
 void main() {
   testWidgets(

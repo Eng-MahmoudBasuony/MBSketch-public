@@ -1,4 +1,9 @@
-import 'director_spend_operation.dart';
+import '../../editor/domain/editor_context.dart';
+import '../../editor/application/use_cases/read_editor_context.dart';
+import '../../editor/application/use_cases/prepare_document_edit.dart';
+import '../../editor/application/use_cases/commit_document_edit.dart';
+
+import 'use_cases/director_spend_operation.dart';
 import '../../design_profiles/domain/profile_visual_contract.dart';
 
 import 'dart:math' as math;
@@ -9,26 +14,26 @@ import 'dart:ui';
 
 import 'package:flutter/foundation.dart' show compute;
 
-import '../../../application/editor_cubit.dart';
-import '../../../application/audio_file_reader.dart';
-import '../../../application/waveform_cubit.dart';
-import '../../../domain/project.dart';
-import '../../../domain/raster_artwork.dart';
-import '../../../engine/renderer.dart';
-import '../../../engine/timeline.dart';
-import '../../output_variants/output_scene_snapshot.dart';
+import '../../editor/application/editor_cubit.dart';
+import '../../../core/media/application/audio_file_reader.dart';
+import '../../../core/media/application/waveform_cubit.dart';
+import '../../../core/document/domain/project.dart';
+import '../../../core/document/domain/raster_artwork.dart';
+import '../../../core/rendering/renderer.dart';
+import '../../../core/rendering/timeline.dart';
+import '../../output_variants/application/output_scene_snapshot.dart';
 import '../../scene_sync/application/scene_sync_cubit.dart';
 import '../../scene_sync/domain/sync_document.dart';
 import '../../scene_sync/domain/sync_scheduler.dart';
-import '../../scene_sync/infrastructure/scene_linker.dart';
-import '../../scene_sync/infrastructure/speech_engine.dart';
+import '../../scene_sync/data/scene_linker.dart';
+import '../../scene_sync/data/speech_engine.dart';
 import '../../script_studio/application/studio_cubit.dart';
 import '../../script_studio/domain/studio_document.dart';
-import '../../reference_studio/reference_image_ai.dart';
+import '../../../core/generation/contracts/reference_image_ai.dart';
 import '../../design_profiles/domain/design_profile.dart';
 import '../../design_profiles/domain/project_design_profiles.dart';
-import '../../reference_studio/reference_production.dart';
-import '../../reference_studio/reference_narration.dart';
+import '../../reference_studio/application/reference_production.dart';
+import '../../reference_studio/domain/reference_narration.dart';
 import '../domain/director_edits.dart';
 import '../domain/director_focus.dart';
 import '../domain/director_protocol.dart';
@@ -47,21 +52,7 @@ import 'director_board_integrity.dart';
 import 'director_attention_review.dart';
 import '../domain/director_storyboard.dart';
 import '../domain/director_automatic_scope.dart';
-import '../infrastructure/director_backup.dart';
-
-class _ProjectVersion {
-  const _ProjectVersion(
-    this.project,
-    this.epoch,
-    this.revision,
-    this.sceneId,
-    this.selection,
-  );
-  final DoodleProject project;
-  final int epoch, revision;
-  final String sceneId;
-  final Set<String> selection;
-}
+import '../data/director_backup.dart';
 
 /// Borrows all dependencies. Native save/export remain at the existing host
 /// boundary; AI receives compact metadata, never embedded audio or font bytes.
@@ -313,27 +304,20 @@ class ProjectDirectorTools
   }
 
   @override
-  Object captureVersion() => _ProjectVersion(
-    editor.state.project,
-    editor.documentEpoch,
-    editor.state.revision,
-    editor.state.scene.id,
-    Set.unmodifiable(editor.state.selection),
-  );
+  Object captureVersion() => ReadEditorContext(editor)();
   @override
   bool isCurrent(Object version) =>
-      version is _ProjectVersion &&
-      !editor.isClosed &&
+      version is EditorContext &&
       editor.state.project.id == _projectId &&
       editor.state.project.settings.size == _canvas &&
-      identical(version.project, editor.state.project) &&
-      version.epoch == editor.documentEpoch &&
-      version.revision == editor.state.revision &&
-      (_editScope == DirectorEditScope.request ||
-          version.sceneId == editor.state.scene.id) &&
-      (_editScope != DirectorEditScope.selection ||
-          (version.selection.length == editor.state.selection.length &&
-              version.selection.containsAll(editor.state.selection)));
+      ReadEditorContext(editor).isCurrent(
+        version,
+        scope: switch (_editScope) {
+          DirectorEditScope.request => DocumentEditScope.project,
+          DirectorEditScope.scene => DocumentEditScope.scene,
+          DirectorEditScope.selection => DocumentEditScope.selection,
+        },
+      );
 
   @override
   Map<String, dynamic> context() {
@@ -463,9 +447,15 @@ class ProjectDirectorTools
     if (!active() || !isCurrent(version)) return false;
     if (identical(next, editor.state.project)) return true;
     next = embedSceneDesignProfiles(next, next.scenes);
-    // Prepare through the shared renderer before accepting a document change.
-    final plan = await ProjectPlan.build(next, editor.artworks);
-    if (!active() || !isCurrent(version)) return false;
+    if (version is! EditorContext) return false;
+    final proposal = await PrepareDocumentEdit(editor)(
+      source: version,
+      candidate: next,
+      sceneIndex: sceneIndex,
+      isCurrent: () => active() && isCurrent(version),
+    );
+    if (proposal == null) return false;
+    final plan = proposal.plan!;
     if (plan.segments.any(
       (s) =>
           sceneDurations.containsKey(s.plan.scene.id) &&
@@ -488,9 +478,12 @@ class ProjectDirectorTools
         'Generated drawings would change the project timing. No scenes were changed.',
       );
     }
-    editor.change(next, sceneIndex: sceneIndex);
-    _preparedPlan = plan;
-    return true;
+    final committed = CommitDocumentEdit(editor)(
+      proposal,
+      isCurrent: () => active() && isCurrent(version),
+    );
+    if (committed) _preparedPlan = plan;
+    return committed;
   }
 
   @override

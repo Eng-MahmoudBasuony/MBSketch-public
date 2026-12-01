@@ -7,7 +7,7 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 import 'package:archive/archive.dart' show getCrc32;
 
-import '../../script_studio/domain/studio_design.dart';
+import '../../../core/generation/domain/studio_design.dart';
 
 /// Bounds apply to normalized, portable PNGs, not the original imported files.
 /// Six references keep each generation request bounded; the byte budget also

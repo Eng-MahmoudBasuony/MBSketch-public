@@ -7,15 +7,15 @@ import 'package:fake_async/fake_async.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/appearance_cubit.dart';
-import 'package:mbsketch/infrastructure/startup_artwork_assets.dart';
-import 'package:mbsketch/application/recent_projects_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/features/appearance/application/appearance_cubit.dart';
+import 'package:mbsketch/features/startup/data/startup_artwork_assets.dart';
+import 'package:mbsketch/features/project_files/application/recent_projects_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/features/home/application/project_preview_service.dart';
-import 'package:mbsketch/features/home/presentation/home_page.dart';
-import 'package:mbsketch/features/home/presentation/home_brand.dart';
-import 'package:mbsketch/presentation/recent_projects.dart';
-import 'package:mbsketch/presentation/theme/mbsketch_themes.dart';
+import 'package:mbsketch/features/home/presentation/home/home_page.dart';
+import 'package:mbsketch/features/home/presentation/home/widgets/home_brand.dart';
+import 'package:mbsketch/features/home/presentation/home/widgets/recent_projects.dart';
+import 'package:mbsketch/features/design_system/presentation/theme/mbsketch_themes.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

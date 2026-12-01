@@ -2,8 +2,8 @@ import 'dart:math' as math;
 import 'dart:ui';
 import 'dart:convert';
 
-import '../../../domain/project.dart';
-import '../../../engine/graphic_transform.dart';
+import '../../../core/document/domain/project.dart';
+import '../../../core/rendering/graphic_transform.dart';
 import '../../scene_sync/domain/sync_document.dart';
 import '../../script_studio/domain/studio_document.dart';
 import 'director_edits.dart';

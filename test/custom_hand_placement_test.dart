@@ -2,12 +2,12 @@ import 'dart:convert';
 import 'dart:ui';
 import 'dart:ui' as ui;
 
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/renderer.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/renderer.dart';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/custom_hand_placement.dart';
-import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/core/document/domain/custom_hand_placement.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

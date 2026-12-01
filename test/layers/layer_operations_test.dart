@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/features/drawing_order/drawing_order_policy.dart';
-import 'package:mbsketch/features/layers/application/layer_move_cubit.dart';
-import 'package:mbsketch/features/layers/application/layer_panel_cubit.dart';
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/features/drawing_order/domain/drawing_order_policy.dart';
+import 'package:mbsketch/features/layers/presentation/layer_move/layer_move_cubit.dart';
+import 'package:mbsketch/features/layers/presentation/layer_panel/layer_panel_cubit.dart';
 import 'package:mbsketch/features/layers/domain/layer_operations.dart';
-import 'package:mbsketch/presentation/layers/layer_reveal_intent.dart';
+import 'package:mbsketch/features/layers/presentation/layer_panel/layer_reveal_intent.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_document.dart';
 
 const svg =

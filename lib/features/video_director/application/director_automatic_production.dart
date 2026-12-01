@@ -1,18 +1,18 @@
-import 'director_spend_operation.dart';
+import 'use_cases/director_spend_operation.dart';
 import '../domain/director_spend_estimate.dart';
-import '../../../domain/project.dart';
+import '../../../core/document/domain/project.dart';
 
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart' show compute;
 
 import '../domain/director_preparation.dart';
-import '../../../domain/graphic_connections.dart';
-import '../../../domain/scene_audio_rules.dart';
-import '../../reference_studio/reference_document.dart';
+import '../../../core/document/domain/graphic_connections.dart';
+import '../../../core/document/domain/scene_audio_rules.dart';
+import '../../reference_studio/domain/reference_document.dart';
 import '../../design_profiles/domain/design_profile.dart';
-import '../../reference_studio/reference_production.dart';
-import '../../reference_studio/reference_region_policy.dart';
+import '../../reference_studio/application/reference_production.dart';
+import '../../reference_studio/domain/reference_region_policy.dart';
 import '../../scene_sync/domain/sync_scheduler.dart';
 import '../domain/director_protocol.dart';
 import '../domain/director_recording.dart';
@@ -23,12 +23,12 @@ import 'director_board_integrity.dart';
 import 'director_attention_review.dart';
 import 'director_separation_review.dart';
 import 'director_illustrated_connections.dart';
-import 'director_illustration_review.dart';
+import '../../reference_studio/application/reviews/illustration_review.dart';
 import 'director_board_correction.dart';
 import 'director_example_qualification.dart';
 import '../domain/director_example_qualification.dart';
 import '../../technical_studio/domain/technical_board.dart';
-import '../../script_studio/domain/studio_generation_stopped.dart';
+import '../../../core/generation/contracts/studio_generation_stopped.dart';
 
 // Bound correction per board in this attempt; the durable transport ledger
 // bounds total spending across attempts. Never retry an entire video.

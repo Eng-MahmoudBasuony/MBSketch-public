@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/infrastructure/export_file_delivery_io.dart';
+import 'package:mbsketch/core/platform/export/export_file_delivery_io.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

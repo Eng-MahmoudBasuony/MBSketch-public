@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/video_director/domain/director_protocol.dart';
 import 'package:mbsketch/features/video_director/domain/director_session.dart';
-import 'package:mbsketch/features/video_director/infrastructure/director_repository_io.dart';
+import 'package:mbsketch/features/video_director/data/director_repository_io.dart';
 
 void main() {
   test('atomic conversation writes preserve bilingual history and isolate project keys', () async {

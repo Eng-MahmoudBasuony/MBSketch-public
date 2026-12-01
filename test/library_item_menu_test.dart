@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/presentation/library_item_menu.dart';
+import 'package:mbsketch/features/library/presentation/library_manager/widgets/library_item_menu.dart';
 
 void main() {
   testWidgets('rename validates blank input and saves trimmed Arabic name', (

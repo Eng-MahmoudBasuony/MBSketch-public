@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 import '../../design_profiles/domain/design_profile.dart';
 
-import '../../../application/audio_file_reader.dart';
+import '../../../core/media/application/audio_file_reader.dart';
 import '../domain/director_recording.dart';
 import '../domain/director_project_audio.dart';
 import '../domain/director_protocol.dart';

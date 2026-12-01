@@ -4,10 +4,10 @@ import 'dart:isolate';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path_drawing/path_drawing.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/domain/project_json_decode.dart';
-import 'package:mbsketch/infrastructure/project_decode.dart';
-import 'package:mbsketch/infrastructure/project_importer.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/document/domain/project_json_decode.dart';
+import 'package:mbsketch/features/project_files/data/project_decode.dart';
+import 'package:mbsketch/features/project_files/data/project_importer.dart';
 
 int currentIsolate(String _) => Isolate.current.hashCode;
 

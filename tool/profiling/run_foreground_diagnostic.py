@@ -1,6 +1,8 @@
 """Bounded QA-only foreground tracing. No measurement-tool corrections or RAM sampling."""
 import argparse, importlib.util, json, shutil, subprocess, time
 from pathlib import Path
+from qa_source_layout import write_qa_template, resolve_source_file
+
 ROOT=Path(__file__).resolve().parents[2]
 ADAPTER=r'''
     var qaEvents = [[String: Any]]()
@@ -75,7 +77,7 @@ def main():
   runner=audit.RUNNER;pub=runner/'pubspec.yaml';window=runner/'macos/Runner/MainFlutterWindow.swift';original=pub.read_text();native=window.read_text()
   pub.write_text(original.replace(f'    path: {ROOT}\n',f'    path: {checkout}\n',1));subprocess.run(['flutter','pub','get'],cwd=runner,check=True)
   window.write_text(native.replace('    RegisterGeneratedPlugins(registry: flutterViewController)',ADAPTER.replace('QA_CASE_PLACEHOLDER',a.case)+'\n    RegisterGeneratedPlugins(registry: flutterViewController)',1))
-  shutil.copyfile(ROOT/'tool/profiling/foreground_diagnostic.dart.template',runner/'integration_test/foreground_diagnostic_test.dart')
+  write_qa_template(ROOT/'tool/profiling/foreground_diagnostic.dart.template',runner/'integration_test/foreground_diagnostic_test.dart', checkout)
   driver=runner/'test_driver/foreground_diagnostic_driver.dart';driver.write_text("import 'dart:convert';\nimport 'dart:io';\nimport 'package:integration_test/integration_test_driver.dart';\nFuture<void> main()=>integrationDriver(writeResponseOnFailure:true,responseDataCallback:(data)async{await File("+json.dumps(str(out))+").writeAsString(jsonEncode(data));});\n")
   with subprocess.Popen(['flutter','drive','-v','--profile','-d','macos','--driver=test_driver/foreground_diagnostic_driver.dart','--target=integration_test/foreground_diagnostic_test.dart','--dart-define=FOREGROUND_CASE='+a.case],cwd=runner,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1) as process:
    for line in process.stdout:print(json.dumps({'epochUs':time.time_ns()//1000,'source':'flutter.drive.stdout','line':line.rstrip()}),flush=True)

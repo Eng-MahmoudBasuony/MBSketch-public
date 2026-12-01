@@ -4,9 +4,9 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/engine/waveform.dart';
-import 'package:mbsketch/application/waveform_cubit.dart';
-import 'package:mbsketch/infrastructure/waveform_decoder_io.dart';
+import 'package:mbsketch/core/rendering/waveform.dart';
+import 'package:mbsketch/core/media/application/waveform_cubit.dart';
+import 'package:mbsketch/core/media/waveform_decoder_io.dart';
 
 void main() {
   test('waveform preserves silence, peaks and partial final bucket', () {

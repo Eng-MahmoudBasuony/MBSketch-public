@@ -1,31 +1,31 @@
-import 'package:mbsketch/features/script_studio/infrastructure/codex_failure.dart';
+import 'package:mbsketch/core/generation/contracts/codex_failure.dart';
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:mbsketch/features/reference_studio/reference_vectorizer.dart';
-import 'package:mbsketch/features/reference_studio/reference_vectorizer_io.dart';
+import 'package:mbsketch/features/reference_studio/application/ports/reference_vectorizer.dart';
+import 'package:mbsketch/features/reference_studio/data/reference_vectorizer_io.dart';
 
 import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/domain/raster_artwork.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/svg_paint.dart';
-import 'package:mbsketch/engine/renderer.dart';
-import 'package:mbsketch/engine/timeline.dart';
-import 'package:mbsketch/engine/export_timeline.dart';
-import 'package:mbsketch/features/reference_studio/reference_cubit.dart';
-import 'package:mbsketch/features/reference_studio/reference_document.dart';
-import 'package:mbsketch/features/reference_studio/reference_image_ai.dart';
-import 'package:mbsketch/features/reference_studio/reference_image_ai_io.dart';
-import 'package:mbsketch/features/reference_studio/reference_services_io.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/document/domain/raster_artwork.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/svg_paint.dart';
+import 'package:mbsketch/core/rendering/renderer.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
+import 'package:mbsketch/core/rendering/export_timeline.dart';
+import 'package:mbsketch/features/reference_studio/application/reference_cubit.dart';
+import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';
+import 'package:mbsketch/core/generation/contracts/reference_image_ai.dart';
+import 'package:mbsketch/features/reference_studio/data/reference_image_ai_io.dart';
+import 'package:mbsketch/features/reference_studio/data/reference_services_io.dart';
 
 import 'script_studio_test.dart';
 
-import 'package:mbsketch/features/script_studio/infrastructure/studio_ai.dart';
+import 'package:mbsketch/core/generation/contracts/studio_ai.dart';
 
 import 'script_studio_rpc_test.dart';
 

@@ -2,7 +2,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/infrastructure/startup_intro_audio.dart';
+import 'package:mbsketch/features/startup/data/startup_intro_audio.dart';
 
 void main() {
   final binding = TestWidgetsFlutterBinding.ensureInitialized();

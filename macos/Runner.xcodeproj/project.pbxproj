@@ -65,10 +65,10 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		1AF693CAA4C1ECE35B0F20FF /* ReferenceWritingRecognition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../lib/features/reference_studio/native/ReferenceWritingRecognition.swift"; sourceTree = SOURCE_ROOT; };
-		A83169AD384642669A59CE02 /* VideoExportFilesPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../lib/features/video_annotation/native/VideoExportFilesPlugin.swift"; sourceTree = SOURCE_ROOT; };
-		D7DA837A1F0B445BA912DC14 /* VideoPlaybackPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../lib/features/video_annotation/native/VideoPlaybackPlugin.swift"; sourceTree = SOURCE_ROOT; };
-		D7DA837A1F0B445BA912DC12 /* VideoFrameClock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../lib/features/video_annotation/native/VideoFrameClock.swift"; sourceTree = SOURCE_ROOT; };
+		1AF693CAA4C1ECE35B0F20FF /* ReferenceWritingRecognition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../lib/features/reference_studio/data/native/ReferenceWritingRecognition.swift"; sourceTree = SOURCE_ROOT; };
+		A83169AD384642669A59CE02 /* VideoExportFilesPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../lib/features/video_annotation/data/native/VideoExportFilesPlugin.swift"; sourceTree = SOURCE_ROOT; };
+		D7DA837A1F0B445BA912DC14 /* VideoPlaybackPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../lib/features/video_annotation/data/native/VideoPlaybackPlugin.swift"; sourceTree = SOURCE_ROOT; };
+		D7DA837A1F0B445BA912DC12 /* VideoFrameClock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../lib/features/video_annotation/data/native/VideoFrameClock.swift"; sourceTree = SOURCE_ROOT; };
 		331C80D5294CF71000263BE5 /* RunnerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RunnerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		331C80D7294CF71000263BE5 /* RunnerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunnerTests.swift; sourceTree = "<group>"; };
 		333000ED22D3DE5D00554162 /* Warnings.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Warnings.xcconfig; sourceTree = "<group>"; };

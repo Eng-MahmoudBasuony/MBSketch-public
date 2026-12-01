@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/library_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/library_graphic_validator.dart';
-import 'package:mbsketch/presentation/library/library_manager.dart';
+import 'package:mbsketch/features/library/application/library_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/library_graphic_validator.dart';
+import 'package:mbsketch/features/library/presentation/library_manager/library_manager.dart';
 
 import 'library_cubit_test.dart' show MemoryLibrary;
 

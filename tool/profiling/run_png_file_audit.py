@@ -12,13 +12,15 @@ import time
 
 import png_zip_observer
 
+from qa_source_layout import write_qa_template, resolve_source_file
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
 def install(checkout, candidate):
     if checkout == ROOT or ROOT in checkout.parents:
         raise ValueError('Separate QA checkout required')
-    file = checkout / 'lib/infrastructure/export_service.dart'
+    file = resolve_source_file(checkout, 'lib/core/media/export_service.dart', 'lib/infrastructure/export_service.dart')
     if candidate:
         s = file.read_text()
         anchor = 'return await encodePngArchive(archive);'
@@ -85,7 +87,7 @@ def main():
             raise ValueError('Unexpected runner dependency')
         path.write_text(original.replace(anchor, f'    path: {checkout}\n', 1))
         subprocess.run(['flutter', 'pub', 'get'], cwd=runner, check=True)
-        shutil.copyfile(ROOT / 'tool/profiling/png_file.dart.template', runner / 'integration_test/png_file_test.dart')
+        write_qa_template(ROOT / 'tool/profiling/png_file.dart.template', runner / 'integration_test/png_file_test.dart', checkout)
         driver = runner / 'test_driver/png_file_driver.dart'
         output.parent.mkdir(parents=True, exist_ok=True)
         driver.write_text("import 'dart:convert';\nimport 'dart:io';\nimport 'package:integration_test/integration_test_driver.dart';\n"

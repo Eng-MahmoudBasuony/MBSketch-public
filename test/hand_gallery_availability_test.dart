@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/presentation/settings/hand_gallery.dart';
+import 'package:mbsketch/features/hand_settings/presentation/hand_picker/hand_gallery.dart';
 
 void main() {
   for (final direction in TextDirection.values) {

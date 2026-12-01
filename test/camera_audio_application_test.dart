@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/audio_edit_application.dart';
-import 'package:mbsketch/application/camera_edit_validation.dart';
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/features/focus/focus_effect.dart';
+import 'package:mbsketch/features/scene_audio/application/use_cases/audio_edit_application.dart';
+import 'package:mbsketch/features/camera_workspace/domain/camera_edit_validation.dart';
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/features/focus/domain/focus_effect.dart';
 
 // Transaction unit tests retain the actual Cubit/history but avoid invoking
 // independent artwork/audio compilation. The 27 real-consumer tests cover it.

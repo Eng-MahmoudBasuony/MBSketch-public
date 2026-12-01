@@ -1,11 +1,11 @@
 import 'dart:convert';
 
 import '../../design_profiles/domain/design_profile.dart';
-import '../../design_profiles/infrastructure/profile_ai_generation.dart';
+import '../../design_profiles/data/profile_ai_generation.dart';
 
-import '../domain/director_visual_direction.dart';
-import '../domain/director_visual_claims.dart';
-import '../../script_studio/infrastructure/studio_ai.dart';
+import '../../reference_studio/domain/illustration_visual_direction.dart';
+import '../../reference_studio/domain/visual_content_contract.dart';
+import '../../../core/generation/contracts/studio_ai.dart';
 import '../domain/director_protocol.dart';
 import '../domain/director_storyboard.dart';
 import '../../script_studio/domain/studio_document.dart';

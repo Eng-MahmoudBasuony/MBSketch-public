@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import 'infrastructure/appearance_store.dart';
-import 'infrastructure/font_licenses.dart';
-import 'infrastructure/startup_artwork_assets.dart';
-import 'infrastructure/startup_sound_preferences.dart';
-import 'presentation/editor_app.dart';
+import 'features/appearance/data/appearance_store.dart';
+import 'app/bootstrap/font_licenses.dart';
+import 'features/startup/data/startup_artwork_assets.dart';
+import 'features/startup/data/startup_sound_preferences.dart';
+import 'app/bootstrap/mbsketch_app.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

@@ -5,10 +5,10 @@ import 'dart:ui';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/reference_studio/reference_background.dart';
-import 'package:mbsketch/features/reference_studio/reference_cutout.dart';
-import 'package:mbsketch/features/reference_studio/reference_document.dart';
-import 'package:mbsketch/features/reference_studio/reference_surfaces.dart';
+import 'package:mbsketch/features/reference_studio/application/processing/reference_background.dart';
+import 'package:mbsketch/features/reference_studio/application/processing/reference_cutout.dart';
+import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';
+import 'package:mbsketch/features/reference_studio/application/processing/reference_surfaces.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

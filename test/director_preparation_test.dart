@@ -4,10 +4,10 @@ import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/reference_studio/reference_document.dart';
+import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';
 import 'package:mbsketch/features/video_director/domain/director_preparation.dart';
-import 'package:mbsketch/features/video_director/infrastructure/director_preparation_io.dart';
-import 'package:mbsketch/features/video_director/infrastructure/director_preparation_stub.dart'
+import 'package:mbsketch/features/video_director/data/director_preparation_io.dart';
+import 'package:mbsketch/features/video_director/data/director_preparation_stub.dart'
     as memory;
 
 import 'reference_studio_test.dart' show png;

@@ -2,10 +2,10 @@ import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/features/reference_studio/reference_crop_bounds.dart';
-import 'package:mbsketch/features/reference_studio/reference_cutout.dart';
-import 'package:mbsketch/features/reference_studio/reference_scene_repair.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/features/reference_studio/domain/reference_crop_bounds.dart';
+import 'package:mbsketch/features/reference_studio/application/processing/reference_cutout.dart';
+import 'package:mbsketch/features/reference_studio/domain/reference_scene_repair.dart';
 
 void main() {
   test('disconnected glyph tails grow without consuming a touching frame', () {

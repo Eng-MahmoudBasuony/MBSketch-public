@@ -4,13 +4,13 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/code_text.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
+import 'package:mbsketch/core/document/domain/code_text.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_composition.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_document.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_scheduler.dart';
-import 'package:mbsketch/features/scene_sync/infrastructure/scene_linker.dart';
+import 'package:mbsketch/features/scene_sync/data/scene_linker.dart';
 import 'package:mbsketch/features/technical_studio/application/technical_board_composer.dart';
 import 'package:mbsketch/features/technical_studio/domain/technical_board.dart';
 import 'package:mbsketch/features/technical_studio/domain/technical_board_geometry.dart';

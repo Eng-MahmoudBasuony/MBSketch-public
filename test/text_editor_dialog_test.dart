@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/text_editor_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/presentation/text_editor/text_editor_dialog.dart';
+import 'package:mbsketch/features/text_editing/presentation/text_editor/text_editor_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/features/text_editing/presentation/text_editor/text_editor_dialog.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

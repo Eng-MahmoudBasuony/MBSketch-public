@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/engine/svg_wpf_joins.dart';
-import 'package:mbsketch/engine/svg_outline_flattening.dart';
+import 'package:mbsketch/core/rendering/svg_wpf_joins.dart';
+import 'package:mbsketch/core/rendering/svg_outline_flattening.dart';
 import 'package:vector_graphics_compiler/vector_graphics_compiler.dart' as vg;
 
 void main() {

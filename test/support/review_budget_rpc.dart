@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:mbsketch/features/script_studio/infrastructure/codex_rpc_client.dart';
+import 'package:mbsketch/features/script_studio/data/codex_rpc_client.dart';
 
 /// QA-only guard at the real RPC boundary, including retries and vision turns.
 /// A reserved slot is persisted before dispatch; failures still consume it.

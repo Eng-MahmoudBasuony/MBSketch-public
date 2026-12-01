@@ -4,19 +4,19 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/domain/image_element.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/domain/raster_artwork.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/graphic_file_export.dart';
-import 'package:mbsketch/engine/renderer.dart';
-import 'package:mbsketch/engine/timeline.dart';
-import 'package:mbsketch/engine/timeline_layout.dart';
-import 'package:mbsketch/engine/export_timeline.dart';
-import 'package:mbsketch/features/drawing/drawing_geometry.dart';
-import 'package:mbsketch/features/drawing/drawing_stroke.dart';
-import 'package:mbsketch/features/image_elements/image_import.dart';
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/core/document/domain/image_element.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/document/domain/raster_artwork.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/graphic_file_export.dart';
+import 'package:mbsketch/core/rendering/renderer.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
+import 'package:mbsketch/core/rendering/timeline_layout.dart';
+import 'package:mbsketch/core/rendering/export_timeline.dart';
+import 'package:mbsketch/features/drawing/domain/drawing_geometry.dart';
+import 'package:mbsketch/features/drawing/domain/drawing_stroke.dart';
+import 'package:mbsketch/features/image_elements/application/image_import.dart';
 
 Future<Uint8List> docsPng() async {
   final recorder = ui.PictureRecorder();

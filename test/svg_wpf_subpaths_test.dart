@@ -3,9 +3,9 @@ import 'dart:ui';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:xml/xml.dart';
-import 'package:mbsketch/engine/svg_wpf_joins.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/core/rendering/svg_wpf_joins.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
 
 String svg(String d, {String cap = 'round'}) =>
     '<svg width="320" height="200"><path d="$d" fill="none" '

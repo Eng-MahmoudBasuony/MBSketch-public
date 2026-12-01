@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path_drawing/path_drawing.dart';
 import 'package:vector_math/vector_math_64.dart';
-import 'package:mbsketch/engine/svg_stroke_bounds.dart';
+import 'package:mbsketch/core/rendering/svg_stroke_bounds.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

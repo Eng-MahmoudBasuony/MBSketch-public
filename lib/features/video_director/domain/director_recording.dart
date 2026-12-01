@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import '../../../domain/project.dart';
+import '../../../core/document/domain/project.dart';
 import '../../scene_sync/domain/sync_composition.dart';
 import '../../scene_sync/domain/sync_document.dart';
 import '../../script_studio/domain/studio_document.dart';

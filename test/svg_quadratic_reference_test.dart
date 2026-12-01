@@ -3,7 +3,7 @@ import 'dart:io';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/engine/svg_contours.dart';
+import 'package:mbsketch/core/rendering/svg_contours.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

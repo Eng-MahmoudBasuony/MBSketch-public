@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 import 'dart:convert';
 
-import '../../../domain/project.dart';
-import '../../../domain/scene_audio_rules.dart';
-import '../../reference_studio/reference_narration.dart';
+import '../../../core/document/domain/project.dart';
+import '../../../core/document/domain/scene_audio_rules.dart';
+import '../../reference_studio/domain/reference_narration.dart';
 import '../../scene_sync/domain/sync_document.dart';
 import '../../script_studio/domain/studio_document.dart';
 import 'director_project_audio.dart';

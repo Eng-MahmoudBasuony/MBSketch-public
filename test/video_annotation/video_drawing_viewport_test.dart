@@ -2,10 +2,10 @@ import '../support/async_test_driver.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/drawing/drawing_stroke.dart';
-import 'package:mbsketch/features/drawing/drawing_surface.dart';
+import 'package:mbsketch/features/drawing/domain/drawing_stroke.dart';
+import 'package:mbsketch/features/drawing/presentation/drawing_canvas/drawing_surface.dart';
 import 'package:mbsketch/features/video_annotation/application/video_workspace_session.dart';
-import 'package:mbsketch/features/video_annotation/presentation/video_drawing_viewport.dart';
+import 'package:mbsketch/features/video_annotation/presentation/workspace/widgets/video_drawing_viewport.dart';
 
 import 'video_ink_plan_test.dart' as fixture;
 import 'video_playback_cubit_test.dart' as fake;

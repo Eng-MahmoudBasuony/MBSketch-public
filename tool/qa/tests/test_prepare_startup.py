@@ -14,10 +14,16 @@ spec.loader.exec_module(module)
 
 class StartupPreparationTest(unittest.TestCase):
     def test_patch_inverse_for_all_settings(self):
-        original = (module.ROOT / 'lib/presentation/editor_app.dart').read_text()
+        original = (module.ROOT / 'lib/features/editor/presentation/editor_window/editor_app.dart').read_text()
         for theme in ['system', 'light', 'dark']:
             for reduced in [False, True]:
-                patched, replacements = module.patch_editor(original, theme, reduced)
+                patched, replacements = module.patch_editor(original, theme, False)
+                app = (module.ROOT / 'lib/app/bootstrap/mbsketch_app.dart').read_text()
+                app_patched, app_replacements = module.patch_application(app, reduced)
+                self.assertEqual('disableAnimations: true' in app_patched, reduced)
+                for before, after in reversed(app_replacements):
+                    app_patched = app_patched.replace(after, before, 1)
+                self.assertEqual(app_patched, app)
                 self.assertEqual(patched.count('await startupQaGate(() => mounted);'), 1)
                 for before, after in reversed(replacements):
                     patched = patched.replace(after, before, 1)
@@ -69,7 +75,7 @@ class StartupPreparationTest(unittest.TestCase):
                     persistent_preferences=True,bundle_id=bad_bundle,source_commit=bad_commit)
 
     def test_fast_fixture_omits_stage_gate_without_faking_ready(self):
-        original = (module.ROOT/'lib/presentation/editor_app.dart').read_text()
+        original = (module.ROOT/'lib/features/editor/presentation/editor_window/editor_app.dart').read_text()
         patched, replacements = module.patch_editor(original,'dark',False,stage_gate=False)
         self.assertEqual(patched,original)
         self.assertEqual(replacements,[])
@@ -78,10 +84,11 @@ class StartupPreparationTest(unittest.TestCase):
         self.assertIn('private-entry-prepared-not-ready',main)
         self.assertNotIn('ready=true',main)
         self.assertIn('await artwork.load();',main)
-        reduced, patches = module.patch_editor(original,'dark',True,stage_gate=False)
+        application = (module.ROOT / 'lib/app/bootstrap/mbsketch_app.dart').read_text()
+        reduced, patches = module.patch_application(application, True)
         self.assertNotIn('await startupQaGate',reduced)
         for before,after in reversed(patches):reduced=reduced.replace(after,before,1)
-        self.assertEqual(reduced,original)
+        self.assertEqual(reduced,application)
 
     def test_reference_content_request_is_native_only_optional_and_invertible(self):
         original = (module.ROOT/'macos/Runner/MainFlutterWindow.swift').read_text()
@@ -117,7 +124,7 @@ class StartupPreparationTest(unittest.TestCase):
         self.assertNotIn('startupQaViewport',module.render_gate('private','source','nonce'))
 
     def test_passive_diagnostic_hooks_are_optional_and_exactly_reversible(self):
-        editor=(module.ROOT/'lib/presentation/editor_app.dart').read_text()
+        editor=(module.ROOT/'lib/features/editor/presentation/editor_window/editor_app.dart').read_text()
         native=(module.ROOT/'macos/Runner/MainFlutterWindow.swift').read_text()
         for gate in [False,True]:
             patched,replacements=module.patch_editor(editor,'dark',False,gate,True)
@@ -316,14 +323,14 @@ void main() {
         self.assertEqual(json.loads(result.stdout),[True]+[False]*8)
 
     def test_theme_is_seeded_in_main_instead_of_patching_application_owner(self):
-        original = (module.ROOT / 'lib/presentation/editor_app.dart').read_text()
+        original = (module.ROOT / 'lib/features/editor/presentation/editor_window/editor_app.dart').read_text()
         patched = [module.patch_editor(original,mode,False)[0] for mode in ['system','light','dark']]
         self.assertEqual(patched[0],patched[1])
         self.assertEqual(patched[1],patched[2])
         self.assertNotIn('ThemeMode mode =',patched[0])
 
     def test_missing_or_ambiguous_stage_refuses_patch(self):
-        original = (module.ROOT / 'lib/presentation/editor_app.dart').read_text()
+        original = (module.ROOT / 'lib/features/editor/presentation/editor_window/editor_app.dart').read_text()
         marker = '      case StartupStage.catalog:\n'
         for malformed in [original.replace(marker, ''), original + marker]:
             with self.assertRaisesRegex(ValueError, 'missing/ambiguous'):

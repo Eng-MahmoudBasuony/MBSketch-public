@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/recovery_save_debounce.dart';
-import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/features/project_files/application/recovery_save_debounce.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
 
 void main() {
   testWidgets(

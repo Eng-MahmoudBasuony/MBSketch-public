@@ -1,0 +1,199 @@
+"""Resolve the two archived source layouts used by native QA preparers."""
+from dataclasses import dataclass
+from pathlib import Path
+import re
+
+
+LEGACY_EDITOR = Path('lib/presentation/editor_app.dart')
+CURRENT_EDITOR = Path('lib/features/editor/presentation/editor_window/editor_app.dart')
+CURRENT_APPLICATION = Path('lib/app/bootstrap/mbsketch_app.dart')
+
+_LEGACY_IMPORTS = {
+ 'features/startup/application/startup_intro_cubit.dart': 'application/startup_intro_cubit.dart',
+ 'features/startup/application/startup_cubit.dart': 'application/startup_cubit.dart','core/document/domain/project.dart': 'domain/project.dart',
+ 'core/document/domain/raster_artwork.dart': 'domain/raster_artwork.dart',
+ 'core/document/domain/text_format.dart': 'domain/text_format.dart',
+ 'core/document/domain/text_language_fonts.dart': 'domain/text_language_fonts.dart',
+ 'core/media/export_service.dart': 'infrastructure/export_service.dart',
+ 'core/rendering/artwork.dart': 'engine/artwork.dart',
+ 'core/rendering/export_timeline.dart': 'engine/export_timeline.dart',
+ 'core/rendering/renderer.dart': 'engine/renderer.dart',
+ 'core/rendering/timeline.dart': 'engine/timeline.dart',
+ 'features/appearance/data/appearance_store.dart': 'infrastructure/appearance_store.dart',
+ 'features/drawing/presentation/drawing_canvas/drawing_surface.dart': 'features/drawing/drawing_surface.dart',
+ 'features/drawing_order/presentation/order_editor/drawing_order_cubit.dart': 'application/drawing_order_cubit.dart',
+ 'features/editor/application/editor_cubit.dart': 'application/editor_cubit.dart',
+ 'features/editor/presentation/editor_window/editor_app.dart': 'presentation/editor_app.dart',
+ 'features/focus/domain/focus_effect.dart': 'features/focus/focus_effect.dart',
+ 'features/image_elements/application/image_import.dart': 'features/image_elements/image_import.dart',
+ 'features/layers/presentation/layer_panel/widgets/layer_header.dart': 'presentation/layers/layer_header.dart',
+ 'features/layers/presentation/layer_panel/widgets/layer_timing_fields.dart': 'presentation/layers/layer_timing_fields.dart',
+ 'features/project_files/data/project_importer.dart': 'infrastructure/project_importer.dart',
+ 'features/project_files/data/project_store.dart': 'infrastructure/project_store.dart',
+ 'features/script_studio/data/codex_executable.dart': 'features/script_studio/infrastructure/codex_executable.dart',
+ 'features/segment_preview/presentation/preview_range/preview_range_dialog.dart': 'features/segment_preview/preview_range_dialog.dart',
+ 'features/startup/data/startup_artwork_assets.dart': 'infrastructure/startup_artwork_assets.dart',
+ 'features/startup/data/startup_sound_preferences.dart': 'infrastructure/startup_sound_preferences.dart',
+ 'features/text_editing/application/use_cases/text_operation.dart': 'application/text_operation.dart',
+ 'features/text_editing/presentation/text_editor/text_editor_dialog.dart': 'presentation/text_editor/text_editor_dialog.dart',
+ 'features/timeline_view/application/playback_scope_cubit.dart': 'features/timeline_view/playback_scope_cubit.dart',
+ 'features/timeline_view/presentation/timeline/timeline_panel.dart': 'features/timeline_view/timeline_panel.dart',
+ 'features/timeline_view/presentation/timeline/timeline_view_cubit.dart': 'features/timeline_view/timeline_view_cubit.dart',
+ 'features/timeline_view/presentation/timeline/widgets/timeline_range_controls.dart': 'features/timeline_view/timeline_range_controls.dart',
+ 'features/timeline_view/presentation/timeline/widgets/timeline_strip.dart': 'presentation/timeline_strip.dart',
+ 'features/timeline_view/presentation/timeline/workspace_split.dart': 'features/timeline_view/workspace_split.dart'}
+
+_IMPORT = re.compile(
+    r"(?m)^(?P<lead>[ \t]*import[ \t]+)(?P<quote>['\"])(?P<uri>[^'\"\n]+)(?P=quote)(?P<suffix>[^;\n]*;)(?P<newline>\n?)",
+)
+_APPLICATION_DECLARATION = re.compile(
+    r'^class (\w+App) extends StatefulWidget\s*\{', re.MULTILINE,
+)
+
+
+def resolve_source_file(root, current_relative, legacy_relative):
+    """Resolve one reviewed file pair, including partial observer fixtures."""
+    current = Path(root) / current_relative
+    legacy = Path(root) / legacy_relative
+    if current.is_file() == legacy.is_file():
+        raise ValueError('Unsupported or ambiguous archived source file layout')
+    return current if current.is_file() else legacy
+
+
+@dataclass(frozen=True)
+class QaSourceLayout:
+    root: Path
+    editor_relative: Path
+    application_class: str
+    legacy: bool
+
+    @property
+    def editor(self):
+        return self.root / self.editor_relative
+
+    def adapt_legacy_main(self, source):
+        """Adapt generated imports/constructors; current generation is unchanged."""
+        if not self.legacy:
+            return source
+        bootstrap = 'package:mbsketch/app/bootstrap/mbsketch_app.dart'
+        if len([m for m in _IMPORT.finditer(source) if m['uri'] in {bootstrap, 'app/bootstrap/mbsketch_app.dart'}]) != 1:
+            raise ValueError('Expected one current QA application import')
+
+        return adapt_dart_template(self.root, source)
+
+
+def detect_source_layout(root):
+    root = Path(root)
+    editor_path = resolve_source_file(root, CURRENT_EDITOR, LEGACY_EDITOR)
+    legacy = editor_path == root / LEGACY_EDITOR
+    current = not legacy
+    bootstrap = (root / CURRENT_APPLICATION).is_file()
+    if legacy == current or (legacy and bootstrap) or (current and not bootstrap):
+        raise ValueError('Unsupported or ambiguous archived source layout')
+    editor = LEGACY_EDITOR if legacy else CURRENT_EDITOR
+    application = editor if legacy else CURRENT_APPLICATION
+    declarations = _APPLICATION_DECLARATION.findall((root / application).read_text())
+    supported = {'OpenDoodlerApp', 'MBSketchApp'} if legacy else {'MBSketchApp'}
+    if len(declarations) != 1 or declarations[0] not in supported:
+        raise ValueError('Unsupported or ambiguous archived application declaration')
+    return QaSourceLayout(root, editor, declarations[0], legacy)
+
+
+
+def _legacy_import(relative):
+    if relative.startswith('core/document/domain/'):
+        return 'domain/' + relative[len('core/document/domain/'):]
+    if relative.startswith('core/rendering/'):
+        return 'engine/' + relative[len('core/rendering/'):]
+    return _LEGACY_IMPORTS.get(relative, relative)
+
+
+def adapt_dart_template(root, source):
+    """Resolve generated local imports and app constructors against a QA checkout.
+
+    Plain observer-test fixtures stay unchanged. Current-layout templates retain
+    their exact text; legacy adaptations require real matching source members.
+    """
+    root = Path(root)
+    package = 'package:mbsketch/'
+    matches = list(_IMPORT.finditer(source))
+    relevant = [m for m in matches if m['uri'].startswith(package) or
+                _legacy_import(m['uri']) != m['uri'] or
+                m['uri'] == 'app/bootstrap/mbsketch_app.dart']
+    if not relevant:
+        return source
+    replacements = {}
+    layouts = set()
+    application = None
+    bootstrap_import = None
+    editor_fully_imported = False
+    for match in matches:
+        uri = match['uri']
+        if uri.startswith(package):
+            relative, prefix = uri[len(package):], package
+        elif ':' not in uri:
+            relative, prefix = uri, ''
+        else:
+            continue
+        current = Path('lib') / relative
+        bootstrap = current == CURRENT_APPLICATION
+        legacy = LEGACY_EDITOR if bootstrap else Path('lib') / _legacy_import(relative)
+        if current == legacy:
+            resolved = root / current
+            if not resolved.is_file():
+                raise ValueError('Archived source lacks QA import: ' + relative)
+            if resolved == root / LEGACY_EDITOR and match['suffix'].strip() == ';':
+                editor_fully_imported = True
+            continue
+        resolved = resolve_source_file(root, current, legacy)
+        old = resolved == root / legacy
+        layouts.add(old)
+        if bootstrap:
+            declarations = _APPLICATION_DECLARATION.findall(resolved.read_text())
+            supported = {'OpenDoodlerApp', 'MBSketchApp'} if old else {'MBSketchApp'}
+            if application is not None or len(declarations) != 1 or declarations[0] not in supported:
+                raise ValueError('Unsupported or ambiguous QA application declaration')
+            application = declarations[0]
+            bootstrap_import = (match, old)
+        elif old and resolved == root / LEGACY_EDITOR and match['suffix'].strip() == ';':
+            editor_fully_imported = True
+        if old:
+            replacements[match.start()] = (
+                match['lead'] + match['quote'] + prefix + legacy.relative_to('lib').as_posix()
+                + match['quote'] + match['suffix'] + match['newline']
+            )
+    if len(layouts) > 1:
+        raise ValueError('Mixed current and legacy QA source imports')
+    if not replacements:
+        return source
+    if bootstrap_import is not None and bootstrap_import[1]:
+        match = bootstrap_import[0]
+        if editor_fully_imported and match['suffix'].strip() == ';':
+            replacements[match.start()] = ''
+        else:
+            # Keep its namespace/filter when another import does not expose the
+            # application. Only the renamed class in show/hide lists changes.
+            replacement = replacements[match.start()]
+            replacements[match.start()] = re.sub(
+                r'\b(show|hide)([^;]*);',
+                lambda clause: clause[1] + re.sub(
+                    r'\bMBSketchApp\b', application, clause[2],
+                ) + ';',
+                replacement,
+            )
+    updated = _IMPORT.sub(lambda match: replacements.get(match.start(), match[0]), source)
+    if application is not None:
+        updated = re.sub(
+            r'\b(?P<qualifier>\w+\.)?MBSketchApp(?=\s*\()',
+            lambda constructor: (constructor['qualifier'] or '') + application,
+            updated,
+        )
+    return updated
+
+
+def write_qa_template(template, destination, checkout):
+    """Write checkout-compatible Dart, retaining original bytes for current QA."""
+    data = Path(template).read_bytes()
+    source = data.decode('utf-8')
+    adapted = adapt_dart_template(checkout, source)
+    Path(destination).write_bytes(data if adapted == source else adapted.encode('utf-8'))

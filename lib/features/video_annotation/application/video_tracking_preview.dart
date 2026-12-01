@@ -1,4 +1,4 @@
-import '../../../engine/artwork.dart';
+import '../../../core/rendering/artwork.dart';
 import 'video_ink_cubit.dart';
 import 'video_tracking_review.dart';
 

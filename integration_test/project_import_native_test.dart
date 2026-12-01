@@ -2,9 +2,9 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/infrastructure/project_decode.dart';
-import 'package:mbsketch/infrastructure/project_importer.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/features/project_files/data/project_decode.dart';
+import 'package:mbsketch/features/project_files/data/project_importer.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();

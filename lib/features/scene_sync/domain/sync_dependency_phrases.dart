@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import '../../../domain/project.dart';
+import '../../../core/document/domain/project.dart';
 import 'sync_document.dart';
 import 'sync_scheduler.dart';
 

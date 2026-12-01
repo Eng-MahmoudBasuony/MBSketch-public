@@ -11,7 +11,7 @@ class CleanupObserverTest(unittest.TestCase):
             observer.install(observer.ROOT)
 
     def test_observation_preserves_call_order_and_does_not_add_cleanup_calls(self):
-        original = (observer.ROOT / 'lib/presentation/editor_app.dart').read_text()
+        original = (observer.ROOT / 'lib/features/editor/presentation/editor_window/editor_app.dart').read_text()
         with tempfile.TemporaryDirectory() as directory:
             target = pathlib.Path(directory) / 'lib/presentation/editor_app.dart'
             target.parent.mkdir(parents=True)

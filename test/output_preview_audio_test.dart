@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/timeline.dart';
-import 'package:mbsketch/infrastructure/audio_playback.dart';
-import 'package:mbsketch/presentation/widgets/project_plan_preview.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
+import 'package:mbsketch/core/media/audio_playback.dart';
+import 'package:mbsketch/features/segment_preview/presentation/preview_range/widgets/project_plan_preview.dart';
 
 class _BorrowedAudio extends AudioPlayback {
   final gate = Completer<void>();

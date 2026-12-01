@@ -1,4 +1,4 @@
-import '../../../engine/artwork.dart';
+import '../../../core/rendering/artwork.dart';
 
 /// This notice preserves the SVG viewport instead of cropping uncertain stroke
 /// bounds. It does not mean paths were dropped or failed to render. In

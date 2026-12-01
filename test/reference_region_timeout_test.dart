@@ -5,12 +5,12 @@ import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/reference_studio/reference_cubit.dart';
-import 'package:mbsketch/features/reference_studio/reference_document.dart';
-import 'package:mbsketch/features/reference_studio/reference_image_ai.dart';
-import 'package:mbsketch/features/reference_studio/reference_image_ai_io.dart';
-import 'package:mbsketch/features/script_studio/infrastructure/studio_ai_io.dart';
-import 'package:mbsketch/features/script_studio/infrastructure/codex_rpc_client.dart';
+import 'package:mbsketch/features/reference_studio/application/reference_cubit.dart';
+import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';
+import 'package:mbsketch/core/generation/contracts/reference_image_ai.dart';
+import 'package:mbsketch/features/reference_studio/data/reference_image_ai_io.dart';
+import 'package:mbsketch/features/script_studio/data/studio_ai_io.dart';
+import 'package:mbsketch/features/script_studio/data/codex_rpc_client.dart';
 import 'package:mbsketch/l10n/app_strings.dart';
 
 import 'script_studio_rpc_test.dart' show FakeRpc;

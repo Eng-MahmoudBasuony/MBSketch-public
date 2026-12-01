@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/domain/export_destination.dart';
-import 'package:mbsketch/features/output_variants/output_composition.dart';
-import 'package:mbsketch/features/platform_export/export_delivery.dart';
-import 'package:mbsketch/features/platform_export/platform_export_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/document/domain/export_destination.dart';
+import 'package:mbsketch/features/output_variants/domain/output_composition.dart';
+import 'package:mbsketch/features/platform_export/data/export_delivery.dart';
+import 'package:mbsketch/features/platform_export/presentation/platform_destination/platform_export_cubit.dart';
 
 DoodleProject source() => DoodleProject(
   scenes: [

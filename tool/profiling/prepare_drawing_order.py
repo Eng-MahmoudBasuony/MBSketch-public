@@ -9,6 +9,8 @@ import subprocess
 import tarfile
 import uuid
 
+from qa_source_layout import detect_source_layout, adapt_dart_template
+
 ROOT = Path(__file__).resolve().parents[2]
 
 def sha(path):
@@ -120,8 +122,9 @@ def main():
     (source/'qa_inputs').mkdir()
     shutil.copyfile(args.project,source/'qa_inputs/layers.mbsketch')
     shutil.copyfile(ROOT/'tool/qa/focus_qa_paths.dart',source/'lib/focus_qa_paths.dart')
+    layout = detect_source_layout(source)
     template = (ROOT/'tool/profiling/drawing_order.dart.template').read_text()
-    (source/'lib/main.dart').write_text(template.replace('@START_ROUTE@',json.dumps(start_route)).replace('@START_NONCE@',json.dumps(start_nonce)).replace('@BUNDLE@',json.dumps(bundle_id)).replace('@CONTAINER@',json.dumps(str(container))).replace('@COMMIT@',commit).replace('@DRAFT@',str(args.draft).lower()).replace('@DRAFT_IMPORT@', "import 'application/drawing_order_cubit.dart';\nimport 'engine/timeline.dart';" if args.draft else '').replace('@DRAFT_BODY@', DRAFT_BODY if args.draft else 'throw StateError("Draft scenario absent from baseline");'))
+    (source/'lib/main.dart').write_text(adapt_dart_template(source, template.replace('@START_ROUTE@',json.dumps(start_route)).replace('@START_NONCE@',json.dumps(start_nonce)).replace('@BUNDLE@',json.dumps(bundle_id)).replace('@CONTAINER@',json.dumps(str(container))).replace('@COMMIT@',commit).replace('@DRAFT@',str(args.draft).lower()).replace('@DRAFT_IMPORT@', "import 'features/drawing_order/presentation/order_editor/drawing_order_cubit.dart';\nimport 'core/rendering/timeline.dart';" if args.draft else '').replace('@DRAFT_BODY@', DRAFT_BODY if args.draft else 'throw StateError("Draft scenario absent from baseline");')))
     native = source/'macos/Runner/MainFlutterWindow.swift'
     native.write_text(native.read_text().replace('RegisterGeneratedPlugins(registry: flutterViewController)', '''RegisterGeneratedPlugins(registry: flutterViewController)
     let activationRequestedAt = ISO8601DateFormatter().string(from: Date())
@@ -138,7 +141,7 @@ def main():
               "screen": screen?.localizedName ?? "unknown",
               "thermal": ProcessInfo.processInfo.thermalState.rawValue])
     }'''))
-    editor = source/'lib/presentation/editor_app.dart'
+    editor = layout.editor
     original_editor = editor.read_text()
     marker = '  final selectionDrag = SelectionDrag();'
     assert original_editor.count(marker) == 1
@@ -160,7 +163,7 @@ def main():
     for original, changed in replacements.items(): inverse = inverse.replace(changed, original)
     assert inverse == original_editor, 'QA teardown changed production behavior'
     editor.write_text(instrumented)
-    allowed = {'lib/main.dart','lib/presentation/editor_app.dart','pubspec.yaml','pubspec.lock','macos/Runner/Configs/AppInfo.xcconfig','macos/Runner/MainFlutterWindow.swift'}
+    allowed = {'lib/main.dart',layout.editor_relative.as_posix(),'pubspec.yaml','pubspec.lock','macos/Runner/Configs/AppInfo.xcconfig','macos/Runner/MainFlutterWindow.swift'}
     for name, value in inputs.items():
         if name not in allowed and sha(source/name) != value:
             raise ValueError('Unexpected production mutation: '+name)

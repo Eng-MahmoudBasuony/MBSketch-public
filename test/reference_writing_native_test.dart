@@ -5,9 +5,9 @@ import 'dart:io';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/engine/paint_writing.dart';
-import 'package:mbsketch/features/reference_studio/reference_vectorizer_io.dart';
-import 'package:mbsketch/features/reference_studio/reference_writing_native.dart';
+import 'package:mbsketch/core/rendering/paint_writing.dart';
+import 'package:mbsketch/features/reference_studio/data/reference_vectorizer_io.dart';
+import 'package:mbsketch/features/reference_studio/data/native/reference_writing_native.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

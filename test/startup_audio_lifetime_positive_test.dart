@@ -1,6 +1,6 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/infrastructure/startup_intro_audio.dart';
+import 'package:mbsketch/features/startup/data/startup_intro_audio.dart';
 
 import 'startup_audio_lifetime_fake.dart';
 

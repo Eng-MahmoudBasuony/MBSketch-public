@@ -2,10 +2,10 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/domain/raster_artwork.dart';
-import 'package:mbsketch/features/image_elements/image_element_dialog.dart';
-import 'package:mbsketch/presentation/numeric_field.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/document/domain/raster_artwork.dart';
+import 'package:mbsketch/features/image_elements/presentation/image_editor/image_element_dialog.dart';
+import 'package:mbsketch/features/design_system/presentation/fields/numeric_field.dart';
 
 import 'selected_geometry_workflow_test.dart' show SelectedGeometryFixture;
 

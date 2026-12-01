@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/startup_cubit.dart';
-import 'package:mbsketch/application/startup_intro_cubit.dart';
+import 'package:mbsketch/features/startup/application/startup_cubit.dart';
+import 'package:mbsketch/features/startup/application/startup_intro_cubit.dart';
 
 class IntroAudio implements StartupIntroAudioPort {
   final events = <String>[];

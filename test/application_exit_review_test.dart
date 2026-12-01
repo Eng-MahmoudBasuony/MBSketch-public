@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/application_exit_review.dart';
+import 'package:mbsketch/app/lifecycle/application_exit_review.dart';
 
 void main() {
   test('workspace and primary reviews are ordered; a cancelled workspace stops exit', () async {

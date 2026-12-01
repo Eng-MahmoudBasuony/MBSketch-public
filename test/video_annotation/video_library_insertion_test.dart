@@ -2,11 +2,11 @@ import 'dart:async';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/features/video_annotation/application/video_annotation_edits.dart';
 import 'package:mbsketch/features/video_annotation/application/video_document_cubit.dart';
-import 'package:mbsketch/features/video_annotation/application/video_library_draft_cubit.dart';
+import 'package:mbsketch/features/video_annotation/presentation/library/video_library_draft_cubit.dart';
 import 'package:mbsketch/features/video_annotation/application/video_playback_cubit.dart';
 import 'package:mbsketch/features/video_annotation/domain/annotation_timing.dart';
 

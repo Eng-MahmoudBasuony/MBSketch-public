@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/features/drawing_order/drawing_order_policy.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/features/drawing_order/domain/drawing_order_policy.dart';
 
 Graphic g(
   String id, {

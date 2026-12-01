@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/video_format.dart';
+import 'package:mbsketch/core/document/domain/video_format.dart';
 import 'package:mbsketch/features/video_annotation/application/video_export_schedule.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_source.dart';
 

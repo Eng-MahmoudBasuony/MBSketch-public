@@ -4,8 +4,8 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/export_session/application/export_session_cubit.dart';
-import 'package:mbsketch/features/export_session/domain/export_artifact.dart';
-import 'package:mbsketch/features/export_session/presentation/export_session_progress_dialog.dart';
+import 'package:mbsketch/core/media/export/export_artifact.dart';
+import 'package:mbsketch/features/export_session/presentation/export_progress/export_session_progress_dialog.dart';
 
 void main() {
   testWidgets('cancel is disabled while the encoded file is being saved', (

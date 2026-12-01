@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/layers/presentation/layers_workspace.dart';
-import 'package:mbsketch/features/layers/presentation/layer_selection_row.dart';
-import 'package:mbsketch/presentation/layers/revealable_layer_list.dart';
+import 'package:mbsketch/features/layers/presentation/layer_panel/layers_workspace.dart';
+import 'package:mbsketch/features/layers/presentation/layer_panel/widgets/layer_selection_row.dart';
+import 'package:mbsketch/features/layers/presentation/layer_panel/widgets/revealable_layer_list.dart';
 
 import '../selected_geometry_workflow_test.dart' show SelectedGeometryFixture;
 

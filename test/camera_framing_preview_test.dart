@@ -4,13 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/renderer.dart';
-import 'package:mbsketch/engine/timeline.dart';
-import 'package:mbsketch/features/camera_workspace/camera_canvas.dart';
-import 'package:mbsketch/features/camera_workspace/camera_draft_cubit.dart';
-import 'package:mbsketch/features/camera_workspace/camera_frame_geometry.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/renderer.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
+import 'package:mbsketch/features/camera_workspace/presentation/camera_editor/widgets/camera_canvas.dart';
+import 'package:mbsketch/features/camera_workspace/presentation/camera_editor/camera_draft_cubit.dart';
+import 'package:mbsketch/features/camera_workspace/domain/camera_frame_geometry.dart';
 
 void main() {
   for (final corner in CameraFrameCorner.values) {

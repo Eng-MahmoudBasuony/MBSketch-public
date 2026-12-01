@@ -1640,6 +1640,7 @@ const arabicStrings = <String, String>{
   'Close Project': 'إغلاق المشروع',
   'Save': 'حفظ',
   'Cancel': 'إلغاء',
+  'Done': 'تم',
   'Apply': 'تطبيق',
   'Create': 'إنشاء',
   'Remove': 'إزالة',

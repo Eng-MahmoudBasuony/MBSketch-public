@@ -5,9 +5,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:mbsketch/infrastructure/downloadable_fonts.dart';
-import 'package:mbsketch/application/font_download_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/features/text_editing/data/downloadable_fonts.dart';
+import 'package:mbsketch/features/text_editing/presentation/font_download/font_download_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

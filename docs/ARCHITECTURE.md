@@ -6,7 +6,7 @@
 
 **The application and rendering engine are written in Dart.** Flutter provides the UI, `dart:ui` canvas, paths, pictures, images and the Skia/Impeller rendering backend.
 
-The Dart engine in `lib/engine` handles SVG geometry, drawing timing, hand movement, camera effects, transitions, backgrounds, and frame preparation. The canvas, preview, and export share this implementation.
+The Dart engine in `lib/core/rendering` handles SVG geometry, drawing timing, hand movement, camera effects, transitions, backgrounds, and frame preparation. The canvas, preview, and export share this implementation.
 
 Native code is used only at integration boundaries:
 
@@ -59,91 +59,113 @@ Native code is used only at integration boundaries:
 
 Flutter renders each frame. FFmpeg receives raw RGBA frames from Dart, encodes them, and mixes in the audio.
 
-## High-level architecture
+## Feature ownership and dependency direction
 
-```text
-Presentation / Flutter Widgets
-          │ user intent + BlocBuilder
-          ▼
-Application / Cubits + immutable states
-      ┌───┴──────────────┐
-      ▼                  ▼
-Domain models        Dart Engine
-project data         geometry / timing / rendering
-      │                  │
-      └────────┬─────────┘
-               ▼
-Infrastructure
-files / preferences / audio / FFmpeg / platform APIs
-```
+The source is organized by product feature. Each feature owns its screen-specific
+presentation, domain rules and data adapters. A layer is added only when it has a
+real responsibility; a simple dialog does not need empty layers or a pass-through
+use case.
 
-| Layer | What belongs there | What does not belong there |
+| Location | Responsibility | Allowed direction |
 | --- | --- | --- |
-| `presentation` | Widgets, dialogs, menus, responsive layout | Geometry and export formulas |
-| `application` | Cubits, state transitions, user workflows | Canvas painting details |
-| `domain` | Immutable project models and repository contracts | Flutter UI |
-| `engine` | Pure geometry, timing, rendering and frame resolution | File picker and preferences |
-| `infrastructure` | Files, persistence, playback, codecs and platform differences | Product UI |
+| `app` | Bootstrap, application composition and lifecycle | Composes features and core dependencies |
+| `core` | Shared document/media contracts, rendering, typography and platform boundaries | Does not import product features or app composition |
+| `features/<name>/presentation/<screen>` | View/dialog, screen Cubit, immutable State and local widgets | Uses application workflows and domain models |
+| `features/<name>/application` | Document, session and operation owners; meaningful use cases | Coordinates domain and explicitly supplied dependencies |
+| `features/<name>/domain` | Models, rules, validation and small dependency contracts | Does not import feature application, presentation or data |
+| `features/<name>/data` | Files, preferences, platform implementations and conditional factories | Implements the feature's dependency contracts |
+| `l10n` | Shared English keys and Arabic translations | Used by presentation and application feedback |
 
-Changes that affect video output belong in the shared pipeline. The canvas, preview, and export use the same `ProjectPlan` and `DoodleRenderer`.
+Cubit remains the state-management mechanism. Presentation Cubits own a dialog
+or interaction draft. Headless owners such as `EditorCubit`, `DrawingCubit`,
+`StartupCubit`, export and generation sessions remain in application; moving them
+under a screen would make their ownership misleading. Same-library State parts
+keep existing type identity and private-member access.
+
+Shared preview and export still use the same `ProjectPlan`, `ArtworkStore` and
+`DoodleRenderer`. This reorganization does not introduce another renderer,
+persistence format, drawing sequence or Undo stack.
 
 ## Source structure
 
 ```text
 lib/
-├── main.dart
-├── domain/
-│   ├── project.dart                 # Project, Scene, Graphic, Camera, Audio
-│   ├── board_background.dart
-│   ├── text_format.dart
-│   └── library_repository.dart
-├── application/
-│   ├── editor_cubit.dart
-│   ├── library_cubit.dart
-│   ├── text_editor_cubit.dart
-│   ├── waveform_cubit.dart
-│   ├── language_cubit.dart
-│   └── font_download_cubit.dart
-├── engine/
-│   ├── artwork.dart
-│   ├── artwork_placement.dart
-│   ├── renderer.dart
-│   ├── timeline.dart
-│   ├── export_timeline.dart
-│   ├── audio_timeline.dart
-│   ├── stroke_reveal.dart
-│   ├── svg_contours.dart
-│   ├── svg_style.dart
-│   ├── svg_path_bounds.dart
-│   ├── svg_line_bounds.dart
-│   ├── svg_stroke_lengths.dart
-│   ├── snapping.dart
-│   ├── waveform.dart
-│   └── text/
-├── infrastructure/
-│   ├── project_store.dart
-│   ├── project_importer.dart
-│   ├── audio_playback.dart
-│   ├── waveform_decoder_*.dart
-│   ├── export_service.dart
-│   └── video_encoder_*.dart
-├── presentation/
-│   ├── editor_app.dart
-│   ├── settings/
-│   ├── text_editor/
-│   ├── library/
-│   ├── layers/
-│   ├── menus/
-│   ├── export/
-│   └── app_info/
+├── main.dart                         # Binding, font licenses and runApp
+├── app/
+│   ├── bootstrap/                    # App composition and startup registration
+│   └── lifecycle/                    # Application exit review
+├── core/
+│   ├── document/                     # Shared project/graphic models
+│   ├── generation/                   # Shared AI request/result contracts
+│   ├── media/                        # Common audio/image contracts and adapters
+│   ├── platform/                     # File pickers and platform integrations
+│   └── rendering/                    # Shared planning, SVG, text and renderer
+├── features/
+│   ├── editor/
+│   │   ├── application/
+│   │   │   ├── editor_cubit.dart      # Committed document and history owner
+│   │   │   └── use_cases/             # Read context, prepare edit, commit edit
+│   │   ├── domain/                   # Context/proposal validation values
+│   │   └── presentation/editor_window/
+│   ├── drawing_order/
+│   │   ├── domain/                   # Scope, ordering policy and validation
+│   │   └── presentation/order_editor/
+│   │       ├── drawing_order_dialog.dart
+│   │       ├── drawing_order_cubit.dart
+│   │       ├── drawing_order_state.dart
+│   │       └── widgets/              # Only if screen-specific widgets need it
+│   ├── design_system/presentation/
+│   │   ├── layout/                   # Responsive workspace policies
+│   │   ├── panels/                   # Reusable split interaction
+│   │   ├── settings/                 # Shared settings controls
+│   │   └── widgets/                  # Existing shared UI primitives
+│   └── <feature>/
+│       ├── presentation/<screen>/    # View, Cubit, State, widgets
+│       ├── application/              # When workflow/session ownership needs it
+│       ├── domain/                   # When models/rules/contracts need it
+│       └── data/                     # When an external implementation exists
 └── l10n/app_strings.dart
 ```
+
+Feature ownership follows the existing flows:
+
+| Feature | Presentation | Application/domain/data responsibilities |
+| --- | --- | --- |
+| `editor`, `home`, `startup` | Editor shell, home and startup screens | Document/history, previews, startup sessions and assets |
+| `project_files`, `library` | Save/recent/library screens | Save/import operations, library queries, preferences/files |
+| `drawing`, `drawing_order`, `layers` | Tools, order draft and layer workspace | Drawing owner, geometry, shared order policy and committed edits |
+| `text_editing`, `image_elements`, `hand_settings` | Text/image/hand dialogs | Preparation, font/image/hand data and validation |
+| `camera_workspace`, `focus`, `timeline_view`, `segment_preview` | Camera/focus/timeline/preview controls | Existing timing, framing, playback and preview operations |
+| `scene_audio`, `audio_leveling`, `scene_sync` | Audio, leveling and sync dialogs | Audio rules, source/preparation adapters and sync sessions |
+| `scene_settings`, `project_settings`, `output_variants` | Settings and output dialogs | Existing validated drafts, variants and application operations |
+| `reference_studio`, `script_studio`, `technical_studio`, `design_profiles`, `video_director` | Generation/review workspaces | Generation sessions, pure contracts, processing and provider adapters |
+| `video_annotation` | Workspace and per-dialog subfolders | Video document/session owners, media access and native implementations |
+| `export_session`, `platform_export`, `snapshot` | Export/progress controls | Export lifecycle, delivery contracts and platform adapters |
+| `appearance`, `app_info`, `design_system` | Theme/locale/about/shared controls | Existing preferences and shared interaction behavior |
+
+### Reuse and responsive UI
+
+A reusable layout/interaction belongs in `design_system/presentation`; each screen
+selects its own compact/wide composition using the existing shared workspace
+policies. The split interaction owns focus, pointer and keyboard resizing; its
+editor adapter owns the existing timeline-height preference, limits and ordered
+persistence. Canvas/time coordinates remain LTR inside RTL application chrome.
+There is no additional Cubit or settings system for breakpoints.
+
+### Use cases
+
+Existing import, preview, text, audio, output and video workflows are reused.
+`ReadEditorContext`, `PrepareDocumentEdit` and `CommitDocumentEdit` provide a narrow
+path for automation clients: read a snapshot, prepare a validated proposal, then
+commit through `EditorCubit`. They borrow dependencies, preserve history and
+stale-result checks, and do not duplicate document planning or resource ownership.
+No MCP transport or plugin is introduced by this structure change.
 
 ## The Dart rendering engine
 
 ### `ArtworkStore` — decoding and cache
 
-`lib/engine/artwork.dart` converts a domain `Graphic` into an `Artwork`. An artwork contains:
+`lib/core/rendering/artwork.dart` converts a domain `Graphic` into an `Artwork`. An artwork contains:
 
 - Settled `ui.Picture` used after drawing finishes.
 - Intrinsic drawing size.
@@ -156,7 +178,7 @@ Results are cached by graphic content. Preview and export reuse the cached vecto
 
 ### `SvgContours` — animated SVG geometry
 
-`lib/engine/svg_contours.dart` is a custom Dart SVG geometry reader. It walks the XML tree in document order and handles paths, lines, rectangles, circles, ellipses, polygons, groups, transforms, viewports, `use`, styles and supported clipping.
+`lib/core/rendering/svg_contours.dart` is a custom Dart SVG geometry reader. It walks the XML tree in document order and handles paths, lines, rectangles, circles, ellipses, polygons, groups, transforms, viewports, `use`, styles and supported clipping.
 
 The settled image still comes from `flutter_svg`. The custom parser exists because animation needs ordered contours, timing lengths and a point for the drawing hand; a finished picture alone cannot provide those values.
 
@@ -170,7 +192,7 @@ Supporting files have one responsibility each:
 
 ### Text engine
 
-`lib/engine/text/shaped_text.dart` uses conditional exports:
+`lib/core/rendering/text/shaped_text.dart` uses conditional exports:
 
 - Native platforms load `shaped_text_native.dart`.
 - Web loads `shaped_text_web.dart`.
@@ -181,7 +203,7 @@ Both native and web targets render Arabic as vector outlines. The web build runs
 
 ### Runtime planning
 
-`lib/engine/timeline.dart` compiles editable data into runtime objects:
+`lib/core/rendering/timeline.dart` compiles editable data into runtime objects:
 
 ```text
 DoodleProject
@@ -198,7 +220,7 @@ DoodleProject
 
 ### `DoodleRenderer` — frame compositor
 
-`lib/engine/renderer.dart` is a Dart compositor using `Canvas`, `Paint`, `Path`, `ui.Picture` and `ui.Image`.
+`lib/core/rendering/renderer.dart` is a Dart compositor using `Canvas`, `Paint`, `Path`, `ui.Picture` and `ui.Image`.
 
 For every frame it:
 
@@ -220,7 +242,7 @@ The renderer outputs straight RGBA pixels. The checkerboard is editor-only; tran
 
 ### Domain models
 
-`lib/domain/project.dart` defines `DoodleProject`, `ProjectSettings`, `Scene`, `Graphic`, `CameraMove` and `AudioClip`. Properties are final and lists are unmodifiable. Every edit creates a new value through `copyWith`.
+`lib/core/document/domain/project.dart` defines `DoodleProject`, `ProjectSettings`, `Scene`, `Graphic`, `CameraMove` and `AudioClip`. Properties are final and lists are unmodifiable. Every edit creates a new value through `copyWith`.
 
 `sourceJson` preserves unknown legacy properties. Opening and saving an older project does not intentionally discard metadata just because the current Flutter model does not understand it.
 
@@ -330,7 +352,7 @@ Every new widget should be tested with Arabic, English, narrow width and long la
 ## Adding a feature safely
 
 1. Add persistent data to the domain model with `copyWith`, JSON and a backward-compatible default.
-2. Put pure calculations in `engine` and add a focused regression test.
+2. Put feature rules in its `domain` and shared rendering calculations in `core/rendering`; add a focused regression test.
 3. Use a Cubit only when the feature owns mutable application/view state.
 4. Keep Widgets focused on rendering state and sending intent.
 5. Reuse the calculation across Canvas, Preview and Export.

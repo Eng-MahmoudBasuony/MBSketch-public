@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/infrastructure/font_licenses.dart';
+import 'package:mbsketch/app/bootstrap/font_licenses.dart';
 
 void main() {
   final binding = TestWidgetsFlutterBinding.ensureInitialized();

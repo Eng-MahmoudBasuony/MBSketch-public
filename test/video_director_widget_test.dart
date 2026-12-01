@@ -5,23 +5,23 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/application/audio_file_reader.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/core/media/application/audio_file_reader.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/features/script_studio/application/studio_cubit.dart';
 import 'package:mbsketch/features/design_profiles/domain/design_profile.dart';
-import 'package:mbsketch/features/design_profiles/presentation/design_profile_picker.dart';
+import 'package:mbsketch/features/design_profiles/presentation/profiles/widgets/design_profile_picker.dart';
 
 import 'design_profiles_test.dart' show profile;
 
-import 'package:mbsketch/features/video_director/application/director_cubit.dart';
+import 'package:mbsketch/features/video_director/presentation/director/director_cubit.dart';
 import 'package:mbsketch/features/video_director/application/director_tools.dart';
 import 'package:mbsketch/features/video_director/domain/director_project_audio.dart';
 import 'package:mbsketch/features/video_director/domain/director_recording.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_document.dart';
-import 'package:mbsketch/features/video_director/presentation/director_dialog.dart';
-import 'package:mbsketch/infrastructure/file_picker_memory.dart';
+import 'package:mbsketch/features/video_director/presentation/director/director_dialog.dart';
+import 'package:mbsketch/core/platform/file_picker_memory.dart';
 
 import 'script_studio_test.dart' show FakeStudioAi, MemoryStudioRepository;
 import 'scene_sync_dialog_test.dart' show PreviewAudio;

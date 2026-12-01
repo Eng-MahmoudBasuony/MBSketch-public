@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'profile_visual_contract.dart';
 import 'design_profile.dart' show designReferenceLimit;
-import '../../script_studio/domain/studio_generation_stopped.dart';
+import '../../../core/generation/contracts/studio_generation_stopped.dart';
 
 /// Two local edits, then an independent repair plan and a second three-image
 /// cycle. Every image still requires review; caller spending limits also apply.

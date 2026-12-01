@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/domain/element_exit.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/features/layers/application/element_exit_cubit.dart';
-import 'package:mbsketch/features/layers/presentation/element_exit_dialog.dart';
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/core/document/domain/element_exit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/features/layers/presentation/element_exit/element_exit_cubit.dart';
+import 'package:mbsketch/features/layers/presentation/element_exit/element_exit_dialog.dart';
 
 import 'element_exit_test.dart' show square, settings;
 

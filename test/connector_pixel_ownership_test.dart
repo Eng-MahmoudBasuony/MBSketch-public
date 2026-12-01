@@ -4,9 +4,9 @@ import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/reference_studio/animation/connector_pixel_ownership.dart';
-import 'package:mbsketch/features/reference_studio/animation/artwork_separation_review_image.dart';
-import 'package:mbsketch/features/reference_studio/artwork_completion_pixels.dart';
+import 'package:mbsketch/features/reference_studio/application/processing/connector_pixel_ownership.dart';
+import 'package:mbsketch/features/reference_studio/application/processing/artwork_separation_review_image.dart';
+import 'package:mbsketch/features/reference_studio/application/processing/artwork_completion_pixels.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

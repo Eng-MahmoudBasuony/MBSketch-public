@@ -3,14 +3,14 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/domain/export_destination.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/timeline.dart';
-import 'package:mbsketch/engine/renderer.dart';
-import 'package:mbsketch/features/output_variants/output_composition.dart';
-import 'package:mbsketch/features/platform_export/export_delivery.dart';
-import 'package:mbsketch/infrastructure/export_service.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/document/domain/export_destination.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
+import 'package:mbsketch/core/rendering/renderer.dart';
+import 'package:mbsketch/features/output_variants/domain/output_composition.dart';
+import 'package:mbsketch/features/platform_export/data/export_delivery.dart';
+import 'package:mbsketch/core/media/export_service.dart';
 
 class _Paths extends PathProviderPlatform {
   _Paths(this.path);

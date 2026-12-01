@@ -3,12 +3,12 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_dependency_phrases.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_document.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_scheduler.dart';
-import 'package:mbsketch/features/scene_sync/infrastructure/scene_linker.dart';
-import 'package:mbsketch/features/script_studio/infrastructure/studio_ai.dart';
+import 'package:mbsketch/features/scene_sync/data/scene_linker.dart';
+import 'package:mbsketch/core/generation/contracts/studio_ai.dart';
 
 import 'script_studio_test.dart' show FakeStudioAi;
 

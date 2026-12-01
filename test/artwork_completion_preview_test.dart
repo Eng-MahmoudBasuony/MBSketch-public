@@ -2,13 +2,13 @@ import 'support/async_test_driver.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/artwork_completion_preview.dart';
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/timeline.dart';
-import 'package:mbsketch/features/reference_studio/artwork_completion_cubit.dart';
-import 'package:mbsketch/presentation/widgets/project_plan_preview.dart';
+import 'package:mbsketch/features/reference_studio/application/artwork_completion_preview.dart';
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
+import 'package:mbsketch/features/reference_studio/application/artwork_completion_cubit.dart';
+import 'package:mbsketch/features/segment_preview/presentation/preview_range/widgets/project_plan_preview.dart';
 
 import 'artwork_completion_test.dart' as helpers;
 

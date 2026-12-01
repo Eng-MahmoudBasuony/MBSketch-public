@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/native_command_scope_cubit.dart';
+import 'package:mbsketch/app/lifecycle/native_command_scope_cubit.dart';
 
 void main() {
   test('active command registration is immutable, stable and released without disposing clients', () async {

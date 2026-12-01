@@ -7,16 +7,17 @@ import 'package:audioplayers_platform_interface/audioplayers_platform_interface.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/application/library_cubit.dart';
-import 'package:mbsketch/engine/flutter_demo_artwork.dart'
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/features/library/application/library_cubit.dart';
+import 'package:mbsketch/features/library/data/flutter_demo_artwork.dart'
     show dashDemoAsset, flutterDemoAsset;
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/presentation/editor_app.dart';
-import 'package:mbsketch/presentation/library/library_manager.dart';
-import 'package:mbsketch/presentation/library/paged_library_grid.dart';
-import 'package:mbsketch/presentation/library_item_menu.dart';
-import 'package:mbsketch/presentation/text_editor/text_editor_dialog.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/features/editor/presentation/editor_window/editor_app.dart';
+import 'package:mbsketch/app/bootstrap/mbsketch_app.dart';
+import 'package:mbsketch/features/library/presentation/library_manager/library_manager.dart';
+import 'package:mbsketch/features/library/presentation/library_manager/widgets/paged_library_grid.dart';
+import 'package:mbsketch/features/library/presentation/library_manager/widgets/library_item_menu.dart';
+import 'package:mbsketch/features/text_editing/presentation/text_editor/text_editor_dialog.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 import 'package:shared_preferences_platform_interface/types.dart';

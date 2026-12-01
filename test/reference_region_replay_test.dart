@@ -5,8 +5,8 @@ import 'dart:ui';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/reference_studio/reference_cubit.dart';
-import 'package:mbsketch/features/reference_studio/reference_region_policy.dart';
+import 'package:mbsketch/features/reference_studio/application/reference_cubit.dart';
+import 'package:mbsketch/features/reference_studio/domain/reference_region_policy.dart';
 
 import 'reference_studio_test.dart' show FakeImages, MemoryReferenceRepository;
 import 'script_studio_test.dart' show FakeStudioAi;

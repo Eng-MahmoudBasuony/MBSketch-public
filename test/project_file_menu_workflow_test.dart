@@ -8,7 +8,7 @@ import 'package:file_picker_platform_interface/file_picker_platform_interface.da
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/presentation/menus/app_menu.dart';
+import 'package:mbsketch/features/design_system/presentation/menus/app_menu.dart';
 
 import 'library_sidebar_workflow_test.dart';
 

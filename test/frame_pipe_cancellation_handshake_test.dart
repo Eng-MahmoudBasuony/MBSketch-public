@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/infrastructure/frame_pipe_transfer.dart';
+import 'package:mbsketch/core/media/frame_pipe_transfer.dart';
 
 void main() {
   for (final delayed in [false, true]) {

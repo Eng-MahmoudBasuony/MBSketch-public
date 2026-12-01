@@ -4,7 +4,7 @@ import 'dart:ui' show PointerDeviceKind;
 
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/presentation/app_feedback.dart';
+import 'package:mbsketch/features/design_system/presentation/feedback/app_feedback.dart';
 
 void main() {
   for (final language in ['en', 'ar']) {

@@ -5,9 +5,9 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/presentation/settings/custom_hand_preview_bytes.dart';
-import 'package:mbsketch/presentation/settings/hand_gallery.dart';
-import 'package:mbsketch/presentation/settings/hand_selection_card.dart';
+import 'package:mbsketch/features/hand_settings/presentation/hand_picker/custom_hand_preview_bytes.dart';
+import 'package:mbsketch/features/hand_settings/presentation/hand_picker/hand_gallery.dart';
+import 'package:mbsketch/features/hand_settings/presentation/hand_picker/widgets/hand_selection_card.dart';
 
 Finder memoryPreviews() => find.byWidgetPredicate(
   (widget) => widget is Image && widget.image is MemoryImage,

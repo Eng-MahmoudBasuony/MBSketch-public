@@ -1,4 +1,4 @@
-import '../../../domain/video_format.dart';
+import '../../../core/document/domain/video_format.dart';
 import '../domain/video_source.dart';
 
 class VideoExportSample {

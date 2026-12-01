@@ -4,18 +4,19 @@ import 'dart:ui';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart' show Size, SizedBox;
-import 'package:mbsketch/presentation/editor_app.dart';
+import 'package:mbsketch/features/editor/presentation/editor_window/editor_app.dart';
+import 'package:mbsketch/app/bootstrap/mbsketch_app.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/default_demo_project.dart';
-import 'package:mbsketch/domain/drawing_hands.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/built_in_templates.dart';
-import 'package:mbsketch/engine/local_trace_svg.dart';
-import 'package:mbsketch/engine/timeline.dart';
-import 'package:mbsketch/engine/svg_paint.dart';
+import 'package:mbsketch/features/library/application/default_demo_project.dart';
+import 'package:mbsketch/core/document/domain/drawing_hands.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/features/library/data/built_in_templates.dart';
+import 'package:mbsketch/core/rendering/local_trace_svg.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
+import 'package:mbsketch/core/rendering/svg_paint.dart';
 import 'package:xml/xml.dart';
 
 void main() {

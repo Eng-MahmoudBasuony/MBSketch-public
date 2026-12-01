@@ -1,4 +1,4 @@
-import '../../../domain/project.dart';
+import '../../../core/document/domain/project.dart';
 import 'sync_clearance.dart';
 import 'sync_document.dart';
 import 'sync_emphasis.dart';

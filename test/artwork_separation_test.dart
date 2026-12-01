@@ -3,14 +3,14 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/features/reference_studio/animation/artwork_separation_cubit.dart';
-import 'package:mbsketch/features/reference_studio/animation/artwork_separation_policy.dart';
-import 'package:mbsketch/features/reference_studio/animation/reference_animation_checkpoint.dart';
-import 'package:mbsketch/features/reference_studio/reference_document.dart';
-import 'package:mbsketch/features/reference_studio/reference_region_policy.dart';
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/features/reference_studio/application/artwork_separation_cubit.dart';
+import 'package:mbsketch/features/reference_studio/domain/animation/artwork_separation_policy.dart';
+import 'package:mbsketch/features/reference_studio/domain/animation/reference_animation_checkpoint.dart';
+import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';
+import 'package:mbsketch/features/reference_studio/domain/reference_region_policy.dart';
 
 const svg =
     '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><path d="M1 1L9 9" stroke="black"/></svg>';

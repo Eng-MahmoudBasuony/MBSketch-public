@@ -8,12 +8,12 @@ import 'package:mbsketch/features/design_profiles/domain/design_profile.dart';
 import 'package:mbsketch/features/design_profiles/domain/profile_visual_contract.dart';
 import 'package:mbsketch/features/design_profiles/domain/profile_visual_review.dart';
 import 'package:mbsketch/features/design_profiles/domain/profile_visual_repair.dart';
-import 'package:mbsketch/features/design_profiles/infrastructure/profile_ai_generation.dart';
-import 'package:mbsketch/features/reference_studio/reference_cubit.dart';
-import 'package:mbsketch/features/reference_studio/reference_document.dart';
-import 'package:mbsketch/features/reference_studio/reference_visual_brief.dart';
-import 'package:mbsketch/features/script_studio/domain/studio_generation_stopped.dart';
-import 'package:mbsketch/features/script_studio/infrastructure/studio_ai.dart';
+import 'package:mbsketch/features/design_profiles/data/profile_ai_generation.dart';
+import 'package:mbsketch/features/reference_studio/application/reference_cubit.dart';
+import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';
+import 'package:mbsketch/features/reference_studio/domain/reference_visual_brief.dart';
+import 'package:mbsketch/core/generation/contracts/studio_generation_stopped.dart';
+import 'package:mbsketch/core/generation/contracts/studio_ai.dart';
 
 import 'design_profile_ai_test.dart' show ProfileImages;
 import 'design_profiles_test.dart' show profile, profilePng;

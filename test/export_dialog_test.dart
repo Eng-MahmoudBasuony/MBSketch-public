@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/presentation/export/export_dialog.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/features/export_session/presentation/export/export_dialog.dart';
 
 void main() {
   test('unsupported formats cannot be selected', () async {

@@ -1,5 +1,5 @@
-import '../../../domain/project.dart';
-import '../../../domain/raster_artwork.dart';
+import '../../../core/document/domain/project.dart';
+import '../../../core/document/domain/raster_artwork.dart';
 
 const directorSvgCharacterLimit = 100000;
 final _embeddedSvgContent = RegExp(

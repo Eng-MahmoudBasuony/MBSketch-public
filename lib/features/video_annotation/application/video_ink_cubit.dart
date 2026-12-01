@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../engine/artwork.dart';
+import '../../../core/rendering/artwork.dart';
 import '../domain/video_annotation_document.dart';
 import 'video_ink_plan.dart';
 

@@ -6,12 +6,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/drawing_order_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/features/drawing/drawing_surface.dart';
-import 'package:mbsketch/presentation/drawing_order/drawing_order_overlay.dart';
-import 'package:mbsketch/presentation/menus/native_app_menu.dart';
-import 'package:mbsketch/presentation/widgets/application_header.dart';
+import 'package:mbsketch/features/drawing_order/presentation/order_editor/drawing_order_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/features/drawing/presentation/drawing_canvas/drawing_surface.dart';
+import 'package:mbsketch/features/drawing_order/presentation/order_editor/widgets/drawing_order_overlay.dart';
+import 'package:mbsketch/features/editor/presentation/editor_window/widgets/native_app_menu.dart';
+import 'package:mbsketch/features/editor/presentation/editor_window/widgets/application_header.dart';
 
 import 'library_sidebar_workflow_test.dart';
 import 'preview_start_widget_test.dart' show DelayedPausePlatform;

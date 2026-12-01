@@ -11,11 +11,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/presentation/branding/brand_logo.dart';
-import 'package:mbsketch/features/home/presentation/home_brand.dart';
-import 'package:mbsketch/presentation/menus/app_menu.dart';
-import 'package:mbsketch/presentation/widgets/application_header.dart';
-import 'package:mbsketch/presentation/theme/header_menu_tokens.dart';
+import 'package:mbsketch/features/design_system/presentation/branding/brand_logo.dart';
+import 'package:mbsketch/features/home/presentation/home/widgets/home_brand.dart';
+import 'package:mbsketch/features/design_system/presentation/menus/app_menu.dart';
+import 'package:mbsketch/features/editor/presentation/editor_window/widgets/application_header.dart';
+import 'package:mbsketch/features/design_system/presentation/theme/header_menu_tokens.dart';
 
 import 'library_sidebar_workflow_test.dart' show LibrarySidebarFixture;
 import 'project_file_menu_workflow_test.dart' show ProjectFileMenuFixture;
@@ -52,8 +52,8 @@ void main() {
     }
     final source = <String, String>{};
     for (final path in [
-      'lib/presentation/editor_app.dart',
-      'lib/presentation/menus/app_menu.dart',
+      'lib/features/editor/presentation/editor_window/editor_app.dart',
+      'lib/features/design_system/presentation/menus/app_menu.dart',
       'test/project_file_menu_capture_test.dart',
       'test/project_file_menu_workflow_test.dart',
       'test/library_sidebar_workflow_test.dart',

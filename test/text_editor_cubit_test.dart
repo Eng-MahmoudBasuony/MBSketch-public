@@ -3,10 +3,10 @@ import 'dart:async';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/services.dart';
-import 'package:mbsketch/application/text_editor_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/presentation/formatted_text_controller.dart';
+import 'package:mbsketch/features/text_editing/presentation/text_editor/text_editor_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/features/text_editing/presentation/text_editor/formatted_text_controller.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

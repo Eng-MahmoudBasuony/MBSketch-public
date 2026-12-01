@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/timeline.dart';
-import 'package:mbsketch/engine/timeline_layout.dart';
-import 'package:mbsketch/features/timeline_view/timeline_view_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
+import 'package:mbsketch/core/rendering/timeline_layout.dart';
+import 'package:mbsketch/features/timeline_view/presentation/timeline/timeline_view_cubit.dart';
 
 void main() {
   test(

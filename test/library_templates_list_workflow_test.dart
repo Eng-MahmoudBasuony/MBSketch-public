@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/engine/built_in_templates.dart';
+import 'package:mbsketch/features/library/data/built_in_templates.dart';
 import 'package:mbsketch/l10n/app_strings.dart';
-import 'package:mbsketch/presentation/library_item_menu.dart';
+import 'package:mbsketch/features/library/presentation/library_manager/widgets/library_item_menu.dart';
 
 import 'library_sidebar_workflow_test.dart' show LibrarySidebarFixture;
 

@@ -5,11 +5,11 @@ import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/graphic_connections.dart';
-import 'package:mbsketch/domain/connection_clearance.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/features/reference_studio/reference_document.dart';
-import 'package:mbsketch/features/script_studio/infrastructure/studio_ai.dart';
+import 'package:mbsketch/core/document/domain/graphic_connections.dart';
+import 'package:mbsketch/core/document/domain/connection_clearance.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';
+import 'package:mbsketch/core/generation/contracts/studio_ai.dart';
 import 'package:mbsketch/features/video_director/application/director_illustrated_connections.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_document.dart';
 import 'package:mbsketch/features/video_director/domain/director_unit_layout.dart';

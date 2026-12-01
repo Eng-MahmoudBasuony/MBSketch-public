@@ -1,4 +1,4 @@
-import '../../../domain/code_text.dart';
+import '../../../core/document/domain/code_text.dart';
 import 'technical_board_geometry.dart';
 
 import 'package:yaml/yaml.dart';

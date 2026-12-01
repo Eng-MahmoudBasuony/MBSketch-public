@@ -1,17 +1,17 @@
 import 'dart:convert';
 
-import '../domain/director_visual_direction.dart';
-import '../../../domain/project.dart';
-import '../../../engine/artwork.dart';
-import '../../../engine/timeline.dart';
-import '../../../engine/renderer.dart';
+import '../../reference_studio/domain/illustration_visual_direction.dart';
+import '../../../core/document/domain/project.dart';
+import '../../../core/rendering/artwork.dart';
+import '../../../core/rendering/timeline.dart';
+import '../../../core/rendering/renderer.dart';
 
 import 'dart:ui';
 
-import '../../output_variants/output_scene_snapshot.dart';
+import '../../output_variants/application/output_scene_snapshot.dart';
 import '../../scene_sync/domain/sync_document.dart';
 import '../../script_studio/domain/studio_document.dart';
-import '../../script_studio/infrastructure/studio_ai.dart';
+import '../../../core/generation/contracts/studio_ai.dart';
 import '../domain/director_focus.dart';
 import '../domain/director_edits.dart';
 import '../domain/director_detail.dart';

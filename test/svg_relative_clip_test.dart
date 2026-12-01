@@ -1,7 +1,7 @@
 import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/engine/artwork.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
 
 void main() {
   test('percentage clip and referenced shape retain full stroke length', () {

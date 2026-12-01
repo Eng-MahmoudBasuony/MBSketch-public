@@ -3,10 +3,18 @@ import hashlib
 import json
 import pathlib
 import plistlib
-import re
+import sys
 import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tool.architecture.report_checks import flutter_suite_completed
+from tool.architecture.run_validation import (
+    DEFAULT_ANALYZE_SECONDS, DEFAULT_NO_PROGRESS_SECONDS, DEFAULT_SUITE_SECONDS,
+    validate,
+)
 
 
 def run(*args):
@@ -17,30 +25,25 @@ def output(*args):
     return subprocess.check_output(args, cwd=ROOT, text=True).strip()
 
 
-def flutter_suite_completed(last_line):
-    return re.fullmatch(
-        r'\d{2,}:\d{2}(?::\d{2})? \+[1-9]\d*(?: ~\d+)?: All tests passed!',
-        last_line.strip(),
-    ) is not None
-
-
 def run_flutter_tests():
-    # Flutter can exit zero after an interrupted run. Qualify the report from
-    # this subprocess, not summaries emitted by earlier native gate commands.
-    args = ('flutter', 'test', '--dart-define=NATIVE_EXPORT_TEST=true',
-            '--concurrency=1', '--reporter=expanded')
-    last_line = ''
-    with subprocess.Popen(args, cwd=ROOT, stdout=subprocess.PIPE,
-                          stderr=subprocess.STDOUT, text=True) as process:
-        for line in process.stdout:
-            print(line, end='', flush=True)
-            if line.strip():
-                last_line = line
-        code = process.wait()
-    if code:
-        raise subprocess.CalledProcessError(code, args)
-    if not flutter_suite_completed(last_line):
-        raise SystemExit('Flutter tests ended without a complete passing suite; no release is prepared.')
+    # Preserve the release's strict final-report rule while bounding silent or
+    # stalled execution and capturing the exact source qualified by this run.
+    summary, attempt = validate(
+        ROOT, ROOT / 'artifacts/architecture-validation/release', 'flutter', ['tests'],
+        analyze_seconds=DEFAULT_ANALYZE_SECONDS,
+        suite_seconds=DEFAULT_SUITE_SECONDS,
+        no_progress_seconds=DEFAULT_NO_PROGRESS_SECONDS,
+    )
+    checks = summary.get('checks', [])
+    if len(checks) == 1 and checks[0].get('exitCode') not in (None, 0):
+        raise subprocess.CalledProcessError(checks[0]['exitCode'], checks[0]['command'])
+    if (not summary.get('passed') or len(checks) != 1
+            or not checks[0].get('passed')
+            or not flutter_suite_completed(checks[0].get('lastNonemptyLine', ''))):
+        raise SystemExit(
+            'Flutter tests ended without a complete source-qualified passing suite; '
+            f'no release is prepared. Evidence: {attempt / "summary.json"}'
+        )
 
 
 def finalize_bundle(app):
@@ -72,6 +75,8 @@ def main():
     run('git', 'diff', '--check')
     run('python3', 'tool/regression/check.py')
     run('python3', '-m', 'unittest', 'discover', '-s', 'tool/regression', '-p', 'test_*.py')
+    run('python3', 'tool/architecture/check_structure.py')
+    run('python3', '-m', 'unittest', 'discover', '-s', 'tool/architecture', '-p', 'test_*.py')
     run('flutter', 'analyze')
     run('python3', 'tool/verify_native_audio.py')
     run_flutter_tests()

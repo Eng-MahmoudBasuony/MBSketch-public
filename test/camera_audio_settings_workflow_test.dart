@@ -5,14 +5,14 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/features/focus/focus_effect.dart';
-import 'package:mbsketch/presentation/numeric_field.dart';
-import 'package:mbsketch/features/camera_workspace/camera_panel.dart';
-import 'package:mbsketch/features/camera_workspace/camera_canvas.dart';
-import 'package:mbsketch/presentation/settings/audio_settings_content.dart';
-import 'package:mbsketch/features/project_settings/presentation/project_video_form.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/features/focus/domain/focus_effect.dart';
+import 'package:mbsketch/features/design_system/presentation/fields/numeric_field.dart';
+import 'package:mbsketch/features/camera_workspace/presentation/camera_editor/camera_panel.dart';
+import 'package:mbsketch/features/camera_workspace/presentation/camera_editor/widgets/camera_canvas.dart';
+import 'package:mbsketch/features/scene_audio/presentation/audio_editor/widgets/audio_settings_content.dart';
+import 'package:mbsketch/features/project_settings/presentation/project_settings/widgets/project_video_form.dart';
 
 import 'library_sidebar_workflow_test.dart'
     show LibrarySidebarFixture, librarySidebarSvg;

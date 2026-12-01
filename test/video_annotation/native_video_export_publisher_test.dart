@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/native_video_export_publisher.dart';
-import 'package:mbsketch/infrastructure/export_cancellation.dart';
+import 'package:mbsketch/features/video_annotation/data/native_video_export_publisher.dart';
+import 'package:mbsketch/core/media/export_cancellation.dart';
 import 'package:mbsketch/features/video_annotation/application/video_export_work.dart';
 
 import 'video_export_cubit_test.dart' show Output;

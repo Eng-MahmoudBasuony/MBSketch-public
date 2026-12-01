@@ -1,4 +1,4 @@
-import 'package:mbsketch/features/timeline_view/timeline_panel.dart';
+import 'package:mbsketch/features/timeline_view/presentation/timeline/timeline_panel.dart';
 
 import 'dart:convert';
 import 'dart:io';
@@ -10,17 +10,18 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/renderer.dart';
-import 'package:mbsketch/features/image_elements/image_import.dart';
-import 'package:mbsketch/presentation/timeline_strip.dart';
-import 'package:mbsketch/presentation/layers/layer_header.dart';
-import 'package:mbsketch/presentation/layers/revealable_layer_list.dart';
-import 'package:mbsketch/features/drawing/drawing_surface.dart';
-import 'package:mbsketch/presentation/editor_app.dart';
-import 'package:mbsketch/features/layers/application/layer_panel_cubit.dart';
-import 'package:mbsketch/presentation/layers/layer_timing_fields.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/renderer.dart';
+import 'package:mbsketch/features/image_elements/application/image_import.dart';
+import 'package:mbsketch/features/timeline_view/presentation/timeline/widgets/timeline_strip.dart';
+import 'package:mbsketch/features/layers/presentation/layer_panel/widgets/layer_header.dart';
+import 'package:mbsketch/features/layers/presentation/layer_panel/widgets/revealable_layer_list.dart';
+import 'package:mbsketch/features/drawing/presentation/drawing_canvas/drawing_surface.dart';
+import 'package:mbsketch/features/editor/presentation/editor_window/editor_app.dart';
+import 'package:mbsketch/app/bootstrap/mbsketch_app.dart';
+import 'package:mbsketch/features/layers/presentation/layer_panel/layer_panel_cubit.dart';
+import 'package:mbsketch/features/layers/presentation/layer_panel/widgets/layer_timing_fields.dart';
 
 import 'image_elements_test.dart' show docsPng;
 

@@ -1,1 +1,1 @@
-export '../../reference_studio/animation/illustration_integrity.dart';
+export '../../reference_studio/application/reviews/illustration_integrity.dart';

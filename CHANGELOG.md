@@ -1,3 +1,9 @@
+# 0.8.178
+
+- Organize source by feature with screen-owned presentation, shared document/rendering services and explicit data adapters. Reuse existing workflows and add validated editor context, preparation and commit use cases without changing saved project formats.
+- Share accessible split-panel resizing while retaining timeline sizing preferences, keyboard controls and Arabic/English layout behavior.
+- Keep localization discovery active across all feature folders and translate the drawing-background Done action into Arabic.
+
 # 0.8.177
 
 - Separate bundled font-license registration into a focused infrastructure function, preserving license names, text, order and on-demand loading.

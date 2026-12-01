@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/startup_cubit.dart';
+import 'package:mbsketch/features/startup/application/startup_cubit.dart';
 
 void main() {
   test(

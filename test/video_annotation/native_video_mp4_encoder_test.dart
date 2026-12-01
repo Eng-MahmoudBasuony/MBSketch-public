@@ -3,11 +3,11 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/video_format.dart';
-import 'package:mbsketch/infrastructure/export_cancellation.dart';
+import 'package:mbsketch/core/document/domain/video_format.dart';
+import 'package:mbsketch/core/media/export_cancellation.dart';
 import 'package:mbsketch/features/video_annotation/application/video_export_schedule.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_source.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/native_video_mp4_encoder.dart';
+import 'package:mbsketch/features/video_annotation/data/native_video_mp4_encoder.dart';
 
 import 'native_audio_mixer_test.dart' show constantWav;
 

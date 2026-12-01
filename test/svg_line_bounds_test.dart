@@ -2,10 +2,10 @@ import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vector_math/vector_math_64.dart';
-import 'package:mbsketch/engine/svg_line_bounds.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/presentation/svg_import_notice.dart';
+import 'package:mbsketch/core/rendering/svg_line_bounds.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/features/image_elements/presentation/image_editor/svg_import_notice.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

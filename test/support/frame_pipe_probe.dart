@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:mbsketch/infrastructure/frame_pipe_transfer.dart';
-import 'package:mbsketch/infrastructure/export_cancellation.dart';
+import 'package:mbsketch/core/media/frame_pipe_transfer.dart';
+import 'package:mbsketch/core/media/export_cancellation.dart';
 
 Future<void> main(List<String> args) async {
   final mode = args[1],

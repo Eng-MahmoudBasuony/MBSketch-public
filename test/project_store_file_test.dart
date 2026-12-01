@@ -5,9 +5,9 @@ import 'package:file_picker_platform_interface/file_picker_platform_interface.da
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/application/project_save_cubit.dart';
-import 'package:mbsketch/infrastructure/project_store.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/features/project_files/application/project_save_cubit.dart';
+import 'package:mbsketch/features/project_files/data/project_store.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 

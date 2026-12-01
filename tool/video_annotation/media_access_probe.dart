@@ -4,8 +4,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/native_video_media_access.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/native_video_inspector.dart';
+import 'package:mbsketch/features/video_annotation/data/native_video_media_access.dart';
+import 'package:mbsketch/features/video_annotation/data/native_video_inspector.dart';
 
 final status = ValueNotifier('Waiting for owned video selection');
 void main() {

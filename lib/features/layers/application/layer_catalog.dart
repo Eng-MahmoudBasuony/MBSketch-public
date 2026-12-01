@@ -1,4 +1,4 @@
-import '../../../domain/graphic.dart';
+import '../../../core/document/domain/graphic.dart';
 
 /// A bounded, derived index for one immutable scene and one active query.
 /// It owns no document state, artwork, subscription or history. Preparing it is

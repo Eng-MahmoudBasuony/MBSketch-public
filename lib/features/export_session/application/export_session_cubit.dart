@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart' show immutable;
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../infrastructure/export_cancellation.dart';
-import '../domain/export_artifact.dart';
-import '../domain/export_delivery_result.dart';
-export '../domain/export_delivery_result.dart';
+import '../../../core/media/export_cancellation.dart';
+import '../../../core/media/export/export_artifact.dart';
+import '../../../core/media/export/export_delivery_result.dart';
+export '../../../core/media/export/export_delivery_result.dart';
 
 enum ExportSessionPhase {
   idle,

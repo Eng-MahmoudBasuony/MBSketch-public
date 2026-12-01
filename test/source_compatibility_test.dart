@@ -4,12 +4,12 @@ import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/material.dart' show TextSelection;
-import 'package:mbsketch/presentation/formatted_text_controller.dart';
-import 'package:mbsketch/engine/timeline_layout.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/built_in_templates.dart';
-import 'package:mbsketch/infrastructure/project_importer.dart';
+import 'package:mbsketch/features/text_editing/presentation/text_editor/formatted_text_controller.dart';
+import 'package:mbsketch/core/rendering/timeline_layout.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/features/library/data/built_in_templates.dart';
+import 'package:mbsketch/features/project_files/data/project_importer.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

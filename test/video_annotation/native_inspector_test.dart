@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/native_video_inspector.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/video_document_store.dart';
+import 'package:mbsketch/features/video_annotation/data/native_video_inspector.dart';
+import 'package:mbsketch/features/video_annotation/data/video_document_store.dart';
 
 void main() {
   test('metadata wire types and exact frame index are validated', () {

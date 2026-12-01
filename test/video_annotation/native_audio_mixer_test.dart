@@ -3,11 +3,11 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/features/video_annotation/application/video_audio_plan.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_annotation_document.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_source.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/native_video_audio_mixer.dart';
+import 'package:mbsketch/features/video_annotation/data/native_video_audio_mixer.dart';
 
 Uint8List constantWav(double amplitude, int seconds) {
   const rate = 48000;

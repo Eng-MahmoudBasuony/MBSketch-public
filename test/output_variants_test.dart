@@ -3,15 +3,15 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/domain/output_variant.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/timeline.dart';
-import 'package:mbsketch/features/output_variants/output_composition.dart';
-import 'package:mbsketch/features/output_variants/output_draft_cubit.dart';
-import 'package:mbsketch/features/script_studio/infrastructure/studio_ai.dart';
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/application/output_version_operation.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/document/domain/output_variant.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
+import 'package:mbsketch/features/output_variants/domain/output_composition.dart';
+import 'package:mbsketch/features/output_variants/presentation/output_editor/output_draft_cubit.dart';
+import 'package:mbsketch/core/generation/contracts/studio_ai.dart';
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/features/output_variants/application/use_cases/output_version_operation.dart';
 
 DoodleProject fixture() => DoodleProject(
   settings: const ProjectSettings(showBrand: false),

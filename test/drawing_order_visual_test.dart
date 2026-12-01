@@ -4,8 +4,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/drawing_order_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/features/drawing_order/presentation/order_editor/drawing_order_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
 
 import 'library_sidebar_workflow_test.dart';
 

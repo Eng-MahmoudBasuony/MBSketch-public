@@ -5,7 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/l10n/app_strings.dart';
-import 'package:mbsketch/presentation/library/paged_library_grid.dart';
+import 'package:mbsketch/features/library/presentation/library_manager/widgets/paged_library_grid.dart';
 
 Widget host(Widget child, [String language = 'en']) => MaterialApp(
   locale: Locale(language),

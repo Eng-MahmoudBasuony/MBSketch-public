@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/presentation/layers/layer_reveal_intent.dart';
-import 'package:mbsketch/presentation/layers/revealable_layer_list.dart';
+import 'package:mbsketch/features/layers/presentation/layer_panel/layer_reveal_intent.dart';
+import 'package:mbsketch/features/layers/presentation/layer_panel/widgets/revealable_layer_list.dart';
 
 void main() {
   test(

@@ -2,6 +2,8 @@
 from pathlib import Path
 import preview_cleanup_observer
 
+from qa_source_layout import resolve_source_file
+
 ROOT = Path(__file__).resolve().parents[2]
 
 ARTWORK = r'''
@@ -74,11 +76,11 @@ def install(checkout):
     checkout = Path(checkout).resolve()
     if checkout == ROOT or ROOT in checkout.parents:
         raise ValueError('Observation requires a separate QA checkout')
-    for relative, anchor, addition in [
-        ('lib/engine/artwork.dart', '  Future<void> dispose() => _disposal ??= _dispose();', ARTWORK),
-        ('lib/application/editor_cubit.dart', '  void saved([DoodleProject? snapshot])', EDITOR),
+    for current, relative, anchor, addition in [
+        ('lib/core/rendering/artwork.dart', 'lib/engine/artwork.dart', '  Future<void> dispose() => _disposal ??= _dispose();', ARTWORK),
+        ('lib/features/editor/application/editor_cubit.dart', 'lib/application/editor_cubit.dart', '  void saved([DoodleProject? snapshot])', EDITOR),
     ]:
-        path = checkout / relative
+        path = resolve_source_file(checkout, current, relative)
         source = path.read_text()
         if source.count(anchor) != 1 or 'auditSnapshot' in source or 'auditUses()' in source:
             raise ValueError(f'Unexpected/already observed source: {relative}')

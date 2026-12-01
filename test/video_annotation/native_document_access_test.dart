@@ -3,8 +3,8 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/native_video_document_access.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/video_document_codec.dart';
+import 'package:mbsketch/features/video_annotation/data/native_video_document_access.dart';
+import 'package:mbsketch/features/video_annotation/data/video_document_codec.dart';
 
 import 'video_document_test.dart' as fixture;
 

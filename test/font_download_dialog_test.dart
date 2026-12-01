@@ -3,8 +3,8 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/infrastructure/downloadable_fonts.dart';
-import 'package:mbsketch/presentation/text_editor/download_fonts_dialog.dart';
+import 'package:mbsketch/features/text_editing/data/downloadable_fonts.dart';
+import 'package:mbsketch/features/text_editing/presentation/font_download/download_fonts_dialog.dart';
 
 class TestFonts extends DownloadableFonts {
   final bytes = Uint8List.fromList([1, 2, 3]);

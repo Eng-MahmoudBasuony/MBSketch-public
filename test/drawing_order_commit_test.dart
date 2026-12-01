@@ -4,13 +4,13 @@ import 'dart:ui' as ui;
 import 'package:archive/archive.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/drawing_order_cubit.dart';
-import 'package:mbsketch/application/drawing_order_preview.dart';
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/renderer.dart';
-import 'package:mbsketch/engine/timeline.dart';
+import 'package:mbsketch/features/drawing_order/presentation/order_editor/drawing_order_cubit.dart';
+import 'package:mbsketch/features/drawing_order/presentation/order_editor/drawing_order_preview.dart';
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/renderer.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
 
 const redSvg =
     '<svg width="100" height="100"><rect width="100" height="100" fill="red"/></svg>';

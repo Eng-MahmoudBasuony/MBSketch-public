@@ -2,8 +2,8 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui';
 
-import '../../../domain/project.dart';
-import '../../../engine/graphic_transform.dart';
+import '../../../core/document/domain/project.dart';
+import '../../../core/rendering/graphic_transform.dart';
 
 /// Prepared alpha coverage includes intentional white fills, not just dark ink.
 /// Unknown or undersampled artwork retains the conservative bounding fallback.

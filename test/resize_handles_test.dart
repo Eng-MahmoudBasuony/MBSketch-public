@@ -1,11 +1,11 @@
 import 'dart:math' as math;
 
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/engine/artwork.dart';
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/graphic_transform.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/graphic_transform.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

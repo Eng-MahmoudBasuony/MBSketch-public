@@ -1,4 +1,4 @@
-import '../../../domain/project.dart';
+import '../../../core/document/domain/project.dart';
 
 const directorExampleQualificationKey = 'FlutterDirectorExampleQualification';
 const directorExampleQualificationKind = 'illustrative_file_structure';

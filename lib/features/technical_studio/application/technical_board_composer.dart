@@ -4,11 +4,11 @@ import 'dart:ui' show Path;
 
 import 'package:flutter/services.dart';
 
-import '../../../domain/code_text.dart';
-import '../../../domain/project.dart';
-import '../../../engine/artwork.dart';
-import '../../../engine/text/text_direction.dart';
-import '../../../engine/text/language_fonts.dart';
+import '../../../core/document/domain/code_text.dart';
+import '../../../core/document/domain/project.dart';
+import '../../../core/rendering/artwork.dart';
+import '../../../core/rendering/text/text_direction.dart';
+import '../../../core/rendering/text/language_fonts.dart';
 import '../domain/technical_board.dart';
 import '../domain/technical_board_geometry.dart';
 import 'technical_surfaces.dart';

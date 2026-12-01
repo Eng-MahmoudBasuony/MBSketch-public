@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_source.dart';
-import 'package:mbsketch/features/video_annotation/infrastructure/native_video_frame_decoder.dart';
+import 'package:mbsketch/features/video_annotation/data/native_video_frame_decoder.dart';
 
 void main() {
   for (final fault in ['malformed', 'oversized', 'truncated', 'hang']) {

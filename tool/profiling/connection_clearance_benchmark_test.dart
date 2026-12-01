@@ -3,8 +3,8 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/connection_clearance.dart';
-import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/core/document/domain/connection_clearance.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
 
 // Explicit preparation-only benchmark. It does not measure frames, dragging,
 // memory or semantic equivalence of legacy curves and obstacle-aware routes.

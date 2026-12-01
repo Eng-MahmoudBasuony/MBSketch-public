@@ -1,16 +1,16 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/audio_file_reader.dart';
-import 'package:mbsketch/application/waveform_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
+import 'package:mbsketch/core/media/application/audio_file_reader.dart';
+import 'package:mbsketch/core/media/application/waveform_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/features/audio_leveling/application/audio_leveling_draft_cubit.dart';
 import 'package:mbsketch/features/audio_leveling/application/editor_narration_leveling_document.dart';
 import 'package:mbsketch/features/audio_leveling/application/narration_leveling_document.dart';
 import 'package:mbsketch/features/audio_leveling/domain/audio_leveling.dart';
-import 'package:mbsketch/features/video_annotation/application/video_audio_draft_cubit.dart';
+import 'package:mbsketch/features/video_annotation/presentation/audio_editor/video_audio_draft_cubit.dart';
 import 'package:mbsketch/features/video_annotation/application/video_document_cubit.dart';
-import 'package:mbsketch/features/video_annotation/application/video_narration_leveling.dart';
+import 'package:mbsketch/features/video_annotation/presentation/audio_editor/video_narration_leveling.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_annotation_document.dart';
 
 import '../audio_leveling_test.dart' as legacy;

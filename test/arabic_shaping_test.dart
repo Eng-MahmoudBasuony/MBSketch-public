@@ -1,14 +1,14 @@
 import 'dart:io';
 import 'dart:convert';
 
-import 'package:mbsketch/engine/text/text_direction.dart';
+import 'package:mbsketch/core/rendering/text/text_direction.dart';
 
 import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/application/text_editor_cubit.dart';
-import 'package:mbsketch/engine/artwork.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/features/text_editing/presentation/text_editor/text_editor_cubit.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

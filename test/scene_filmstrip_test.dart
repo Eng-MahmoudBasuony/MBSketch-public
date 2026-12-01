@@ -2,13 +2,13 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/appearance_cubit.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/renderer.dart';
-import 'package:mbsketch/engine/timeline.dart';
-import 'package:mbsketch/features/timeline_view/scene_filmstrip.dart';
-import 'package:mbsketch/presentation/theme/mbsketch_themes.dart';
+import 'package:mbsketch/features/appearance/application/appearance_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/renderer.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
+import 'package:mbsketch/features/timeline_view/presentation/timeline/widgets/scene_filmstrip.dart';
+import 'package:mbsketch/features/design_system/presentation/theme/mbsketch_themes.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

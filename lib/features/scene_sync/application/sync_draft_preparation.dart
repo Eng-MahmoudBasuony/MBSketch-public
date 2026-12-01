@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import '../../../domain/project.dart';
+import '../../../core/document/domain/project.dart';
 import '../domain/sync_document.dart';
 import '../domain/sync_emphasis_options.dart';
 import '../domain/sync_clearance.dart';

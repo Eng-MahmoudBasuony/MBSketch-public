@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
-import '../../../domain/project.dart';
+import '../../../core/document/domain/project.dart';
 
-import '../../drawing/drawing_geometry.dart';
-import '../../drawing/drawing_stroke.dart';
+import '../../drawing/domain/drawing_geometry.dart';
+import '../../drawing/domain/drawing_stroke.dart';
 import '../domain/annotation_timing.dart';
 import '../domain/frame_transform.dart';
 import '../domain/tracking_path.dart';

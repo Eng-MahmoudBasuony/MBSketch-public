@@ -2,14 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/application/waveform_cubit.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/core/media/application/waveform_cubit.dart';
 import 'package:mbsketch/features/audio_leveling/domain/audio_leveling.dart';
 import 'package:mbsketch/features/audio_leveling/application/audio_leveling_cubit.dart';
-import 'package:mbsketch/features/audio_leveling/infrastructure/loudness_engine.dart';
-import 'package:mbsketch/features/audio_leveling/presentation/audio_leveling_dialog.dart';
+import 'package:mbsketch/features/audio_leveling/data/loudness_engine.dart';
+import 'package:mbsketch/features/audio_leveling/presentation/audio_leveling/audio_leveling_dialog.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:mbsketch/l10n/app_strings.dart';
 

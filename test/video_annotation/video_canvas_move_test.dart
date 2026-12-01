@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/engine/artwork.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/features/video_annotation/application/video_canvas_move_cubit.dart';
 import 'package:mbsketch/features/video_annotation/application/video_document_cubit.dart';
 import 'package:mbsketch/features/video_annotation/application/video_ink_cubit.dart';

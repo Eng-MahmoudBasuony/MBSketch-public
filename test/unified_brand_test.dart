@@ -3,9 +3,9 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/infrastructure/brand_assets.dart';
-import 'package:mbsketch/infrastructure/startup_artwork_assets.dart';
-import 'package:mbsketch/presentation/branding/brand_logo.dart';
+import 'package:mbsketch/features/design_system/assets/brand_assets.dart';
+import 'package:mbsketch/features/startup/data/startup_artwork_assets.dart';
+import 'package:mbsketch/features/design_system/presentation/branding/brand_logo.dart';
 
 Future<ui.Image> decode(String path) async {
   final codec = await ui.instantiateImageCodec(await File(path).readAsBytes());

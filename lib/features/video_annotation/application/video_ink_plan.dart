@@ -1,11 +1,11 @@
 import 'dart:ui';
 
-import '../../../domain/element_exit.dart';
-import '../../../domain/project.dart';
-import '../../../engine/artwork.dart';
-import '../../../engine/element_exit_plan.dart';
-import '../../../engine/stroke_reveal.dart';
-import '../../../engine/timeline.dart';
+import '../../../core/document/domain/element_exit.dart';
+import '../../../core/document/domain/project.dart';
+import '../../../core/rendering/artwork.dart';
+import '../../../core/rendering/element_exit_plan.dart';
+import '../../../core/rendering/stroke_reveal.dart';
+import '../../../core/rendering/timeline.dart';
 import '../domain/frame_transform.dart';
 import '../domain/tracking_path.dart';
 import '../domain/video_annotation_document.dart';

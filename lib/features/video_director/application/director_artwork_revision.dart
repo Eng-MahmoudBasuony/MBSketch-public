@@ -3,23 +3,23 @@ import 'dart:typed_data';
 import 'dart:ui';
 
 import '../../design_profiles/domain/design_profile.dart';
-import '../../design_profiles/infrastructure/profile_ai_generation.dart';
+import '../../design_profiles/data/profile_ai_generation.dart';
 import '../../design_profiles/application/profile_image_session.dart';
 import '../../design_profiles/domain/profile_generation_snapshot.dart';
-import '../../reference_studio/reference_image_normalizer.dart';
+import '../../reference_studio/application/processing/reference_image_normalizer.dart';
 
-import '../../../domain/project.dart';
-import '../../../domain/raster_artwork.dart';
-import '../../../domain/image_element.dart';
-import '../../../engine/artwork.dart';
-import '../../reference_studio/reference_image_ai.dart';
+import '../../../core/document/domain/project.dart';
+import '../../../core/document/domain/raster_artwork.dart';
+import '../../../core/document/domain/image_element.dart';
+import '../../../core/rendering/artwork.dart';
+import '../../../core/generation/contracts/reference_image_ai.dart';
 import '../../script_studio/domain/studio_document.dart';
 import '../../script_studio/application/studio_artwork_validation.dart';
 import '../../script_studio/domain/studio_schema.dart';
-import '../../script_studio/infrastructure/studio_ai.dart';
+import '../../../core/generation/contracts/studio_ai.dart';
 import '../domain/director_reference.dart';
 import '../domain/director_artwork_scope.dart';
-import '../infrastructure/director_images.dart';
+import '../data/director_images.dart';
 
 /// Borrows inference and shared artwork dependencies. Returns a candidate only;
 /// the document host validates scope/staleness and commits the entire batch.

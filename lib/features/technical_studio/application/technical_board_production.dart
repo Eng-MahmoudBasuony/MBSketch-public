@@ -1,12 +1,12 @@
-import '../../script_studio/domain/studio_generation_stopped.dart';
+import '../../../core/generation/contracts/studio_generation_stopped.dart';
 
 import 'dart:convert';
 import 'dart:typed_data';
 import 'dart:ui';
 
-import '../../../domain/project.dart';
-import '../../output_variants/output_scene_snapshot.dart';
-import '../../script_studio/infrastructure/studio_ai.dart';
+import '../../../core/document/domain/project.dart';
+import '../../output_variants/application/output_scene_snapshot.dart';
+import '../../../core/generation/contracts/studio_ai.dart';
 import '../domain/technical_board.dart';
 import '../domain/technical_board_geometry.dart';
 import 'technical_board_composer.dart';

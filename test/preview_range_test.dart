@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/material.dart';
-import 'package:mbsketch/features/segment_preview/preview_range_dialog.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
-import 'package:mbsketch/engine/timeline.dart';
-import 'package:mbsketch/features/segment_preview/preview_range.dart';
-import 'package:mbsketch/features/focus/focus_effect.dart';
+import 'package:mbsketch/features/segment_preview/presentation/preview_range/preview_range_dialog.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/timeline.dart';
+import 'package:mbsketch/features/segment_preview/domain/preview_range.dart';
+import 'package:mbsketch/features/focus/domain/focus_effect.dart';
 
 void main() {
   testWidgets(

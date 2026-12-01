@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import '../../../engine/artwork.dart';
-import '../../../engine/renderer.dart';
-import '../../drawing/drawing_cubit.dart';
-import '../../drawing/drawing_stroke.dart';
+import '../../../core/rendering/artwork.dart';
+import '../../../core/rendering/renderer.dart';
+import '../../drawing/application/drawing_cubit.dart';
+import '../../drawing/domain/drawing_stroke.dart';
 import '../domain/annotation_timing.dart';
 import '../domain/video_annotation_document.dart';
 import 'video_annotation_edits.dart';

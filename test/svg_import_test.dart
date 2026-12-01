@@ -3,15 +3,15 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/application/editor_cubit.dart';
-import 'package:mbsketch/application/library_cubit.dart';
-import 'package:mbsketch/application/svg_import.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/engine/artwork.dart';
+import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/features/library/application/library_cubit.dart';
+import 'package:mbsketch/features/image_elements/application/use_cases/svg_import.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/rendering/artwork.dart';
 
 import 'library_cubit_test.dart' show MemoryLibrary;
 
-import 'package:mbsketch/presentation/svg_import_notice.dart';
+import 'package:mbsketch/features/image_elements/presentation/image_editor/svg_import_notice.dart';
 
 const svg =
     '<svg width="500" height="200"><rect width="500" height="200" fill="black"/></svg>';

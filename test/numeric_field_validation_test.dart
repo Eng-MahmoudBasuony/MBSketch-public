@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/presentation/numeric_field.dart';
+import 'package:mbsketch/features/design_system/presentation/fields/numeric_field.dart';
 
 void main() {
   for (final strict in [false, true]) {

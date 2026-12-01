@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/script_studio/infrastructure/codex_rpc_client.dart';
+import 'package:mbsketch/features/script_studio/data/codex_rpc_client.dart';
 
 /// A local protocol host: no account, actual Codex executable or network access.
 class _RpcHost {

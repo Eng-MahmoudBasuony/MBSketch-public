@@ -1,5 +1,5 @@
-import '../../../domain/project.dart';
-import '../../../engine/timeline.dart';
+import '../../../core/document/domain/project.dart';
+import '../../../core/rendering/timeline.dart';
 import '../domain/sync_document.dart';
 
 class SceneSyncState {

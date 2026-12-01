@@ -2,10 +2,10 @@ import 'dart:ui';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/domain/project.dart';
-import 'package:mbsketch/features/drawing/drawing_geometry.dart';
-import 'package:mbsketch/features/drawing/editable_drawing.dart';
-import 'package:mbsketch/features/drawing/drawing_stroke.dart';
+import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/features/drawing/domain/drawing_geometry.dart';
+import 'package:mbsketch/features/drawing/domain/editable_drawing.dart';
+import 'package:mbsketch/features/drawing/domain/drawing_stroke.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_document.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_scheduler.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_composition.dart';
@@ -13,9 +13,9 @@ import 'package:mbsketch/features/scene_sync/domain/sync_link_refinement.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_emphasis.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_clearance.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_emphasis_options.dart';
-import 'package:mbsketch/features/scene_sync/infrastructure/sync_clearance_builder.dart';
-import 'package:mbsketch/features/scene_sync/infrastructure/scene_linker.dart';
-import 'package:mbsketch/features/scene_sync/infrastructure/whisper_result.dart';
+import 'package:mbsketch/features/scene_sync/data/sync_clearance_builder.dart';
+import 'package:mbsketch/features/scene_sync/data/scene_linker.dart';
+import 'package:mbsketch/features/scene_sync/data/whisper_result.dart';
 import 'package:mbsketch/features/scene_sync/application/sync_draft_preparation.dart';
 
 SpeechTranscript speech() => SpeechTranscript(

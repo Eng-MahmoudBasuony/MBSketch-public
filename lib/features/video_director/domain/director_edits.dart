@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import '../../../domain/project.dart';
+import '../../../core/document/domain/project.dart';
 import '../../layers/domain/layer_operations.dart';
 import '../../scene_sync/domain/sync_document.dart';
 import '../../script_studio/domain/studio_document.dart';

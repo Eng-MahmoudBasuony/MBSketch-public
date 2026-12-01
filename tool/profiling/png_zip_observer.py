@@ -1,11 +1,13 @@
 """Fail-closed PNG phase probes, installed only in a disposable QA checkout."""
 from pathlib import Path
+from qa_source_layout import resolve_source_file
+
 ROOT = Path(__file__).resolve().parents[2]
 def install(checkout):
     checkout = Path(checkout).resolve()
     if checkout == ROOT or ROOT in checkout.parents:
         raise ValueError('Separate QA checkout required')
-    path = checkout / 'lib/infrastructure/export_service.dart'
+    path = resolve_source_file(checkout, 'lib/core/media/export_service.dart', 'lib/infrastructure/export_service.dart')
     s = path.read_text()
     anchor = '    return Uint8List.fromList(ZipEncoder().encode(archive));'
     if s.count(anchor) != 1 or 'pngAudit' in s:

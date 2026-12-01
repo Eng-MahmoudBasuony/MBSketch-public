@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/presentation/drawing_order/drawing_order_controls.dart';
-import 'package:mbsketch/presentation/drawing_order/drawing_order_overlay.dart';
+import 'package:mbsketch/features/drawing_order/presentation/order_editor/widgets/drawing_order_controls.dart';
+import 'package:mbsketch/features/drawing_order/presentation/order_editor/widgets/drawing_order_overlay.dart';
 
 void main() {
   DrawingOrderControls controls({

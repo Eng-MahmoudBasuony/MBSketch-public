@@ -7,6 +7,8 @@ import shutil
 import subprocess
 import text_cache_observer
 
+from qa_source_layout import write_qa_template, resolve_source_file
+
 ROOT = Path(__file__).resolve().parents[2]
 
 def main():
@@ -33,7 +35,7 @@ def main():
         path = runner / 'pubspec.yaml'; original = path.read_text()
         path.write_text(original.replace(f'    path: {ROOT}\n', f'    path: {checkout}\n', 1))
         subprocess.run(['flutter', 'pub', 'get'], cwd=runner, check=True)
-        shutil.copyfile(ROOT / 'tool/profiling/text_cache.dart.template', runner / 'integration_test/text_cache_test.dart')
+        write_qa_template(ROOT / 'tool/profiling/text_cache.dart.template', runner / 'integration_test/text_cache_test.dart', checkout)
         output.parent.mkdir(parents=True, exist_ok=True)
         driver = runner / 'test_driver/text_cache_driver.dart'
         driver.write_text("import 'dart:convert';\nimport 'dart:io';\nimport 'package:integration_test/integration_test_driver.dart';\n"

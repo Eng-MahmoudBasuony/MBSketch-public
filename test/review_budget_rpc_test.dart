@@ -2,7 +2,7 @@ import 'dart:io';
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/script_studio/infrastructure/codex_rpc_client.dart';
+import 'package:mbsketch/features/script_studio/data/codex_rpc_client.dart';
 
 import 'support/review_budget_rpc.dart';
 

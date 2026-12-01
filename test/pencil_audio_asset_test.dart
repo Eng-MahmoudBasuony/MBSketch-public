@@ -5,7 +5,7 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/engine/built_in_templates.dart';
+import 'package:mbsketch/features/library/data/built_in_templates.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
