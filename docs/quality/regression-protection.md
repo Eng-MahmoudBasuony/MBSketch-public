@@ -49,13 +49,16 @@ publication still follows owner authorization and the release workflow.
 
 The `Permanent regression catalog` GitHub workflow checks catalog integrity and
 its Python tests on pull requests or manual dispatch. It **does not run Flutter,
-native playback, performance or visual acceptance**, and has not been executed on
-GitHub in this local change. Once publication is authorized, configure this job
-as a required branch check if repository protection is desired. No remote branch
-protection or workflow dispatch was performed here.
+native playback, performance or visual acceptance**. The public quality workflow
+also validates metadata and the catalog, selects affected Flutter tests and runs
+analysis for runtime changes. See [affected checks](affected-checks.md) for the
+dependency graph, conservative complete-gate fallbacks and retained artifacts.
+Branch-protection settings are managed separately; require the planning check as
+well as applicable execution checks if enabling protection.
 
-Shared engine, storage, localization, export or cross-feature edits still require
-the complete suite and Release build, not just a focused contract. Visual/audio
+Shared engine, storage, localization, export or cross-feature edits select their
+transitive test consumers. Unmapped runtime/build inputs and release preparation
+retain the complete suite and Release build. Visual/audio
 and performance changes additionally require representative native playback,
 listening and matched Profile measurements; golden pixels or mock audio alone do
 not establish these properties. Preserve failed evidence instead of replacing it
@@ -71,7 +74,7 @@ acceptance and required remote checks complement the automated guard.
 
 ## Regression checklist
 
-Record the behavior each fix must preserve, an automated test, and stable fixtures when needed. Run the relevant contracts before accepting a related change. Shared changes also require the full test suite and a release build.
+Record the behavior each fix must preserve, an automated test, and stable fixtures when needed. Run the relevant contracts and affected consumers before accepting a related change. Unqualified impact and release preparation require the complete suite and a release build.
 
 Missing test files or failed checks stop release preparation. Listening, visual review, and performance measurements require separate checks. Keep existing regression assertions intact when implementing a fix.
 

@@ -4,22 +4,71 @@ on:
   workflow_dispatch:
     inputs:
       suite:
-        description: Full quality gate or focused hosted-failure diagnosis
+        description: Complete pre-release gate or focused diagnostics
         type: choice
         options: [full, hosted-failures, visuals, exports]
         default: full
 permissions:
   contents: read
 concurrency:
-  group: public-quality-${{ github.event_name }}-${{ github.ref }}-${{ inputs.suite || 'full' }}
+  group: public-quality-${{ github.event_name }}-${{ github.ref }}-${{ inputs.suite || 'affected' }}
   cancel-in-progress: true
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      plan: ${{ steps.select.outputs.plan }}
+      run-flutter: ${{ steps.select.outputs.run-flutter }}
+      build-macos: ${{ steps.select.outputs.build-macos }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 2
+      - name: Check release metadata and registered coverage
+        run: |
+          python3 tool/sync_releases.py --check
+          python3 tool/regression/check.py
+      - name: Test impact selection and source dependency parsing
+        run: |
+          python3 -m unittest discover -s tool/ci -p 'test_*.py'
+          python3 -m unittest discover -s tool/architecture -p 'test_check_structure.py'
+      - name: Select affected checks
+        id: select
+        env:
+          QUALITY_SUITE: ${{ inputs.suite || 'affected' }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python3 tool/ci/plan_quality.py --suite "$QUALITY_SUITE" --base "$BASE_SHA" \
+            --output artifacts/hosted-quality/test-plan.json --github-output "$GITHUB_OUTPUT"
+      - name: Retain test selection and reasons
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: quality-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/hosted-quality/test-plan.json
+          retention-days: 14
   macos:
+    needs: plan
+    if: needs.plan.outputs.run-flutter == 'true'
     name: ${{ github.event_name == 'workflow_dispatch' && inputs.suite != 'full' && 'macos-diagnostics' || 'macos' }}
     runs-on: macos-15
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7.0.1
+      - name: Restore source-qualified test plan
+        env:
+          QUALITY_PLAN: ${{ needs.plan.outputs.plan }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, subprocess
+          plan = json.loads(os.environ['QUALITY_PLAN'])
+          head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          if plan['head'] != head:
+              raise SystemExit('Test plan checkout mismatch')
+          output = pathlib.Path('artifacts/hosted-quality/test-plan.json')
+          output.parent.mkdir(parents=True, exist_ok=True)
+          output.write_text(json.dumps(plan, indent=2) + '\n')
+          PY
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.47.9'
@@ -38,38 +87,14 @@ jobs:
             ffprobe -version
           } > artifacts/hosted-quality/environment.log 2>&1
       - run: flutter pub get --enforce-lockfile
-      - run: python3 tool/sync_releases.py --check
-      - run: python3 tool/regression/check.py
       - run: flutter analyze
       - name: Run tests without suppressing failures
         env:
-          QUALITY_SUITE: ${{ inputs.suite || 'full' }}
           CI_DIAGNOSTICS_DIR: artifacts/hosted-quality/export-probes
         run: |
-          visual_tests=(
-            test/startup_view_test.dart
-            test/layers/layers_workspace_test.dart
-            test/project_settings/project_settings_dialog_test.dart
-            test/svg_import_widget_test.dart
-            test/text_operation_widget_test.dart
-          )
-          export_tests=(
-            test/export_probe_test.dart
-            test/focus_export_test.dart
-            test/platform_export_native_test.dart
-          )
-          case "$QUALITY_SUITE" in
-            full) tests=() ;;
-            visuals) tests=("${visual_tests[@]}") ;;
-            exports) tests=("${export_tests[@]}") ;;
-            hosted-failures)
-              tests=("${visual_tests[@]}" test/video_director_automatic_test.dart "${export_tests[@]}")
-              ;;
-            *) exit 2 ;;
-          esac
           set -o pipefail
-          flutter test --concurrency=1 --dart-define=NATIVE_EXPORT_TEST=true --reporter=expanded --file-reporter=json:artifacts/hosted-quality/tests.jsonl "${tests[@]}" 2>&1 | tee artifacts/hosted-quality/tests.log
-      - if: github.event_name != 'workflow_dispatch' || inputs.suite == 'full'
+          python3 tool/ci/run_tests.py --plan artifacts/hosted-quality/test-plan.json 2>&1 | tee artifacts/hosted-quality/tests.log
+      - if: needs.plan.outputs.build-macos == 'true'
         run: flutter build macos --release
       - name: Retain strict golden differences and diagnostics
         if: always()
