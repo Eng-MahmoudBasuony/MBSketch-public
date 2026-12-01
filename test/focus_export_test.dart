@@ -11,6 +11,8 @@ import 'package:mbsketch/core/rendering/export_timeline.dart';
 import 'package:mbsketch/core/media/export_service.dart';
 import 'package:mbsketch/features/focus/domain/focus_effect.dart';
 
+import 'support/export_probe.dart';
+
 class _Paths extends PathProviderPlatform {
   _Paths(this.path);
   final String path;
@@ -76,21 +78,29 @@ void main() {
           await file.writeAsBytes(
             await ExportService().proRes(plan, renderer, (_) {}),
           );
-          final probe = await Process.run('ffprobe', [
+          final probeArguments = [
             '-v',
             'error',
             '-select_streams',
             'v:0',
             '-show_entries',
-            'stream=nb_frames',
+            'stream=codec_type,nb_frames',
             '-of',
-            'csv=p=0',
+            'json',
             file.path,
-          ]);
-          expect(probe.exitCode, 0);
+          ];
+          final probe = await Process.run('ffprobe', probeArguments);
+          await retainExportProbeEvidence(
+            file,
+            name: multi ? 'focus-multi' : 'focus-single',
+            probeArguments: probeArguments,
+            probe: probe,
+          );
+          expect(probe.exitCode, 0, reason: '${probe.stderr}');
           expect(
-            int.parse((probe.stdout as String).trim().split(',').first),
+            exportedVideoFrameCount(probe.stdout as String),
             exportFrameCount(plan),
+            reason: '${probe.stdout}',
           );
           final samples = exportSamples(plan);
           for (final frameIndex in [0, 6, 12, 20]) {

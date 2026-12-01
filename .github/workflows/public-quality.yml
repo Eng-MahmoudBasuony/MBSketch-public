@@ -11,7 +11,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: public-quality-${{ github.event_name }}-${{ github.head_ref || github.ref }}-${{ inputs.suite || 'full' }}
+  group: public-quality-${{ github.event_name }}-${{ github.ref }}-${{ inputs.suite || 'full' }}
   cancel-in-progress: true
 jobs:
   macos:
@@ -60,6 +60,7 @@ jobs:
               if [[ "$QUALITY_SUITE" == hosted-failures ]]; then
                 tests+=(
                   test/video_director_automatic_test.dart
+                  test/export_probe_test.dart
                   test/focus_export_test.dart
                   test/platform_export_native_test.dart
                 )

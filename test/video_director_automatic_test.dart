@@ -752,6 +752,10 @@ void main() {
           expect(editor.state.project, same(original));
         }
       },
+      // This exercises the real bounded dense-layout search in worker isolates.
+      // Shared macOS runners take over 40 seconds; the default 30-second limit
+      // tears down the editor before the result and causes a stale-project error.
+      timeout: const Timeout(Duration(minutes: 2)),
     );
   }
 

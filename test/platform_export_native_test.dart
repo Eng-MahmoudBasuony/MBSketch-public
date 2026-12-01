@@ -12,6 +12,8 @@ import 'package:mbsketch/features/output_variants/domain/output_composition.dart
 import 'package:mbsketch/features/platform_export/data/export_delivery.dart';
 import 'package:mbsketch/core/media/export_service.dart';
 
+import 'support/export_probe.dart';
+
 class _Paths extends PathProviderPlatform {
   _Paths(this.path);
   final String path;
@@ -76,7 +78,7 @@ void main() {
         );
         final file = File('${directory.path}/${destination.id}.mp4');
         await file.writeAsBytes(bytes);
-        final probe = await Process.run('ffprobe', [
+        final probeArguments = [
           '-v',
           'error',
           '-show_entries',
@@ -84,7 +86,15 @@ void main() {
           '-of',
           'json',
           file.path,
-        ]);
+        ];
+        final probe = await Process.run('ffprobe', probeArguments);
+        await retainExportProbeEvidence(
+          file,
+          name: 'platform-${destination.id}',
+          probeArguments: probeArguments,
+          probe: probe,
+          h264: true,
+        );
         expect(probe.exitCode, 0, reason: probe.stderr.toString());
         final video =
             (jsonDecode(probe.stdout as String)['streams'] as List).first;
