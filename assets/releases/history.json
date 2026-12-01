@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.8.180",
+    "build": 245,
+    "en": [
+      "Correct BT.709 SDR color metadata in videos exported for YouTube and social platforms, keeping frame and container tags consistent with newer encoding tools."
+    ],
+    "ar": [
+      "تصحيح بيانات ألوان SDR بنظام BT.709 في الفيديوهات المصدّرة لمنصّات يوتيوب والتواصل الاجتماعي، مع توحيد بيانات الفريمات وملف الفيديو عند استخدام أدوات الترميز الأحدث."
+    ]
+  },
+  {
     "version": "0.8.179",
     "build": 244,
     "en": [

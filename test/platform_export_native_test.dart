@@ -96,6 +96,11 @@ void main() {
           h264: true,
         );
         expect(probe.exitCode, 0, reason: probe.stderr.toString());
+        // ffprobe 8 can merge correct H.264 VUI over unspecified MP4 colr
+        // values; check the actual container independently of probe version.
+        expect(mp4AvcColorDescriptions(bytes), [
+          (primaries: 1, transfer: 1, matrix: 1, fullRange: false),
+        ]);
         final video =
             (jsonDecode(probe.stdout as String)['streams'] as List).first;
         expect(video['codec_name'], 'h264');

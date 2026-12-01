@@ -24,7 +24,10 @@ class Mp4Encoding {
     '-sc_threshold',
     '0',
     '-vf',
-    'scale=out_color_matrix=bt709:out_range=tv',
+    // Match frame metadata to the conversion and codec VUI. Recent FFmpeg
+    // muxers take the MP4 colr values from the filter graph, not codec flags.
+    'scale=out_color_matrix=bt709:out_range=tv,'
+        'setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709',
     '-color_primaries',
     'bt709',
     '-color_trc',

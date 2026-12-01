@@ -1,3 +1,7 @@
+# 0.8.180
+
+- Correct BT.709 SDR color metadata in videos exported for YouTube and social platforms, keeping frame and container tags consistent with newer encoding tools.
+
 # 0.8.179
 
 - Read the installed version and build from application package metadata in About and Open-source licenses. Keep offline release notes in the bundled archive, match notes to the installed build, and handle missing metadata or history without displaying another release as installed.

@@ -6,7 +6,7 @@ on:
       suite:
         description: Full quality gate or focused hosted-failure diagnosis
         type: choice
-        options: [full, hosted-failures, visuals]
+        options: [full, hosted-failures, visuals, exports]
         default: full
 permissions:
   contents: read
@@ -46,25 +46,24 @@ jobs:
           QUALITY_SUITE: ${{ inputs.suite || 'full' }}
           CI_DIAGNOSTICS_DIR: artifacts/hosted-quality/export-probes
         run: |
-          tests=()
+          visual_tests=(
+            test/startup_view_test.dart
+            test/layers/layers_workspace_test.dart
+            test/project_settings/project_settings_dialog_test.dart
+            test/svg_import_widget_test.dart
+            test/text_operation_widget_test.dart
+          )
+          export_tests=(
+            test/export_probe_test.dart
+            test/focus_export_test.dart
+            test/platform_export_native_test.dart
+          )
           case "$QUALITY_SUITE" in
-            full) ;;
-            visuals|hosted-failures)
-              tests=(
-                test/startup_view_test.dart
-                test/layers/layers_workspace_test.dart
-                test/project_settings/project_settings_dialog_test.dart
-                test/svg_import_widget_test.dart
-                test/text_operation_widget_test.dart
-              )
-              if [[ "$QUALITY_SUITE" == hosted-failures ]]; then
-                tests+=(
-                  test/video_director_automatic_test.dart
-                  test/export_probe_test.dart
-                  test/focus_export_test.dart
-                  test/platform_export_native_test.dart
-                )
-              fi
+            full) tests=() ;;
+            visuals) tests=("${visual_tests[@]}") ;;
+            exports) tests=("${export_tests[@]}") ;;
+            hosted-failures)
+              tests=("${visual_tests[@]}" test/video_director_automatic_test.dart "${export_tests[@]}")
               ;;
             *) exit 2 ;;
           esac
