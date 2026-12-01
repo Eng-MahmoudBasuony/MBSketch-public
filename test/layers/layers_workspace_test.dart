@@ -1,4 +1,5 @@
 import '../support/async_test_driver.dart';
+import '../support/numeric_field_finder.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -14,7 +15,6 @@ import 'package:mbsketch/features/layers/presentation/layer_move/layer_move_dial
 import 'package:mbsketch/features/layers/presentation/layer_panel/layer_reveal_intent.dart';
 import 'package:mbsketch/features/layers/presentation/layer_panel/widgets/revealable_layer_list.dart';
 import 'package:mbsketch/features/design_system/presentation/theme/mbsketch_themes.dart';
-import 'package:mbsketch/features/design_system/presentation/fields/numeric_field.dart';
 import 'package:mbsketch/features/layers/presentation/layer_panel/layer_panel_cubit.dart';
 
 import 'layer_operations_test.dart' show svg;
@@ -152,11 +152,10 @@ void main() {
               expect(editor.state.selection, {'g19', 'g17'});
               expect(editor.canUndo, isFalse);
               final adjustment = find.descendant(
-                of: find.byWidgetPredicate(
-                  (w) => w is NumericField && w.label == 'Adjustment',
-                ),
+                of: numericFieldByLabel('Adjustment'),
                 matching: find.byType(TextField),
               );
+              expect(adjustment, findsOneWidget);
               await tester.ensureVisible(adjustment);
               await tester.enterText(adjustment, 'NaN');
               await tester.pumpAndSettle();
@@ -209,11 +208,10 @@ void main() {
               );
               await tester.pumpAndSettle();
               final position = find.descendant(
-                of: find.byWidgetPredicate(
-                  (w) => w is NumericField && w.label == 'Drawing position',
-                ),
+                of: numericFieldByLabel('Drawing position'),
                 matching: find.byType(TextField),
               );
+              expect(position, findsOneWidget);
               await tester.enterText(position, '2.5');
               await tester.pumpAndSettle();
               final applyMove = find.widgetWithText(

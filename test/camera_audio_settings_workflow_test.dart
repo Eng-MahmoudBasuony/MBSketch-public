@@ -1,4 +1,5 @@
 import 'support/arb_catalog.dart';
+import 'support/numeric_field_finder.dart';
 
 import 'support/async_test_driver.dart';
 
@@ -46,9 +47,12 @@ class SettingsApplicationFixture {
   Future<void> number(String label, double value) async {
     final finder = find.descendant(
       of: dialog,
-      matching: find.byWidgetPredicate(
-        (w) => w is NumericField && w.label == label,
-      ),
+      matching: numericFieldByLabel(label),
+    );
+    expect(
+      finder,
+      findsOneWidget,
+      reason: 'Expected the rendered $label field.',
     );
     // Existing actual NumericField intent; label is often below the preview.
     tester.widget<NumericField>(finder).onChanged(value);
