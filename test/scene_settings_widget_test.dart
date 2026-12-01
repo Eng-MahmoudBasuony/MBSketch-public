@@ -1,3 +1,5 @@
+import 'support/arb_catalog.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/scene_settings/presentation/scene_settings/scene_settings_cubit.dart';
@@ -31,7 +33,12 @@ void main() {
         final current = f.editor.state.project;
         await f.action('Apply');
         expect(
-          find.text(f.window.tr(sceneSettingsConflict) as String),
+          find.text(
+            expectedUiText(
+              f.window.context as BuildContext,
+              sceneSettingsConflict,
+            ),
+          ),
           findsOneWidget,
         );
         expect(f.editor.state.project, same(current));

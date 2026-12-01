@@ -1,3 +1,4 @@
+import 'package:mbsketch/l10n/app_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -62,8 +63,6 @@ class ExportDialog extends StatelessWidget {
     }, initialFormat: initialFormat),
     child: BlocBuilder<ExportChoiceCubit, ExportChoiceState>(
       builder: (context, state) {
-        final ar = Localizations.localeOf(context).languageCode == 'ar';
-        String t(String en, String arabic) => ar ? arabic : en;
         final colors = Theme.of(context).colorScheme;
         Widget option(
           String id,
@@ -167,7 +166,7 @@ class ExportDialog extends StatelessWidget {
             children: [
               Icon(Icons.movie_creation_outlined, color: colors.primary),
               const SizedBox(width: 12),
-              Expanded(child: Text(t('Export your project', 'تصدير مشروعك'))),
+              Expanded(child: Text(context.l10n.exportProject)),
             ],
           ),
           content: SizedBox(
@@ -188,10 +187,7 @@ class ExportDialog extends StatelessWidget {
                   ExportSummary(settings: settings, duration: duration),
                   const SizedBox(height: 16),
                   Text(
-                    t(
-                      'Choose the format that fits your next step.',
-                      'اختر الصيغة الأنسب لاستخدامك.',
-                    ),
+                    context.l10n.chooseFormatFitsNextStep,
                     style: TextStyle(color: colors.onSurfaceVariant),
                   ),
                   const SizedBox(height: 16),
@@ -199,79 +195,42 @@ class ExportDialog extends StatelessWidget {
                     'mp4',
                     Icons.play_circle_outline,
                     'MP4 · H.264',
-                    t(
-                      'Ready to share on social media or play on most devices.',
-                      'للمشاركة على المنصات وتشغيل الفيديو على معظم الأجهزة.',
-                    ),
-                    t(
-                      'Compact video • Includes audio',
-                      'فيديو بحجم مناسب • يشمل الصوت',
-                    ),
+                    context.l10n.readyShareOnSocialMediaPlayOnMostDevices,
+                    context.l10n.compactVideoIncludesAudio,
                     settings.isTransparent
-                        ? t(
-                            'MP4 cannot preserve transparency. Choose MOV or PNG.',
-                            'MP4 لا يحفظ الشفافية. اختر MOV أو PNG.',
-                          )
+                        ? context.l10n.mp4CannotPreserveTransparencyChooseMovPng
                         : !mp4
-                        ? t(
-                            'Unavailable on this platform.',
-                            'غير متاح على هذه المنصة.',
-                          )
+                        ? context.l10n.exportUnavailableOnPlatform
                         : null,
                   ),
                   option(
                     'mov',
                     Icons.video_file_outlined,
                     'MOV · ${settings.movCodec.label}',
-                    t(
-                      'High-quality video for editing in Final Cut and other editors.',
-                      'فيديو عالي الجودة للمونتاج في Final Cut وبرامج التحرير.',
-                    ),
+                    context.l10n.highQualityVideoEditingFinalCutOtherEditors,
                     settings.isTransparent
-                        ? t(
-                            'Transparent background • Includes audio',
-                            'خلفية شفافة • يشمل الصوت',
-                          )
-                        : t(
-                            'Editing quality • Larger file • Includes audio',
-                            'جودة للمونتاج • حجم أكبر • يشمل الصوت',
-                          ),
+                        ? context.l10n.transparentBackgroundIncludesAudio
+                        : context.l10n.editingQualityLargerFileIncludesAudio,
                     settings.isTransparent && !settings.movCodec.supportsAlpha
-                        ? t(
-                            'Choose ProRes 4444 in Project Settings for alpha.',
-                            'اختار ProRes 4444 في إعدادات المشروع للشفافية.',
-                          )
+                        ? context.l10n.chooseProRes4444ProjectSettingsAlpha
                         : !proRes
-                        ? t(
-                            'Unavailable on this platform.',
-                            'غير متاح على هذه المنصة.',
-                          )
+                        ? context.l10n.exportUnavailableOnPlatform
                         : null,
                   ),
                   option(
                     'zip',
                     Icons.photo_library_outlined,
-                    t('PNG frames · ZIP', 'إطارات PNG · ZIP'),
-                    t(
-                      'A numbered image sequence for compositing and animation workflows.',
-                      'تسلسل صور مرقّم للتركيب والتحريك داخل برامج المونتاج.',
-                    ),
+                    context.l10n.pngFramesZip,
+                    context
+                        .l10n
+                        .numberedImageSequenceCompositingAnimationWorkflows,
                     settings.isTransparent
-                        ? t(
-                            'Preserves transparency • No audio',
-                            'يحفظ الشفافية • بدون صوت',
-                          )
-                        : t(
-                            'Lossless images • No audio',
-                            'صور بدون فقد جودة • بدون صوت',
-                          ),
+                        ? context.l10n.preservesTransparencyNoAudio
+                        : context.l10n.losslessImagesNoAudio,
                     null,
                   ),
                   Text(
-                    t(
-                      'You’ll choose the file name and destination after rendering.',
-                      'ستختار اسم الملف ومكان حفظه بعد تجهيز التصدير.',
-                    ),
+                    context.l10n.youLlChooseFileNameDestinationAfterRendering,
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ],
@@ -282,14 +241,14 @@ class ExportDialog extends StatelessWidget {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: Text(t('Cancel', 'إلغاء')),
+              child: Text(context.l10n.cancel),
             ),
             FilledButton.icon(
               onPressed: canExport
                   ? () => Navigator.pop(context, state.format)
                   : null,
               icon: const Icon(Icons.file_download_outlined),
-              label: Text(t('Start export', 'بدء التصدير')),
+              label: Text(context.l10n.startExport),
             ),
           ],
         );
@@ -303,7 +262,6 @@ class ExportProgressContent extends StatelessWidget {
   final double progress;
   @override
   Widget build(BuildContext context) {
-    final ar = Localizations.localeOf(context).languageCode == 'ar';
     final colors = Theme.of(context).colorScheme;
     return SizedBox(
       width: 420,
@@ -329,19 +287,13 @@ class ExportProgressContent extends StatelessWidget {
           const SizedBox(height: 16),
           Text(
             progress < 1
-                ? (ar
-                      ? 'جارٍ تجهيز إطارات مشروعك…'
-                      : 'Rendering your project frames…')
-                : (ar
-                      ? 'جارٍ إنهاء وتجهيز ملف التصدير…'
-                      : 'Finalizing the export file…'),
+                ? (context.l10n.renderingProjectFrames)
+                : (context.l10n.finalizingExportFile),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 8),
           Text(
-            ar
-                ? 'سيظهر اختيار مكان الحفظ بعد اكتمال التجهيز.'
-                : 'Choose where to save when rendering is complete.',
+            context.l10n.chooseWhereSaveWhenRenderingComplete,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodySmall,
           ),

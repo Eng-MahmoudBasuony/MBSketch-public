@@ -1,3 +1,5 @@
+import 'support/arb_catalog.dart';
+
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -13,7 +15,6 @@ import 'package:mbsketch/features/segment_preview/presentation/preview_range/pre
 import 'package:mbsketch/features/timeline_view/presentation/timeline/timeline_panel.dart';
 import 'package:mbsketch/features/timeline_view/presentation/timeline/timeline_view_cubit.dart';
 import 'package:mbsketch/features/timeline_view/presentation/timeline/timeline_time_label.dart';
-import 'package:mbsketch/l10n/app_strings.dart';
 import 'package:mbsketch/features/editor/presentation/editor_window/editor_app.dart';
 import 'package:mbsketch/app/bootstrap/mbsketch_app.dart';
 import 'package:mbsketch/features/timeline_view/presentation/timeline/widgets/timeline_strip.dart';
@@ -120,7 +121,7 @@ void main() {
           final clock = window.previewTime;
           final original = editor.state.project;
           editor.saved();
-          String tr(String s) => locale == 'ar' ? arabicStrings[s] ?? s : s;
+          String tr(String s) => locale == 'ar' ? arbArabicStrings[s] ?? s : s;
           TimelineStrip strip() =>
               tester.widget<TimelineStrip>(find.byType(TimelineStrip));
           TimelinePanel panel() =>

@@ -126,9 +126,7 @@ class _VideoLibraryDialogState extends State<_VideoLibraryDialog> {
       // The Cubit owns stale validation; leave the existing document intact.
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
-            context.tr('The video changed. Reopen library insertion.'),
-          ),
+          content: Text(context.l10n.videoChangedReopenLibraryInsertion),
         ),
       );
     }
@@ -140,7 +138,7 @@ class _VideoLibraryDialogState extends State<_VideoLibraryDialog> {
   ) => BlocBuilder<VideoLibraryDraftCubit, VideoLibraryDraftState>(
     bloc: widget.draft,
     builder: (context, state) => AlertDialog(
-      title: Text(context.tr('Add a library annotation')),
+      title: Text(context.l10n.addLibraryAnnotation),
       content: SizedBox(
         width: 800,
         height: MediaQuery.sizeOf(context).height * .6,
@@ -151,19 +149,16 @@ class _VideoLibraryDialogState extends State<_VideoLibraryDialog> {
                     controller: search,
                     onChanged: query,
                     decoration: InputDecoration(
-                      labelText: context.tr('Search library'),
+                      labelText: context.l10n.searchLibrary,
                       prefixIcon: const Icon(Icons.search),
                     ),
                   ),
                   SegmentedButton<int>(
                     segments: [
-                      ButtonSegment(
-                        value: 0,
-                        label: Text(context.tr('Shapes')),
-                      ),
+                      ButtonSegment(value: 0, label: Text(context.l10n.shapes)),
                       ButtonSegment(
                         value: 1,
-                        label: Text(context.tr('Graphics')),
+                        label: Text(context.l10n.graphics),
                       ),
                     ],
                     selected: {tab},
@@ -173,14 +168,12 @@ class _VideoLibraryDialogState extends State<_VideoLibraryDialog> {
                   ),
                   if (state.preparing) const LinearProgressIndicator(),
                   if (catalogFailed)
-                    Text(context.tr('Library artwork could not be prepared.')),
+                    Text(context.l10n.libraryArtworkCouldNotPrepared),
                   if (state.error != null)
                     Text(
-                      context.tr(
-                        state.stale
-                            ? 'The video changed. Reopen library insertion.'
-                            : 'Library artwork could not be prepared.',
-                      ),
+                      (state.stale
+                          ? context.l10n.videoChangedReopenLibraryInsertion
+                          : context.l10n.libraryArtworkCouldNotPrepared),
                     ),
                   Expanded(
                     child: AbsorbPointer(
@@ -212,16 +205,16 @@ class _VideoLibraryDialogState extends State<_VideoLibraryDialog> {
                 child: Column(
                   children: [
                     Text(
-                      context.tr(
-                        'Draw a box where this annotation should appear. Its proportions are preserved.',
-                      ),
+                      context
+                          .l10n
+                          .drawBoxWhereAnnotationShouldAppearProportionsPreserved,
                     ),
                     TextButton.icon(
                       onPressed: state.stale
                           ? null
                           : () => intent(widget.draft.reset),
                       icon: const Icon(Icons.arrow_back),
-                      label: Text(context.tr('Choose another graphic')),
+                      label: Text(context.l10n.chooseAnotherGraphic),
                     ),
                     VideoDialogViewport(
                       aspectRatio:
@@ -273,11 +266,7 @@ class _VideoLibraryDialogState extends State<_VideoLibraryDialog> {
                       ),
                     ),
                     if (state.stale)
-                      Text(
-                        context.tr(
-                          'The video changed. Reopen library insertion.',
-                        ),
-                      ),
+                      Text(context.l10n.videoChangedReopenLibraryInsertion),
                   ],
                 ),
               ),
@@ -285,11 +274,11 @@ class _VideoLibraryDialogState extends State<_VideoLibraryDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context, false),
-          child: Text(context.tr('Cancel')),
+          child: Text(context.l10n.cancel),
         ),
         FilledButton(
           onPressed: state.canApply ? confirm : null,
-          child: Text(context.tr('Add annotation')),
+          child: Text(context.l10n.addAnnotation),
         ),
       ],
     ),

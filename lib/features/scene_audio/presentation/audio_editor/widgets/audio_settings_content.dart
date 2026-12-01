@@ -41,7 +41,7 @@ class AudioSettingsContent extends StatelessWidget {
         children: [
           if (onDrawingOnly != null)
             SwitchListTile.adaptive(
-              title: const LText('Only while drawing'),
+              title: const LText(AppString.onlyWhileDrawing),
               value: drawingOnly,
               onChanged: onDrawingOnly,
             ),
@@ -69,23 +69,21 @@ class AudioSettingsContent extends StatelessWidget {
           ),
           const SettingsSection('Audio trim'),
           NumericField(
-            label: 'Trim start (seconds)',
+            label: context.l10n.trimStartSeconds,
             value: start,
             onChanged: onStart,
           ),
           const SizedBox(height: 10),
           NumericField(
-            label: 'Trim end (seconds)',
+            label: context.l10n.trimEndSeconds,
             value: end,
             onChanged: onEnd,
           ),
           const SizedBox(height: 8),
           Text(
-            context.tr(
-              valid
-                  ? 'Use 0 to play to the end of the audio.'
-                  : 'Audio trim end must follow its start.',
-            ),
+            (valid
+                ? context.l10n.use0PlayEndAudio
+                : context.l10n.audioTrimEndMustFollowStart),
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
               color: valid ? colors.onSurfaceVariant : colors.error,
             ),
@@ -96,14 +94,14 @@ class AudioSettingsContent extends StatelessWidget {
             TextButton.icon(
               onPressed: onManageClips,
               icon: const Icon(Icons.queue_music),
-              label: const LText('Manage scene audio clips'),
+              label: const LText(AppString.manageSceneAudioClips),
             ),
           const SizedBox(height: 12),
           TextButton.icon(
             onPressed: onRemove,
             style: TextButton.styleFrom(foregroundColor: colors.error),
             icon: const Icon(Icons.delete_outline_rounded, size: 20),
-            label: Text(context.tr('Remove audio')),
+            label: Text(context.l10n.removeAudio),
           ),
         ],
       ),

@@ -62,112 +62,109 @@ class DesignProfilesDialog extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      BlocBuilder<DesignProfilesCubit, DesignProfilesState>(
-        bloc: catalog,
-        builder: (context, state) => AlertDialog(
-          title: Text(context.tr('Design profiles')),
-          content: SizedBox(
-            width: 560,
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    context.tr(
-                      'Profiles include fonts, drawing style and AI reference images. Using a profile affects the next plan; existing artwork and manual edits stay unchanged.',
-                    ),
-                  ),
-                  if (state.loading || state.saving)
-                    const LinearProgressIndicator(),
-                  if (state.failed)
-                    Text(
-                      context.tr(
-                        'Could not load or save profiles. Your saved catalog was kept.',
-                      ),
-                    ),
-                  if (!state.loaded && !state.loading)
-                    TextButton(
-                      onPressed: catalog.load,
-                      child: Text(context.tr('Retry')),
-                    ),
-                  for (final profile in state.profiles)
-                    ListTile(
-                      title: Text(designProfileLabel(context, profile)),
-                      subtitle: Text(
-                        '${profile.references.length} / $designReferenceLimit',
-                      ),
-                      leading: profile.references.isEmpty
-                          ? const Icon(Icons.palette_outlined)
-                          : Image.memory(
-                              profile.references.first.png,
-                              width: 48,
-                              height: 48,
-                              fit: BoxFit.contain,
-                              errorBuilder: (_, _, _) =>
-                                  const Icon(Icons.broken_image_outlined),
-                            ),
-                      onTap: state.saving
-                          ? null
-                          : () => Navigator.pop(context, profile),
-                      trailing: Wrap(
-                        children: [
-                          IconButton(
-                            tooltip: context.tr('Edit'),
-                            icon: const Icon(Icons.edit_outlined),
-                            onPressed: state.saving
-                                ? null
-                                : () => _edit(context, profile),
-                          ),
-                          IconButton(
-                            tooltip: context.tr('Delete'),
-                            icon: const Icon(Icons.delete_outline),
-                            onPressed: state.saving
-                                ? null
-                                : () => catalog.remove(profile.id),
-                          ),
-                        ],
-                      ),
-                    ),
-                  if (defaultProfile case final preset?)
-                    _DefaultStyleChoice(
-                      profile: preset,
-                      saving: state.saving,
-                      canCustomize:
-                          state.loaded &&
-                          !state.saving &&
-                          state.profiles.length < designProfileLimit,
-                      onCustomize: (copy) => _edit(context, copy),
-                    ),
-                ],
+  Widget build(
+    BuildContext context,
+  ) => BlocBuilder<DesignProfilesCubit, DesignProfilesState>(
+    bloc: catalog,
+    builder: (context, state) => AlertDialog(
+      title: Text(context.l10n.designProfiles),
+      content: SizedBox(
+        width: 560,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                context
+                    .l10n
+                    .profilesIncludeFontsDrawingStyleAiReferenceImagesUsingProfileAffectsNext,
               ),
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed:
-                  state.loaded &&
-                      !state.saving &&
-                      state.profiles.length < designProfileLimit
-                  ? () => _edit(
-                      context,
-                      DesignProfile(
-                        id: newId(),
-                        name: context.tr('New profile'),
-                        design: design,
+              if (state.loading || state.saving)
+                const LinearProgressIndicator(),
+              if (state.failed)
+                Text(context.l10n.couldNotLoadSaveProfilesSavedCatalogKept),
+              if (!state.loaded && !state.loading)
+                TextButton(
+                  onPressed: catalog.load,
+                  child: Text(context.l10n.retry),
+                ),
+              for (final profile in state.profiles)
+                ListTile(
+                  title: Text(designProfileLabel(context, profile)),
+                  subtitle: Text(
+                    '${profile.references.length} / $designReferenceLimit',
+                  ),
+                  leading: profile.references.isEmpty
+                      ? const Icon(Icons.palette_outlined)
+                      : Image.memory(
+                          profile.references.first.png,
+                          width: 48,
+                          height: 48,
+                          fit: BoxFit.contain,
+                          errorBuilder: (_, _, _) =>
+                              const Icon(Icons.broken_image_outlined),
+                        ),
+                  onTap: state.saving
+                      ? null
+                      : () => Navigator.pop(context, profile),
+                  trailing: Wrap(
+                    children: [
+                      IconButton(
+                        tooltip: context.l10n.edit,
+                        icon: const Icon(Icons.edit_outlined),
+                        onPressed: state.saving
+                            ? null
+                            : () => _edit(context, profile),
                       ),
-                    )
-                  : null,
-              child: Text(context.tr('Save current design as profile')),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: Text(context.tr('Close')),
-            ),
-          ],
+                      IconButton(
+                        tooltip: context.l10n.delete,
+                        icon: const Icon(Icons.delete_outline),
+                        onPressed: state.saving
+                            ? null
+                            : () => catalog.remove(profile.id),
+                      ),
+                    ],
+                  ),
+                ),
+              if (defaultProfile case final preset?)
+                _DefaultStyleChoice(
+                  profile: preset,
+                  saving: state.saving,
+                  canCustomize:
+                      state.loaded &&
+                      !state.saving &&
+                      state.profiles.length < designProfileLimit,
+                  onCustomize: (copy) => _edit(context, copy),
+                ),
+            ],
+          ),
         ),
-      );
+      ),
+      actions: [
+        TextButton(
+          onPressed:
+              state.loaded &&
+                  !state.saving &&
+                  state.profiles.length < designProfileLimit
+              ? () => _edit(
+                  context,
+                  DesignProfile(
+                    id: newId(),
+                    name: context.l10n.newProfile,
+                    design: design,
+                  ),
+                )
+              : null,
+          child: Text(context.l10n.saveCurrentDesignAsProfile),
+        ),
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(context.l10n.close),
+        ),
+      ],
+    ),
+  );
 }
 
 /// The fixed preset loads independently of catalog I/O. A missing bundled
@@ -191,18 +188,14 @@ class _DefaultStyleChoice extends StatelessWidget {
       if (preset == null) {
         return snapshot.hasError
             ? Text(
-                context.tr(
-                  'Could not load the built-in style. Your saved profiles are still available.',
-                ),
+                context.l10n.couldNotLoadBuiltStyleSavedProfilesStillAvailable,
               )
-            : Text(context.tr('Loading default style…'));
+            : Text(context.l10n.loadingDefaultStyle);
       }
       return ListTile(
         title: Text(designProfileLabel(context, preset)),
         subtitle: Text(
-          context.tr('Built-in style · {count} references', {
-            'count': '${preset.references.length}',
-          }),
+          context.l10n.builtStyleReferences('${preset.references.length}'),
         ),
         leading: Image.memory(
           preset.references.first.png,
@@ -212,16 +205,16 @@ class _DefaultStyleChoice extends StatelessWidget {
         ),
         onTap: saving ? null : () => Navigator.pop(context, preset),
         trailing: IconButton(
-          tooltip: context.tr('Customize a copy'),
+          tooltip: context.l10n.customizeCopy,
           icon: const Icon(Icons.copy_outlined),
           onPressed: !canCustomize
               ? null
               : () => onCustomize(
                   DesignProfile(
                     id: newId(),
-                    name: context.tr('Copy of {name}', {
-                      'name': designProfileLabel(context, preset),
-                    }),
+                    name: context.l10n.copyOfName(
+                      designProfileLabel(context, preset),
+                    ),
                     design: preset.design,
                     direction: preset.direction,
                     references: preset.references,
@@ -273,7 +266,7 @@ class _ProfileEditorState extends State<_ProfileEditor> {
     builder: (context, state) => PopScope(
       canPop: !state.saving,
       child: AlertDialog(
-        title: Text(context.tr('Edit design profile')),
+        title: Text(context.l10n.editDesignProfile),
         content: SizedBox(
           width: 560,
           child: SingleChildScrollView(
@@ -286,7 +279,7 @@ class _ProfileEditorState extends State<_ProfileEditor> {
                   enabled: !state.busy,
                   maxLength: designProfileNameLimit,
                   decoration: InputDecoration(
-                    labelText: context.tr('Profile name'),
+                    labelText: context.l10n.profileName,
                   ),
                 ),
                 DropdownButton<String>(
@@ -294,11 +287,11 @@ class _ProfileEditorState extends State<_ProfileEditor> {
                   items: [
                     DropdownMenuItem(
                       value: classicStudioStyle,
-                      child: Text(context.tr('Classic line art')),
+                      child: Text(context.l10n.classicLineArt),
                     ),
                     DropdownMenuItem(
                       value: sketchStudioStyle,
-                      child: Text(context.tr('Colored sketchnote')),
+                      child: Text(context.l10n.coloredSketchnote),
                     ),
                   ],
                   onChanged: state.busy
@@ -314,13 +307,13 @@ class _ProfileEditorState extends State<_ProfileEditor> {
                   minLines: 2,
                   maxLines: 4,
                   decoration: InputDecoration(
-                    labelText: context.tr('AI drawing direction'),
+                    labelText: context.l10n.aiDrawingDirection,
                   ),
                 ),
                 Text(
-                  context.tr(
-                    'Reference images guide illustration style, not subjects or wording. Vector drawing preserves editable paths; texture requires image generation.',
-                  ),
+                  context
+                      .l10n
+                      .referenceImagesGuideIllustrationStyleNotSubjectsWordingVectorDrawingPreservesEditable,
                 ),
                 if (state.busy) const LinearProgressIndicator(),
                 for (final (index, ref) in state.profile.references.indexed)
@@ -342,14 +335,14 @@ class _ProfileEditorState extends State<_ProfileEditor> {
                               const SizedBox(width: 8),
                               Expanded(child: Text(ref.name)),
                               IconButton(
-                                tooltip: context.tr('Move up'),
+                                tooltip: context.l10n.moveUp,
                                 onPressed: state.busy || index == 0
                                     ? null
                                     : () => draft.move(index, -1),
                                 icon: const Icon(Icons.arrow_upward),
                               ),
                               IconButton(
-                                tooltip: context.tr('Move down'),
+                                tooltip: context.l10n.moveDown,
                                 onPressed:
                                     state.busy ||
                                         index ==
@@ -359,7 +352,7 @@ class _ProfileEditorState extends State<_ProfileEditor> {
                                 icon: const Icon(Icons.arrow_downward),
                               ),
                               IconButton(
-                                tooltip: context.tr('Delete'),
+                                tooltip: context.l10n.delete,
                                 onPressed: state.busy
                                     ? null
                                     : () => draft.remove(index),
@@ -373,9 +366,7 @@ class _ProfileEditorState extends State<_ProfileEditor> {
                             maxLength: designReferenceNoteLimit,
                             enabled: !state.busy,
                             decoration: InputDecoration(
-                              labelText: context.tr(
-                                'What to follow from this reference',
-                              ),
+                              labelText: context.l10n.whatFollowReference,
                             ),
                             onChanged: (value) => draft.note(index, value),
                           ),
@@ -391,16 +382,16 @@ class _ProfileEditorState extends State<_ProfileEditor> {
                       ? null
                       : _add,
                   icon: const Icon(Icons.add_photo_alternate_outlined),
-                  label: Text(context.tr('Add AI reference image')),
+                  label: Text(context.l10n.addAiReferenceImage),
                 ),
                 Text(
                   '${state.profile.references.length} / $designReferenceLimit',
                 ),
                 if (state.failed)
                   Text(
-                    context.tr(
-                      'Could not save or validate the profile. Your edits are kept. Check the name, images and storage, then retry.',
-                    ),
+                    context
+                        .l10n
+                        .couldNotSaveValidateProfileEditsKeptCheckNameImagesStorageThen,
                   ),
               ],
             ),
@@ -409,7 +400,7 @@ class _ProfileEditorState extends State<_ProfileEditor> {
         actions: [
           TextButton(
             onPressed: state.saving ? null : () => Navigator.pop(context),
-            child: Text(context.tr('Cancel')),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: state.busy
@@ -425,7 +416,7 @@ class _ProfileEditorState extends State<_ProfileEditor> {
                       }
                     }
                   },
-            child: Text(context.tr('Save')),
+            child: Text(context.l10n.save),
           ),
         ],
       ),

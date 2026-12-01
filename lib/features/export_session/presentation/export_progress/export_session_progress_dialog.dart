@@ -19,8 +19,8 @@ class ExportSessionProgressDialog extends StatelessWidget {
           child: AlertDialog(
             title: LText(
               state.phase == ExportSessionPhase.delivering
-                  ? 'Saving export'
-                  : 'Exporting video',
+                  ? AppString.savingExport
+                  : AppString.exportingVideo,
             ),
             content: ExportProgressContent(progress: state.progress),
             actions: [
@@ -30,7 +30,7 @@ class ExportSessionProgressDialog extends StatelessWidget {
                         !state.cancelRequested
                     ? session.cancel
                     : null,
-                child: const LText('Cancel export'),
+                child: const LText(AppString.cancelExport),
               ),
             ],
           ),

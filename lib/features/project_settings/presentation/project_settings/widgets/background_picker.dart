@@ -37,7 +37,7 @@ class BackgroundPicker extends StatelessWidget {
       children: [
         if (showTitle)
           const LText(
-            'Drawing background',
+            AppString.drawingBackground,
             style: TextStyle(fontWeight: FontWeight.w600),
           ),
         if (showTitle) const SizedBox(height: 8),
@@ -50,7 +50,9 @@ class BackgroundPicker extends StatelessWidget {
               Semantics(
                 selected: settings.boardBackground == background,
                 button: true,
-                label: context.tr(labels[background] ?? background.label),
+                label: context.localizeMessage(
+                  labels[background] ?? background.label,
+                ),
                 child: InkWell(
                   onTap: () => onChanged(background),
                   borderRadius: BorderRadius.circular(8),
@@ -153,7 +155,9 @@ class BackgroundPicker extends StatelessWidget {
                               : 6,
                         ),
                         Text(
-                          context.tr(labels[background] ?? background.label),
+                          context.localizeMessage(
+                            labels[background] ?? background.label,
+                          ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: Theme.of(context).textTheme.labelSmall,
@@ -169,15 +173,14 @@ class BackgroundPicker extends StatelessWidget {
           const Padding(
             padding: EdgeInsets.only(top: 8),
             child: LText(
-              'Checkerboard is a preview guide only. Export ProRes 4444 MOV for Final Cut, or PNG frames to keep transparency. MP4 cannot retain alpha.',
+              AppString
+                  .checkerboardPreviewGuideOnlyExportProRes4444MovFinalCutPng,
             ),
           ),
         if (settings.boardBackground == BoardBackground.parchment)
           const Padding(
             padding: EdgeInsets.only(top: 8),
-            child: LText(
-              'Paper fills the canvas. Artwork keeps its original colors.',
-            ),
+            child: LText(AppString.paperFillsCanvasArtworkKeepsOriginalColors),
           ),
       ],
     );

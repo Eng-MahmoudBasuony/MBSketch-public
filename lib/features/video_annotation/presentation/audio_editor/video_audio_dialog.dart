@@ -94,7 +94,7 @@ class _VideoAudioDialogState extends State<_VideoAudioDialog> {
       context,
       document: VideoNarrationLevelingDocument(widget.draft),
       description:
-          'Match added narration to a target level or a reference recording.',
+          context.l10n.matchAddedNarrationTargetLevelReferenceRecording,
       waveforms: widget.draft.reader.waveforms,
     );
   }
@@ -111,7 +111,7 @@ class _VideoAudioDialogState extends State<_VideoAudioDialog> {
       final busy = picking || state.busy;
       if (selected != null) {
         return AlertDialog(
-          title: const LText('Edit audio'),
+          title: const LText(AppString.editAudio),
           content: SizedBox(
             width: 640,
             height: MediaQuery.sizeOf(context).height * .65,
@@ -137,13 +137,13 @@ class _VideoAudioDialogState extends State<_VideoAudioDialog> {
       }
       final error = localError ?? state.error;
       return AlertDialog(
-        title: const LText('Video audio'),
+        title: const LText(AppString.videoAudio),
         content: SizedBox(
           width: 640,
           height: MediaQuery.sizeOf(context).height * .6,
           child: ListView(
             children: [
-              const LText('Original video audio'),
+              const LText(AppString.originalVideoAudio),
               AudioVolumeControl(
                 volume: state.originalVolume,
                 onChanged: busy || !widget.draft.original.source.hasAudio
@@ -151,18 +151,18 @@ class _VideoAudioDialogState extends State<_VideoAudioDialog> {
                     : (value) => intent(() => widget.draft.volume(value)),
               ),
               if (!widget.draft.original.source.hasAudio)
-                const LText('This video has no original audio.'),
+                const LText(AppString.videoHasNoOriginalAudio),
               const Divider(),
               FilledButton.tonalIcon(
                 onPressed: busy ? null : add,
                 icon: const Icon(Icons.audio_file_outlined),
-                label: const LText('Add audio'),
+                label: const LText(AppString.addAudio),
               ),
               if (supportsLoudnessLeveling)
                 OutlinedButton.icon(
                   onPressed: busy || state.audio.isEmpty ? null : level,
                   icon: const Icon(Icons.equalizer),
-                  label: const LText('Unify narration loudness'),
+                  label: const LText(AppString.unifyNarrationLoudness),
                 ),
               if (busy) const LinearProgressIndicator(),
               for (final audio in state.audio)
@@ -177,14 +177,14 @@ class _VideoAudioDialogState extends State<_VideoAudioDialog> {
                           children: [
                             Expanded(child: Text(audio.clip.name)),
                             IconButton(
-                              tooltip: context.tr('Edit audio'),
+                              tooltip: context.l10n.editAudio,
                               onPressed: busy
                                   ? null
                                   : () => setState(() => editing = audio.id),
                               icon: const Icon(Icons.content_cut),
                             ),
                             IconButton(
-                              tooltip: context.tr('Remove audio'),
+                              tooltip: context.l10n.removeAudio,
                               onPressed: busy
                                   ? null
                                   : () {
@@ -198,7 +198,7 @@ class _VideoAudioDialogState extends State<_VideoAudioDialog> {
                           ],
                         ),
                         NumericField(
-                          label: 'Audio position (seconds)',
+                          label: context.l10n.audioPositionSeconds,
                           enabled: !busy,
                           value: seconds(audio.start),
                           validator: (text) {
@@ -211,9 +211,7 @@ class _VideoAudioDialogState extends State<_VideoAudioDialog> {
                                           widget.draft.original.source.duration,
                                         )
                                 ? null
-                                : context.tr(
-                                    'Audio position must be within the video.',
-                                  );
+                                : context.l10n.audioPositionMustWithinVideo;
                           },
                           onValidityChanged: (valid) => setState(() {
                             if (valid) {
@@ -245,9 +243,10 @@ class _VideoAudioDialogState extends State<_VideoAudioDialog> {
                         CheckboxListTile(
                           contentPadding: EdgeInsets.zero,
                           value: audio.clip.drawingOnly,
-                          title: const LText('Play only while the pen draws'),
+                          title: const LText(AppString.playOnlyWhilePenDraws),
                           subtitle: const LText(
-                            'Silences this clip after drawing completes or when tracking is lost.',
+                            AppString
+                                .silencesClipAfterDrawingCompletesWhenTrackingLost,
                           ),
                           onChanged: busy
                               ? null
@@ -264,7 +263,7 @@ class _VideoAudioDialogState extends State<_VideoAudioDialog> {
                 ),
               if (error != null)
                 Text(
-                  context.tr(error),
+                  context.localizeMessage(error),
                   style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
             ],
@@ -273,7 +272,7 @@ class _VideoAudioDialogState extends State<_VideoAudioDialog> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const LText('Cancel'),
+            child: const LText(AppString.cancel),
           ),
           FilledButton(
             onPressed: busy || error != null || invalid.isNotEmpty
@@ -282,7 +281,7 @@ class _VideoAudioDialogState extends State<_VideoAudioDialog> {
                     widget.draft.apply();
                     Navigator.of(context).pop();
                   }),
-            child: const LText('Apply'),
+            child: const LText(AppString.apply),
           ),
         ],
       );

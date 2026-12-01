@@ -100,10 +100,10 @@ class _ImageElementDialogState extends State<ImageElementDialog> {
     textDirection: TextDirection.ltr,
     autovalidateMode: AutovalidateMode.onUserInteraction,
     validator: (text) => _parseImageColor(text ?? '') == null
-        ? context.tr('Enter six or eight HEX digits.')
+        ? context.l10n.enterSixEightHexDigits
         : null,
     decoration: InputDecoration(
-      labelText: context.tr(label),
+      labelText: context.localizeMessage(label),
       helperText: '#RRGGBB / #AARRGGBB',
     ),
     onChanged: (text) => setState(() {
@@ -118,7 +118,7 @@ class _ImageElementDialogState extends State<ImageElementDialog> {
   );
   @override
   Widget build(BuildContext context) => SettingsDialog(
-    title: Text(context.tr('Image settings')),
+    title: Text(context.l10n.imageSettings),
     content: SizedBox(
       width: 600,
       child: Scrollbar(
@@ -130,17 +130,13 @@ class _ImageElementDialogState extends State<ImageElementDialog> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                context.tr(
-                  'Drag on the original image to crop. The original is kept.',
-                ),
-              ),
+              Text(context.l10n.dragOnOriginalImageCropOriginalKept),
               const SizedBox(height: 12),
               FutureBuilder<Artwork>(
                 future: original,
                 builder: (context, snapshot) {
                   if (snapshot.hasError) {
-                    return Text(context.tr('Could not load image'));
+                    return Text(context.l10n.couldNotLoadImage);
                   }
                   if (!snapshot.hasData) return const LinearProgressIndicator();
                   final art = snapshot.data!;
@@ -198,7 +194,7 @@ class _ImageElementDialogState extends State<ImageElementDialog> {
                 onPressed: () =>
                     setState(() => crop = const Rect.fromLTWH(0, 0, 1, 1)),
                 icon: const Icon(Icons.crop_free),
-                label: Text(context.tr('Reset crop')),
+                label: Text(context.l10n.resetCrop),
               ),
               Row(
                 children: [
@@ -259,9 +255,9 @@ class _ImageElementDialogState extends State<ImageElementDialog> {
                 ],
               ),
               Text(
-                context.tr(
-                  'Lock the image in Layers, then use the pen, line or arrow tool above it. Annotations draw in order with their own delay and drawing duration. Select both and Group to move or resize together.',
-                ),
+                context
+                    .l10n
+                    .lockImageLayersThenUsePenLineArrowToolAboveItAnnotations,
               ),
               const SettingsSection('Image timing'),
               Row(
@@ -288,18 +284,18 @@ class _ImageElementDialogState extends State<ImageElementDialog> {
                     style['entrance'] as String? ??
                     (style['fadeIn'] == true ? 'fadeIn' : 'instant'),
                 decoration: InputDecoration(
-                  labelText: context.tr('Entrance Style'),
+                  labelText: context.l10n.entranceStyle,
                 ),
                 items: [
-                  for (final entry in const {
-                    'instant': 'Instant',
-                    'handDrawn': 'Image reveal',
-                    'fadeIn': 'Fade In',
-                    'popIn': 'Pop In',
+                  for (final entry in {
+                    'instant': context.l10n.instant,
+                    'handDrawn': context.l10n.imageReveal,
+                    'fadeIn': context.l10n.fade,
+                    'popIn': context.l10n.pop,
                   }.entries)
                     DropdownMenuItem(
                       value: entry.key,
-                      child: Text(context.tr(entry.value)),
+                      child: Text(context.localizeMessage(entry.value)),
                     ),
                 ],
                 onChanged: (value) => setState(() {
@@ -308,9 +304,9 @@ class _ImageElementDialogState extends State<ImageElementDialog> {
                 }),
               ),
               Text(
-                context.tr(
-                  'Images follow the drawing order and remain visible until the scene ends. Duration controls the entrance.',
-                ),
+                context
+                    .l10n
+                    .imagesFollowDrawingOrderRemainVisibleUntilSceneEndsDurationControlsEntrance,
               ),
               const SettingsSection('Image frame and background'),
               number(
@@ -330,7 +326,7 @@ class _ImageElementDialogState extends State<ImageElementDialog> {
               ),
               color('Frame color', 'borderColor', 0xff000000),
               SwitchListTile(
-                title: Text(context.tr('Image background')),
+                title: Text(context.l10n.imageBackground),
                 value: style['backgroundColor'] != null,
                 onChanged: (v) => setState(() {
                   style['backgroundColor'] = v ? 0xffffffff : null;
@@ -341,7 +337,7 @@ class _ImageElementDialogState extends State<ImageElementDialog> {
                 color('Background color', 'backgroundColor', 0xffffffff),
               if (error != null)
                 Text(
-                  context.tr(error!),
+                  context.localizeMessage(error!),
                   style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
             ],
@@ -352,11 +348,11 @@ class _ImageElementDialogState extends State<ImageElementDialog> {
     actions: [
       TextButton(
         onPressed: applying ? null : () => Navigator.pop(context),
-        child: Text(context.tr('Cancel')),
+        child: Text(context.l10n.cancel),
       ),
       FilledButton(
         onPressed: applying || invalidColors.isNotEmpty ? null : apply,
-        child: Text(context.tr('Apply')),
+        child: Text(context.l10n.apply),
       ),
     ],
   );

@@ -21,7 +21,7 @@ class AudioVolumeControl extends StatelessWidget {
       ),
       Expanded(
         child: Semantics(
-          label: context.tr('Audio volume'),
+          label: context.l10n.audioVolume,
           child: Slider(
             value: volume.clamp(0, 1),
             onChanged: onChanged,

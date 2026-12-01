@@ -49,7 +49,7 @@ class DrawingToolbar extends StatelessWidget {
             children: [
               for (final tool in DrawingToolCatalog.basicTools)
                 IconButton(
-                  tooltip: context.tr(drawingToolLabel(tool)),
+                  tooltip: context.localizeMessage(drawingToolLabel(tool)),
                   isSelected: state.tool == tool && !state.moveOnly,
                   style: _toolButtonStyle(context),
                   onPressed: () => cubit.choose(tool),
@@ -68,9 +68,7 @@ class DrawingToolbar extends StatelessWidget {
               if (onDeleteSelection != null) ...[
                 const _ToolbarDivider(),
                 Tooltip(
-                  message: context.tr(
-                    'Drag selected elements without resizing',
-                  ),
+                  message: context.l10n.dragSelectedElementsWithoutResizing,
                   child: TextButton.icon(
                     key: const ValueKey('move-selection-only'),
                     style: TextButton.styleFrom(
@@ -86,12 +84,12 @@ class DrawingToolbar extends StatelessWidget {
                       moveOnly: !cubit.state.moveOnly,
                     ),
                     icon: const Icon(Icons.open_with, size: 20),
-                    label: Text(context.tr('Move only')),
+                    label: Text(context.l10n.moveOnly),
                   ),
                 ),
                 IconButton(
                   key: const ValueKey('delete-drawing-selection'),
-                  tooltip: context.tr('Delete selected elements'),
+                  tooltip: context.l10n.deleteSelectedElements,
                   onPressed: onDeleteSelection,
                   icon: const Icon(Icons.delete_outline, size: 20),
                 ),
@@ -102,7 +100,7 @@ class DrawingToolbar extends StatelessWidget {
                 IconButton(
                   key: const ValueKey('focus-element-action'),
                   tooltip:
-                      '${context.tr('Focus on selection')} · ${context.tr('Saved camera effect')}',
+                      '${context.l10n.focusOnSelection} · ${context.l10n.savedCameraEffect}',
                   style: _toolButtonStyle(context),
                   onPressed: onFocusElement,
                   icon: const Icon(Icons.center_focus_strong),
@@ -111,7 +109,7 @@ class DrawingToolbar extends StatelessWidget {
                 IconButton(
                   key: const ValueKey('preview-selection-action'),
                   tooltip:
-                      '${context.tr('Preview selected segment')} · ${context.tr('Temporary playback · with audio')}',
+                      '${context.l10n.previewSelectedSegment} · ${context.l10n.temporaryPlaybackAudio}',
                   style: _toolButtonStyle(context),
                   onPressed: onPreviewSelection,
                   icon: const Icon(Icons.play_circle_outline),
@@ -121,7 +119,7 @@ class DrawingToolbar extends StatelessWidget {
                 TextButton.icon(
                   onPressed: onEditShape,
                   icon: const Icon(Icons.tune),
-                  label: Text(context.tr('Edit shape')),
+                  label: Text(context.l10n.editShape),
                 ),
               ],
               ...[
@@ -135,7 +133,7 @@ class DrawingToolbar extends StatelessWidget {
                 ])
                   IconButton(
                     tooltip:
-                        '${context.tr('Drawing color')} #${(color & 0xffffff).toRadixString(16)}',
+                        '${context.l10n.drawingColor} #${(color & 0xffffff).toRadixString(16)}',
                     isSelected: state.style.color == color,
                     style: const ButtonStyle(
                       minimumSize: WidgetStatePropertyAll(Size(32, 40)),
@@ -152,7 +150,7 @@ class DrawingToolbar extends StatelessWidget {
                     ),
                   ),
                 IconButton(
-                  tooltip: context.tr('Custom color'),
+                  tooltip: context.l10n.customColor,
                   style: _toolButtonStyle(context),
                   icon: Stack(
                     clipBehavior: Clip.none,
@@ -196,7 +194,7 @@ class DrawingToolbar extends StatelessWidget {
               if (state.enabled) ...[
                 const SizedBox(width: 6),
                 Tooltip(
-                  message: context.tr('Drawing thickness'),
+                  message: context.l10n.drawingThickness,
                   child: DropdownButton<double>(
                     value: state.style.width,
                     items: [
@@ -216,7 +214,7 @@ class DrawingToolbar extends StatelessWidget {
                   ),
                 ),
                 IconButton(
-                  tooltip: context.tr('Finish drawing'),
+                  tooltip: context.l10n.finishDrawing,
                   style: _toolButtonStyle(context),
                   icon: const Icon(Icons.check),
                   onPressed: () => cubit.choose(DrawingTool.select),

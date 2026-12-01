@@ -15,7 +15,7 @@ class DownloadFontsDialog extends StatelessWidget {
     create: (_) => FontDownloadCubit(repository ?? DownloadableFonts())..load(),
     child: BlocBuilder<FontDownloadCubit, FontDownloadState>(
       builder: (context, state) => AlertDialog(
-        title: const LText('Download Arabic fonts'),
+        title: const LText(AppString.downloadArabicFonts),
         content: SizedBox(
           width: 520,
           height: 420,
@@ -23,7 +23,8 @@ class DownloadFontsDialog extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const LText(
-                'These fonts support Arabic and English. Download once, then use offline. The selected font is embedded when you save the project.',
+                AppString
+                    .fontsSupportArabicEnglishDownloadOnceThenUseOfflineSelectedFontEmbedded,
               ),
               const SizedBox(height: 12),
               if (state.loading) const LinearProgressIndicator(),
@@ -31,7 +32,7 @@ class DownloadFontsDialog extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Text(
-                    context.tr(state.error!),
+                    context.localizeMessage(state.error!),
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.error,
                     ),
@@ -45,8 +46,8 @@ class DownloadFontsDialog extends StatelessWidget {
                         title: Text(font.name),
                         subtitle: LText(
                           state.saved.contains(font.id)
-                              ? 'Downloaded • Arabic and English'
-                              : 'Arabic and English • Google Fonts',
+                              ? AppString.downloadedArabicEnglish
+                              : AppString.arabicEnglishGoogleFonts,
                         ),
                         trailing: state.busy == font.id
                             ? const SizedBox(
@@ -80,7 +81,7 @@ class DownloadFontsDialog extends StatelessWidget {
               if (!state.loading && state.fonts.isEmpty)
                 TextButton(
                   onPressed: () => context.read<FontDownloadCubit>().load(),
-                  child: const LText('Retry'),
+                  child: const LText(AppString.retry),
                 ),
             ],
           ),
@@ -88,7 +89,7 @@ class DownloadFontsDialog extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const LText('Cancel'),
+            child: const LText(AppString.cancel),
           ),
         ],
       ),

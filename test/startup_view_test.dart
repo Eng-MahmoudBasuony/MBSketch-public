@@ -1,9 +1,10 @@
+import 'support/arb_catalog.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/l10n/app_strings.dart';
 import 'package:mbsketch/features/startup/data/startup_artwork_assets.dart';
 import 'package:mbsketch/features/startup/presentation/startup/widgets/startup_illustration.dart';
 import 'package:mbsketch/features/startup/presentation/startup/startup_view.dart';
@@ -321,7 +322,7 @@ void main() {
         expect(find.byType(StartupIllustration), findsOneWidget);
         final context = tester.element(find.byType(StartupView));
         expect(
-          find.text(context.tr('Preparing drawing space…')),
+          find.text(expectedUiText(context, 'Preparing drawing space…')),
           findsOneWidget,
         );
         await tester.pump(const Duration(seconds: 3));

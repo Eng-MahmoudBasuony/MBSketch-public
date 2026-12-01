@@ -1,0 +1,134 @@
+[
+  {
+    "sink": "Text",
+    "value": "${measured(row.before)} → ${measured(row.after)} LUFS",
+    "reason": "Measured numeric before/after loudness with the LUFS technical unit; keep measurement formatting unchanged.",
+    "path": "lib/features/audio_leveling/presentation/audio_leveling/audio_leveling_dialog.dart"
+  },
+  {
+    "sink": "label",
+    "value": "MBSketch",
+    "reason": "Product brand name in an accessibility label; branding stays invariant across locales.",
+    "path": "lib/features/design_system/presentation/branding/brand_logo.dart"
+  },
+  {
+    "sink": "labelText",
+    "value": "HEX",
+    "reason": "Technical hexadecimal color format/pattern, not authored interface prose.",
+    "path": "lib/features/drawing/presentation/drawing_palette/widgets/drawing_color_picker.dart"
+  },
+  {
+    "sink": "Text",
+    "value": "English",
+    "reason": "Language picker endonym: retain its own script in both interface locales.",
+    "path": "lib/features/editor/presentation/editor_window/editor_app.dart"
+  },
+  {
+    "sink": "Text",
+    "value": "العربية",
+    "reason": "Language picker endonym: retain its own script in both interface locales.",
+    "path": "lib/features/editor/presentation/editor_window/editor_app.dart"
+  },
+  {
+    "sink": "label",
+    "value": "MBSketch",
+    "reason": "Product brand name in an accessibility label; branding stays invariant across locales.",
+    "path": "lib/features/home/presentation/home/widgets/home_brand.dart"
+  },
+  {
+    "sink": "helperText",
+    "value": "#RRGGBB / #AARRGGBB",
+    "reason": "Technical hexadecimal color format/pattern, not authored interface prose.",
+    "path": "lib/features/image_elements/presentation/image_editor/image_element_dialog.dart"
+  },
+  {
+    "sink": "Text",
+    "value": "${d.width} × ${d.height} · ${d.rate(project.settings).label} fps\\nMP4 · H.264 · ${d.encoding(project.settings).videoKbps ~/ 1000} Mbps\\nAAC · 48 kHz · 2 ch · ${d.audioKbps} kbps",
+    "reason": "Technical delivery dimensions/frame-rate summary; preserve numeric format and codec-unit presentation.",
+    "path": "lib/features/platform_export/presentation/platform_destination/platform_destination_dialog.dart"
+  },
+  {
+    "sink": "Text",
+    "value": "44.1 kHz",
+    "reason": "Fixed supported sample-rate and container identifiers; retain exact technical values.",
+    "path": "lib/features/project_settings/presentation/project_settings/widgets/project_detail_forms.dart"
+  },
+  {
+    "sink": "Text",
+    "value": "48 kHz",
+    "reason": "Fixed supported sample-rate and container identifiers; retain exact technical values.",
+    "path": "lib/features/project_settings/presentation/project_settings/widgets/project_detail_forms.dart"
+  },
+  {
+    "sink": "Text",
+    "value": "96 kHz · MOV",
+    "reason": "Fixed supported sample-rate and container identifiers; retain exact technical values.",
+    "path": "lib/features/project_settings/presentation/project_settings/widgets/project_detail_forms.dart"
+  },
+  {
+    "sink": "suffixText",
+    "value": "px",
+    "reason": "Pixel measurement unit suffix of a dimension field.",
+    "path": "lib/features/project_settings/presentation/project_settings/widgets/project_video_form.dart"
+  },
+  {
+    "sink": "Text",
+    "value": "${rate.label} fps",
+    "reason": "Selected frame-rate value with technical fps unit; preserve existing numeric rate label.",
+    "path": "lib/features/project_settings/presentation/project_settings/widgets/project_video_form.dart"
+  },
+  {
+    "sink": "labelText",
+    "value": "$label (px)",
+    "reason": "Already localized dimension label followed by invariant pixel unit; preserve existing field label composition.",
+    "path": "lib/features/project_settings/presentation/project_settings/widgets/video_settings_panel.dart"
+  },
+  {
+    "sink": "Text",
+    "value": "${settings.outputSize.width.round()} × ${settings.outputSize.height.round()} · ${settings.videoRate.label}p",
+    "reason": "Technical dimensions and progressive frame-rate summary; preserve canvas values and LTR formatting.",
+    "path": "lib/features/project_settings/presentation/project_settings/widgets/video_settings_panel.dart"
+  },
+  {
+    "sink": "Text",
+    "value": "${settings.movCodec.label} · ${settings.audioSampleRate / 1000} kHz",
+    "reason": "Actual codec label and audio sample-rate value; preserve technical identifiers and kHz unit.",
+    "path": "lib/features/project_settings/presentation/project_settings/widgets/video_settings_panel.dart"
+  },
+  {
+    "sink": "Text",
+    "value": "${w.start.toStringAsFixed(2)}–${w.end.toStringAsFixed(2)} s · ${(w.confidence * 100).round()}%",
+    "reason": "Transcript timing interval and confidence measurements; words are source content and s/% are existing numeric units.",
+    "path": "lib/features/scene_sync/presentation/scene_sync/scene_sync_dialog.dart"
+  },
+  {
+    "sink": "label",
+    "value": "MBSketch",
+    "reason": "Product brand name in an accessibility label; branding stays invariant across locales.",
+    "path": "lib/features/startup/presentation/startup/startup_view.dart"
+  },
+  {
+    "sink": "Text",
+    "value": "Noto Sans",
+    "reason": "Actual selectable font-family identifier; translating it would misidentify the selected font.",
+    "path": "lib/features/text_editing/presentation/text_editor/text_editor_dialog.dart"
+  },
+  {
+    "sink": "Text",
+    "value": "Noto Sans Arabic",
+    "reason": "Actual selectable font-family identifier; translating it would misidentify the selected font.",
+    "path": "lib/features/text_editing/presentation/text_editor/text_editor_dialog.dart"
+  },
+  {
+    "sink": "Text",
+    "value": "${item.duration.toStringAsFixed(1)}s ",
+    "reason": "Existing timeline duration numeric value and s unit, optionally preceded by the user-authored scene name.",
+    "path": "lib/features/timeline_view/presentation/timeline/widgets/timeline_strip.dart"
+  },
+  {
+    "sink": "message",
+    "value": "${scene.name} · ${item.duration.toStringAsFixed(1)}s",
+    "reason": "Existing timeline duration numeric value and s unit, optionally preceded by the user-authored scene name.",
+    "path": "lib/features/timeline_view/presentation/timeline/widgets/timeline_strip.dart"
+  }
+]

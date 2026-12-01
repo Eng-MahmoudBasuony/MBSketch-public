@@ -1,3 +1,5 @@
+import 'support/arb_catalog.dart';
+
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -11,7 +13,6 @@ import 'package:mbsketch/core/generation/contracts/reference_image_ai.dart';
 import 'package:mbsketch/features/reference_studio/data/reference_image_ai_io.dart';
 import 'package:mbsketch/features/script_studio/data/studio_ai_io.dart';
 import 'package:mbsketch/features/script_studio/data/codex_rpc_client.dart';
-import 'package:mbsketch/l10n/app_strings.dart';
 
 import 'script_studio_rpc_test.dart' show FakeRpc;
 import 'script_studio_test.dart' show FakeStudioAi;
@@ -150,7 +151,7 @@ void main() {
       await tester.pump();
       expect(cubit.state.busy, isTrue);
       expect(cubit.state.message, contains('several minutes'));
-      expect(arabicStrings[cubit.state.message], isNotEmpty);
+      expect(arbArabicStrings[cubit.state.message], isNotEmpty);
       await tester.pump(const Duration(minutes: 10));
       await request;
       expect(cubit.state.busy, isFalse);
@@ -159,7 +160,7 @@ void main() {
         ReferenceImageFailure(ReferenceImageFailureCode.regionTimeout)
             .userMessage,
       );
-      expect(arabicStrings[cubit.state.message], isNotEmpty);
+      expect(arbArabicStrings[cubit.state.message], isNotEmpty);
       expect(cubit.state.document.toJson(), before);
       expect(repo.doc!.toJson(), before);
       expect(rpc.calls.where((c) => c.$1 == 'turn/start'), hasLength(1));

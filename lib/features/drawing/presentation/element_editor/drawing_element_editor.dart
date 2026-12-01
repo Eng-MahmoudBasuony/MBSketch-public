@@ -65,7 +65,7 @@ class _StrokeEditorState extends State<_StrokeEditor> {
   );
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: Text(context.tr('Edit shape')),
+    title: Text(context.l10n.editShape),
     content: SizedBox(
       width: 460,
       child: SingleChildScrollView(
@@ -99,7 +99,7 @@ class _StrokeEditorState extends State<_StrokeEditor> {
             ),
             const SizedBox(height: 12),
             Text(
-              '${context.tr('Drawing thickness')} · ${width.toStringAsFixed(1)}',
+              '${context.l10n.drawingThickness} · ${width.toStringAsFixed(1)}',
             ),
             Slider(
               value: width,
@@ -116,7 +116,7 @@ class _StrokeEditorState extends State<_StrokeEditor> {
                   color = widget.style.color;
                 }),
                 icon: const Icon(Icons.restart_alt),
-                label: Text(context.tr('Reset shape')),
+                label: Text(context.l10n.resetShape),
               ),
             ),
           ],
@@ -126,12 +126,12 @@ class _StrokeEditorState extends State<_StrokeEditor> {
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: Text(context.tr('Cancel')),
+        child: Text(context.l10n.cancel),
       ),
       FilledButton(
         onPressed: () =>
             Navigator.pop(context, DrawingStyle(color: color, width: width)),
-        child: Text(context.tr('Apply')),
+        child: Text(context.l10n.apply),
       ),
     ],
   );

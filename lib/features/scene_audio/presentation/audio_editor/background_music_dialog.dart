@@ -53,7 +53,7 @@ Future<void> showBackgroundMusicDialog(
     context: context,
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, refresh) => SettingsDialog(
-        title: const LText('Background Music'),
+        title: const LText(AppString.backgroundMusicHeading),
         content: AudioSettingsContent(
           drawingOnly: drawingOnly,
           onDrawingOnly: (value) => refresh(() => drawingOnly = value),
@@ -69,13 +69,13 @@ Future<void> showBackgroundMusicDialog(
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, 'cancel'),
-            child: const LText('Cancel'),
+            child: const LText(AppString.cancel),
           ),
           FilledButton(
             onPressed: start >= 0 && (end == 0 || end > start)
                 ? () => Navigator.pop(ctx, 'apply')
                 : null,
-            child: const LText('Apply'),
+            child: const LText(AppString.apply),
           ),
         ],
       ),

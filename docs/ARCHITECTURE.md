@@ -74,7 +74,7 @@ use case.
 | `features/<name>/application` | Document, session and operation owners; meaningful use cases | Coordinates domain and explicitly supplied dependencies |
 | `features/<name>/domain` | Models, rules, validation and small dependency contracts | Does not import feature application, presentation or data |
 | `features/<name>/data` | Files, preferences, platform implementations and conditional factories | Implements the feature's dependency contracts |
-| `l10n` | Shared English keys and Arabic translations | Used by presentation and application feedback |
+| `l10n` | Authored ARB messages and generated typed English/Arabic resources | Presentation resolves messages; existing application feedback retains its compatibility boundary |
 
 Cubit remains the state-management mechanism. Presentation Cubits own a dialog
 or interaction draft. Headless owners such as `EditorCubit`, `DrawingCubit`,
@@ -124,7 +124,7 @@ lib/
 │       ├── application/              # When workflow/session ownership needs it
 │       ├── domain/                   # When models/rules/contracts need it
 │       └── data/                     # When an external implementation exists
-└── l10n/app_strings.dart
+└── l10n/                            # ARB catalogs, generated APIs and UI facade
 ```
 
 Feature ownership follows the existing flows:

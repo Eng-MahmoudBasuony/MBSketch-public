@@ -17,9 +17,9 @@ class BrandControls extends StatelessWidget {
     children: [
       SwitchListTile.adaptive(
         contentPadding: EdgeInsets.zero,
-        title: const LText('Show my logo in snapshots'),
+        title: const LText(AppString.showMyLogoSnapshots),
         subtitle: const LText(
-          'Applies to saved snapshots only. Videos do not include a personal logo.',
+          AppString.appliesSavedSnapshotsOnlyVideosDoNotIncludePersonalLogo,
         ),
         value: settings.showBrand,
         onChanged: (value) => onChanged(settings.copyWith(showBrand: value)),
@@ -34,7 +34,10 @@ class BrandControls extends StatelessWidget {
               'topRight': 'Top right',
               'topLeft': 'Top left',
             }.entries)
-              DropdownMenuItem(value: entry.key, child: LText(entry.value)),
+              DropdownMenuItem(
+                value: entry.key,
+                child: LText.message(entry.value),
+              ),
           ],
           onChanged: (value) {
             if (value != null) onChanged(settings.copyWith(brandCorner: value));

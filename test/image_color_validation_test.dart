@@ -1,3 +1,5 @@
+import 'support/arb_catalog.dart';
+
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -8,7 +10,6 @@ import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/document/domain/raster_artwork.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/features/image_elements/presentation/image_editor/image_element_dialog.dart';
-import 'package:mbsketch/l10n/app_strings.dart';
 
 ui.Picture _emptyPicture() {
   final recorder = ui.PictureRecorder();
@@ -62,7 +63,7 @@ void main() {
         final before = original.toJson();
         Graphic? saved;
         String tr(String key) =>
-            language == 'ar' ? arabicStrings[key] ?? key : key;
+            language == 'ar' ? arbArabicStrings[key] ?? key : key;
         await tester.pumpWidget(
           MaterialApp(
             locale: Locale(language),

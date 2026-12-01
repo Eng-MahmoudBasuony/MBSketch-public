@@ -45,7 +45,7 @@ class LibraryCatalogGrid extends StatelessWidget {
               v['category'] == (tab == 0 ? 'Shapes' : 'Graphics') &&
               (v['name'].toString().toLowerCase().contains(filter) ||
                   context
-                      .tr(v['name'].toString())
+                      .localizeMessage(v['name'].toString())
                       .toLowerCase()
                       .contains(filter)),
         )
@@ -78,7 +78,7 @@ class LibraryCatalogGrid extends StatelessWidget {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      context.tr(item['name']),
+                      context.localizeMessage(item['name']),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(fontSize: 11),

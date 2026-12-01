@@ -84,8 +84,8 @@ class _WorkspaceSplitState extends State<WorkspaceSplit> {
             maxBottomExtent: max,
             onExtentChanged: heights.resize,
             onResizeEnd: () => unawaited(heights.save()),
-            resizeLabel: context.tr('Resize timeline'),
-            resizeHint: context.tr('Drag to resize · arrow keys when focused'),
+            resizeLabel: context.l10n.resizeTimeline,
+            resizeHint: context.l10n.dragResizeArrowKeysWhenFocused,
             dividerKey: const ValueKey('timeline-divider'),
           );
         },

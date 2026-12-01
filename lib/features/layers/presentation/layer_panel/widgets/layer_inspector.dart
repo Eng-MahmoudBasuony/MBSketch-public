@@ -39,7 +39,7 @@ class LayerInspector extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Text(
-            context.tr('Select an element to inspect.'),
+            context.l10n.selectElementInspect,
             textAlign: TextAlign.center,
           ),
         ),
@@ -61,20 +61,20 @@ class LayerInspector extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  '${context.tr(graphic == null ? 'Batch edit' : 'Element properties')}${graphic == null ? ' (${selected.length})' : ''}',
+                  '${(graphic == null ? context.l10n.batchEdit : context.l10n.elementProperties)}${graphic == null ? ' (${selected.length})' : ''}',
                   textAlign: TextAlign.left,
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
               ),
               if (selected.length > 1)
                 PopupMenuButton<String>(
-                  tooltip: context.tr('Inspect one element'),
+                  tooltip: context.l10n.inspectOneElement,
                   onSelected: (id) => panel.inspect(id.isEmpty ? null : id),
                   icon: const Icon(Icons.manage_search, size: 20),
                   itemBuilder: (_) => [
                     PopupMenuItem(
                       value: '',
-                      child: Text(context.tr('Entire selection')),
+                      child: Text(context.l10n.entireSelection),
                     ),
                     for (final g in selected)
                       PopupMenuItem(value: g.id, child: Text(g.name)),
@@ -115,14 +115,11 @@ class LayerInspector extends StatelessWidget {
                       : LayerInspectorTab.values)
                 ButtonSegment(
                   value: tab,
-                  label: Text(
-                    context.tr(switch (tab) {
-                      LayerInspectorTab.timing => 'Timing',
-                      LayerInspectorTab.position => 'Position',
-                      LayerInspectorTab.appearance => 'Appearance',
-                    }),
-                    style: Theme.of(context).textTheme.labelSmall,
-                  ),
+                  label: Text(switch (tab) {
+                    LayerInspectorTab.timing => context.l10n.timing,
+                    LayerInspectorTab.position => context.l10n.position,
+                    LayerInspectorTab.appearance => context.l10n.appearance,
+                  }, style: Theme.of(context).textTheme.labelSmall),
                 ),
             ],
             selected: {navigation.tab},
@@ -141,10 +138,10 @@ class LayerInspector extends StatelessWidget {
           Material(
             color: Colors.transparent,
             child: ExpansionTile(
-              title: Text(context.tr('Advanced')),
+              title: Text(context.l10n.advanced),
               children: [
                 ListTile(
-                  title: Text(context.tr('After drawing')),
+                  title: Text(context.l10n.afterDrawing),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: state.busy
                       ? null
@@ -165,7 +162,7 @@ class LayerInspector extends StatelessWidget {
                   ),
             icon: const Icon(Icons.play_arrow, size: 18),
             label: Text(
-              context.tr('Preview element drawing'),
+              context.l10n.previewElementDrawing,
               style: Theme.of(context).textTheme.labelSmall,
             ),
           ),
@@ -184,12 +181,12 @@ class LayerInspector extends StatelessWidget {
           OutlinedButton.icon(
             onPressed: g.locked ? null : () => onImage(g),
             icon: const Icon(Icons.crop, size: 16),
-            label: Text(context.tr('Image settings')),
+            label: Text(context.l10n.imageSettings),
           ),
         if (g.text != null)
           TextButton(
             onPressed: () => onText(g),
-            child: Text(context.tr('Edit Text')),
+            child: Text(context.l10n.editText),
           ),
       ],
     );
@@ -230,18 +227,18 @@ class LayerInspector extends StatelessWidget {
           children: [
             editButtons(),
             if (DrawingGeometry.styleOf(g) case final style?) ...[
-              Text(context.tr('Stroke color')),
+              Text(context.l10n.strokeColor),
               ProjectInkPalette(
                 selected: style.color,
                 onChanged: (v) => panel.color(g, v),
               ),
               NumericField(
-                label: 'Stroke width',
+                label: context.l10n.strokeWidth,
                 value: style.width,
                 onChanged: (v) => panel.stroke(g, v),
               ),
             ] else if (g.text == null && ImageElement.of(g) == null)
-              Text(context.tr('This artwork keeps its original appearance.')),
+              Text(context.l10n.artworkKeepsOriginalAppearance),
           ],
         ),
       },
@@ -267,22 +264,16 @@ class LayerInspector extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            context.tr('Starts at {time}').replaceAll('{time}', text),
+            context.l10n.startsAt(text),
             textAlign: TextAlign.left,
             style: Theme.of(context).textTheme.labelSmall,
           ),
           if (cue.exit case final exit?)
             Text(
-              context
-                  .tr('Exit {start}s → {end}s')
-                  .replaceAll(
-                    '{start}',
-                    (segment.contentStart + exit.start).toStringAsFixed(2),
-                  )
-                  .replaceAll(
-                    '{end}',
-                    (segment.contentStart + exit.end).toStringAsFixed(2),
-                  ),
+              context.l10n.exitSS(
+                (segment.contentStart + exit.start).toStringAsFixed(2),
+                (segment.contentStart + exit.end).toStringAsFixed(2),
+              ),
               style: Theme.of(context).textTheme.labelSmall,
             ),
         ],

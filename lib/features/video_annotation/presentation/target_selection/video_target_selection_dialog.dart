@@ -131,7 +131,7 @@ class _TargetSelectionDialogState extends State<_TargetSelectionDialog> {
         BlocBuilder<VideoTargetSelectionCubit, VideoTargetSelectionState>(
           bloc: selection,
           builder: (context, state) => AlertDialog(
-            title: Text(context.tr('Select tracking target')),
+            title: Text(context.l10n.selectTrackingTarget),
             content: SizedBox(
               width: 800,
               child: SingleChildScrollView(
@@ -139,19 +139,19 @@ class _TargetSelectionDialogState extends State<_TargetSelectionDialog> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      context.tr(
-                        'Draw a box around the target. Set the content area to exclude fixed toolbars.',
-                      ),
+                      context
+                          .l10n
+                          .drawBoxAroundTargetSetContentAreaExcludeFixedToolbars,
                     ),
                     SegmentedButton<VideoSelectionArea>(
                       segments: [
                         ButtonSegment(
                           value: VideoSelectionArea.target,
-                          label: Text(context.tr('Tracking target')),
+                          label: Text(context.l10n.trackingTarget),
                         ),
                         ButtonSegment(
                           value: VideoSelectionArea.viewport,
-                          label: Text(context.tr('Content area')),
+                          label: Text(context.l10n.contentArea),
                         ),
                       ],
                       selected: {state.area},
@@ -209,23 +209,16 @@ class _TargetSelectionDialogState extends State<_TargetSelectionDialog> {
                       ),
                     ),
                     if (stale)
-                      Text(
-                        context.tr(
-                          'The annotation or video changed. Reopen its properties.',
-                        ),
-                      ),
-                    if (!valid)
-                      Text(
-                        context.tr('Pause on the selected frame to continue.'),
-                      ),
+                      Text(context.l10n.annotationVideoChangedReopenProperties),
+                    if (!valid) Text(context.l10n.pauseOnSelectedFrameContinue),
                     if (state.error != null)
                       Text(
-                        context.tr(switch (state.error!) {
+                        switch (state.error!) {
                           VideoSelectionError.tooSmall =>
-                            'Select a larger target area.',
+                            context.l10n.selectLargerTargetArea,
                           VideoSelectionError.targetOutsideViewport =>
-                            'The content area must contain the target.',
-                        }),
+                            context.l10n.contentAreaMustContainTarget,
+                        },
                         style: TextStyle(
                           color: Theme.of(context).colorScheme.error,
                         ),
@@ -237,7 +230,7 @@ class _TargetSelectionDialogState extends State<_TargetSelectionDialog> {
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(context).pop(),
-                child: Text(context.tr('Cancel')),
+                child: Text(context.l10n.cancel),
               ),
               FilledButton(
                 onPressed:
@@ -247,7 +240,7 @@ class _TargetSelectionDialogState extends State<_TargetSelectionDialog> {
                         state.error == null
                     ? confirm
                     : null,
-                child: Text(context.tr('Review tracking')),
+                child: Text(context.l10n.reviewTracking),
               ),
             ],
           ),

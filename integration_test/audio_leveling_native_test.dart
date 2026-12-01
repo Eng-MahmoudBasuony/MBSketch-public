@@ -57,10 +57,12 @@ void main() {
           Platform.environment.containsKey('APP_SANDBOX_CONTAINER_ID'),
           true,
         );
-        String tr(String key) =>
-            const bool.fromEnvironment('AUDIO_LEVELING_QA_AR')
-            ? arabicStrings[key] ?? key
-            : key;
+        final l10n = lookupAppLocalizations(
+          Locale(
+            const bool.fromEnvironment('AUDIO_LEVELING_QA_AR') ? 'ar' : 'en',
+          ),
+        );
+        String tr(AppString value) => value.resolve(l10n);
         await tester.pumpWidget(
           MaterialApp(
             locale: Locale(
@@ -90,13 +92,13 @@ void main() {
                       child: AudioLevelingDialog(cubit: cubit),
                     ),
                   ),
-                  child: Text(tr('Unify narration loudness')),
+                  child: Text(tr(AppString.unifyNarrationLoudness)),
                 ),
               ),
             ),
           ),
         );
-        await tester.tap(find.text(tr('Unify narration loudness')));
+        await tester.tap(find.text(tr(AppString.unifyNarrationLoudness)));
         await tester.pumpAndSettle();
         final rssBefore = ProcessInfo.currentRss;
         await binding.watchPerformance(() async {
@@ -134,11 +136,11 @@ void main() {
         await cubit.analyze();
         final cachedMs = cached.elapsedMilliseconds;
         await tester.pumpAndSettle();
-        final listenAfter = find.text(tr('Listen after')).first;
+        final listenAfter = find.text(tr(AppString.listenAfter)).first;
         await tester.ensureVisible(listenAfter);
         await tester.tap(listenAfter);
         await tester.pumpAndSettle();
-        await tester.tap(find.byTooltip(tr('Play')));
+        await tester.tap(find.byTooltip(tr(AppString.play)));
         await tester.pump();
         await Future<void>.delayed(const Duration(milliseconds: 500));
         final audition = tester
@@ -160,19 +162,21 @@ void main() {
         expect(audition.state.position, greaterThan(1));
         await audition.pause();
         expect(tester.takeException(), isNull);
-        await tester.tap(find.widgetWithText(TextButton, tr('Close')));
+        await tester.tap(find.widgetWithText(TextButton, tr(AppString.close)));
         await tester.pumpAndSettle();
         final unchangedBeforeApply = identical(editor.state.project, source);
         expect(unchangedBeforeApply, true);
         final review = find.widgetWithText(
           CheckboxListTile,
-          tr('I reviewed the selected audio levels.'),
+          tr(AppString.iReviewedSelectedAudioLevels),
         );
         await Scrollable.ensureVisible(tester.element(review), alignment: .5);
         await tester.pumpAndSettle();
         await tester.tap(review);
         await tester.pumpAndSettle();
-        await tester.tap(find.widgetWithText(FilledButton, tr('Apply')));
+        await tester.tap(
+          find.widgetWithText(FilledButton, tr(AppString.apply)),
+        );
         await tester.pumpAndSettle();
         expect(find.byType(AudioLevelingDialog), findsNothing);
         final applied = editor.state.project;

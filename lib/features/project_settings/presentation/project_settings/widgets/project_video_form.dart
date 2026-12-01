@@ -62,7 +62,7 @@ class ProjectVideoForm extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SettingsLabeledField(
-          label: 'Project name',
+          label: context.l10n.projectName,
           child: TextField(
             key: const ValueKey('project-settings-title'),
             controller: title,
@@ -74,7 +74,7 @@ class ProjectVideoForm extends StatelessWidget {
         ),
         const SizedBox(height: 22),
         Text(
-          context.tr('Video format'),
+          context.l10n.videoFormat,
           style: theme.textTheme.titleSmall?.copyWith(
             fontWeight: FontWeight.w600,
           ),
@@ -96,18 +96,18 @@ class ProjectVideoForm extends StatelessWidget {
         ),
         const SizedBox(height: 20),
         SettingsInlineMenu<int>(
-          label: 'Size',
+          label: context.l10n.size,
           labelWidth: 64,
           value: matching,
           items: [
-            DropdownMenuItem(value: -1, child: Text(context.tr('Custom size'))),
+            DropdownMenuItem(value: -1, child: Text(context.l10n.customSize)),
             for (final (i, p) in VideoPreset.all.indexed)
               DropdownMenuItem(
                 value: i,
                 child: Text(
                   i == 0
-                      ? '${context.tr('Full HD')} · ${p.width} × ${p.height}'
-                      : '${context.tr(p.name)} · ${p.width} × ${p.height}',
+                      ? '${context.l10n.fullHd} · ${p.width} × ${p.height}'
+                      : '${context.localizeMessage(p.name)} · ${p.width} × ${p.height}',
                   textDirection: TextDirection.ltr,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -129,7 +129,7 @@ class ProjectVideoForm extends StatelessWidget {
               ),
             ),
             IconButton(
-              tooltip: context.tr('Swap dimensions'),
+              tooltip: context.l10n.swapDimensions,
               onPressed: cubit.swapDimensions,
               icon: const Icon(Icons.swap_horiz),
             ),
@@ -144,7 +144,7 @@ class ProjectVideoForm extends StatelessWidget {
         ),
         const SizedBox(height: 20),
         SettingsInlineMenu<VideoRate>(
-          label: 'Frame rate',
+          label: context.l10n.frameRate,
           value: draft.settings.videoRate,
           items: [
             for (final rate in VideoRate.values)
@@ -161,7 +161,7 @@ class ProjectVideoForm extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         Text(
-          context.tr('Resolution changes keep drawing coordinates.'),
+          context.l10n.resolutionChangesKeepDrawingCoordinates,
           style: theme.textTheme.bodySmall?.copyWith(
             color: colors.onSurfaceVariant,
           ),
@@ -173,7 +173,7 @@ class ProjectVideoForm extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                context.tr('Board background'),
+                context.l10n.boardBackground,
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w600,
                 ),
@@ -184,7 +184,7 @@ class ProjectVideoForm extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const LText('View all'),
+                  const LText(AppString.viewAll),
                   const SizedBox(width: 4),
                   const Icon(Icons.chevron_right, size: 16),
                 ],
@@ -285,7 +285,7 @@ class _FormatCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        context.tr(format.label),
+                        context.localizeMessage(format.label),
                         style: theme.textTheme.bodyMedium,
                       ),
                       Text(
@@ -327,7 +327,7 @@ class SettingsInlineMenu<T> extends StatelessWidget {
       SizedBox(
         width: labelWidth,
         child: Text(
-          context.tr(label),
+          context.localizeMessage(label),
           style: Theme.of(context).textTheme.labelMedium,
         ),
       ),

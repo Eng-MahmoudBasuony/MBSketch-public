@@ -86,26 +86,24 @@ class _VideoWorkspaceExitGuardState extends State<VideoWorkspaceExitGuard> {
       final choice = await showDialog<_ExitChoice>(
         context: context,
         builder: (context) => AlertDialog(
-          title: Text(context.tr('Unsaved changes')),
-          content: Text(
-            context.tr('Save the video annotation document before leaving?'),
-          ),
+          title: Text(context.l10n.unsavedChanges),
+          content: Text(context.l10n.saveVideoAnnotationDocumentBeforeLeaving),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: Text(context.tr('Cancel')),
+              child: Text(context.l10n.cancel),
             ),
             TextButton(
               onPressed: busy
                   ? null
                   : () => Navigator.of(context).pop(_ExitChoice.discard),
-              child: Text(context.tr('Discard')),
+              child: Text(context.l10n.discard),
             ),
             FilledButton(
               onPressed: busy
                   ? null
                   : () => Navigator.of(context).pop(_ExitChoice.save),
-              child: Text(context.tr('Save')),
+              child: Text(context.l10n.save),
             ),
           ],
         ),
@@ -131,9 +129,11 @@ class _VideoWorkspaceExitGuardState extends State<VideoWorkspaceExitGuard> {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(
-                  context.tr(
-                    success ? 'New edits are still unsaved.' : 'Video document could not be saved. The previous file is unchanged.',
-                  ),
+                  (success
+                      ? context.l10n.newEditsStillUnsaved
+                      : context
+                            .l10n
+                            .videoDocumentCouldNotSavedPreviousFileUnchanged),
                 ),
               ),
             );

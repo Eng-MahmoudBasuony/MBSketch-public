@@ -1,3 +1,8 @@
+# 0.8.179
+
+- Read the installed version and build from application package metadata in About and Open-source licenses. Keep offline release notes in the bundled archive, match notes to the installed build, and handle missing metadata or history without displaying another release as installed.
+- Move interface translations to English/Arabic ARB resources and generated typed localization APIs. Centralize inline bilingual labels, support ICU scene-count plurals, and keep compatibility for existing stored application messages and asset labels.
+
 # 0.8.178
 
 - Organize source by feature with screen-owned presentation, shared document/rendering services and explicit data adapters. Reuse existing workflows and add validated editor context, preparation and commit use cases without changing saved project formats.

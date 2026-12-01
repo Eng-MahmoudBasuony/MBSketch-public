@@ -29,7 +29,7 @@ Future<CameraMove?> showCameraEffectDialog(
     context: context,
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, refresh) => AlertDialog(
-        title: const LText('Camera Effect'),
+        title: const LText(AppString.cameraEffect),
         content: SizedBox(
           width: 400,
           child: SingleChildScrollView(
@@ -42,7 +42,7 @@ Future<CameraMove?> showCameraEffectDialog(
                     ('End', 'End frame · drag to set focus'),
                   ]) ...[
                     if (prefix == 'End') const SizedBox(height: 12),
-                    LText(label),
+                    LText.message(label),
                     CameraFrameEditor(
                       plan: plan,
                       renderer: renderer,
@@ -90,11 +90,11 @@ Future<CameraMove?> showCameraEffectDialog(
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const LText('Cancel'),
+            child: const LText(AppString.cancel),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const LText('Apply'),
+            child: const LText(AppString.apply),
           ),
         ],
       ),

@@ -101,14 +101,14 @@ class _HandSelectionCardState extends State<HandSelectionCard> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            context.tr('Hand Style'),
+            context.l10n.handStyle,
             style: Theme.of(context).textTheme.labelMedium,
           ),
           const SizedBox(height: 6),
           Semantics(
             button: true,
             label:
-                '${context.tr('Hand Style')}: ${context.tr(HandGallery.labels[index])}',
+                '${context.l10n.handStyle}: ${context.localizeMessage(HandGallery.labels[index])}',
             child: Material(
               color: colors.surfaceContainerLow,
               shape: RoundedRectangleBorder(
@@ -137,7 +137,7 @@ class _HandSelectionCardState extends State<HandSelectionCard> {
                       const SizedBox(width: 14),
                       Expanded(
                         child: Text(
-                          context.tr(HandGallery.labels[index]),
+                          context.localizeMessage(HandGallery.labels[index]),
                           style: Theme.of(context).textTheme.bodyMedium,
                         ),
                       ),

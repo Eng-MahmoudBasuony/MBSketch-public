@@ -132,7 +132,7 @@ class _OutputDialogState extends State<_OutputDialog> {
       return PopScope(
         canPop: !state.busy,
         child: AlertDialog(
-          title: const LText('Prepare output version'),
+          title: const LText(AppString.prepareOutputVersion),
           content: SizedBox(
             width: 820,
             child: SingleChildScrollView(
@@ -141,7 +141,8 @@ class _OutputDialogState extends State<_OutputDialog> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const LText(
-                    'Artwork and audio are shared. This version only changes the composition. Review every scene before approval.',
+                    AppString
+                        .artworkAudioSharedVersionOnlyChangesCompositionReviewEverySceneBeforeApproval,
                   ),
                   const SizedBox(height: 16),
                   Wrap(
@@ -179,7 +180,7 @@ class _OutputDialogState extends State<_OutputDialog> {
                     enabled: !state.busy,
                     maxLength: outputNameLimit,
                     decoration: InputDecoration(
-                      labelText: context.tr('Output name'),
+                      labelText: context.l10n.outputName,
                     ),
                   ),
                   TextField(
@@ -189,19 +190,14 @@ class _OutputDialogState extends State<_OutputDialog> {
                     minLines: 1,
                     maxLines: 3,
                     decoration: InputDecoration(
-                      labelText: context.tr('Composition guidance (optional)'),
-                      hintText: context.tr(
-                        'For example: keep the title together and center the diagram.',
-                      ),
+                      labelText: context.l10n.compositionGuidanceOptional,
+                      hintText:
+                          context.l10n.exampleKeepTitleTogetherCenterDiagram,
                     ),
                   ),
                   if (state.busy) ...[
                     const LinearProgressIndicator(),
-                    Text(
-                      context.tr('Preparing scene {count}', {
-                        'count': '${state.completed + 1}',
-                      }),
-                    ),
+                    Text(context.l10n.preparingScene('${state.completed + 1}')),
                   ] else
                     Wrap(
                       spacing: 8,
@@ -215,7 +211,7 @@ class _OutputDialogState extends State<_OutputDialog> {
                             id: outputDraftId(widget.existing, width, height),
                           ),
                           icon: const Icon(Icons.auto_awesome),
-                          label: const LText('Smart preparation'),
+                          label: const LText(AppString.smartPreparation),
                         ),
                         TextButton(
                           onPressed: () => cubit.fit(
@@ -224,7 +220,7 @@ class _OutputDialogState extends State<_OutputDialog> {
                             id: outputDraftId(widget.existing, width, height),
                             name: outputName.text.trim(),
                           ),
-                          child: const LText('Fit intact artwork'),
+                          child: const LText(AppString.fitIntactArtwork),
                         ),
                       ],
                     ),
@@ -232,7 +228,7 @@ class _OutputDialogState extends State<_OutputDialog> {
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       child: Text(
-                        context.tr(state.error!),
+                        context.localizeMessage(state.error!),
                         style: TextStyle(
                           color: Theme.of(context).colorScheme.error,
                         ),
@@ -279,7 +275,7 @@ class _OutputDialogState extends State<_OutputDialog> {
                     ),
                     TextButton.icon(
                       icon: const Icon(Icons.fullscreen),
-                      label: const LText('Open larger preview'),
+                      label: const LText(AppString.openLargerPreview),
                       onPressed: () async {
                         setState(() => previewEpoch++);
                         await widget.audio.pause();
@@ -294,7 +290,7 @@ class _OutputDialogState extends State<_OutputDialog> {
                                   Align(
                                     alignment: AlignmentDirectional.centerEnd,
                                     child: IconButton(
-                                      tooltip: ctx.tr('Close'),
+                                      tooltip: ctx.l10n.close,
                                       icon: const Icon(Icons.close),
                                       onPressed: () => Navigator.pop(ctx),
                                     ),
@@ -342,7 +338,8 @@ class _OutputDialogState extends State<_OutputDialog> {
                           ? null
                           : (v) => setState(() => reviewed = v ?? false),
                       title: const LText(
-                        'I reviewed the composition, lettering and relationships in every scene.',
+                        AppString
+                            .iReviewedCompositionLetteringRelationshipsEveryScene,
                       ),
                     ),
                   ],
@@ -356,7 +353,7 @@ class _OutputDialogState extends State<_OutputDialog> {
                 await cubit.cancel();
                 if (context.mounted) Navigator.pop(context);
               },
-              child: const LText('Cancel'),
+              child: const LText(AppString.cancel),
             ),
             FilledButton(
               onPressed: !state.busy && state.draft != null && reviewed
@@ -369,12 +366,14 @@ class _OutputDialogState extends State<_OutputDialog> {
                         Navigator.pop(context, approved);
                       } on OutputValidationFailure catch (e) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text(context.tr(e.message))),
+                          SnackBar(
+                            content: Text(context.localizeMessage(e.message)),
+                          ),
                         );
                       }
                     }
                   : null,
-              child: const LText('Approve output version'),
+              child: const LText(AppString.approveOutputVersion),
             ),
           ],
         ),

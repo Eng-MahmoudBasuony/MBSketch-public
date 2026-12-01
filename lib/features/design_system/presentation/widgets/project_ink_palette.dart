@@ -40,7 +40,7 @@ class ProjectInkPalette extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 8),
           child: Tooltip(
             message: color == graphite
-                ? context.tr('Graphite pencil')
+                ? context.l10n.graphitePencil
                 : '#${color.toRadixString(16).substring(2).toUpperCase()}',
             child: PresetColorSwatch.project(
               color: color,

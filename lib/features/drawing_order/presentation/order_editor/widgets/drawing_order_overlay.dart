@@ -41,10 +41,10 @@ class DrawingOrderOverlay extends StatelessWidget {
               child: CustomSingleChildLayout(
                 delegate: _BadgePlacement(badge.anchor),
                 child: Semantics(
-                  label: context.tr('Drawing order {order}: {name}', {
-                    'order': badge.order,
-                    'name': badge.name,
-                  }),
+                  label: context.l10n.drawingOrderDescription(
+                    badge.order,
+                    badge.name,
+                  ),
                   child: ExcludeSemantics(
                     child: DecoratedBox(
                       decoration: BoxDecoration(

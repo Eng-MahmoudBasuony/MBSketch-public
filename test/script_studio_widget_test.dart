@@ -1,3 +1,5 @@
+import 'support/arb_catalog.dart';
+
 import 'support/async_test_driver.dart';
 
 import 'dart:io';
@@ -13,7 +15,6 @@ import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/features/script_studio/application/studio_cubit.dart';
 import 'package:mbsketch/features/script_studio/domain/studio_document.dart';
 import 'package:mbsketch/features/script_studio/presentation/studio/studio_dialog.dart';
-import 'package:mbsketch/l10n/app_strings.dart';
 
 import 'script_studio_test.dart';
 
@@ -66,7 +67,7 @@ void main() {
         });
         await tester.runAsync(() => art.load(Graphic(svg: a.svg)));
         List<Scene>? result;
-        String tr(String s) => lang == 'ar' ? arabicStrings[s]! : s;
+        String tr(String s) => lang == 'ar' ? arbArabicStrings[s]! : s;
         if (const bool.fromEnvironment('STUDIO_CAPTURE')) {
           await tester.runAsync(() async {
             final font = FontLoader('StudioTestFont')
@@ -264,7 +265,9 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('studio-effort')));
         await tester.pumpAndSettle();
         await tester.tap(
-          find.text(lang == 'ar' ? arabicStrings['effort.high']! : 'high').last,
+          find
+              .text(lang == 'ar' ? arbArabicStrings['effort.high']! : 'high')
+              .last,
         );
         await tester.pumpAndSettle();
         expect(c.state.effort, 'high');

@@ -1,3 +1,5 @@
+import 'support/arb_catalog.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -8,7 +10,6 @@ import 'package:mbsketch/core/rendering/waveform.dart';
 import 'package:mbsketch/core/media/audio_playback.dart';
 import 'package:mbsketch/features/scene_audio/presentation/audio_editor/widgets/audio_trim_editor.dart';
 import 'package:mbsketch/features/scene_audio/presentation/audio_editor/widgets/audio_waveform.dart';
-import 'package:mbsketch/l10n/app_strings.dart';
 import 'package:mbsketch/core/rendering/timeline.dart';
 
 class TrimPlayback extends AudioPlayback {
@@ -106,7 +107,7 @@ void main() {
           );
           await drag.cancel();
           final save = find.text(
-            language == 'ar' ? arabicStrings['Save trim']! : 'Save trim',
+            language == 'ar' ? arbArabicStrings['Save trim']! : 'Save trim',
           );
           expect(save.hitTestable(), findsOneWidget);
           await tester.tap(save);

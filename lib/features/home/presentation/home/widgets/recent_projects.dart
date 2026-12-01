@@ -52,14 +52,12 @@ class _RecentProjectsState extends State<RecentProjects> {
     if (await cubit.remove(id) && context.mounted) {
       AppFeedback.show(
         context,
-        context.tr(
-          id == null
-              ? 'Recent list cleared. Project files are kept.'
-              : 'Removed from recents. Project file is kept.',
-        ),
+        (id == null
+            ? context.l10n.recentListClearedProjectFilesKept
+            : context.l10n.removedRecentsProjectFileKept),
         id: 'recent-projects',
         kind: FeedbackKind.success,
-        actionLabel: context.tr('Undo'),
+        actionLabel: context.l10n.undo,
         onAction: () {
           cubit.undo();
         },
@@ -86,7 +84,7 @@ class _RecentProjectsState extends State<RecentProjects> {
             if (context.mounted) {
               AppFeedback.show(
                 context,
-                context.tr('Copied to clipboard'),
+                context.l10n.copiedClipboard,
                 kind: FeedbackKind.success,
               );
             }
@@ -102,11 +100,11 @@ class _RecentProjectsState extends State<RecentProjects> {
       if (context.mounted) {
         AppFeedback.show(
           context,
-          context.tr(
-            action == 'reveal'
-                ? 'Could not open the project location. The file may have moved or be inaccessible.'
-                : 'Could not complete the project action. Please try again.',
-          ),
+          (action == 'reveal'
+              ? context
+                    .l10n
+                    .couldNotOpenProjectLocationFileMayHaveMovedInaccessible
+              : context.l10n.couldNotCompleteProjectActionPleaseTryAgain),
           kind: FeedbackKind.error,
         );
       }
@@ -209,7 +207,7 @@ class _RecentProjectsState extends State<RecentProjects> {
       if (state.error.isNotEmpty) {
         AppFeedback.show(
           context,
-          context.tr(state.error),
+          context.localizeMessage(state.error),
           id: 'recent-projects',
           kind: FeedbackKind.error,
         );
@@ -222,7 +220,7 @@ class _RecentProjectsState extends State<RecentProjects> {
           children: [
             Expanded(
               child: Text(
-                context.tr('Recent Projects'),
+                context.l10n.recentProjects,
                 style: Theme.of(context).textTheme.titleMedium
                     ?.copyWith(fontWeight: FontWeight.bold),
               ),
@@ -233,7 +231,7 @@ class _RecentProjectsState extends State<RecentProjects> {
             ),
             const SizedBox(width: 12),
             IconButton(
-              tooltip: context.tr('Clear recent projects'),
+              tooltip: context.l10n.clearRecentProjects,
               icon: const Icon(Icons.playlist_remove),
               onPressed: state.busy || state.projects.isEmpty
                   ? null
@@ -252,7 +250,7 @@ class _RecentProjectsState extends State<RecentProjects> {
                   onChanged: (value) =>
                       setState(() => query = value.trim().toLowerCase()),
                   decoration: InputDecoration(
-                    hintText: context.tr('Search projects'),
+                    hintText: context.l10n.searchProjects,
                     prefixIcon: const Icon(Icons.search),
                   ),
                 ),
@@ -264,19 +262,19 @@ class _RecentProjectsState extends State<RecentProjects> {
             !state.projects.any((p) => p.title.toLowerCase().contains(query)))
           const Padding(
             padding: EdgeInsets.all(24),
-            child: LText('No matching projects'),
+            child: LText(AppString.noMatchingProjects),
           ),
         if (state.error.isNotEmpty)
           TextButton.icon(
             onPressed: state.busy ? null : cubit.load,
             icon: const Icon(Icons.refresh),
-            label: Text(context.tr(state.error)),
+            label: Text(context.localizeMessage(state.error)),
           ),
         if (state.projects.isEmpty && state.error.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 24),
             child: Text(
-              context.tr('No recent projects. Open a project to add it here.'),
+              context.l10n.noRecentProjectsOpenProjectAddItHere,
               textAlign: TextAlign.center,
             ),
           ),
@@ -310,7 +308,7 @@ class _RecentProjectsState extends State<RecentProjects> {
                 children: [
                   Icon(icon, size: 19),
                   const SizedBox(width: 12),
-                  Expanded(child: Text(context.tr(text))),
+                  Expanded(child: Text(context.localizeMessage(text))),
                 ],
               ),
             );
@@ -324,18 +322,16 @@ class _RecentProjectsState extends State<RecentProjects> {
                 overflow: TextOverflow.ellipsis,
               ),
               subtitle: Tooltip(
-                message: path ?? context.tr('Local project snapshot'),
+                message: path ?? context.l10n.localProjectSnapshot,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      context.tr('{count} scenes', {
-                        'count': project.scenes.length,
-                      }),
+                      context.l10n.sceneCount(project.scenes.length),
                       maxLines: 1,
                     ),
                     Text(
-                      path ?? context.tr('Local project snapshot'),
+                      path ?? context.l10n.localProjectSnapshot,
                       textDirection: path == null ? null : TextDirection.ltr,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -352,7 +348,7 @@ class _RecentProjectsState extends State<RecentProjects> {
                       index: index,
                       enabled: !state.busy,
                       child: Tooltip(
-                        message: context.tr('Drag to reorder'),
+                        message: context.l10n.dragReorder,
                         child: const Padding(
                           padding: EdgeInsets.all(10),
                           child: Icon(Icons.drag_indicator, size: 20),
@@ -361,7 +357,7 @@ class _RecentProjectsState extends State<RecentProjects> {
                     ),
                   if (!state.busy)
                     AppMenuButton<String>(
-                      tooltip: context.tr('Project actions'),
+                      tooltip: context.l10n.projectActions,
                       icon: const Icon(Icons.more_horiz),
                       onSelected: (action) =>
                           _select(context, action, project, index, path),

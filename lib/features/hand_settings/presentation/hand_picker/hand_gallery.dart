@@ -90,7 +90,7 @@ class _HandGalleryState extends State<HandGallery> {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return SettingsDialog(
-      title: const LText('Choose a drawing hand'),
+      title: const LText(AppString.chooseDrawingHand),
       content: SizedBox(
         width: 560,
         child: SingleChildScrollView(
@@ -184,7 +184,9 @@ class _HandGalleryState extends State<HandGallery> {
                                   children: [
                                     Expanded(
                                       child: Text(
-                                        context.tr(HandGallery.labels[index]),
+                                        context.localizeMessage(
+                                          HandGallery.labels[index],
+                                        ),
                                         textAlign: TextAlign.center,
                                       ),
                                     ),
@@ -200,9 +202,7 @@ class _HandGalleryState extends State<HandGallery> {
                                   Padding(
                                     padding: const EdgeInsets.only(top: 4),
                                     child: Text(
-                                      context.tr(
-                                        'Import a PNG in project settings',
-                                      ),
+                                      context.l10n.importPngProjectSettings,
                                       textAlign: TextAlign.center,
                                       style: Theme.of(context)
                                           .textTheme
@@ -225,7 +225,7 @@ class _HandGalleryState extends State<HandGallery> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const LText('Cancel'),
+          child: const LText(AppString.cancel),
         ),
       ],
     );

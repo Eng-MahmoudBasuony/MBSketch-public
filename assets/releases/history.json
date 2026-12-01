@@ -1,5 +1,17 @@
 [
   {
+    "version": "0.8.179",
+    "build": 244,
+    "en": [
+      "Read the installed version and build from application package metadata in About and Open-source licenses. Keep offline release notes in the bundled archive, match notes to the installed build, and handle missing metadata or history without displaying another release as installed.",
+      "Move interface translations to English/Arabic ARB resources and generated typed localization APIs. Centralize inline bilingual labels, support ICU scene-count plurals, and keep compatibility for existing stored application messages and asset labels."
+    ],
+    "ar": [
+      "قراءة رقم الإصدار والبناء المثبّت من بيانات حزمة التطبيق في صفحة حول البرنامج وتراخيص المصادر المفتوحة. إبقاء ملاحظات التحديث دون اتصال في السجل المضمّن، ومطابقتها مع النسخة المثبّتة، والتعامل مع غياب البيانات أو السجل دون عرض إصدار آخر باعتباره المثبّت.",
+      "نقل ترجمة الواجهة إلى ملفات ARB بالعربية والإنجليزية وواجهات ترجمة مولّدة بمفاتيح محددة الأنواع. توحيد النصوص ثنائية اللغة داخل الشاشات ودعم صيغ جمع عدد المشاهد باستخدام ICU، مع الحفاظ على توافق رسائل التطبيق القديمة وتسميات الأصول."
+    ]
+  },
+  {
     "version": "0.8.178",
     "build": 243,
     "en": [

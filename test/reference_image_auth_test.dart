@@ -1,3 +1,5 @@
+import 'support/arb_catalog.dart';
+
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -10,7 +12,6 @@ import 'package:mbsketch/core/generation/contracts/reference_image_ai.dart';
 import 'package:mbsketch/features/reference_studio/data/reference_image_ai_io.dart';
 import 'package:mbsketch/core/generation/contracts/codex_auth_failure.dart';
 import 'package:mbsketch/features/script_studio/data/codex_rpc_client.dart';
-import 'package:mbsketch/l10n/app_strings.dart';
 
 import 'reference_studio_test.dart' show png, MemoryReferenceRepository;
 import 'script_studio_rpc_test.dart' show FakeRpc;
@@ -355,7 +356,7 @@ for line in sys.stdin:
         expect(cubit.state.document.toJson(), before);
         expect(repository.doc!.toJson(), before);
         expect(cubit.state.busy, isFalse);
-        expect(arabicStrings[cubit.state.message], isNotEmpty);
+        expect(arbArabicStrings[cubit.state.message], isNotEmpty);
         expect(cubit.state.message, isNot(contains('invalid_api_key')));
       }
       await cubit.close();

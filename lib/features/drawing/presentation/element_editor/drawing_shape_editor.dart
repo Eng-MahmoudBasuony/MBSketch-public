@@ -32,7 +32,7 @@ class _DrawingShapeEditorState extends State<DrawingShapeEditor> {
   void change(DrawingShapeOptions value) => setState(() => options = value);
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: Text(context.tr('Edit shape')),
+    title: Text(context.l10n.editShape),
     content: SizedBox(
       width: 460,
       child: SingleChildScrollView(
@@ -40,7 +40,11 @@ class _DrawingShapeEditorState extends State<DrawingShapeEditor> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(context.tr(drawingToolLabel(widget.drawing.stroke.tool))),
+            Text(
+              context.localizeMessage(
+                drawingToolLabel(widget.drawing.stroke.tool),
+              ),
+            ),
             const SizedBox(height: 12),
             ClipRRect(
               borderRadius: BorderRadius.circular(12),
@@ -121,7 +125,7 @@ class _DrawingShapeEditorState extends State<DrawingShapeEditor> {
             ),
             const SizedBox(height: 8),
             Text(
-              context.tr('Drag the handles or use the controls below.'),
+              context.l10n.dragHandlesUseControlsBelow,
               style: Theme.of(context).textTheme.bodySmall,
             ),
             DrawingColorControl(
@@ -132,7 +136,7 @@ class _DrawingShapeEditorState extends State<DrawingShapeEditor> {
               Padding(
                 padding: const EdgeInsets.only(top: 12),
                 child: Text(
-                  '${context.tr('Drawing thickness')} · ${width.toStringAsFixed(1)}',
+                  '${context.l10n.drawingThickness} · ${width.toStringAsFixed(1)}',
                 ),
               ),
               Slider(
@@ -161,7 +165,7 @@ class _DrawingShapeEditorState extends State<DrawingShapeEditor> {
               ),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: Text(context.tr('Reverse arrow direction')),
+                title: Text(context.l10n.reverseArrowDirection),
                 value: options.reverse,
                 onChanged: (v) => change(options.copyWith(reverse: v)),
               ),
@@ -175,7 +179,7 @@ class _DrawingShapeEditorState extends State<DrawingShapeEditor> {
                   color = widget.drawing.stroke.style.color;
                 }),
                 icon: const Icon(Icons.restart_alt),
-                label: Text(context.tr('Reset shape')),
+                label: Text(context.l10n.resetShape),
               ),
             ),
           ],
@@ -185,7 +189,7 @@ class _DrawingShapeEditorState extends State<DrawingShapeEditor> {
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: Text(context.tr('Cancel')),
+        child: Text(context.l10n.cancel),
       ),
       FilledButton(
         onPressed: () {
@@ -193,7 +197,7 @@ class _DrawingShapeEditorState extends State<DrawingShapeEditor> {
           widget.onColorApplied?.call(color);
           Navigator.pop(context, options);
         },
-        child: Text(context.tr('Apply')),
+        child: Text(context.l10n.apply),
       ),
     ],
   );
@@ -209,7 +213,9 @@ class _DrawingShapeEditorState extends State<DrawingShapeEditor> {
     children: [
       Padding(
         padding: const EdgeInsets.only(top: 12),
-        child: Text('${context.tr(label)} · ${(value * 100).round()}%'),
+        child: Text(
+          '${context.localizeMessage(label)} · ${(value * 100).round()}%',
+        ),
       ),
       Slider(
         value: value,
@@ -232,9 +238,9 @@ class _DrawingShapeEditorState extends State<DrawingShapeEditor> {
     left: point.dx - 20,
     top: point.dy - 20,
     child: Tooltip(
-      message: context.tr(label),
+      message: context.localizeMessage(label),
       child: Semantics(
-        label: context.tr(label),
+        label: context.localizeMessage(label),
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onVerticalDragUpdate: axis == Axis.vertical

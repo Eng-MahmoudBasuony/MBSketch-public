@@ -1,3 +1,5 @@
+import 'support/arb_catalog.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -7,7 +9,6 @@ import 'package:mbsketch/core/rendering/timeline.dart';
 import 'package:mbsketch/features/focus/presentation/focus_editor/focus_dialog.dart';
 import 'package:mbsketch/features/segment_preview/domain/preview_range.dart';
 import 'package:mbsketch/features/segment_preview/presentation/preview_range/preview_range_dialog.dart';
-import 'package:mbsketch/l10n/app_strings.dart';
 
 void main() {
   testWidgets(
@@ -117,47 +118,55 @@ void main() {
           find.byWidgetPredicate(
             (w) =>
                 w is TextField &&
-                w.decoration?.labelText == host!.tr('Focus transition (s)'),
+                w.decoration?.labelText ==
+                    expectedUiText(host!, 'Focus transition (s)'),
           ),
         );
         await tester.enterText(
           find.byWidgetPredicate(
             (w) =>
                 w is TextField &&
-                w.decoration?.labelText == host!.tr('Focus transition (s)'),
+                w.decoration?.labelText ==
+                    expectedUiText(host!, 'Focus transition (s)'),
           ),
           'NaN',
         );
-        await tester.tap(find.text(host!.tr('Apply')));
+        await tester.tap(find.text(expectedUiText(host!, 'Apply')));
         await tester.pumpAndSettle();
-        expect(find.text(host!.tr('Enter a valid time.')), findsOneWidget);
+        expect(
+          find.text(expectedUiText(host!, 'Enter a valid time.')),
+          findsOneWidget,
+        );
         await tester.ensureVisible(
           find.byWidgetPredicate(
             (w) =>
                 w is TextField &&
-                w.decoration?.labelText == host!.tr('Focus transition (s)'),
+                w.decoration?.labelText ==
+                    expectedUiText(host!, 'Focus transition (s)'),
           ),
         );
         await tester.enterText(
           find.byWidgetPredicate(
             (w) =>
                 w is TextField &&
-                w.decoration?.labelText == host!.tr('Focus transition (s)'),
+                w.decoration?.labelText ==
+                    expectedUiText(host!, 'Focus transition (s)'),
           ),
           '0.8',
         );
-        await tester.tap(find.text(host!.tr('Apply')));
+        await tester.tap(find.text(expectedUiText(host!, 'Apply')));
         await tester.pumpAndSettle();
         expect(
           find.text(
-            host!.tr(
+            expectedUiText(
+              host!,
               'Focus overlaps an existing camera effect. Choose another time.',
             ),
           ),
           findsOneWidget,
         );
         expect(tester.takeException(), isNull);
-        await tester.tap(find.text(host!.tr('Cancel')));
+        await tester.tap(find.text(expectedUiText(host!, 'Cancel')));
         await tester.pumpAndSettle();
         showDialog<void>(
           context: host!,
@@ -170,11 +179,14 @@ void main() {
         );
         await tester.pumpAndSettle();
         await tester.enterText(find.byType(TextFormField).first, '-1');
-        await tester.tap(find.text(host!.tr('Preview')));
+        await tester.tap(find.text(expectedUiText(host!, 'Preview')));
         await tester.pumpAndSettle();
-        expect(find.text(host!.tr('Enter a valid time.')), findsOneWidget);
+        expect(
+          find.text(expectedUiText(host!, 'Enter a valid time.')),
+          findsOneWidget,
+        );
         expect(tester.takeException(), isNull);
-        await tester.tap(find.text(host!.tr('Cancel')));
+        await tester.tap(find.text(expectedUiText(host!, 'Cancel')));
         await tester.pumpAndSettle();
         expect(project.encode(), original);
         expect(find.byType(AlertDialog), findsNothing);

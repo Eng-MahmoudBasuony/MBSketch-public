@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mbsketch/l10n/app_strings.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:mbsketch/features/editor/application/editor_cubit.dart';
 import 'package:mbsketch/core/media/application/waveform_cubit.dart';
@@ -22,7 +23,6 @@ import 'package:mbsketch/features/script_studio/data/studio_repository_io.dart';
 import 'package:mbsketch/features/video_director/application/project_director_tools.dart';
 import 'package:mbsketch/features/video_director/presentation/director/director_cubit.dart';
 import 'package:mbsketch/features/video_director/data/director_repository_io.dart';
-import 'package:mbsketch/l10n/app_strings.dart';
 import 'package:mbsketch/features/video_director/domain/director_reference.dart';
 import 'package:mbsketch/features/video_director/data/director_backup_io.dart';
 import 'package:mbsketch/core/media/export_service.dart';
@@ -237,9 +237,9 @@ void main({bool nativeHost = false}) {
         final brief =
             Platform.environment['TECHNICAL_REVIEW_BRIEF'] ??
             'Explain this complete Git recording on one pubspec.yaml file board using editable YAML and pen drawing. Keep the original voice and order. The code is illustrative; use the new technical template without generated images.';
-        const defaultRequest =
-            'Automatically direct the selected audio: back up the original, rebuild scene timing and connected reference-style boards, preserve the original voice and review the result.';
-        final request = arabicStrings[defaultRequest] ?? defaultRequest;
+        final request = AppString
+            .automaticallyDirectSelectedAudioBackUpOriginalRebuildSceneTimingConnectedReference
+            .resolve(lookupAppLocalizations(const Locale('ar')));
         await File('${output.path}/operating-request.txt')
             .writeAsString('$request\n$brief');
         final subscription = director.stream.listen((s) {

@@ -126,7 +126,7 @@ class _FocusDialogState extends State<FocusDialog>
             children: [
               Text(
                 targets.present.isEmpty
-                    ? context.tr('Missing focus targets')
+                    ? context.l10n.missingFocusTargets
                     : targets.present.map((g) => g.name).join(' · '),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
@@ -134,26 +134,20 @@ class _FocusDialogState extends State<FocusDialog>
               ),
               const SizedBox(height: 8),
               Text(
-                context.tr('Saved camera effect'),
+                context.l10n.savedCameraEffect,
                 style: TextStyle(color: colors.primary),
               ),
               if (targets.missingCount > 0)
-                Text(
-                  context.tr(
-                    'Some focus targets are missing. Saved framing is preserved.',
-                  ),
-                ),
+                Text(context.l10n.someFocusTargetsMissingSavedFramingPreserved),
               if (targets.hiddenCount > 0)
-                Text(
-                  context.tr(
-                    'Hidden targets are excluded when updating framing.',
-                  ),
-                ),
+                Text(context.l10n.hiddenTargetsExcludedWhenUpdatingFraming),
               const SizedBox(height: 8),
               Tooltip(
-                message: context.tr(
-                  targets.canRefresh ? 'Update framing from elements' : 'No visible focus targets remain. Saved motion can still play or be removed.',
-                ),
+                message: (targets.canRefresh
+                    ? context.l10n.updateFramingElements
+                    : context
+                          .l10n
+                          .noVisibleFocusTargetsRemainSavedMotionCanStillPlayRemoved),
                 child: OutlinedButton.icon(
                   key: const ValueKey('focus-refresh-framing'),
                   onPressed: targets.canRefresh
@@ -167,12 +161,12 @@ class _FocusDialogState extends State<FocusDialog>
                         }
                       : null,
                   icon: const Icon(Icons.refresh),
-                  label: Text(context.tr('Update framing from elements')),
+                  label: Text(context.l10n.updateFramingElements),
                 ),
               ),
               const SizedBox(height: 20),
               Text(
-                context.tr('Space around selection'),
+                context.l10n.spaceAroundSelection,
                 style: Theme.of(context).textTheme.titleSmall,
               ),
               Row(
@@ -199,7 +193,7 @@ class _FocusDialogState extends State<FocusDialog>
                         final v = double.tryParse(s ?? '');
                         return v != null && v >= 0 && v <= 100
                             ? null
-                            : context.tr('Enter a valid time.');
+                            : context.l10n.enterValidTime;
                       },
                       onChanged: (s) {
                         final v = double.tryParse(s);
@@ -213,32 +207,32 @@ class _FocusDialogState extends State<FocusDialog>
               ),
               const SizedBox(height: 12),
               TimingField(
-                label: 'Start time (s)',
+                label: context.l10n.startTimeS,
                 value: e.start,
                 onChanged: (v) => change(e.copyWith(start: v)),
               ),
               TimingField(
-                label: 'Focus transition (s)',
+                label: context.l10n.focusTransitionS,
                 value: e.transition,
                 min: FocusLimits.minTransition,
                 max: FocusLimits.maxTransition,
                 onChanged: (v) => change(e.copyWith(transition: v)),
               ),
               TimingField(
-                label: 'Focus hold (s)',
+                label: context.l10n.focusHoldS,
                 value: e.hold,
                 max: FocusLimits.maxHold,
                 onChanged: (v) => change(e.copyWith(hold: v)),
               ),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: Text(context.tr('Return to starting camera')),
+                title: Text(context.l10n.returnStartingCamera),
                 value: e.returnToStart,
                 onChanged: (v) => change(e.copyWith(returnToStart: v)),
               ),
               if (e.returnToStart)
                 TimingField(
-                  label: 'Return transition (s)',
+                  label: context.l10n.returnTransitionS,
                   value: e.returnTransition,
                   min: FocusLimits.minTransition,
                   max: FocusLimits.maxTransition,
@@ -253,11 +247,11 @@ class _FocusDialogState extends State<FocusDialog>
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(context.tr('Effect ends at')),
+                    Text(context.l10n.effectEndsAt),
                     Directionality(
                       textDirection: TextDirection.ltr,
                       child: Text(
-                        '${e.end.toStringAsFixed(2)} ${context.tr('s')}',
+                        '${e.end.toStringAsFixed(2)} ${context.l10n.secondsUnit}',
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                     ),
@@ -267,23 +261,21 @@ class _FocusDialogState extends State<FocusDialog>
               const SizedBox(height: 12),
               if (!e.returnToStart)
                 Text(
-                  context.tr(
-                    'The camera stays focused until the scene ends. Later camera effects are not allowed.',
-                  ),
+                  context
+                      .l10n
+                      .cameraStaysFocusedUntilSceneEndsLaterCameraEffectsNotAllowed,
                 ),
               Text(
-                context.tr(
-                  'Framing is captured when applied. Moving elements, changing timing or ungrouping does not change it. Update framing explicitly to use current elements.',
-                ),
+                context
+                    .l10n
+                    .framingCapturedWhenAppliedMovingElementsChangingTimingUngroupingDoesNotChange,
                 style: Theme.of(context).textTheme.bodySmall,
               ),
               if (widget.original != null)
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: Text(context.tr('Enable focus effect')),
-                  subtitle: Text(
-                    context.tr('Disable without removing settings'),
-                  ),
+                  title: Text(context.l10n.enableFocusEffect),
+                  subtitle: Text(context.l10n.disableWithoutRemovingSettings),
                   value: e.enabled,
                   onChanged: (v) => change(e.copyWith(enabled: v)),
                 ),
@@ -305,11 +297,9 @@ class _FocusDialogState extends State<FocusDialog>
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          context.tr(
-                            moving
-                                ? 'Motion preview · not saved'
-                                : 'Video framing · editor guide',
-                          ),
+                          (moving
+                              ? context.l10n.motionPreviewNotSaved
+                              : context.l10n.videoFramingEditorGuide),
                         ),
                       ),
                     ],
@@ -335,7 +325,7 @@ class _FocusDialogState extends State<FocusDialog>
                               )
                             : Center(
                                 child: Text(
-                                  context.tr('Adjust timing to see framing'),
+                                  context.l10n.adjustTimingSeeFraming,
                                 ),
                               ),
                       ),
@@ -355,12 +345,12 @@ class _FocusDialogState extends State<FocusDialog>
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Tooltip(
-                          message: context.tr('Preview motion'),
+                          message: context.l10n.previewMotion,
                           child: roomy
                               ? FilledButton.icon(
                                   onPressed: state.error == null ? play : null,
                                   icon: const Icon(Icons.play_arrow),
-                                  label: Text(context.tr('Preview motion')),
+                                  label: Text(context.l10n.previewMotion),
                                 )
                               : IconButton.filledTonal(
                                   onPressed: state.error == null ? play : null,
@@ -369,12 +359,12 @@ class _FocusDialogState extends State<FocusDialog>
                         ),
                         const SizedBox(width: 8),
                         Tooltip(
-                          message: context.tr('Show framing'),
+                          message: context.l10n.showFraming,
                           child: roomy
                               ? OutlinedButton.icon(
                                   onPressed: showFrame,
                                   icon: const Icon(Icons.crop_free),
-                                  label: Text(context.tr('Show framing')),
+                                  label: Text(context.l10n.showFraming),
                                 )
                               : IconButton(
                                   onPressed: showFrame,
@@ -386,7 +376,7 @@ class _FocusDialogState extends State<FocusDialog>
                           child: ValueListenableBuilder<double>(
                             valueListenable: clock,
                             builder: (_, t, _) => Text(
-                              '${(moving ? t : e.end).toStringAsFixed(2)} ${context.tr('s')}',
+                              '${(moving ? t : e.end).toStringAsFixed(2)} ${context.l10n.secondsUnit}',
                               textDirection: TextDirection.ltr,
                             ),
                           ),
@@ -416,12 +406,12 @@ class _FocusDialogState extends State<FocusDialog>
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        context.tr('Focus on selection'),
+                        context.l10n.focusOnSelection,
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                     ),
                     IconButton(
-                      tooltip: context.tr('Cancel'),
+                      tooltip: context.l10n.cancel,
                       onPressed: () => Navigator.pop(context),
                       icon: const Icon(Icons.close),
                     ),
@@ -462,7 +452,7 @@ class _FocusDialogState extends State<FocusDialog>
                       Padding(
                         padding: const EdgeInsets.only(bottom: 8),
                         child: Text(
-                          context.tr(state.error ?? formError!),
+                          context.localizeMessage(state.error ?? formError!),
                           style: TextStyle(color: colors.error),
                         ),
                       ),
@@ -470,7 +460,7 @@ class _FocusDialogState extends State<FocusDialog>
                       children: [
                         if (widget.original != null)
                           Tooltip(
-                            message: context.tr('Remove focus effect'),
+                            message: context.l10n.removeFocusEffect,
                             child: MediaQuery.sizeOf(context).width >= 800
                                 ? TextButton.icon(
                                     onPressed: () =>
@@ -480,7 +470,7 @@ class _FocusDialogState extends State<FocusDialog>
                                       color: colors.error,
                                     ),
                                     label: Text(
-                                      context.tr('Remove focus effect'),
+                                      context.l10n.removeFocusEffect,
                                       style: TextStyle(color: colors.error),
                                     ),
                                   )
@@ -496,7 +486,7 @@ class _FocusDialogState extends State<FocusDialog>
                         const Spacer(),
                         TextButton(
                           onPressed: () => Navigator.pop(context),
-                          child: Text(context.tr('Cancel')),
+                          child: Text(context.l10n.cancel),
                         ),
                         const SizedBox(width: 8),
                         FilledButton(
@@ -513,7 +503,7 @@ class _FocusDialogState extends State<FocusDialog>
                             }
                             Navigator.pop(context, draft.state.moves);
                           },
-                          child: Text(context.tr('Apply')),
+                          child: Text(context.l10n.apply),
                         ),
                       ],
                     ),

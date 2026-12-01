@@ -26,7 +26,7 @@ class DrawingColorControl extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(context.tr('Drawing color')),
+        Text(context.l10n.drawingColor),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
@@ -47,7 +47,7 @@ class DrawingColorControl extends StatelessWidget {
             OutlinedButton.icon(
               onPressed: () => _pickColor(context),
               icon: const Icon(Icons.palette_outlined),
-              label: Text(context.tr('Custom color')),
+              label: Text(context.l10n.customColor),
             ),
           ],
         ),

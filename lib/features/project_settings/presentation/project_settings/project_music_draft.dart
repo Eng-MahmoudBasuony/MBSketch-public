@@ -52,7 +52,7 @@ Future<({AudioClip? clip})?> editProjectMusic(
     context: context,
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, refresh) => SettingsDialog(
-        title: const LText('Background Music'),
+        title: const LText(AppString.backgroundMusicHeading),
         content: AudioSettingsContent(
           name: source.name,
           start: start,
@@ -68,13 +68,13 @@ Future<({AudioClip? clip})?> editProjectMusic(
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const LText('Cancel'),
+            child: const LText(AppString.cancel),
           ),
           FilledButton(
             onPressed: start >= 0 && (end == 0 || end > start)
                 ? () => Navigator.pop(ctx, 'apply')
                 : null,
-            child: const LText('Apply'),
+            child: const LText(AppString.apply),
           ),
         ],
       ),

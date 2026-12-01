@@ -28,7 +28,7 @@ class TimingField extends StatelessWidget {
         final v = double.tryParse(text ?? '');
         return v != null && v.isFinite && v >= min && v <= max
             ? null
-            : context.tr('Enter a valid time.');
+            : context.l10n.enterValidTime;
       },
       onChanged: (v) {
         if (v >= min && v <= max) onChanged(v);

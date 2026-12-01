@@ -275,9 +275,7 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
       if (position == null) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(
-              context.tr('Pause the video successfully before exporting.'),
-            ),
+            content: Text(context.l10n.pauseVideoSuccessfullyBeforeExporting),
           ),
         );
         return;
@@ -305,7 +303,7 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              context.tr('Pause the video successfully before editing audio.'),
+              context.l10n.pauseVideoSuccessfullyBeforeEditingAudio,
             ),
           ),
         );
@@ -351,11 +349,7 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(
-              context.tr(
-                'The target or video changed. Reopen tracking review.',
-              ),
-            ),
+            content: Text(context.l10n.targetVideoChangedReopenTrackingReview),
           ),
         );
       }
@@ -387,7 +381,7 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
 
   Widget _page(BuildContext context) => Scaffold(
     appBar: AppBar(
-      title: Text(context.tr('Video annotation')),
+      title: Text(context.l10n.videoAnnotation),
       actions: [
         BlocSelector<
           VideoWorkspaceImportCubit,
@@ -399,7 +393,7 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
               ? state.workspace
               : null,
           builder: (context, session) => IconButton(
-            tooltip: context.tr('Drawing & hand'),
+            tooltip: context.l10n.drawingHand,
             onPressed:
                 session == null ||
                     editingDrawing ||
@@ -418,7 +412,7 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
           BlocBuilder<VideoWorkspaceFiles, VideoWorkspaceFilesState>(
             bloc: widget.files!,
             builder: (context, state) => IconButton(
-              tooltip: context.tr('Save portable copy'),
+              tooltip: context.l10n.savePortableCopy,
               onPressed:
                   state.save == null || state.choosing || copying || exporting
                   ? null
@@ -437,7 +431,7 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
                 ? state.workspace
                 : null,
             builder: (context, session) => IconButton(
-              tooltip: context.tr('Export MP4'),
+              tooltip: context.l10n.exportMp4,
               onPressed: session == null || exporting
                   ? null
                   : () => export(session),
@@ -457,7 +451,7 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
             child: VideoWorkspaceView(
               session: workspace,
               drawDuration: initialDrawDuration,
-              annotationName: context.tr('Video annotation'),
+              annotationName: context.l10n.videoAnnotation,
               onTrackTarget: tracking ? null : () => track(workspace),
               onReviewTarget: tracking || widget.createExistingReview == null
                   ? null
@@ -481,31 +475,25 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  context.tr(
-                    'Import a video, pause on a target, then draw and review tracking.',
-                  ),
+                  context.l10n.importVideoPauseOnTargetThenDrawReviewTracking,
                 ),
                 const SizedBox(height: 16),
                 if (!idle) ...[
                   const CircularProgressIndicator(),
                   const SizedBox(height: 12),
-                  Text(
-                    context.tr(switch (state.phase) {
-                      VideoWorkspaceImportPhase.choosing =>
-                        'Choose a video file.',
-                      VideoWorkspaceImportPhase.inspecting =>
-                        'Checking video frames and source identity…',
-                      _ => 'Preparing preview…',
-                    }),
-                  ),
+                  Text(switch (state.phase) {
+                    VideoWorkspaceImportPhase.choosing =>
+                      context.l10n.chooseVideoFile,
+                    VideoWorkspaceImportPhase.inspecting =>
+                      context.l10n.checkingVideoFramesSourceIdentity,
+                    _ => context.l10n.preparingPreview,
+                  }),
                 ],
                 if (state.phase == VideoWorkspaceImportPhase.failed)
                   Text(
-                    context.tr(
-                      state.cleanupError == null
-                          ? 'Video could not be prepared.'
-                          : 'Close this workspace and retry importing the video.',
-                    ),
+                    (state.cleanupError == null
+                        ? context.l10n.videoCouldNotPrepared
+                        : context.l10n.closeWorkspaceRetryImportingVideo),
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.error,
                     ),
@@ -516,7 +504,7 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
                         ? widget.files?.importVideo ?? widget.importer.choose
                         : null,
                     icon: const Icon(Icons.video_file_outlined),
-                    label: Text(context.tr('Import video')),
+                    label: Text(context.l10n.importVideo),
                   ),
                 if (idle && widget.files != null) ...[
                   const SizedBox(height: 12),
@@ -528,11 +516,11 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
                         if (files.choosing) const CircularProgressIndicator(),
                         if (files.error != null)
                           Text(
-                            context.tr(
-                              files.needsSource
-                                  ? 'Locate the original video. Its content will be verified before reopening.'
-                                  : 'Video document could not be opened.',
-                            ),
+                            (files.needsSource
+                                ? context
+                                      .l10n
+                                      .locateOriginalVideoContentWillVerifiedBeforeReopening
+                                : context.l10n.videoDocumentCouldNotOpened),
                           ),
                         if (files.needsSource)
                           FilledButton.icon(
@@ -540,15 +528,13 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
                                 ? null
                                 : widget.files!.relinkMissingSource,
                             icon: const Icon(Icons.link),
-                            label: Text(context.tr('Locate original video')),
+                            label: Text(context.l10n.locateOriginalVideo),
                           ),
                         OutlinedButton.icon(
                           onPressed: files.choosing ? null : widget.files!.open,
                           icon: const Icon(Icons.folder_open),
                           label: Text(
-                            context.tr(
-                              'Open video document or portable folder',
-                            ),
+                            context.l10n.openVideoDocumentPortableFolder,
                           ),
                         ),
                       ],

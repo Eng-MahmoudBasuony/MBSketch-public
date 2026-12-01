@@ -1,0 +1,12 @@
+arb-dir: lib/l10n/arb
+template-arb-file: app_en.arb
+output-dir: lib/l10n/generated
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+nullable-getter: true
+use-escaping: true
+use-named-parameters: false
+format: true
+header: |
+  // Preserve intentional ARB bidi isolation controls in generated translations.
+  // ignore_for_file: text_direction_code_point_in_literal

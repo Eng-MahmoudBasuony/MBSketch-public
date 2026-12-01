@@ -1,3 +1,5 @@
+import 'support/arb_catalog.dart';
+
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -12,7 +14,6 @@ import 'package:mbsketch/features/drawing/application/drawing_cubit.dart';
 import 'package:mbsketch/features/drawing/domain/drawing_stroke.dart';
 import 'package:mbsketch/features/drawing/presentation/drawing_canvas/widgets/drawing_toolbar.dart';
 import 'package:mbsketch/features/drawing/domain/drawing_tool_catalog.dart';
-import 'package:mbsketch/l10n/app_strings.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -36,11 +37,11 @@ void main() {
       expect(tools.toSet(), DrawingTool.values.toSet());
       for (final category in DoodleCategory.values) {
         expect(DrawingToolCatalog.inCategory(category), isNotEmpty);
-        expect(arabicStrings[category.label], isNotEmpty);
+        expect(arbArabicStrings[category.label], isNotEmpty);
         for (final preset in DrawingToolCatalog.inCategory(category)) {
           expect(DrawingToolCatalog.preset(preset.tool), same(preset));
           expect(drawingToolLabel(preset.tool), preset.label);
-          expect(arabicStrings[preset.label], isNotEmpty);
+          expect(arbArabicStrings[preset.label], isNotEmpty);
         }
       }
     },
@@ -147,7 +148,7 @@ void main() {
           final snapshot = GlobalKey();
           var canvasTaps = 0;
           String tr(String label) =>
-              config.locale == 'ar' ? arabicStrings[label] ?? label : label;
+              config.locale == 'ar' ? arbArabicStrings[label] ?? label : label;
           await tester.pumpWidget(
             RepaintBoundary(
               key: snapshot,

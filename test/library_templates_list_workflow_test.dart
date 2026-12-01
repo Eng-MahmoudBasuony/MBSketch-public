@@ -1,7 +1,8 @@
+import 'support/arb_catalog.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/library/data/built_in_templates.dart';
-import 'package:mbsketch/l10n/app_strings.dart';
 import 'package:mbsketch/features/library/presentation/library_manager/widgets/library_item_menu.dart';
 
 import 'library_sidebar_workflow_test.dart' show LibrarySidebarFixture;
@@ -21,7 +22,7 @@ void main() {
           );
           await f.tab('Templates');
           String label(String name) =>
-              locale == 'ar' ? arabicStrings[name] ?? name : name;
+              locale == 'ar' ? arbArabicStrings[name] ?? name : name;
           List<String> names() {
             final list = tester.widget<ListView>(find.byType(ListView));
             // Inspect the real consumer's declared child order. Lazy mounting
@@ -77,7 +78,7 @@ void main() {
         final placed = f.editor.state.project;
         final saved = f.library.state.templates.single;
         String tr(String text) =>
-            locale == 'ar' ? arabicStrings[text] ?? text : text;
+            locale == 'ar' ? arbArabicStrings[text] ?? text : text;
         Future<void> action(String label) async {
           final menu = find.byType(LibraryItemMenu);
           expect(menu, findsOneWidget);

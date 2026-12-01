@@ -97,99 +97,98 @@ class _DrawingSettingsDialogState extends State<_DrawingSettingsDialog> {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      BlocBuilder<VideoDrawingSettingsCubit, ProjectSettings>(
-        bloc: widget.draft,
-        builder: (context, settings) => PopScope<void>(
-          canPop: !importing,
-          child: AlertDialog(
-            title: const LText('Drawing & hand'),
-            content: SizedBox(
-              width: 460,
-              child: SingleChildScrollView(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    SettingsInlineMenu<Entrance>(
-                      label: 'Entrance Style',
-                      value: settings.entrance,
-                      items: [
-                        for (final (i, label) in [
-                          'Hand Drawn',
-                          'Fade In',
-                          'Pop In',
-                        ].indexed)
-                          DropdownMenuItem(
-                            value: Entrance.values[i],
-                            child: LText(label),
-                          ),
-                      ],
-                      onChanged: (v) => widget.draft.edit(entrance: v),
-                    ),
-                    BlocSelector<
-                      VideoDrawingSettingsCubit,
-                      ProjectSettings,
-                      (int, String?)
-                    >(
-                      bloc: widget.draft,
-                      selector: (state) => (state.hand, state.customHand),
-                      builder: (_, selection) => HandSelectionCard(
-                        hand: selection.$1,
-                        customHand: selection.$2,
-                        onTap: () {
-                          if (!importing) chooseHand();
-                        },
-                      ),
-                    ),
-                    if (widget.importCustomHand != null)
-                      OutlinedButton.icon(
-                        onPressed: importing ? null : importHand,
-                        icon: const Icon(Icons.add_photo_alternate_outlined),
-                        label: const LText('Import custom hand PNG'),
-                      ),
-                    if (settings.hand == 5 && settings.customHand != null)
-                      OutlinedButton.icon(
-                        onPressed: importing ? null : calibrateHand,
-                        icon: const Icon(Icons.my_location),
-                        label: const LText('Adjust imported hand'),
-                      ),
-                    if (importing) const LinearProgressIndicator(),
-                    if (importFailed)
-                      const LText(
-                        'Could not import the drawing hand. Choose a valid PNG image.',
-                      ),
-                    SwitchListTile.adaptive(
-                      contentPadding: EdgeInsets.zero,
-                      title: const LText('Animate reference images'),
-                      subtitle: const LText(
-                        'Off: show each image immediately. On: use the selected entrance style.',
-                      ),
-                      value: settings.revealRasterImages,
-                      onChanged: (v) =>
-                          widget.draft.edit(revealRasterImages: v),
-                    ),
-                    if (stale)
-                      const LText(
-                        'Drawing settings changed. Reopen this dialog.',
+  Widget build(
+    BuildContext context,
+  ) => BlocBuilder<VideoDrawingSettingsCubit, ProjectSettings>(
+    bloc: widget.draft,
+    builder: (context, settings) => PopScope<void>(
+      canPop: !importing,
+      child: AlertDialog(
+        title: const LText(AppString.drawingHand),
+        content: SizedBox(
+          width: 460,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SettingsInlineMenu<Entrance>(
+                  label: context.l10n.entranceStyle,
+                  value: settings.entrance,
+                  items: [
+                    for (final (i, label) in [
+                      'Hand Drawn',
+                      'Fade In',
+                      'Pop In',
+                    ].indexed)
+                      DropdownMenuItem(
+                        value: Entrance.values[i],
+                        child: LText.message(label),
                       ),
                   ],
+                  onChanged: (v) => widget.draft.edit(entrance: v),
                 ),
-              ),
+                BlocSelector<
+                  VideoDrawingSettingsCubit,
+                  ProjectSettings,
+                  (int, String?)
+                >(
+                  bloc: widget.draft,
+                  selector: (state) => (state.hand, state.customHand),
+                  builder: (_, selection) => HandSelectionCard(
+                    hand: selection.$1,
+                    customHand: selection.$2,
+                    onTap: () {
+                      if (!importing) chooseHand();
+                    },
+                  ),
+                ),
+                if (widget.importCustomHand != null)
+                  OutlinedButton.icon(
+                    onPressed: importing ? null : importHand,
+                    icon: const Icon(Icons.add_photo_alternate_outlined),
+                    label: const LText(AppString.importCustomHandPng),
+                  ),
+                if (settings.hand == 5 && settings.customHand != null)
+                  OutlinedButton.icon(
+                    onPressed: importing ? null : calibrateHand,
+                    icon: const Icon(Icons.my_location),
+                    label: const LText(AppString.adjustImportedHand),
+                  ),
+                if (importing) const LinearProgressIndicator(),
+                if (importFailed)
+                  const LText(
+                    AppString.couldNotImportDrawingHandChooseValidPngImage,
+                  ),
+                SwitchListTile.adaptive(
+                  contentPadding: EdgeInsets.zero,
+                  title: const LText(AppString.animateReferenceImages),
+                  subtitle: const LText(
+                    AppString
+                        .offShowEachImageImmediatelyOnUseSelectedEntranceStyle,
+                  ),
+                  value: settings.revealRasterImages,
+                  onChanged: (v) => widget.draft.edit(revealRasterImages: v),
+                ),
+                if (stale)
+                  const LText(AppString.drawingSettingsChangedReopenDialog),
+              ],
             ),
-            actions: [
-              TextButton(
-                onPressed: importing ? null : () => Navigator.of(context).pop(),
-                child: const LText('Cancel'),
-              ),
-              FilledButton(
-                onPressed: stale || importing ? null : apply,
-                child: const LText('Apply'),
-              ),
-            ],
           ),
         ),
-      );
+        actions: [
+          TextButton(
+            onPressed: importing ? null : () => Navigator.of(context).pop(),
+            child: const LText(AppString.cancel),
+          ),
+          FilledButton(
+            onPressed: stale || importing ? null : apply,
+            child: const LText(AppString.apply),
+          ),
+        ],
+      ),
+    ),
+  );
 }
 
 /// Borrows the settings draft; document history remains owned by its Apply.
@@ -204,7 +203,7 @@ class _HandAlignmentDialogState extends State<_HandAlignmentDialog> {
   bool valid = true;
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: const LText('Adjust imported hand'),
+    title: const LText(AppString.adjustImportedHand),
     content: SizedBox(
       width: 460,
       height: 400,
@@ -227,11 +226,11 @@ class _HandAlignmentDialogState extends State<_HandAlignmentDialog> {
     actions: [
       TextButton(
         onPressed: () => Navigator.of(context).pop(false),
-        child: const LText('Cancel'),
+        child: const LText(AppString.cancel),
       ),
       FilledButton(
         onPressed: valid ? () => Navigator.of(context).pop(true) : null,
-        child: const LText('Apply'),
+        child: const LText(AppString.apply),
       ),
     ],
   );

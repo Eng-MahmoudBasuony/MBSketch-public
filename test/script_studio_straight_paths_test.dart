@@ -1,3 +1,5 @@
+import 'support/arb_catalog.dart';
+
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -9,7 +11,6 @@ import 'package:mbsketch/features/script_studio/domain/studio_document.dart';
 import 'script_studio_test.dart';
 
 import 'package:mbsketch/features/script_studio/application/studio_artwork_validation.dart';
-import 'package:mbsketch/l10n/app_strings.dart';
 
 Map<String, dynamic> straightDrawing(String d) => {
   'paths': [
@@ -97,6 +98,6 @@ void main() {
       c.state.message,
       'Drawing rejected: a path is empty or outside the drawing area. Saved drawings are unchanged.',
     );
-    expect(arabicStrings[c.state.message], isNotNull);
+    expect(arbArabicStrings[c.state.message], isNotNull);
   });
 }

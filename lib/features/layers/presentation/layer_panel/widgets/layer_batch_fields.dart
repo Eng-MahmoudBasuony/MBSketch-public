@@ -45,7 +45,7 @@ class _LayerBatchFieldsState extends State<LayerBatchFields> {
   @override
   Widget build(BuildContext context) {
     if (widget.tab == LayerInspectorTab.appearance) {
-      return Text(context.tr('Inspect one element to edit its appearance.'));
+      return Text(context.l10n.inspectOneElementEditAppearance);
     }
     final properties = widget.tab == LayerInspectorTab.timing
         ? [LayerProperty.delay, LayerProperty.duration]
@@ -74,7 +74,7 @@ class _LayerBatchFieldsState extends State<LayerBatchFields> {
       children: [
         Text(
           values.length > 1
-              ? context.tr('Mixed values')
+              ? context.l10n.mixedValues
               : values.firstOrNull?.toStringAsFixed(2) ?? '',
           style: Theme.of(context).textTheme.labelSmall,
         ),
@@ -83,7 +83,10 @@ class _LayerBatchFieldsState extends State<LayerBatchFields> {
           value: property,
           items: [
             for (final p in properties)
-              DropdownMenuItem(value: p, child: Text(context.tr(label(p)))),
+              DropdownMenuItem(
+                value: p,
+                child: Text(context.localizeMessage(label(p))),
+              ),
           ],
           onChanged: (v) => setState(() => property = v!),
         ),
@@ -95,21 +98,21 @@ class _LayerBatchFieldsState extends State<LayerBatchFields> {
               DropdownMenuItem(
                 value: m,
                 child: Text(
-                  context.tr(
-                    m == LayerAdjustment.add ? 'Add offset' : 'Set value',
-                  ),
+                  (m == LayerAdjustment.add
+                      ? context.l10n.addOffset
+                      : context.l10n.setValue),
                 ),
               ),
           ],
           onChanged: (v) => setState(() => mode = v!),
         ),
         NumericField(
-          label: 'Adjustment',
+          label: context.l10n.adjustment,
           value: value,
           onChanged: (v) => value = v,
           validator: (text) => double.tryParse(text ?? '')?.isFinite == true
               ? null
-              : context.tr('Enter a finite number.'),
+              : context.l10n.enterFiniteNumber,
           onValidityChanged: (v) {
             if (valid != v) setState(() => valid = v);
           },
@@ -123,10 +126,10 @@ class _LayerBatchFieldsState extends State<LayerBatchFields> {
                   value,
                   adjustment: mode,
                 ),
-          child: Text(context.tr('Apply to selection')),
+          child: Text(context.l10n.applySelection),
         ),
         Text(
-          context.tr('Only selected elements change.'),
+          context.l10n.onlySelectedElementsChange,
           style: Theme.of(context).textTheme.labelSmall,
         ),
       ],

@@ -35,17 +35,17 @@ class OutputVersionSelector extends StatelessWidget {
         isExpanded: true,
         key: ValueKey(output?.id ?? ''),
         initialValue: output?.id ?? '',
-        decoration: InputDecoration(labelText: ctx.tr('Output version')),
+        decoration: InputDecoration(labelText: ctx.l10n.outputVersion),
         items: [
           DropdownMenuItem(
             value: '',
-            child: Text(ctx.tr('Original composition ✓')),
+            child: Text(ctx.l10n.originalComposition),
           ),
           for (final v in project.outputVariants)
             DropdownMenuItem(
               value: v.id,
               child: Text(
-                '${v.name} · ${ctx.tr(v.sourceRevision == outputRevision(project) ? 'Ready' : 'Needs updating')}',
+                '${v.name} · ${(v.sourceRevision == outputRevision(project) ? ctx.l10n.ready : ctx.l10n.needsUpdating)}',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -56,12 +56,12 @@ class OutputVersionSelector extends StatelessWidget {
       if (output != null)
         TextButton.icon(
           icon: const Icon(Icons.delete_outline),
-          label: const LText('Remove output version'),
+          label: const LText(AppString.removeOutputVersion),
           onPressed: onRemove,
         ),
       CheckboxListTile(
         contentPadding: EdgeInsets.zero,
-        title: const LText('Export multiple versions'),
+        title: const LText(AppString.exportMultipleVersions),
         value: batch,
         onChanged: (v) => onBatch(v ?? false),
       ),
@@ -71,7 +71,7 @@ class OutputVersionSelector extends StatelessWidget {
           runSpacing: 6,
           children: [
             FilterChip(
-              label: const LText('Original'),
+              label: const LText(AppString.original),
               selected: batchIds.contains(''),
               onSelected: (v) => onBatchItem('', v),
             ),
@@ -90,7 +90,9 @@ class OutputVersionSelector extends StatelessWidget {
         child: TextButton.icon(
           icon: const Icon(Icons.auto_awesome),
           label: LText(
-            output == null ? 'Prepare another size' : 'Review or update output',
+            output == null
+                ? AppString.prepareAnotherSize
+                : AppString.reviewUpdateOutput,
           ),
           onPressed: onPrepare,
         ),

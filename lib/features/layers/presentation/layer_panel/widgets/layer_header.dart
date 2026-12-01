@@ -65,13 +65,10 @@ class LayerHeader extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  context
-                      .tr('Draw {duration}s · wait {delay}s')
-                      .replaceAll(
-                        '{duration}',
-                        graphic.duration.toStringAsFixed(1),
-                      )
-                      .replaceAll('{delay}', graphic.delay.toStringAsFixed(1)),
+                  context.l10n.drawSWaitS(
+                    graphic.duration.toStringAsFixed(1),
+                    graphic.delay.toStringAsFixed(1),
+                  ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.labelSmall
@@ -84,7 +81,9 @@ class LayerHeader extends StatelessWidget {
             icon: graphic.visible
                 ? Icons.visibility_outlined
                 : Icons.visibility_off_outlined,
-            label: context.tr(graphic.visible ? 'Hide layer' : 'Show layer'),
+            label: (graphic.visible
+                ? context.l10n.hideLayer
+                : context.l10n.showLayer),
             active: !graphic.visible,
             onPressed: onVisibility,
             size: 28,
@@ -93,7 +92,9 @@ class LayerHeader extends StatelessWidget {
             icon: graphic.locked
                 ? Icons.lock_outline
                 : Icons.lock_open_outlined,
-            label: context.tr(graphic.locked ? 'Unlock layer' : 'Lock layer'),
+            label: (graphic.locked
+                ? context.l10n.unlockLayer
+                : context.l10n.lockLayer),
             active: graphic.locked,
             onPressed: onLock,
             size: 28,
@@ -103,7 +104,7 @@ class LayerHeader extends StatelessWidget {
             child: ReorderableDragStartListener(
               index: index,
               child: Tooltip(
-                message: context.tr('Drag to reorder layers'),
+                message: context.l10n.dragReorderLayers,
                 child: MouseRegion(
                   cursor: SystemMouseCursors.grab,
                   child: SizedBox(
@@ -212,9 +213,9 @@ class LayerHeader extends StatelessWidget {
                     icon: graphic.locked
                         ? Icons.lock_outline
                         : Icons.lock_open_outlined,
-                    label: context.tr(
-                      graphic.locked ? 'Unlock layer' : 'Lock layer',
-                    ),
+                    label: (graphic.locked
+                        ? context.l10n.unlockLayer
+                        : context.l10n.lockLayer),
                     active: graphic.locked,
                     onPressed: onLock,
                   ),
@@ -222,18 +223,18 @@ class LayerHeader extends StatelessWidget {
                     icon: graphic.visible
                         ? Icons.visibility_outlined
                         : Icons.visibility_off_outlined,
-                    label: context.tr(
-                      graphic.visible ? 'Hide layer' : 'Show layer',
-                    ),
+                    label: (graphic.visible
+                        ? context.l10n.hideLayer
+                        : context.l10n.showLayer),
                     active: !graphic.visible,
                     onPressed: onVisibility,
                   ),
                   ReorderableDragStartListener(
                     index: index,
                     child: Tooltip(
-                      message: context.tr('Drag to reorder layers'),
+                      message: context.l10n.dragReorderLayers,
                       child: Semantics(
-                        label: context.tr('Drag to reorder layers'),
+                        label: context.l10n.dragReorderLayers,
                         child: MouseRegion(
                           cursor: SystemMouseCursors.grab,
                           child: SizedBox(

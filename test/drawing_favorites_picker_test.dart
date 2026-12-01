@@ -1,3 +1,5 @@
+import 'support/arb_catalog.dart';
+
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -9,7 +11,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/drawing/application/drawing_cubit.dart';
 import 'package:mbsketch/features/drawing/domain/drawing_stroke.dart';
 import 'package:mbsketch/features/drawing/presentation/drawing_canvas/widgets/drawing_toolbar.dart';
-import 'package:mbsketch/l10n/app_strings.dart';
 
 void main() {
   setUpAll(() async {
@@ -43,7 +44,7 @@ void main() {
           final snapshot = GlobalKey();
           var canvasTaps = 0;
           String tr(String label) =>
-              config.locale == 'ar' ? arabicStrings[label] ?? label : label;
+              config.locale == 'ar' ? arbArabicStrings[label] ?? label : label;
           await tester.pumpWidget(
             RepaintBoundary(
               key: snapshot,

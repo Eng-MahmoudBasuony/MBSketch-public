@@ -96,7 +96,7 @@ class AudioPresetDialog extends StatelessWidget {
             children: [
               Icon(Icons.graphic_eq, color: colors.primary),
               const SizedBox(width: 12),
-              const Expanded(child: LText('Background Music')),
+              const Expanded(child: LText(AppString.backgroundMusicHeading)),
             ],
           ),
           content: SizedBox(
@@ -107,7 +107,7 @@ class AudioPresetDialog extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    context.tr('Preview a sound, then select it.'),
+                    context.l10n.previewSoundThenSelectIt,
                     style: TextStyle(color: colors.onSurfaceVariant),
                   ),
                   const SizedBox(height: 18),
@@ -139,14 +139,14 @@ class AudioPresetDialog extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      context.tr(item.$2),
+                                      context.localizeMessage(item.$2),
                                       style: Theme.of(context)
                                           .textTheme
                                           .titleSmall,
                                     ),
                                     const SizedBox(height: 4),
                                     Text(
-                                      context.tr('12 seconds · Writing sound'),
+                                      context.l10n.value12SecondsWritingSound,
                                       style: Theme.of(context)
                                           .textTheme
                                           .bodySmall,
@@ -156,11 +156,9 @@ class AudioPresetDialog extends StatelessWidget {
                               ),
                               const SizedBox(width: 8),
                               IconButton.outlined(
-                                tooltip: context.tr(
-                                  state.id == item.$1
-                                      ? 'Stop preview'
-                                      : 'Preview sound',
-                                ),
+                                tooltip: (state.id == item.$1
+                                    ? context.l10n.stopPreview
+                                    : context.l10n.previewSound),
                                 onPressed: () => context
                                     .read<AudioPreviewCubit>()
                                     .toggle(item.$1),
@@ -189,14 +187,14 @@ class AudioPresetDialog extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.only(bottom: 12),
                       child: Text(
-                        context.tr('Unable to preview audio.'),
+                        context.l10n.unablePreviewAudio,
                         style: TextStyle(color: colors.error),
                       ),
                     ),
                   OutlinedButton.icon(
                     onPressed: () => choose('file'),
                     icon: const Icon(Icons.audio_file_outlined),
-                    label: const LText('Choose audio file'),
+                    label: const LText(AppString.chooseAudioFile),
                   ),
                 ],
               ),
@@ -205,7 +203,7 @@ class AudioPresetDialog extends StatelessWidget {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const LText('Cancel'),
+              child: const LText(AppString.cancel),
             ),
           ],
         );

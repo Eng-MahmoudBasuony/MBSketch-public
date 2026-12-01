@@ -77,7 +77,7 @@ class ApplicationHeader extends StatelessWidget {
                 ),
                 if (compact)
                   AppMenuButton<HeaderAction>(
-                    tooltip: context.tr('Header actions'),
+                    tooltip: context.l10n.headerActions,
                     icon: const Icon(Icons.more_horiz_rounded),
                     onSelected: (action) => action.onPressed?.call(),
                     itemBuilder: (_) => [
@@ -91,7 +91,11 @@ class ApplicationHeader extends StatelessWidget {
                               children: [
                                 Icon(action.icon, size: 20),
                                 const SizedBox(width: 8),
-                                Flexible(child: Text(context.tr(action.label))),
+                                Flexible(
+                                  child: Text(
+                                    context.localizeMessage(action.label),
+                                  ),
+                                ),
                               ],
                             ),
                           ),
@@ -140,7 +144,7 @@ class _HeaderActionButton extends StatelessWidget {
         : HeaderMenuTokens.actionWidth,
     height: HeaderMenuTokens.actionHeight,
     child: Tooltip(
-      message: context.tr(action.tooltip ?? action.label),
+      message: context.localizeMessage(action.tooltip ?? action.label),
       child: TextButton(
         onPressed: action.onPressed,
         style: TextButton.styleFrom(
@@ -153,7 +157,7 @@ class _HeaderActionButton extends StatelessWidget {
             Icon(action.icon, size: HeaderMenuTokens.actionIconSize),
             const SizedBox(height: HeaderMenuTokens.actionLabelGap),
             Text(
-              context.tr(action.label),
+              context.localizeMessage(action.label),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.labelSmall?.copyWith(

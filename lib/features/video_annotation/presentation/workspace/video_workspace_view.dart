@@ -71,7 +71,7 @@ class VideoWorkspaceView extends StatelessWidget {
                 bloc: session.media.playback,
                 selector: (state) => state.phase == VideoPlaybackPhase.paused,
                 builder: (context, paused) => IconButton(
-                  tooltip: context.tr('Select tracking target'),
+                  tooltip: context.l10n.selectTrackingTarget,
                   onPressed: paused ? onTrackTarget : null,
                   icon: const Icon(Icons.track_changes),
                 ),
@@ -88,7 +88,7 @@ class VideoWorkspaceView extends StatelessWidget {
               ),
             if (onAudio != null)
               IconButton(
-                tooltip: context.tr('Video audio'),
+                tooltip: context.l10n.videoAudio,
                 onPressed: onAudio,
                 icon: const Icon(Icons.audio_file_outlined),
               ),
@@ -97,18 +97,18 @@ class VideoWorkspaceView extends StatelessWidget {
                 bloc: session.media.playback,
                 selector: (state) => state.phase == VideoPlaybackPhase.paused,
                 builder: (context, paused) => IconButton(
-                  tooltip: context.tr('Add a library annotation'),
+                  tooltip: context.l10n.addLibraryAnnotation,
                   onPressed: paused ? onLibrary : null,
                   icon: const Icon(Icons.collections_outlined),
                 ),
               ),
             IconButton(
-              tooltip: context.tr('Undo'),
+              tooltip: context.l10n.undo,
               onPressed: state.canUndo ? session.document.undo : null,
               icon: const Icon(Icons.undo),
             ),
             IconButton(
-              tooltip: context.tr('Redo'),
+              tooltip: context.l10n.redo,
               onPressed: state.canRedo ? session.document.redo : null,
               icon: const Icon(Icons.redo),
             ),
@@ -126,15 +126,11 @@ class VideoWorkspaceView extends StatelessWidget {
             VideoMediaPhase.idle ||
             VideoMediaPhase.ready => const SizedBox.shrink(),
             VideoMediaPhase.preparing => const LinearProgressIndicator(),
-            VideoMediaPhase.failed => Text(
-              context.tr('Video could not be prepared.'),
-            ),
+            VideoMediaPhase.failed => Text(context.l10n.videoCouldNotPrepared),
           },
         ),
         if (state.document.annotationConflicts.isNotEmpty)
-          Text(
-            context.tr('Review annotation timing conflicts before exporting.'),
-          ),
+          Text(context.l10n.reviewAnnotationTimingConflictsBeforeExporting),
         Expanded(
           child: LayoutBuilder(
             builder: (context, constraints) {
@@ -237,7 +233,7 @@ class _Annotations extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
         ),
         trailing: PopupMenuButton<_AnnotationAction>(
-          tooltip: context.tr('Annotation properties'),
+          tooltip: context.l10n.annotationProperties,
           enabled: !annotation.graphic.locked,
           onSelected: (action) {
             switch (action) {
@@ -252,15 +248,15 @@ class _Annotations extends StatelessWidget {
           itemBuilder: (context) => [
             PopupMenuItem(
               value: _AnnotationAction.timing,
-              child: Text(context.tr('Annotation timing')),
+              child: Text(context.l10n.annotationTiming),
             ),
             PopupMenuItem(
               value: _AnnotationAction.geometry,
-              child: Text(context.tr('Annotation position and size')),
+              child: Text(context.l10n.annotationPositionSize),
             ),
             PopupMenuItem(
               value: _AnnotationAction.delete,
-              child: Text(context.tr('Delete annotation')),
+              child: Text(context.l10n.deleteAnnotation),
             ),
           ],
         ),

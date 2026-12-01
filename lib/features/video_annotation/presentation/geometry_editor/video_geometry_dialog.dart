@@ -55,9 +55,9 @@ class _VideoGeometryDialogState extends State<_VideoGeometryDialog> {
       final number = double.tryParse(text ?? '');
       return number != null && number.isFinite && (!positive || number > 0)
           ? null
-          : context.tr(
-              positive ? 'Enter a positive size.' : 'Enter a finite number.',
-            );
+          : (positive
+                ? context.l10n.enterPositiveSize
+                : context.l10n.enterFiniteNumber);
     },
     onValidityChanged: (valid) => setState(() {
       if (valid) {
@@ -93,7 +93,7 @@ class _VideoGeometryDialogState extends State<_VideoGeometryDialog> {
     builder: (context, annotation) {
       final graphic = annotation.graphic;
       return AlertDialog(
-        title: Text(context.tr('Annotation position and size')),
+        title: Text(context.l10n.annotationPositionSize),
         content: SizedBox(
           width: 460,
           child: SingleChildScrollView(
@@ -103,11 +103,11 @@ class _VideoGeometryDialogState extends State<_VideoGeometryDialog> {
               children: [
                 Text(graphic.name),
                 Text(
-                  context.tr(
-                    annotation.targetId == null
-                        ? 'Position is measured in source video pixels.'
-                        : 'Position is measured in the tracking target anchor. It follows the saved tracking path.',
-                  ),
+                  (annotation.targetId == null
+                      ? context.l10n.positionMeasuredSourceVideoPixels
+                      : context
+                            .l10n
+                            .positionMeasuredTrackingTargetAnchorItFollowsSavedTrackingPath),
                 ),
                 Row(
                   children: [
@@ -148,9 +148,7 @@ class _VideoGeometryDialogState extends State<_VideoGeometryDialog> {
                 ),
                 if (stale)
                   Text(
-                    context.tr(
-                      'The annotation or video changed. Reopen its properties.',
-                    ),
+                    context.l10n.annotationVideoChangedReopenProperties,
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.error,
                     ),
@@ -162,11 +160,11 @@ class _VideoGeometryDialogState extends State<_VideoGeometryDialog> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: Text(context.tr('Cancel')),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: !stale && invalid.isEmpty ? apply : null,
-            child: Text(context.tr('Apply')),
+            child: Text(context.l10n.apply),
           ),
         ],
       );

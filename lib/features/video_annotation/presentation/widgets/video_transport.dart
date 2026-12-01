@@ -91,14 +91,14 @@ class _VideoTransportState extends State<VideoTransport> {
       return Row(
         children: [
           IconButton(
-            tooltip: context.tr('Previous video frame'),
+            tooltip: context.l10n.previousVideoFrame,
             onPressed: ready ? () => step(-1) : null,
             icon: const Icon(Icons.skip_previous),
           ),
           IconButton(
-            tooltip: context.tr(
-              state.phase == VideoPlaybackPhase.playing ? 'Pause' : 'Play',
-            ),
+            tooltip: (state.phase == VideoPlaybackPhase.playing
+                ? context.l10n.pause
+                : context.l10n.play),
             onPressed: ready
                 ? () => state.phase == VideoPlaybackPhase.playing
                       ? widget.playback.pause()
@@ -111,7 +111,7 @@ class _VideoTransportState extends State<VideoTransport> {
             ),
           ),
           IconButton(
-            tooltip: context.tr('Next video frame'),
+            tooltip: context.l10n.nextVideoFrame,
             onPressed: ready ? () => step(1) : null,
             icon: const Icon(Icons.skip_next),
           ),
@@ -122,7 +122,7 @@ class _VideoTransportState extends State<VideoTransport> {
           Expanded(
             child: LayoutBuilder(
               builder: (context, constraints) => Semantics(
-                label: context.tr('Video position'),
+                label: context.l10n.videoPosition,
                 slider: true,
                 value: timelineTimeLabel(seconds(position)),
                 increasedValue: ready

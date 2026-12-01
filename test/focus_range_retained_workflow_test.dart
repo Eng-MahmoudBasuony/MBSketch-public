@@ -1,3 +1,5 @@
+import 'support/arb_catalog.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
@@ -52,7 +54,9 @@ Future<void> focusOpen(SettingsApplicationFixture f) =>
 Future<void> cameraAction(SettingsApplicationFixture f, String label) async {
   final target = find.descendant(
     of: find.byType(CameraPanel),
-    matching: find.text(f.window.tr(label) as String),
+    matching: find.text(
+      expectedUiText(f.window.context as BuildContext, label),
+    ),
   );
   await f.tester.ensureVisible(target);
   await f.base.tap(target);
@@ -364,7 +368,10 @@ void main() {
         final initial = f.window.playbackScope.state;
         final adjust = find.widgetWithText(
           TextButton,
-          f.window.tr('Adjust preview range') as String,
+          expectedUiText(
+            f.window.context as BuildContext,
+            'Adjust preview range',
+          ),
         );
         // Root real TimelineRangeControls callback opens the real handler.
         await tester.ensureVisible(adjust);

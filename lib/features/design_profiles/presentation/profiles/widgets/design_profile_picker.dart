@@ -31,7 +31,7 @@ class DesignProfilePicker extends StatelessWidget {
     children: [
       OutlinedButton.icon(
         icon: const Icon(Icons.palette_outlined),
-        label: Text(context.tr('Design profiles')),
+        label: Text(context.l10n.designProfiles),
         onPressed: !enabled
             ? null
             : () => onSelect(() => showDesignProfiles(context, design)),
@@ -41,12 +41,12 @@ class DesignProfilePicker extends StatelessWidget {
         if (onClear != null)
           TextButton(
             onPressed: enabled ? onClear : null,
-            child: Text(context.tr('Clear next-plan profile')),
+            child: Text(context.l10n.clearNextPlanProfile),
           ),
         Text(
-          context.tr(
-            'Profile selected for the next plan. Existing artwork and manual edits are unchanged.',
-          ),
+          context
+              .l10n
+              .profileSelectedNextPlanExistingArtworkManualEditsUnchanged,
         ),
       ],
     ],

@@ -1,8 +1,9 @@
+import 'support/arb_catalog.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/l10n/app_strings.dart';
 import 'package:mbsketch/features/image_elements/presentation/svg_guide/svg_guide_dialog.dart';
 
 void main() {
@@ -32,7 +33,7 @@ void main() {
           ),
         );
         String tr(String value) =>
-            language == 'ar' ? arabicStrings[value]! : value;
+            language == 'ar' ? arbArabicStrings[value]! : value;
         await tester.pumpWidget(
           MaterialApp(
             locale: Locale(language),

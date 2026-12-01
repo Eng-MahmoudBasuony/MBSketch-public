@@ -59,7 +59,7 @@ class _ElementExitDialogState extends State<_ElementExitDialog>
   ) => BlocBuilder<ElementExitCubit, ElementExitDraftState>(
     bloc: draft,
     builder: (context, state) => AlertDialog(
-      title: Text(context.tr('After drawing')),
+      title: Text(context.l10n.afterDrawing),
       content: SizedBox(
         width: 460,
         child: SingleChildScrollView(
@@ -70,16 +70,16 @@ class _ElementExitDialogState extends State<_ElementExitDialog>
               DropdownButtonFormField<bool>(
                 initialValue: state.enabled,
                 decoration: InputDecoration(
-                  labelText: context.tr('Element behavior'),
+                  labelText: context.l10n.elementBehavior,
                 ),
                 items: [
                   DropdownMenuItem(
                     value: false,
-                    child: Text(context.tr('Keep visible')),
+                    child: Text(context.l10n.keepVisible),
                   ),
                   DropdownMenuItem(
                     value: true,
-                    child: Text(context.tr('Disappear after drawing')),
+                    child: Text(context.l10n.disappearAfterDrawing),
                   ),
                 ],
                 onChanged: (v) {
@@ -89,11 +89,11 @@ class _ElementExitDialogState extends State<_ElementExitDialog>
               if (state.enabled) ...[
                 const SizedBox(height: 12),
                 NumericField(
-                  label: 'Keep visible after drawing (s)',
+                  label: context.l10n.keepVisibleAfterDrawingS,
                   value: state.hold,
                   validator: (v) => ElementExitSettings.validHoldText(v)
                       ? null
-                      : context.tr('Enter a finite number.'),
+                      : context.l10n.enterFiniteNumber,
                   onValidityChanged: (v) => draft.update(holdInputValid: v),
                   onChanged: (v) => edit(() => draft.update(hold: v)),
                 ),
@@ -101,19 +101,17 @@ class _ElementExitDialogState extends State<_ElementExitDialog>
                 DropdownButtonFormField<ExitMotion>(
                   initialValue: state.motion,
                   decoration: InputDecoration(
-                    labelText: context.tr('Exit animation'),
+                    labelText: context.l10n.exitAnimation,
                   ),
                   items: [
                     for (final v in ExitMotion.values)
                       DropdownMenuItem(
                         value: v,
-                        child: Text(
-                          context.tr(switch (v) {
-                            ExitMotion.fade => 'Fade out',
-                            ExitMotion.shrink => 'Shrink out',
-                            ExitMotion.slide => 'Slide out',
-                          }),
-                        ),
+                        child: Text(switch (v) {
+                          ExitMotion.fade => context.l10n.fadeOut,
+                          ExitMotion.shrink => context.l10n.shrinkOut,
+                          ExitMotion.slide => context.l10n.slideOut,
+                        }),
                       ),
                   ],
                   onChanged: (v) {
@@ -125,20 +123,18 @@ class _ElementExitDialogState extends State<_ElementExitDialog>
                   DropdownButtonFormField<ExitDirection>(
                     initialValue: state.direction,
                     decoration: InputDecoration(
-                      labelText: context.tr('Exit direction'),
+                      labelText: context.l10n.exitDirection,
                     ),
                     items: [
                       for (final v in ExitDirection.values)
                         DropdownMenuItem(
                           value: v,
-                          child: Text(
-                            context.tr(switch (v) {
-                              ExitDirection.left => 'Left',
-                              ExitDirection.right => 'Right',
-                              ExitDirection.up => 'Up',
-                              ExitDirection.down => 'Down',
-                            }),
-                          ),
+                          child: Text(switch (v) {
+                            ExitDirection.left => context.l10n.left,
+                            ExitDirection.right => context.l10n.right,
+                            ExitDirection.up => context.l10n.up,
+                            ExitDirection.down => context.l10n.down,
+                          }),
                         ),
                     ],
                     onChanged: (v) {
@@ -148,24 +144,22 @@ class _ElementExitDialogState extends State<_ElementExitDialog>
                 if (state.motion == ExitMotion.slide)
                   const SizedBox(height: 12),
                 NumericField(
-                  label: 'Exit duration (s)',
+                  label: context.l10n.exitDurationS,
                   value: state.duration,
                   validator: (v) => ElementExitSettings.validDurationText(v)
                       ? null
-                      : context.tr('Enter a finite number.'),
+                      : context.l10n.enterFiniteNumber,
                   onValidityChanged: (v) => draft.update(durationInputValid: v),
                   onChanged: (v) => edit(() => draft.update(duration: v)),
                 ),
                 Text(
-                  context.tr(
-                    'Exit starts after drawing completes and the chosen hold. Scene and audio timing stay unchanged.',
-                  ),
+                  context
+                      .l10n
+                      .exitStartsAfterDrawingCompletesChosenHoldSceneAudioTimingStayUnchanged,
                 ),
                 if (!state.valid)
                   Text(
-                    context.tr(
-                      'Hold must be 0–3600 seconds; exit duration must be 0–10 seconds.',
-                    ),
+                    context.l10n.holdMust03600SecondsExitDurationMust010Seconds,
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.error,
                     ),
@@ -173,9 +167,9 @@ class _ElementExitDialogState extends State<_ElementExitDialog>
               ],
               if (draft.exceedsScene)
                 Text(
-                  context.tr(
-                    'Exit exceeds the scene end. Increase scene hold or shorten this behavior to see the full exit.',
-                  ),
+                  context
+                      .l10n
+                      .exitExceedsSceneEndIncreaseSceneHoldShortenBehaviorSeeFullExit,
                   style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
               const SizedBox(height: 12),
@@ -199,17 +193,13 @@ class _ElementExitDialogState extends State<_ElementExitDialog>
                     : null,
                 icon: const Icon(Icons.preview_outlined),
                 label: Text(
-                  context.tr(
-                    state.preparing ? 'Preparing preview…' : 'Preview exit',
-                  ),
+                  (state.preparing
+                      ? context.l10n.preparingPreview
+                      : context.l10n.previewExit),
                 ),
               ),
               if (state.failed)
-                Text(
-                  context.tr(
-                    'Preview could not be prepared. Retry or reopen this draft.',
-                  ),
-                ),
+                Text(context.l10n.previewCouldNotPreparedRetryReopenDraft),
               if (state.preview case final plan?)
                 AnimatedBuilder(
                   animation: playback,
@@ -239,9 +229,7 @@ class _ElementExitDialogState extends State<_ElementExitDialog>
                           },
                         ),
                         Text(
-                          context
-                              .tr('Preview time {time}s')
-                              .replaceAll('{time}', time.toStringAsFixed(2)),
+                          context.l10n.previewTimeS(time.toStringAsFixed(2)),
                         ),
                         TextButton.icon(
                           icon: Icon(
@@ -250,7 +238,9 @@ class _ElementExitDialogState extends State<_ElementExitDialog>
                                 : Icons.play_arrow,
                           ),
                           label: Text(
-                            context.tr(playback.isAnimating ? 'Pause' : 'Play'),
+                            (playback.isAnimating
+                                ? context.l10n.pause
+                                : context.l10n.play),
                           ),
                           onPressed: plan.duration <= 0
                               ? null
@@ -297,15 +287,11 @@ class _ElementExitDialogState extends State<_ElementExitDialog>
                   },
                 ),
               if (stale)
-                Text(
-                  context.tr(
-                    'The scene changed. Reopen this draft before applying.',
-                  ),
-                ),
+                Text(context.l10n.sceneChangedReopenDraftBeforeApplying),
               Text(
-                context.tr(
-                  'Applies to selected unlocked elements. Cancel leaves the project unchanged.',
-                ),
+                context
+                    .l10n
+                    .appliesSelectedUnlockedElementsCancelLeavesProjectUnchanged,
               ),
             ],
           ),
@@ -314,7 +300,7 @@ class _ElementExitDialogState extends State<_ElementExitDialog>
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: Text(context.tr('Cancel')),
+          child: Text(context.l10n.cancel),
         ),
         FilledButton(
           onPressed: state.valid
@@ -326,7 +312,7 @@ class _ElementExitDialogState extends State<_ElementExitDialog>
                   }
                 }
               : null,
-          child: Text(context.tr('Apply')),
+          child: Text(context.l10n.apply),
         ),
       ],
     ),

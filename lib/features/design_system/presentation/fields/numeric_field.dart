@@ -80,7 +80,9 @@ class _NumericFieldState extends State<NumericField> {
 
   @override
   Widget build(BuildContext context) {
-    final decoration = InputDecoration(labelText: context.tr(widget.label));
+    final decoration = InputDecoration(
+      labelText: context.localizeMessage(widget.label),
+    );
     const keyboard = TextInputType.numberWithOptions(
       decimal: true,
       signed: true,

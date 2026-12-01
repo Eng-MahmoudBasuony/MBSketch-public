@@ -31,7 +31,7 @@ class _ReferenceCutoutDialogState extends State<ReferenceCutoutDialog> {
     final header = ByteData.sublistView(widget.source);
     final aspect = header.getUint32(16) / header.getUint32(20);
     return AlertDialog(
-      title: Text('${context.tr('Isolate element')}: ${widget.name}'),
+      title: Text('${context.l10n.isolateElement}: ${widget.name}'),
       content: SizedBox(
         width: 760,
         child: SingleChildScrollView(
@@ -39,12 +39,12 @@ class _ReferenceCutoutDialogState extends State<ReferenceCutoutDialog> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                context.tr(
-                  'Outline only this element. Close each outline, then add separate outlines for disconnected details. Existing pixels are preserved; nearby objects stay outside.',
-                ),
+                context
+                    .l10n
+                    .outlineOnlyElementCloseEachOutlineThenAddSeparateOutlinesDisconnectedDetails,
               ),
               SwitchListTile(
-                title: Text(context.tr('Preview isolated element')),
+                title: Text(context.l10n.previewIsolatedElement),
                 value: isolated,
                 onChanged: (v) => setState(() => isolated = v),
               ),
@@ -151,7 +151,7 @@ class _ReferenceCutoutDialogState extends State<ReferenceCutoutDialog> {
                               loops.add([...points]);
                               points.clear();
                             }),
-                      child: Text(context.tr('Close outline')),
+                      child: Text(context.l10n.closeOutline),
                     ),
                     TextButton(
                       onPressed: points.isEmpty && loops.isEmpty
@@ -163,14 +163,14 @@ class _ReferenceCutoutDialogState extends State<ReferenceCutoutDialog> {
                                 loops.removeLast();
                               }
                             }),
-                      child: Text(context.tr('Undo outline')),
+                      child: Text(context.l10n.undoOutline),
                     ),
                     TextButton(
                       onPressed: () => setState(() {
                         loops.clear();
                         points.clear();
                       }),
-                      child: Text(context.tr('Redraw outlines')),
+                      child: Text(context.l10n.redrawOutlines),
                     ),
                   ],
                 ),
@@ -181,14 +181,14 @@ class _ReferenceCutoutDialogState extends State<ReferenceCutoutDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: Text(context.tr('Cancel')),
+          child: Text(context.l10n.cancel),
         ),
         FilledButton(
           onPressed:
               loops.isEmpty || points.isNotEmpty || !loops.every(hasCutoutArea)
               ? null
               : () => Navigator.pop(context, loops),
-          child: Text(context.tr('Apply isolation')),
+          child: Text(context.l10n.applyIsolation),
         ),
       ],
     );

@@ -1,3 +1,5 @@
+import 'support/arb_catalog.dart';
+
 import 'package:mbsketch/features/timeline_view/presentation/timeline/timeline_view_cubit.dart';
 
 import 'dart:convert';
@@ -23,7 +25,6 @@ import 'package:mbsketch/features/camera_workspace/presentation/camera_editor/wi
 import 'package:mbsketch/features/camera_workspace/presentation/camera_editor/camera_panel.dart';
 import 'package:mbsketch/features/design_system/presentation/fields/numeric_field.dart';
 import 'package:mbsketch/features/focus/domain/focus_effect.dart';
-import 'package:mbsketch/l10n/app_strings.dart';
 import 'package:mbsketch/app/bootstrap/mbsketch_app.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
@@ -154,7 +155,7 @@ void main() {
         }
 
         String tr(String s) =>
-            config.locale == 'ar' ? arabicStrings[s] ?? s : s;
+            config.locale == 'ar' ? arbArabicStrings[s] ?? s : s;
         await (() async {
           for (
             var i = 0;

@@ -18,8 +18,8 @@ class ExportModeSwitch extends StatelessWidget {
     padding: const EdgeInsets.symmetric(vertical: 12),
     child: SegmentedButton<bool>(
       segments: [
-        ButtonSegment(value: true, label: LText('Platforms')),
-        ButtonSegment(value: false, label: LText('Editing and files')),
+        ButtonSegment(value: true, label: LText(AppString.platforms)),
+        ButtonSegment(value: false, label: LText(AppString.editingFiles)),
       ],
       selected: {context.watch<PlatformExportCubit>().state.platforms},
       onSelectionChanged: (v) =>
@@ -71,7 +71,7 @@ class PlatformDestinationDialog extends StatelessWidget {
     final missing = sizes.values.where((b) => !b.ready).toList();
     final colors = Theme.of(context).colorScheme;
     return AlertDialog(
-      title: const LText('Export your project'),
+      title: const LText(AppString.exportProject),
       content: SizedBox(
         width: 760,
         child: SingleChildScrollView(
@@ -84,8 +84,8 @@ class PlatformDestinationDialog extends StatelessWidget {
               ),
               ExportSummary(settings: project.settings, duration: duration),
               const ExportModeSwitch(),
-              const LText('Where will you publish?'),
-              const LText('Choose one or more destinations.'),
+              const LText(AppString.whereWillYouPublish),
+              const LText(AppString.chooseOneMoreDestinations),
               const SizedBox(height: 12),
               LayoutBuilder(
                 builder: (context, constraints) {
@@ -111,7 +111,8 @@ class PlatformDestinationDialog extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               const LText(
-                'Recommended delivery settings. Your original project stays unchanged.',
+                AppString
+                    .recommendedDeliverySettingsOriginalProjectStaysUnchanged,
               ),
               for (final b in sizes.values) ...[
                 const SizedBox(height: 12),
@@ -135,26 +136,26 @@ class PlatformDestinationDialog extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(top: 12),
                   child: Text(
-                    context.tr(error),
+                    context.localizeMessage(error),
                     style: TextStyle(color: colors.error),
                   ),
                 ),
-              if (!mp4) const LText('Unavailable on this platform.'),
+              if (!mp4) const LText(AppString.unavailableOnPlatform),
               for (final advice
                   in selected.map((d) => d.advice).whereType<String>().toSet())
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
-                  child: LText(advice),
+                  child: LText.message(advice),
                 ),
               ExpansionTile(
                 tilePadding: EdgeInsets.zero,
-                title: const LText('Delivery details'),
+                title: const LText(AppString.deliveryDetails),
                 children: [
                   for (final d in selected)
                     ListTile(
-                      title: LText(d.title),
+                      title: LText.message(d.title),
                       trailing: IconButton(
-                        tooltip: context.tr('Guidelines'),
+                        tooltip: context.l10n.guidelines,
                         onPressed: () => launchUrl(
                           Uri.parse(d.sourceUrl),
                           mode: LaunchMode.externalApplication,
@@ -171,12 +172,11 @@ class PlatformDestinationDialog extends StatelessWidget {
                 ],
               ),
               const LText(
-                'Matching compositions are prepared once. Identical delivery settings share one file.',
+                AppString
+                    .matchingCompositionsPreparedOnceIdenticalDeliverySettingsShareOneFile,
               ),
               const SizedBox(height: 8),
-              const LText(
-                'Files are saved locally. Nothing is uploaded to a platform.',
-              ),
+              const LText(AppString.filesSavedLocallyNothingUploadedPlatform),
             ],
           ),
         ),
@@ -184,7 +184,7 @@ class PlatformDestinationDialog extends StatelessWidget {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const LText('Cancel'),
+          child: const LText(AppString.cancel),
         ),
         if (missing.isNotEmpty &&
             !project.settings.isTransparent &&
@@ -198,7 +198,7 @@ class PlatformDestinationDialog extends StatelessWidget {
                     (b) => onPrepare(b.destination, b),
                   ),
             icon: const Icon(Icons.auto_awesome),
-            label: const LText('Prepare required compositions'),
+            label: const LText(AppString.prepareRequiredCompositions),
           )
         else
           FilledButton.icon(
@@ -206,11 +206,7 @@ class PlatformDestinationDialog extends StatelessWidget {
                 ? () => Navigator.pop(context, 'platform')
                 : null,
             icon: const Icon(Icons.file_download_outlined),
-            label: Text(
-              context.tr('Export files ({count})', {
-                'count': '${deliveries.length}',
-              }),
-            ),
+            label: Text(context.l10n.exportFiles('${deliveries.length}')),
           ),
       ],
     );
@@ -265,12 +261,12 @@ class _DestinationCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      LText(destination.title),
+                      LText.message(destination.title),
                       if (destination.maxSeconds != null)
                         Text(
-                          context.tr('Up to {minutes} minutes', {
-                            'minutes': (destination.maxSeconds! / 60).round(),
-                          }),
+                          context.l10n.upMinutes(
+                            (destination.maxSeconds! / 60).round(),
+                          ),
                         ),
                       Text(
                         '${destination.width} × ${destination.height}',
@@ -319,10 +315,10 @@ class _CompositionRow extends StatelessWidget {
           children: [
             Text('${d.width} × ${d.height}', textDirection: TextDirection.ltr),
             if (!hasChoice && binding.original)
-              const LText('Original composition ✓')
+              const LText(AppString.originalComposition)
             else if (!hasChoice && binding.variant != null)
               Text(binding.variant!.name),
-            LText(binding.ready ? 'Ready' : 'Needs updating'),
+            LText(binding.ready ? AppString.ready : AppString.needsUpdating),
             if (hasChoice)
               DropdownButton<String>(
                 isExpanded: true,
@@ -331,7 +327,7 @@ class _CompositionRow extends StatelessWidget {
                   if (sameAspect)
                     const DropdownMenuItem(
                       value: '',
-                      child: LText('Original composition ✓'),
+                      child: LText(AppString.originalComposition),
                     ),
                   for (final v in versions)
                     DropdownMenuItem(
@@ -350,8 +346,8 @@ class _CompositionRow extends StatelessWidget {
               ),
               label: LText(
                 binding.ready
-                    ? 'Review or update output'
-                    : 'Prepare and approve composition',
+                    ? AppString.reviewUpdateOutput
+                    : AppString.prepareApproveComposition,
               ),
             ),
           ],

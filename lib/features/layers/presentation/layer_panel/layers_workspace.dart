@@ -189,7 +189,7 @@ class LayersWorkspaceState extends State<LayersWorkspace> {
                         children: [
                           Expanded(
                             child: Text(
-                              '${context.tr('Layers')} (${s.scene.graphics.length})',
+                              '${context.l10n.layers} (${s.scene.graphics.length})',
                               textAlign: TextAlign.left,
                               style: theme.textTheme.titleSmall?.copyWith(
                                 fontWeight: FontWeight.w600,
@@ -199,7 +199,7 @@ class LayersWorkspaceState extends State<LayersWorkspace> {
                           SizedBox(
                             height: 28,
                             child: PopupMenuButton<LayerFilter>(
-                              tooltip: context.tr('Filter layers'),
+                              tooltip: context.l10n.filterLayers,
                               icon: const Icon(
                                 Icons.filter_alt_outlined,
                                 size: 18,
@@ -210,13 +210,11 @@ class LayersWorkspaceState extends State<LayersWorkspace> {
                               itemBuilder: (_) => [
                                 PopupMenuItem(
                                   value: LayerFilter.all,
-                                  child: Text(context.tr('All layers')),
+                                  child: Text(context.l10n.allLayers),
                                 ),
                                 PopupMenuItem(
                                   value: LayerFilter.selection,
-                                  child: Text(
-                                    context.tr('Selected layers only'),
-                                  ),
+                                  child: Text(context.l10n.selectedLayersOnly),
                                 ),
                               ],
                             ),
@@ -238,7 +236,7 @@ class LayersWorkspaceState extends State<LayersWorkspace> {
                               horizontal: 10,
                               vertical: 8,
                             ),
-                            hintText: context.tr('Search elements…'),
+                            hintText: context.l10n.searchElements,
                             suffixIcon: const Icon(Icons.search, size: 16),
                           ),
                         ),
@@ -247,11 +245,9 @@ class LayersWorkspaceState extends State<LayersWorkspace> {
                     Padding(
                       padding: const EdgeInsets.fromLTRB(10, 4, 10, 4),
                       child: Text(
-                        context.tr(
-                          navigation.query.isEmpty && !navigation.selectionOnly
-                              ? 'Top layers draw last.'
-                              : 'Clear filters to drag layers.',
-                        ),
+                        (navigation.query.isEmpty && !navigation.selectionOnly
+                            ? context.l10n.topLayersDrawLast
+                            : context.l10n.clearFiltersDragLayers),
                         style: theme.textTheme.labelSmall?.copyWith(
                           color: colors.onSurfaceVariant,
                         ),
@@ -276,7 +272,7 @@ class LayersWorkspaceState extends State<LayersWorkspace> {
                                   : null,
                               icon: const Icon(Icons.open_with, size: 16),
                               label: Text(
-                                context.tr('Move selection'),
+                                context.l10n.moveSelection,
                                 style: theme.textTheme.labelSmall,
                               ),
                             ),
@@ -303,7 +299,7 @@ class LayersWorkspaceState extends State<LayersWorkspace> {
                             width: 28,
                             child: PopupMenuButton<String>(
                               enabled: selected,
-                              tooltip: context.tr('More layer actions'),
+                              tooltip: context.l10n.moreLayerActions,
                               icon: const Icon(Icons.more_horiz, size: 18),
                               padding: EdgeInsets.zero,
                               constraints: const BoxConstraints(minWidth: 28),
@@ -318,15 +314,15 @@ class LayersWorkspaceState extends State<LayersWorkspace> {
                                 ))
                                   PopupMenuItem(
                                     value: 'ungroup',
-                                    child: Text(context.tr('Ungroup')),
+                                    child: Text(context.l10n.ungroup),
                                   ),
                                 PopupMenuItem(
                                   value: 'left',
-                                  child: Text(context.tr('Align Left')),
+                                  child: Text(context.l10n.alignLeft),
                                 ),
                                 PopupMenuItem(
                                   value: 'center',
-                                  child: Text(context.tr('Align Center')),
+                                  child: Text(context.l10n.alignCenter),
                                 ),
                               ],
                             ),
@@ -382,7 +378,7 @@ class LayersWorkspaceState extends State<LayersWorkspace> {
     IconData icon,
     VoidCallback? action,
   ) => IconButton(
-    tooltip: context.tr(label),
+    tooltip: context.localizeMessage(label),
     visualDensity: VisualDensity.compact,
     constraints: const BoxConstraints(minWidth: 28, minHeight: 32),
     padding: const EdgeInsets.all(4),

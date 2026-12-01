@@ -73,7 +73,7 @@ class _LayerArtworkPreviewState extends State<LayerArtworkPreview> {
                 children: [
                   IconButton(
                     visualDensity: VisualDensity.compact,
-                    tooltip: context.tr('Enlarge element'),
+                    tooltip: context.l10n.enlargeElement,
                     icon: const Icon(Icons.zoom_in, size: 18),
                     onPressed: () => showDialog<void>(
                       context: context,
@@ -92,7 +92,7 @@ class _LayerArtworkPreviewState extends State<LayerArtworkPreview> {
                                         child: Text(widget.graphic.name),
                                       ),
                                       IconButton(
-                                        tooltip: ctx.tr('Close'),
+                                        tooltip: ctx.l10n.close,
                                         onPressed: () => Navigator.pop(ctx),
                                         icon: const Icon(Icons.close),
                                       ),
@@ -113,7 +113,7 @@ class _LayerArtworkPreviewState extends State<LayerArtworkPreview> {
                   ),
                   IconButton(
                     visualDensity: VisualDensity.compact,
-                    tooltip: context.tr('Show on board'),
+                    tooltip: context.l10n.showOnBoard,
                     icon: const Icon(Icons.my_location, size: 18),
                     onPressed: widget.onReveal,
                   ),

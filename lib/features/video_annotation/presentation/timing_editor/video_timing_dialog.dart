@@ -67,11 +67,9 @@ class _VideoTimingDialogState extends State<_VideoTimingDialog> {
             ) !=
             null
         ? null
-        : context.tr(
-            positive
-                ? 'Enter a positive drawing duration.'
-                : 'Enter a non-negative duration.',
-          ),
+        : (positive
+              ? context.l10n.enterPositiveDrawingDuration
+              : context.l10n.enterNonNegativeDuration),
     onValidityChanged: (valid) => setState(() {
       if (valid) {
         invalid.remove(label);
@@ -106,7 +104,7 @@ class _VideoTimingDialogState extends State<_VideoTimingDialog> {
     builder: (context, state) {
       final timing = state.timing;
       return AlertDialog(
-        title: Text(context.tr('Annotation timing')),
+        title: Text(context.l10n.annotationTiming),
         content: SizedBox(
           width: 460,
           child: SingleChildScrollView(
@@ -116,12 +114,12 @@ class _VideoTimingDialogState extends State<_VideoTimingDialog> {
               children: [
                 Text(widget.annotation.graphic.name),
                 secondsField(
-                  label: 'Start (s)',
+                  label: context.l10n.startS,
                   value: timing.start,
                   changed: (value) => edit(() => draft.edit(start: value)),
                 ),
                 secondsField(
-                  label: 'Drawing duration (s)',
+                  label: context.l10n.drawingDurationS,
                   value: timing.drawDuration,
                   positive: true,
                   changed: (value) =>
@@ -129,7 +127,7 @@ class _VideoTimingDialogState extends State<_VideoTimingDialog> {
                 ),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: Text(context.tr('Disappear after drawing')),
+                  title: Text(context.l10n.disappearAfterDrawing),
                   value: timing.hold != null,
                   onChanged: (enabled) {
                     // Newly shown optional fields start at zero, with no hidden
@@ -141,12 +139,12 @@ class _VideoTimingDialogState extends State<_VideoTimingDialog> {
                 ),
                 if (timing.hold != null) ...[
                   secondsField(
-                    label: 'Keep visible after drawing (s)',
+                    label: context.l10n.keepVisibleAfterDrawingS,
                     value: timing.hold!,
                     changed: (value) => edit(() => draft.edit(hold: value)),
                   ),
                   secondsField(
-                    label: 'Exit duration (s)',
+                    label: context.l10n.exitDurationS,
                     value: timing.exitDuration,
                     changed: (value) =>
                         edit(() => draft.edit(exitDuration: value)),
@@ -154,26 +152,22 @@ class _VideoTimingDialogState extends State<_VideoTimingDialog> {
                 ],
                 if (state.conflicts.isNotEmpty)
                   Text(
-                    context.tr(
-                      'Review annotation timing conflicts before exporting.',
-                    ),
+                    context.l10n.reviewAnnotationTimingConflictsBeforeExporting,
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.error,
                     ),
                   ),
                 if (stale)
                   Text(
-                    context.tr(
-                      'The annotation or video changed. Reopen its properties.',
-                    ),
+                    context.l10n.annotationVideoChangedReopenProperties,
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.error,
                     ),
                   ),
                 Text(
-                  context.tr(
-                    'Timing changes are applied together. Cancel keeps the document unchanged.',
-                  ),
+                  context
+                      .l10n
+                      .timingChangesAppliedTogetherCancelKeepsDocumentUnchanged,
                 ),
               ],
             ),
@@ -182,11 +176,11 @@ class _VideoTimingDialogState extends State<_VideoTimingDialog> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: Text(context.tr('Cancel')),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: invalid.isEmpty && !stale ? apply : null,
-            child: Text(context.tr('Apply')),
+            child: Text(context.l10n.apply),
           ),
         ],
       );

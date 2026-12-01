@@ -1,3 +1,5 @@
+import 'support/arb_catalog.dart';
+
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -12,7 +14,6 @@ import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/features/focus/domain/focus_effect.dart';
 import 'package:mbsketch/features/timeline_view/presentation/timeline/timeline_panel.dart';
 import 'package:mbsketch/features/timeline_view/presentation/timeline/timeline_view_cubit.dart';
-import 'package:mbsketch/l10n/app_strings.dart';
 import 'package:mbsketch/app/bootstrap/mbsketch_app.dart';
 import 'package:mbsketch/features/timeline_view/presentation/timeline/widgets/timeline_strip.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
@@ -126,7 +127,7 @@ void main() {
             )
             .bloc!;
         String tr(String text) =>
-            config.$1 == 'ar' ? arabicStrings[text] ?? text : text;
+            config.$1 == 'ar' ? arbArabicStrings[text] ?? text : text;
         TimelineStrip strip() =>
             tester.widget<TimelineStrip>(find.byType(TimelineStrip));
         TimelinePanel panel() =>

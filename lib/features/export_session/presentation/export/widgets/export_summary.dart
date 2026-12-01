@@ -24,16 +24,8 @@ class ExportSummary extends StatelessWidget {
           textDirection: TextDirection.ltr,
         ),
       ),
-      Chip(
-        label: Text(
-          context.tr('{rate} fps', {'rate': settings.videoRate.label}),
-        ),
-      ),
-      Chip(
-        label: Text(
-          context.tr('{time} seconds', {'time': duration.toStringAsFixed(1)}),
-        ),
-      ),
+      Chip(label: Text(context.l10n.fps(settings.videoRate.label))),
+      Chip(label: Text(context.l10n.seconds(duration.toStringAsFixed(1)))),
     ],
   );
 }

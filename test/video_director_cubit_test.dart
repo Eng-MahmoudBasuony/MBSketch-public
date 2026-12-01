@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
+import 'dart:ui' show Locale;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/core/generation/contracts/studio_ai.dart';
@@ -10,11 +11,12 @@ import 'package:mbsketch/features/video_director/domain/director_protocol.dart';
 import 'package:mbsketch/features/video_director/domain/director_session.dart';
 import 'package:mbsketch/features/video_director/domain/director_review_budget.dart';
 import 'package:mbsketch/features/video_director/data/director_repository.dart';
+import 'package:mbsketch/l10n/generated/app_localizations.dart';
+import 'package:mbsketch/l10n/generated/legacy_message_adapter.dart';
 
 import 'script_studio_test.dart' show FakeStudioAi;
 
 import 'package:mbsketch/core/document/domain/connection_clearance.dart';
-import 'package:mbsketch/l10n/app_strings.dart';
 
 Map<String, dynamic> answer(
   String action, {
@@ -181,14 +183,12 @@ void main() {
     await director.load();
     await director.directFromAudio('Direct the audio', '');
     expect(director.state.error, directorConnectionRoutingRejected);
-    expect(
-      arabicStrings[directorConnectionRoutingRejected],
-      contains('مسارات آمنة'),
+    final localizedCause = localizeLegacyMessage(
+      lookupAppLocalizations(const Locale('ar')),
+      directorConnectionRoutingRejected,
     );
-    expect(
-      arabicStrings[directorConnectionRoutingRejected],
-      contains('التعديلات اليدوية'),
-    );
+    expect(localizedCause, contains('مسارات آمنة'));
+    expect(localizedCause, contains('التعديلات اليدوية'));
     expect(director.state.busy, false);
     expect(ai.prompts, isEmpty);
     expect(host.actions, ['direct_video']);

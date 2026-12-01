@@ -26,27 +26,27 @@ class EditorToolsActions extends StatelessWidget {
       ElevatedButton.icon(
         onPressed: onSave,
         icon: const Icon(Icons.save_outlined),
-        label: Text(context.tr('Save')),
+        label: Text(context.l10n.save),
       ),
       OutlinedButton.icon(
         onPressed: onPreview,
         icon: const Icon(Icons.play_arrow),
-        label: Text(context.tr('Preview')),
+        label: Text(context.l10n.preview),
       ),
       OutlinedButton.icon(
         onPressed: onExport,
         icon: const Icon(Icons.file_upload_outlined),
-        label: Text(context.tr('Export')),
+        label: Text(context.l10n.exportLabel),
       ),
       OutlinedButton.icon(
         onPressed: onSceneSettings,
         icon: const Icon(Icons.settings_outlined),
-        label: Text(context.tr('Scene Settings')),
+        label: Text(context.l10n.sceneSettings),
       ),
       OutlinedButton.icon(
         onPressed: onProjectSettings,
         icon: const Icon(Icons.settings_outlined),
-        label: Text(context.tr('Project Settings')),
+        label: Text(context.l10n.projectSettings),
       ),
     ];
     return Padding(

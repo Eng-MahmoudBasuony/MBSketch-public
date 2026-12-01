@@ -63,8 +63,8 @@ class StartupView extends StatelessWidget {
           liveRegion: true,
           child: LText(
             error == null
-                ? 'Preparing drawing space…'
-                : 'Unable to prepare drawing space',
+                ? AppString.preparingDrawingSpace
+                : AppString.unablePrepareDrawingSpace,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.titleMedium!.copyWith(
               fontFamily: 'Tajawal',
@@ -101,7 +101,7 @@ class StartupView extends StatelessWidget {
                 height: StartupIllustrationGeometry.caption.height * scale,
                 child: Semantics(
                   liveRegion: true,
-                  label: context.tr('Preparing drawing space…'),
+                  label: context.l10n.preparingDrawingSpace,
                   child: ExcludeSemantics(
                     child: RawImage(
                       image: artwork.caption,
@@ -146,7 +146,7 @@ class StartupView extends StatelessWidget {
                         FilledButton.icon(
                           onPressed: onRetry,
                           icon: const Icon(Icons.refresh),
-                          label: const LText('Retry'),
+                          label: const LText(AppString.retry),
                         ),
                       ],
                     ],

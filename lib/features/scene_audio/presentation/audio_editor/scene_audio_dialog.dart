@@ -141,7 +141,7 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
       final trim = state.clips.where((c) => c.id == editing).firstOrNull;
       if (trim != null) {
         return AlertDialog(
-          title: const LText('Edit audio'),
+          title: const LText(AppString.editAudio),
           content: SizedBox(
             width: 640,
             height: MediaQuery.sizeOf(context).height * .65,
@@ -159,7 +159,7 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
         );
       }
       return AlertDialog(
-        title: const LText('Scene audio clips'),
+        title: const LText(AppString.sceneAudioClips),
         content: SizedBox(
           width: 640,
           child: Scrollbar(
@@ -171,29 +171,28 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const LText(
-                    'Add recordings, review their order, then apply once. Changes remain a draft until applied.',
+                    AppString
+                        .addRecordingsReviewTheirOrderThenApplyOnceChangesRemainDraftUntil,
                   ),
                   Text(
-                    context.tr('Up to {count} clips and {size} MB per scene.', {
-                      'count': maxSceneAudioClips,
-                      'size': maxSceneAudioBytes ~/ (1024 * 1024),
-                    }),
+                    context.l10n.upClipsMbPerScene(
+                      maxSceneAudioClips,
+                      maxSceneAudioBytes ~/ (1024 * 1024),
+                    ),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   SwitchListTile.adaptive(
-                    title: const LText('Arrange clips consecutively'),
+                    title: const LText(AppString.arrangeClipsConsecutively),
                     value: state.sequential,
                     onChanged: state.busy ? null : widget.cubit.setSequential,
                   ),
                   TextButton.icon(
                     onPressed: state.busy ? null : add,
                     icon: const Icon(Icons.add),
-                    label: const LText('Add audio clips'),
+                    label: const LText(AppString.addAudioClips),
                   ),
                   if (state.clips.isEmpty && !state.busy)
-                    const LText(
-                      'Choose one or more recordings to add to this scene.',
-                    ),
+                    const LText(AppString.chooseOneMoreRecordingsAddScene),
                   if (state.busy) const LinearProgressIndicator(),
                   ReorderableListView.builder(
                     buildDefaultDragHandles: false,
@@ -211,7 +210,7 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
                           enabled: !state.busy,
                           child: Icon(
                             Icons.drag_handle,
-                            semanticLabel: context.tr('Reorder audio clips'),
+                            semanticLabel: context.l10n.reorderAudioClips,
                           ),
                         ),
                         title: Text(c.clip.name),
@@ -219,7 +218,7 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             IconButton(
-                              tooltip: context.tr('Edit audio'),
+                              tooltip: context.l10n.editAudio,
                               icon: const Icon(Icons.content_cut),
                               onPressed: state.busy || c.sourceDuration <= 0
                                   ? null
@@ -229,12 +228,12 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
                                     }),
                             ),
                             IconButton(
-                              tooltip: context.tr('Replace audio'),
+                              tooltip: context.l10n.replaceAudio,
                               icon: const Icon(Icons.swap_horiz),
                               onPressed: state.busy ? null : () => replace(c),
                             ),
                             IconButton(
-                              tooltip: context.tr('Remove audio'),
+                              tooltip: context.l10n.removeAudio,
                               icon: Icon(
                                 Icons.delete_outline,
                                 color: Theme.of(context).colorScheme.error,
@@ -244,12 +243,9 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
                           ],
                         ),
                         subtitle: Text(
-                          context.tr(
-                            'Starts at {start}s · duration {duration}s',
-                            {
-                              'start': c.start.toStringAsFixed(2),
-                              'duration': c.duration.toStringAsFixed(2),
-                            },
+                          context.l10n.startsAtSDurationS(
+                            c.start.toStringAsFixed(2),
+                            c.duration.toStringAsFixed(2),
                           ),
                         ),
                         onTap: state.busy
@@ -261,7 +257,7 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
                   if (clip != null) ...[
                     if (!state.sequential)
                       NumericField(
-                        label: 'Start in scene (seconds)',
+                        label: context.l10n.startSceneSeconds,
                         value: clip.start,
                         onChanged: (v) =>
                             widget.cubit.edit(clip.id, clip.clip, v),
@@ -284,9 +280,7 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
                   ],
                   if (state.failed.isNotEmpty)
                     Text(
-                      context.tr('Audio import failed: {files}', {
-                        'files': state.failed.join(', '),
-                      }),
+                      context.l10n.audioImportFailed(state.failed.join(', ')),
                     ),
                 ],
               ),
@@ -302,7 +296,7 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
               children: [
                 if (exceedsScene || extendHold)
                   CheckboxListTile(
-                    title: const LText('Extend the scene hold to fit audio'),
+                    title: const LText(AppString.extendSceneHoldFitAudio),
                     value: extendHold,
                     onChanged: state.busy
                         ? null
@@ -315,9 +309,11 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
                   SizedBox(
                     width: 640,
                     child: Text(
-                      context.tr(
-                        error ?? 'Audio exceeds the scene. Extend the scene hold or adjust timing.',
-                      ),
+                      error == null
+                          ? context
+                                .l10n
+                                .audioExceedsSceneExtendSceneHoldAdjustTiming
+                          : context.localizeMessage(error),
                       style: TextStyle(
                         color: Theme.of(context).colorScheme.error,
                       ),
@@ -329,7 +325,7 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
                   children: [
                     TextButton(
                       onPressed: () => Navigator.pop(context),
-                      child: const LText('Cancel'),
+                      child: const LText(AppString.cancel),
                     ),
                     FilledButton(
                       onPressed: state.busy || state.error != null
@@ -345,7 +341,7 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
                                 setState(() => applyError = error);
                               }
                             },
-                      child: const LText('Apply'),
+                      child: const LText(AppString.apply),
                     ),
                   ],
                 ),

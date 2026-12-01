@@ -12,7 +12,7 @@ class SettingsSection extends StatelessWidget {
     child: Row(
       children: [
         Text(
-          context.tr(label),
+          context.localizeMessage(label),
           style: Theme.of(context).textTheme.titleSmall
               ?.copyWith(fontWeight: FontWeight.w600),
         ),
@@ -38,14 +38,14 @@ class StrokeWidthField extends StatelessWidget {
     children: [
       Expanded(
         child: NumericField(
-          label: 'Stroke width',
+          label: context.l10n.strokeWidth,
           value: value,
           onChanged: (v) => onChanged(v < .1 ? .1 : v),
         ),
       ),
       const SizedBox(width: 8),
       IconButton.outlined(
-        tooltip: context.tr('Decrease stroke width'),
+        tooltip: context.l10n.decreaseStrokeWidth,
         onPressed: value > .1
             ? () => onChanged((value - .1).clamp(.1, double.infinity))
             : null,
@@ -53,7 +53,7 @@ class StrokeWidthField extends StatelessWidget {
       ),
       const SizedBox(width: 4),
       IconButton.outlined(
-        tooltip: context.tr('Increase stroke width'),
+        tooltip: context.l10n.increaseStrokeWidth,
         onPressed: () => onChanged(value + .1),
         icon: const Icon(Icons.add_rounded),
       ),

@@ -1,3 +1,5 @@
+import 'support/arb_catalog.dart';
+
 import 'support/legacy_demo_project.dart';
 
 import 'dart:io';
@@ -10,7 +12,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/editor/application/editor_cubit.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
-import 'package:mbsketch/l10n/app_strings.dart';
 import 'package:mbsketch/features/editor/presentation/editor_window/editor_app.dart';
 import 'package:mbsketch/app/bootstrap/mbsketch_app.dart';
 import 'package:mbsketch/features/text_editing/presentation/text_editor/text_editor_dialog.dart';
@@ -141,7 +142,7 @@ void main() {
               }
 
               String tr(String s) =>
-                  language == 'ar' ? arabicStrings[s] ?? s : s;
+                  language == 'ar' ? arbArabicStrings[s] ?? s : s;
               editor.load(
                 editor.state.project.copyWith(
                   settings: editor.state.project.settings.copyWith(

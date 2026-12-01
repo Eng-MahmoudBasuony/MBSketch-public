@@ -1326,7 +1326,7 @@
     },
     {
       "id": "feature-localization-discovery",
-      "behavior": "Static LText labels are discovered recursively across the current lib tree without following links. The gate requires real source files and known non-brand labels, and rejects missing Arabic dictionary entries. The existing background picker Done action displays تم in Arabic; language preference ordering, RTL shell, LTR timeline and unchanged project content remain covered.",
+      "behavior": "Localization discovery scans every authored Dart source and validates English/Arabic ARB catalogs. Static interface text uses generated typed resources; the drawing-background Done action remains Arabic in the actual popup. Intentional technical tokens and document content remain unchanged.",
       "tests": [
         "test/language_test.dart"
       ],
@@ -1376,6 +1376,39 @@
       "manualChecks": [
         "Use the isolated native editor in English/light and Arabic/dark; resize the timeline with pointer and focused arrow keys, switch panels/theme/language, save/reopen a project and confirm no overflow, focus theft or document/timing mutation. Check a compact viewport with readable controls and LTR timeline.",
         "Use matched before/after real and larger projects to measure native Profile frame distributions/outliers, interaction latency and memory if performance acceptance is claimed. Widget tests and a Release build do not qualify physical latency."
+      ]
+    },
+    {
+      "id": "installed-package-version-and-release-history",
+      "behavior": "About and Open-source licenses show the running package version/build, including build overrides, rather than the first bundled release. Release notes stay offline in assets/releases/history.json and are matched to the installed version/build. Missing metadata never borrows a catalog version; unavailable history keeps package identity and licenses usable. Historical notes and source attribution are retained.",
+      "tests": [
+        "test/app_info_test.dart",
+        "test/app_info_metadata_test.dart"
+      ],
+      "fixtures": [
+        "assets/releases/history.json"
+      ],
+      "nativeTests": [],
+      "manualChecks": [
+        "Run the native license-capture probe with explicit build-name/build-number overrides and matching EXPECTED_APP_VERSION/EXPECTED_APP_BUILD assertions; inspect About and licenses in English/light and Arabic/dark. Confirm the archive never identifies mismatched notes as the installed build."
+      ]
+    },
+    {
+      "id": "generated-localization-and-legacy-boundaries",
+      "behavior": "English and Arabic interface wording is authored once in ARB catalogs with stable semantic IDs, generated typed properties/parameters and ICU scene-count plurals. Static Text, LText, tooltips and helper labels use typed resources; existing application/status/asset and presentation-label strings retain a generated compatibility boundary, with unknown user content passed through. Translation parity, placeholders, bidi isolation, RTL and prior exact UI expectations remain covered.",
+      "tests": [
+        "test/language_test.dart",
+        "test/generated_localizations_test.dart"
+      ],
+      "fixtures": [
+        "lib/l10n/arb/app_en.arb",
+        "lib/l10n/arb/app_ar.arb",
+        "tool/localization/check_localization.py",
+        "tool/localization/generate_message_adapter.py"
+      ],
+      "nativeTests": [],
+      "manualChecks": [
+        "Inspect the actual native About/license surfaces in English/light and Arabic/dark after a hot restart, and compile Web Release. Confirm source formatting changes do not modify renderer/planning/domain document behavior. Run both localization check scripts after resource changes; generated output is not edited by hand."
       ]
     }
   ]

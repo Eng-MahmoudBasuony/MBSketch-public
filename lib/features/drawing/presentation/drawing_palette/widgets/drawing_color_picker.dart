@@ -49,7 +49,7 @@ class _DrawingColorPickerState extends State<DrawingColorPicker> {
   bool readHex() {
     final value = hex.text.trim().replaceFirst('#', '');
     if (!RegExp(r'^[0-9a-fA-F]{6}$').hasMatch(value)) {
-      setState(() => error = context.tr('Enter six HEX digits'));
+      setState(() => error = context.l10n.enterSixHexDigits);
       return false;
     }
     change(HSVColor.fromColor(Color(0xff000000 | int.parse(value, radix: 16))));
@@ -64,7 +64,7 @@ class _DrawingColorPickerState extends State<DrawingColorPicker> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: Text(context.tr('Custom color')),
+    title: Text(context.l10n.customColor),
     content: SizedBox(
       width: 280,
       child: SingleChildScrollView(
@@ -84,13 +84,12 @@ class _DrawingColorPickerState extends State<DrawingColorPicker> {
                             Row(
                               children: [
                                 Expanded(
-                                  child: Text(context.tr('Recent colors')),
+                                  child: Text(context.l10n.recentColors),
                                 ),
                                 if (state.saveFailed)
                                   Tooltip(
-                                    message: context.tr(
-                                      'Could not save recent colors',
-                                    ),
+                                    message:
+                                        context.l10n.couldNotSaveRecentColors,
                                     child: const Icon(
                                       Icons.error_outline,
                                       size: 18,
@@ -119,7 +118,7 @@ class _DrawingColorPickerState extends State<DrawingColorPicker> {
                       ),
               ),
             Semantics(
-              label: context.tr('Color saturation and brightness'),
+              label: context.l10n.colorSaturationBrightness,
               child: Directionality(
                 textDirection: TextDirection.ltr,
                 child: LayoutBuilder(
@@ -198,7 +197,7 @@ class _DrawingColorPickerState extends State<DrawingColorPicker> {
               ),
             ),
             const SizedBox(height: 12),
-            Text(context.tr('Hue')),
+            Text(context.l10n.hue),
             Slider(
               key: const ValueKey('drawing-color-hue'),
               value: hsv.hue,
@@ -253,13 +252,13 @@ class _DrawingColorPickerState extends State<DrawingColorPicker> {
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: Text(context.tr('Cancel')),
+        child: Text(context.l10n.cancel),
       ),
       FilledButton(
         onPressed: () {
           if (readHex()) Navigator.pop(context, hsv.toColor().toARGB32());
         },
-        child: Text(context.tr('Apply')),
+        child: Text(context.l10n.apply),
       ),
     ],
   );

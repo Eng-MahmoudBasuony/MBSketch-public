@@ -100,7 +100,7 @@ class SettingsWorkspace extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            context.tr(title),
+                            context.localizeMessage(title),
                             style: theme.textTheme.titleLarge?.copyWith(
                               fontWeight: FontWeight.w700,
                               fontSize: 24,
@@ -108,7 +108,7 @@ class SettingsWorkspace extends StatelessWidget {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            context.tr(subtitle),
+                            context.localizeMessage(subtitle),
                             style: theme.textTheme.bodySmall?.copyWith(
                               fontSize: 14,
                               color: colors.onSurfaceVariant,
@@ -118,7 +118,7 @@ class SettingsWorkspace extends StatelessWidget {
                       ),
                     ),
                     IconButton(
-                      tooltip: context.tr('Close'),
+                      tooltip: context.l10n.close,
                       onPressed: onClose,
                       icon: const Icon(Icons.close),
                     ),
@@ -132,7 +132,7 @@ class SettingsWorkspace extends StatelessWidget {
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
                     child: Text(
-                      context.tr(error!),
+                      context.localizeMessage(error!),
                       style: TextStyle(color: colors.error),
                     ),
                   ),
@@ -171,7 +171,10 @@ class SettingsLabeledField extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      Text(context.tr(label), style: Theme.of(context).textTheme.labelMedium),
+      Text(
+        context.localizeMessage(label),
+        style: Theme.of(context).textTheme.labelMedium,
+      ),
       const SizedBox(height: 6),
       child,
     ],
@@ -198,7 +201,7 @@ class _WorkspaceActions extends StatelessWidget {
               borderRadius: BorderRadius.circular(9),
             ),
           ),
-          child: const LText('Save changes'),
+          child: const LText(AppString.saveChanges),
         ),
         const SizedBox(width: 12),
         OutlinedButton(
@@ -209,12 +212,12 @@ class _WorkspaceActions extends StatelessWidget {
               borderRadius: BorderRadius.circular(9),
             ),
           ),
-          child: const LText('Cancel'),
+          child: const LText(AppString.cancel),
         ),
       ];
       final reset = TextButton(
         onPressed: onReset,
-        child: const LText('Restore defaults'),
+        child: const LText(AppString.restoreDefaults),
       );
       return compact
           ? Column(

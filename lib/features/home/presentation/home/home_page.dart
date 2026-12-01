@@ -128,6 +128,8 @@ class WelcomeHeader extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
       final wide = box.maxWidth >= HomeLayout.wide;
+      // Consume the marker into styled spans before rendering the slogan.
+      const highlightMarker = '\uFFFC';
       final welcome = Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -138,16 +140,16 @@ class WelcomeHeader extends StatelessWidget {
           const SizedBox(height: 16),
           Text.rich(
             TextSpan(
-              children: context
-                  .tr('Your ideas {highlight}')
-                  .split('{highlight}')
+              children: context.l10n
+                  .ideas(highlightMarker)
+                  .split(highlightMarker)
                   .asMap()
                   .entries
                   .expand(
                     (part) => <InlineSpan>[
                       if (part.key > 0)
                         TextSpan(
-                          text: context.tr('start with a line'),
+                          text: context.l10n.startLine,
                           style: TextStyle(
                             color: Theme.of(context).colorScheme.primary,
                           ),
@@ -163,7 +165,7 @@ class WelcomeHeader extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           LText(
-            'Turn your ideas into a drawn video',
+            AppString.turnIdeasIntoDrawnVideo,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
               color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -233,19 +235,19 @@ class ProjectStartActions extends StatelessWidget {
         onPressed: onNew,
         icon: const Icon(Icons.add),
         style: ElevatedButton.styleFrom(minimumSize: const Size(180, 48)),
-        label: const LText('New Project'),
+        label: const LText(AppString.newProject),
       ),
       OutlinedButton.icon(
         onPressed: onOpen,
         icon: const Icon(Icons.folder_open),
         style: OutlinedButton.styleFrom(minimumSize: const Size(180, 48)),
-        label: const LText('Open Project'),
+        label: const LText(AppString.openProject),
       ),
       if (onVideo != null)
         OutlinedButton.icon(
           onPressed: videoEnabled ? onVideo : null,
           icon: const Icon(Icons.video_library_outlined),
-          label: const LText('Video annotation'),
+          label: const LText(AppString.videoAnnotation),
         ),
     ],
   );
@@ -277,7 +279,7 @@ class RecoveryBanner extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 LText(
-                  'Continue where you left off',
+                  AppString.continueWhereYouLeftOff,
                   style: Theme.of(context).textTheme.titleMedium
                       ?.copyWith(fontWeight: FontWeight.bold),
                 ),
@@ -287,12 +289,15 @@ class RecoveryBanner extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   textDirection: TextDirection.ltr,
                 ),
-                const LText('Automatically saved on this device'),
+                const LText(AppString.automaticallySavedOnDevice),
               ],
             ),
           ),
           const SizedBox(width: 12),
-          OutlinedButton(onPressed: onRecover, child: const LText('Restore')),
+          OutlinedButton(
+            onPressed: onRecover,
+            child: const LText(AppString.restore),
+          ),
         ],
       ),
     ),

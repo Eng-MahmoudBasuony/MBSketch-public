@@ -46,9 +46,7 @@ Future<void> openNativeVideoWorkspace(
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            context.tr(
-              'Video tools are missing from this build. Use the complete macOS application.',
-            ),
+            context.l10n.videoToolsMissingBuildUseCompleteMacOsApplication,
           ),
         ),
       );

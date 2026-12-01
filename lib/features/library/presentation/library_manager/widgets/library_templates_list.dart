@@ -31,11 +31,11 @@ class LibraryTemplatesList extends StatelessWidget {
       for (final name in BuiltInTemplates.names.where(
         (name) =>
             name.toLowerCase().contains(filter) ||
-            context.tr(name).toLowerCase().contains(filter),
+            context.localizeMessage(name).toLowerCase().contains(filter),
       ))
         ListTile(
           leading: const Icon(Icons.dashboard),
-          title: Text(context.tr(name)),
+          title: Text(context.localizeMessage(name)),
           onTap: () => onAddBuiltIn(name),
         ),
       for (final template in templates.where(

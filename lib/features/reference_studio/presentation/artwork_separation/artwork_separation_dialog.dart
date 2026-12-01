@@ -24,11 +24,7 @@ Future<void> openArtworkSeparation(
   if (selected.length != 1) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(
-          context.tr(
-            'Select one reference artwork to separate its connectors.',
-          ),
-        ),
+        content: Text(context.l10n.selectOneReferenceArtworkSeparateConnectors),
       ),
     );
     return;
@@ -87,7 +83,7 @@ Future<void> openArtworkSeparation(
           await showDialog<void>(
             context: context,
             builder: (reviewContext) => AlertDialog(
-              title: const LText('Review independent element timing'),
+              title: const LText(AppString.reviewIndependentElementTiming),
               scrollable: true,
               content: SizedBox(
                 width: 960,
@@ -99,7 +95,7 @@ Future<void> openArtworkSeparation(
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(reviewContext),
-                  child: const LText('Close'),
+                  child: const LText(AppString.close),
                 ),
               ],
             ),
@@ -120,9 +116,7 @@ Future<void> openArtworkSeparation(
         )) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
-            context.tr('The project changed. Reopen artwork separation.'),
-          ),
+          content: Text(context.l10n.projectChangedReopenArtworkSeparation),
         ),
       );
     }
@@ -153,73 +147,73 @@ class ArtworkSeparationDialog extends StatefulWidget {
 class _ArtworkSeparationDialogState extends State<ArtworkSeparationDialog> {
   bool reviewed = false, reviewing = false;
   @override
-  Widget build(BuildContext context) =>
-      BlocConsumer<ArtworkSeparationCubit, ArtworkSeparationState>(
-        bloc: widget.cubit,
-        listener: (_, state) {
-          if (state.busy) setState(() => reviewed = false);
-        },
-        builder: (context, state) => AlertDialog(
-          title: const LText('Separate elements for independent timing'),
-          scrollable: true,
-          content: SizedBox(
-            width: 620,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const LText(
-                  'Extract each arrow into its own element using the original pixels. Review before applying; Undo restores the original.',
-                ),
-                if (state.busy) const LinearProgressIndicator(),
-                if (state.error.isNotEmpty) Text(context.tr(state.error)),
-                for (final issue in state.details) Text(issue),
-                if (state.parts.isNotEmpty) ...[
-                  for (final part in state.parts) Text(part.graphic.name),
-                  TextButton(
-                    onPressed: reviewing
-                        ? null
-                        : () async {
-                            setState(() => reviewing = true);
-                            try {
-                              final accepted = await widget.onReview();
-                              if (mounted) setState(() => reviewed = accepted);
-                            } catch (_) {
-                              if (mounted) setState(() => reviewed = false);
-                            } finally {
-                              if (mounted) setState(() => reviewing = false);
-                            }
-                          },
-                    child: const LText('Review independent element timing'),
-                  ),
-                ],
-              ],
+  Widget build(
+    BuildContext context,
+  ) => BlocConsumer<ArtworkSeparationCubit, ArtworkSeparationState>(
+    bloc: widget.cubit,
+    listener: (_, state) {
+      if (state.busy) setState(() => reviewed = false);
+    },
+    builder: (context, state) => AlertDialog(
+      title: const LText(AppString.separateElementsIndependentTiming),
+      scrollable: true,
+      content: SizedBox(
+        width: 620,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const LText(
+              AppString
+                  .extractEachArrowIntoOwnElementUsingOriginalPixelsReviewBeforeApplying,
             ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: reviewing
-                  ? null
-                  : () async {
-                      await widget.cubit.cancel();
-                      if (context.mounted) Navigator.pop(context, false);
-                    },
-              child: const LText('Cancel'),
-            ),
-            OutlinedButton(
-              onPressed: state.busy || reviewing ? null : widget.cubit.prepare,
-              child: const LText('Analyze element separation'),
-            ),
-            FilledButton(
-              onPressed:
-                  !state.busy &&
-                      !reviewing &&
-                      reviewed &&
-                      state.parts.isNotEmpty
-                  ? () => Navigator.pop(context, true)
-                  : null,
-              child: const LText('Apply separation'),
-            ),
+            if (state.busy) const LinearProgressIndicator(),
+            if (state.error.isNotEmpty)
+              Text(context.localizeMessage(state.error)),
+            for (final issue in state.details) Text(issue),
+            if (state.parts.isNotEmpty) ...[
+              for (final part in state.parts) Text(part.graphic.name),
+              TextButton(
+                onPressed: reviewing
+                    ? null
+                    : () async {
+                        setState(() => reviewing = true);
+                        try {
+                          final accepted = await widget.onReview();
+                          if (mounted) setState(() => reviewed = accepted);
+                        } catch (_) {
+                          if (mounted) setState(() => reviewed = false);
+                        } finally {
+                          if (mounted) setState(() => reviewing = false);
+                        }
+                      },
+                child: const LText(AppString.reviewIndependentElementTiming),
+              ),
+            ],
           ],
         ),
-      );
+      ),
+      actions: [
+        TextButton(
+          onPressed: reviewing
+              ? null
+              : () async {
+                  await widget.cubit.cancel();
+                  if (context.mounted) Navigator.pop(context, false);
+                },
+          child: const LText(AppString.cancel),
+        ),
+        OutlinedButton(
+          onPressed: state.busy || reviewing ? null : widget.cubit.prepare,
+          child: const LText(AppString.analyzeElementSeparation),
+        ),
+        FilledButton(
+          onPressed:
+              !state.busy && !reviewing && reviewed && state.parts.isNotEmpty
+              ? () => Navigator.pop(context, true)
+              : null,
+          child: const LText(AppString.applySeparation),
+        ),
+      ],
+    ),
+  );
 }

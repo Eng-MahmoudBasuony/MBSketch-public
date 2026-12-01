@@ -68,7 +68,7 @@ class _ProjectSettingsPreviewState extends State<ProjectSettingsPreview> {
       child: Row(
         children: [
           Text(
-            context.tr(label),
+            context.localizeMessage(label),
             style: theme.textTheme.bodySmall?.copyWith(
               color: colors.onSurfaceVariant,
             ),
@@ -101,7 +101,7 @@ class _ProjectSettingsPreviewState extends State<ProjectSettingsPreview> {
           Padding(
             padding: const EdgeInsets.fromLTRB(10, 10, 10, 0),
             child: Text(
-              context.tr('Board preview'),
+              context.l10n.boardPreview,
               style: theme.textTheme.titleSmall?.copyWith(
                 fontWeight: FontWeight.w600,
               ),
@@ -162,13 +162,13 @@ class _ProjectSettingsPreviewState extends State<ProjectSettingsPreview> {
           const Divider(height: 1),
           line(
             'Background',
-            context.tr(settings.boardBackground.label),
+            context.localizeMessage(settings.boardBackground.label),
             numeric: false,
           ),
           const Divider(height: 1),
           const SizedBox(height: 18),
           Text(
-            context.tr('Changes appear here before applying.'),
+            context.l10n.changesAppearHereBeforeApplying,
             style: theme.textTheme.bodySmall?.copyWith(
               color: colors.onSurfaceVariant,
             ),

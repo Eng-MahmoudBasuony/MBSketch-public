@@ -214,8 +214,8 @@ class _TextEditorDialogState extends State<TextEditorDialog> {
             minLines: 4,
             maxLines: 7,
             decoration: InputDecoration(
-              labelText: context.tr('Text'),
-              hintText: context.tr('Write your text'),
+              labelText: context.l10n.text,
+              hintText: context.l10n.writeText,
               alignLabelWithHint: true,
             ),
           ),
@@ -227,17 +227,15 @@ class _TextEditorDialogState extends State<TextEditorDialog> {
               padding: const EdgeInsets.symmetric(vertical: 12),
               child: Text(
                 g.languageFonts.enabled
-                    ? context.tr('Separate Arabic and English fonts')
-                    : '${context.tr('Font family')} · ${g.font}',
+                    ? context.l10n.separateArabicEnglishFonts
+                    : '${context.l10n.fontFamily} · ${g.font}',
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
             ),
           ),
           if (g.languageFonts.enabled)
-            Text(
-              context.tr('Choosing a font here applies it to the whole text.'),
-            ),
+            Text(context.l10n.choosingFontHereAppliesItWholeText),
           const SizedBox(height: 12),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -246,7 +244,7 @@ class _TextEditorDialogState extends State<TextEditorDialog> {
                 child: AppMenuField<String>(
                   initialValue: '${g.bold}:${g.italic}',
                   decoration: InputDecoration(
-                    labelText: context.tr('Font style'),
+                    labelText: context.l10n.fontStyle,
                   ),
                   items: [
                     for (final entry in [
@@ -257,7 +255,7 @@ class _TextEditorDialogState extends State<TextEditorDialog> {
                     ])
                       DropdownMenuItem(
                         value: entry.$1,
-                        child: Text(context.tr(entry.$2)),
+                        child: Text(context.localizeMessage(entry.$2)),
                       ),
                   ],
                   onChanged: g.fontData != null
@@ -284,7 +282,7 @@ class _TextEditorDialogState extends State<TextEditorDialog> {
                   textDirection: TextDirection.ltr,
                   keyboardType: TextInputType.number,
                   decoration: InputDecoration(
-                    labelText: context.tr('Font size'),
+                    labelText: context.l10n.fontSize,
                     errorText: g.fontSize < 1 || g.fontSize > 1000
                         ? '1–1000'
                         : null,
@@ -302,7 +300,8 @@ class _TextEditorDialogState extends State<TextEditorDialog> {
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: LText(
-                'The imported file supplies its own font face. Choose its bold or italic file for another style.',
+                AppString
+                    .importedFileSuppliesOwnFontFaceChooseBoldItalicFileAnotherStyle,
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ),
@@ -316,7 +315,7 @@ class _TextEditorDialogState extends State<TextEditorDialog> {
                 ('strike', 'Strikethrough', g.strike),
               ])
                 FilterChip(
-                  label: Text(context.tr(entry.$2)),
+                  label: Text(context.localizeMessage(entry.$2)),
                   selected: entry.$3,
                   onSelected: (value) {
                     text.apply(entry.$1, value);
@@ -336,11 +335,9 @@ class _TextEditorDialogState extends State<TextEditorDialog> {
               g.fontData == null)
             const Padding(
               padding: EdgeInsets.only(bottom: 12),
-              child: LText(
-                'Arabic text uses the bundled Noto Sans Arabic font.',
-              ),
+              child: LText(AppString.arabicTextUsesBundledNotoSansArabicFont),
             ),
-          const LText('Text color'),
+          const LText(AppString.textColor),
           const SizedBox(height: 8),
           Wrap(
             spacing: PresetColorTokens.gap,
@@ -363,27 +360,30 @@ class _TextEditorDialogState extends State<TextEditorDialog> {
           TextButton.icon(
             onPressed: importing ? null : importAndSaveFont,
             icon: const Icon(Icons.add_to_photos_outlined),
-            label: const LText('Import and save font (TTF / OTF)'),
+            label: const LText(AppString.importSaveFontTtfOtf),
           ),
           const Padding(
             padding: EdgeInsets.only(top: 4),
             child: LText(
-              'Saved fonts stay available in MBSketch if the original file is removed.',
+              AppString.savedFontsStayAvailableMbsketchIfOriginalFileRemoved,
             ),
           ),
           if (fontError != null)
-            Text(context.tr(fontError!), style: TextStyle(color: colors.error)),
+            Text(
+              context.localizeMessage(fontError!),
+              style: TextStyle(color: colors.error),
+            ),
         ],
       );
       final previewPanel = Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            context.tr('Live preview'),
+            context.l10n.livePreview,
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: 8),
-          const LText('The same outlines used on the canvas and in export.'),
+          const LText(AppString.sameOutlinesUsedOnCanvasExport),
           const SizedBox(height: 16),
           Container(
             height: 220,
@@ -404,8 +404,13 @@ class _TextEditorDialogState extends State<TextEditorDialog> {
                       fit: BoxFit.contain,
                       gaplessPlayback: false,
                     )
-                  : LText(
-                      state.error ?? 'Write text to preview it',
+                  : Text(
+                      switch (state.error) {
+                        final String legacyUiMessage => context.localizeMessage(
+                          legacyUiMessage,
+                        ),
+                        _ => context.l10n.writeTextPreviewIt,
+                      },
                       style: TextStyle(
                         color: state.error == null
                             ? Colors.black54
@@ -425,7 +430,7 @@ class _TextEditorDialogState extends State<TextEditorDialog> {
               Padding(
                 padding: const EdgeInsets.only(top: 12),
                 child: Text(
-                  context.tr(warning),
+                  context.localizeMessage(warning),
                   style: TextStyle(color: colors.error),
                 ),
               ),
@@ -433,7 +438,9 @@ class _TextEditorDialogState extends State<TextEditorDialog> {
         ],
       );
       return AlertDialog(
-        title: Text(context.tr(widget.editing ? 'Edit Text' : 'Add Text')),
+        title: Text(
+          (widget.editing ? context.l10n.editText : context.l10n.addText),
+        ),
         content: SizedBox(
           width: 880,
           child: SingleChildScrollView(
@@ -460,7 +467,7 @@ class _TextEditorDialogState extends State<TextEditorDialog> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const LText('Cancel'),
+            child: const LText(AppString.cancel),
           ),
           FilledButton.icon(
             onPressed:
@@ -472,7 +479,7 @@ class _TextEditorDialogState extends State<TextEditorDialog> {
                 ? () => Navigator.pop(context, state.graphic)
                 : null,
             icon: Icon(widget.editing ? Icons.check : Icons.add),
-            label: LText(widget.editing ? 'Apply' : 'Add Text'),
+            label: LText(widget.editing ? AppString.apply : AppString.addText),
           ),
         ],
       );
@@ -500,7 +507,7 @@ class _FontPickerState extends State<_FontPicker> {
   late final List<SavedFont> savedFonts = [...widget.savedFonts];
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: const LText('Font family'),
+    title: const LText(AppString.fontFamily),
     content: SizedBox(
       width: 420,
       height: 400,
@@ -510,7 +517,7 @@ class _FontPickerState extends State<_FontPicker> {
             autofocus: true,
             decoration: InputDecoration(
               prefixIcon: const Icon(Icons.search),
-              hintText: context.tr('Search fonts'),
+              hintText: context.l10n.searchFonts,
             ),
             onChanged: (value) => setState(() => query = value.toLowerCase()),
           ),
@@ -518,18 +525,19 @@ class _FontPickerState extends State<_FontPicker> {
           OutlinedButton.icon(
             onPressed: () => Navigator.pop(context, 'download'),
             icon: const Icon(Icons.download_outlined),
-            label: const LText('Download Arabic fonts'),
+            label: const LText(AppString.downloadArabicFonts),
           ),
           const SizedBox(height: 8),
           FilledButton.tonalIcon(
             onPressed: () => Navigator.pop(context, 'import'),
             icon: const Icon(Icons.add_to_photos_outlined),
-            label: const LText('Import and save font'),
+            label: const LText(AppString.importSaveFont),
           ),
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 8),
             child: LText(
-              'Device fonts are already installed, but may not contain Arabic letters.',
+              AppString
+                  .deviceFontsAlreadyInstalledButMayNotContainArabicLetters,
             ),
           ),
           Expanded(
@@ -537,7 +545,7 @@ class _FontPickerState extends State<_FontPicker> {
               children: [
                 if (widget.includeAutomatic)
                   ListTile(
-                    title: const LText('Automatic by text language'),
+                    title: const LText(AppString.automaticByTextLanguage),
                     onTap: () => Navigator.pop(context, 'automatic'),
                   ),
                 if (savedFonts.any(
@@ -550,28 +558,30 @@ class _FontPickerState extends State<_FontPicker> {
                   ListTile(
                     leading: const Icon(Icons.offline_pin_outlined),
                     title: Text(font.name),
-                    subtitle: const LText('Available offline'),
+                    subtitle: const LText(AppString.availableOffline),
                     trailing: IconButton(
-                      tooltip: context.tr('Remove saved font'),
+                      tooltip: context.l10n.removeSavedFont,
                       icon: const Icon(Icons.delete_outline),
                       onPressed: () async {
                         final remove = await showDialog<bool>(
                           context: context,
                           builder: (dialogContext) => AlertDialog(
-                            title: const LText('Remove saved font?'),
+                            title: const LText(
+                              AppString.removeSavedFontConfirmation,
+                            ),
                             content: const LText(
-                              'Text already using this font keeps its embedded copy.',
+                              AppString.textAlreadyUsingFontKeepsEmbeddedCopy,
                             ),
                             actions: [
                               TextButton(
                                 onPressed: () =>
                                     Navigator.pop(dialogContext, false),
-                                child: const LText('Cancel'),
+                                child: const LText(AppString.cancel),
                               ),
                               FilledButton(
                                 onPressed: () =>
                                     Navigator.pop(dialogContext, true),
-                                child: const LText('Remove'),
+                                child: const LText(AppString.remove),
                               ),
                             ],
                           ),
@@ -589,13 +599,13 @@ class _FontPickerState extends State<_FontPicker> {
                 if ('noto sans'.contains(query))
                   ListTile(
                     title: const Text('Noto Sans'),
-                    subtitle: const LText('Bundled font'),
+                    subtitle: const LText(AppString.bundledFont),
                     onTap: () => Navigator.pop(context, 'bundled'),
                   ),
                 if ('noto sans arabic'.contains(query))
                   ListTile(
                     title: const Text('Noto Sans Arabic'),
-                    subtitle: const LText('Bundled Arabic font'),
+                    subtitle: const LText(AppString.bundledArabicFont),
                     onTap: () => Navigator.pop(context, 'arabic'),
                   ),
                 if (widget.fonts.any(
@@ -607,7 +617,7 @@ class _FontPickerState extends State<_FontPicker> {
                 ))
                   ListTile(
                     title: Text(indexed.$2.$1),
-                    subtitle: const LText('Save when selected'),
+                    subtitle: const LText(AppString.saveWhenSelected),
                     onTap: () => Navigator.pop(context, 'device:${indexed.$1}'),
                   ),
               ],
@@ -619,7 +629,7 @@ class _FontPickerState extends State<_FontPicker> {
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: const LText('Cancel'),
+        child: const LText(AppString.cancel),
       ),
     ],
   );
@@ -633,7 +643,7 @@ class _FontSectionTitle extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
     child: Text(
-      context.tr(label),
+      context.localizeMessage(label),
       style: Theme.of(context).textTheme.labelLarge,
     ),
   );

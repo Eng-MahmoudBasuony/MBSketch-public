@@ -80,7 +80,7 @@ class PagedLibraryGrid extends StatelessWidget {
               child: Semantics(
                 liveRegion: true,
                 child: Text(
-                  context.tr('Could not load more graphics. Try again.'),
+                  context.l10n.couldNotLoadMoreGraphicsTryAgain,
                   style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
               ),
@@ -94,7 +94,7 @@ class PagedLibraryGrid extends StatelessWidget {
                       onLoadMore: onLoadMore,
                     ),
               icon: const Icon(Icons.expand_more),
-              label: Text(context.tr('Load more graphics')),
+              label: Text(context.l10n.loadMoreGraphics),
             ),
         ],
       ),

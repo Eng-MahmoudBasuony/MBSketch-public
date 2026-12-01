@@ -129,7 +129,7 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
     return showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(context.tr(title)),
+        title: Text(context.localizeMessage(title)),
         content: TextField(
           onChanged: (value) => text = value,
           autofocus: true,
@@ -139,11 +139,11 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text(context.tr('Cancel')),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, text.trim()),
-            child: Text(context.tr('Continue')),
+            child: Text(context.l10n.continueLabel),
           ),
         ],
       ),
@@ -176,10 +176,11 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
     return Column(
       children: [
         if (board.candidate != null)
-          Text(context.tr('Candidate preview — approved artwork is unchanged')),
+          Text(context.l10n.candidatePreviewApprovedArtworkUnchanged),
         if (board.independentCandidate || board.independentAnimation)
           const LText(
-            'Connections are added as separate editable elements when preparing the scene.',
+            AppString
+                .connectionsAddedAsSeparateEditableElementsWhenPreparingScene,
           ),
         LayoutBuilder(
           builder: (context, box) => AspectRatio(
@@ -261,25 +262,21 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
             onPressed: cubit.state.busy ? null : () => cubit.approve(board.id),
             icon: const Icon(Icons.check),
             label: Text(
-              context.tr(
-                board.editableCandidate != null
-                    ? 'Approve technical scene'
-                    : 'Approve this image',
-              ),
+              (board.editableCandidate != null
+                  ? context.l10n.approveTechnicalScene
+                  : context.l10n.approveImage),
             ),
           ),
         if (board.editableCandidate != null || board.editableScene != null)
-          Text(
-            context.tr('Technical scene — code and elements remain editable.'),
-          ),
+          Text(context.l10n.technicalSceneCodeElementsRemainEditable),
         if (advanced &&
             board.approved &&
             board.candidate == null &&
             board.editableScene == null) ...[
           Text(
-            context.tr(
-              'Approved images convert automatically to SVG when added, ready for pen drawing. With regions, each region becomes a separate editable SVG.',
-            ),
+            context
+                .l10n
+                .approvedImagesConvertAutomaticallySvgWhenAddedReadyPenDrawingRegionsEach,
           ),
           if (board.parts.any((p) => p.svg != null))
             OutlinedButton.icon(
@@ -327,7 +324,7 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                       );
                     }),
               icon: const Icon(Icons.folder_zip_outlined),
-              label: Text(context.tr('Export approved SVG elements')),
+              label: Text(context.l10n.exportApprovedSvgElements),
             ),
           Wrap(
             spacing: 12,
@@ -338,7 +335,7 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                       ? null
                       : () => cubit.suggestRegions(board.id),
                   icon: const Icon(Icons.auto_awesome_mosaic),
-                  label: Text(context.tr('Suggest detailed element regions')),
+                  label: Text(context.l10n.suggestDetailedElementRegions),
                 ),
               if (board.parts.isNotEmpty)
                 OutlinedButton.icon(
@@ -346,16 +343,14 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                       ? null
                       : () => cubit.traceRegions(board.id),
                   icon: const Icon(Icons.polyline),
-                  label: Text(
-                    context.tr('Convert regions to detailed SVG locally'),
-                  ),
+                  label: Text(context.l10n.convertRegionsDetailedSvgLocally),
                 ),
             ],
           ),
           Text(
-            context.tr(
-              'Adding converts approved images to SVG locally. New conversions remove near-white exterior backgrounds while preserving enclosed white areas. Review pale edges and shading before use.',
-            ),
+            context
+                .l10n
+                .addingConvertsApprovedImagesSvgLocallyNewConversionsRemoveNearWhiteExterior,
           ),
           OutlinedButton.icon(
             onPressed: cubit.state.busy
@@ -363,11 +358,9 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                 : () => setState(() => selecting = !selecting),
             icon: const Icon(Icons.crop),
             label: Text(
-              context.tr(
-                selecting
-                    ? 'Drag over a region in the image'
-                    : 'Select animation regions',
-              ),
+              (selecting
+                  ? context.l10n.dragOverRegionImage
+                  : context.l10n.selectAnimationRegions),
             ),
           ),
         ],
@@ -398,7 +391,7 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
         child: Dialog.fullscreen(
           child: Scaffold(
             appBar: AppBar(
-              title: Text(context.tr('Visual reference studio')),
+              title: Text(context.l10n.visualReferenceStudio),
               automaticallyImplyLeading: false,
               actions: [
                 if (widget.onOpenScriptStudio != null)
@@ -412,7 +405,7 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                             }
                           },
                     icon: const Icon(Icons.article_outlined),
-                    label: Text(context.tr('Script studio')),
+                    label: Text(context.l10n.scriptStudio),
                   ),
                 IconButton(
                   onPressed: s.busy ? null : () => Navigator.pop(context),
@@ -433,9 +426,9 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             Text(
-                              context.tr(
-                                'Use your ChatGPT connection. Choose a visual reference once, then review each generated image before approval.',
-                              ),
+                              context
+                                  .l10n
+                                  .useChatGptConnectionChooseVisualReferenceOnceThenReviewEachGenerated,
                             ),
                             Wrap(
                               spacing: 16,
@@ -471,7 +464,7 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                     Icons.add_photo_alternate_outlined,
                                   ),
                                   label: Text(
-                                    context.tr('Choose visual reference'),
+                                    context.l10n.chooseVisualReference,
                                   ),
                                 ),
                                 DesignProfilePicker(
@@ -503,7 +496,7 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                               maxLength: 24000,
                               enabled: !s.busy,
                               decoration: InputDecoration(
-                                labelText: context.tr('Video script'),
+                                labelText: context.l10n.videoScript,
                                 border: const OutlineInputBorder(),
                               ),
                             ),
@@ -517,16 +510,18 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                         enabled == true,
                                       ),
                                 title: Text(
-                                  context.tr(
-                                    'Use technical teaching styles for new scenes',
-                                  ),
+                                  context
+                                      .l10n
+                                      .useTechnicalTeachingStylesNewScenes,
                                 ),
                                 subtitle: Text(
-                                  context.tr(
-                                    doc.profile != null
-                                        ? 'AI reference profiles use image artwork. Choose a single reference to enable technical teaching layouts.'
-                                        : 'Configuration files, Dart code, device screens and diagnostics use editable text. Existing approved artwork is kept.',
-                                  ),
+                                  (doc.profile != null
+                                      ? context
+                                            .l10n
+                                            .aiReferenceProfilesUseImageArtworkChooseSingleReferenceEnableTechnicalTeaching
+                                      : context
+                                            .l10n
+                                            .configurationFilesDartCodeDeviceScreensDiagnosticsUseEditableTextExistingApproved),
                                 ),
                               ),
                             Wrap(
@@ -555,7 +550,7 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                           }
                                         },
                                   icon: const Icon(Icons.clear_all),
-                                  label: Text(context.tr('Clear prompt')),
+                                  label: Text(context.l10n.clearPrompt),
                                 ),
                                 if (cubit.canUndoClear)
                                   TextButton.icon(
@@ -572,14 +567,14 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                       }
                                     },
                                     icon: const Icon(Icons.undo),
-                                    label: Text(context.tr('Undo clear')),
+                                    label: Text(context.l10n.undoClear),
                                   ),
                               ],
                             ),
                             Text(
-                              context.tr(
-                                'Clears the prompt and unapproved scenes; keeps the reference and approved artwork.',
-                              ),
+                              context
+                                  .l10n
+                                  .clearsPromptUnapprovedScenesKeepsReferenceApprovedArtwork,
                             ),
                             const SizedBox(height: 12),
                             Wrap(
@@ -595,14 +590,12 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                     ),
                                     initialValue: sceneCount,
                                     decoration: InputDecoration(
-                                      labelText: context.tr('Number of scenes'),
+                                      labelText: context.l10n.numberScenes,
                                     ),
                                     items: [
                                       DropdownMenuItem(
                                         value: 0,
-                                        child: Text(
-                                          context.tr('From the script'),
-                                        ),
+                                        child: Text(context.l10n.fromScript),
                                       ),
                                       for (var i = 1; i <= 6; i++)
                                         DropdownMenuItem(
@@ -626,18 +619,20 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                     ),
                                     initialValue: sceneTransition,
                                     decoration: InputDecoration(
-                                      labelText: context.tr('Between scenes'),
+                                      labelText: context.l10n.betweenScenes,
                                     ),
                                     items: [
                                       for (final item in {
-                                        0: 'Project transition',
-                                        1: 'Cut to an empty board',
-                                        2: 'Fade to an empty board',
-                                        3: 'Wipe to an empty board',
+                                        0: context.l10n.projectTransition,
+                                        1: context.l10n.cutEmptyBoard,
+                                        2: context.l10n.fadeEmptyBoard,
+                                        3: context.l10n.wipeEmptyBoard,
                                       }.entries)
                                         DropdownMenuItem(
                                           value: item.key,
-                                          child: Text(context.tr(item.value)),
+                                          child: Text(
+                                            context.localizeMessage(item.value),
+                                          ),
                                         ),
                                     ],
                                     onChanged: s.busy
@@ -664,15 +659,15 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              context.tr(
-                                'Each scene is composed and approved independently, then added in order.',
-                              ),
+                              context
+                                  .l10n
+                                  .eachSceneComposedApprovedIndependentlyThenAddedOrder,
                             ),
                             if (doc.boards.any((b) => b.approved))
                               Text(
-                                context.tr(
-                                  'Planning again keeps approved scenes and adds a new plan. Use Add scene to continue the current sequence.',
-                                ),
+                                context
+                                    .l10n
+                                    .planningAgainKeepsApprovedScenesAddsNewPlanUseAddSceneContinue,
                               ),
                             const SizedBox(height: 8),
                             FilledButton(
@@ -694,19 +689,17 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                         });
                                       }
                                     },
-                              child: Text(context.tr('Plan reference scenes')),
+                              child: Text(context.l10n.planReferenceScenes),
                             ),
                             if (s.message.isNotEmpty)
                               Padding(
                                 padding: const EdgeInsets.all(12),
-                                child: Text(context.tr(s.message)),
+                                child: Text(context.localizeMessage(s.message)),
                               ),
                             if (s.busy)
                               TextButton(
                                 onPressed: cubit.cancelGeneration,
-                                child: Text(
-                                  context.tr('Stop image generation'),
-                                ),
+                                child: Text(context.l10n.stopImageGeneration),
                               ),
                             const SizedBox(height: 16),
                             Wrap(
@@ -775,11 +768,11 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                       }
                                     },
                               icon: const Icon(Icons.add),
-                              label: Text(context.tr('Add scene')),
+                              label: Text(context.l10n.addScene),
                             ),
                             if (doc.boards.isNotEmpty)
                               Text(
-                                '${context.tr('Approved scenes')}: ${doc.boards.where((b) => b.approved).length} / ${doc.boards.length}. ${context.tr('Only approved scenes are added.')}',
+                                '${context.l10n.approvedScenes}: ${doc.boards.where((b) => b.approved).length} / ${doc.boards.length}. ${context.l10n.onlyApprovedScenesAdded}',
                               ),
                             if (board != null) ...[
                               const SizedBox(height: 14),
@@ -792,13 +785,12 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                   enabled: !s.busy,
                                   maxLength: 1000,
                                   decoration: InputDecoration(
-                                    labelText: context.tr(
-                                      doc.technicalStyle &&
-                                              (board.editableScene != null ||
-                                                  board.image == null)
-                                          ? 'Describe a scene revision'
-                                          : 'Describe an image revision',
-                                    ),
+                                    labelText:
+                                        (doc.technicalStyle &&
+                                            (board.editableScene != null ||
+                                                board.image == null)
+                                        ? context.l10n.describeSceneRevision
+                                        : context.l10n.describeImageRevision),
                                   ),
                                 ),
                                 if (cubit.hasPendingBoardGeneration(board.id))
@@ -829,17 +821,23 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                           ),
                                     icon: const Icon(Icons.auto_awesome),
                                     label: Text(
-                                      context.tr(
-                                        doc.technicalStyle &&
-                                                (board.editableScene != null ||
-                                                    board.image == null)
-                                            ? (board.image == null
-                                                  ? 'Generate scene with reference'
-                                                  : 'Propose scene revision')
-                                            : (board.image == null
-                                                  ? 'Generate image with reference'
-                                                  : 'Propose image revision'),
-                                      ),
+                                      (doc.technicalStyle &&
+                                              (board.editableScene != null ||
+                                                  board.image == null)
+                                          ? ((board.image == null
+                                                ? context
+                                                      .l10n
+                                                      .generateSceneReference
+                                                : context
+                                                      .l10n
+                                                      .proposeSceneRevision))
+                                          : ((board.image == null
+                                                ? context
+                                                      .l10n
+                                                      .generateImageReference
+                                                : context
+                                                      .l10n
+                                                      .proposeImageRevision))),
                                     ),
                                   ),
                               ],
@@ -855,9 +853,8 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                           trailing: Wrap(
                                             children: [
                                               IconButton(
-                                                tooltip: context.tr(
-                                                  'Isolate element',
-                                                ),
+                                                tooltip:
+                                                    context.l10n.isolateElement,
                                                 icon: const Icon(
                                                   Icons.content_cut,
                                                 ),
@@ -901,9 +898,9 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                                       },
                                               ),
                                               IconButton(
-                                                tooltip: context.tr(
-                                                  'Revise selected element',
-                                                ),
+                                                tooltip: context
+                                                    .l10n
+                                                    .reviseSelectedElement,
                                                 onPressed: s.busy
                                                     ? null
                                                     : () async {
@@ -930,9 +927,8 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                                 ),
                                               ),
                                               IconButton(
-                                                tooltip: context.tr(
-                                                  'Remove region',
-                                                ),
+                                                tooltip:
+                                                    context.l10n.removeRegion,
                                                 onPressed: s.busy
                                                     ? null
                                                     : () => cubit.removeRegion(
@@ -946,9 +942,9 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                         ),
                                         if (part.svg == null)
                                           Text(
-                                            context.tr(
-                                              'Converts automatically to SVG when added.',
-                                            ),
+                                            context
+                                                .l10n
+                                                .convertsAutomaticallySvgWhenAdded,
                                           ),
                                         if (part.svgCandidate != null ||
                                             part.svg != null) ...[
@@ -961,7 +957,7 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                             ),
                                             icon: const Icon(Icons.preview),
                                             label: Text(
-                                              context.tr('Review SVG detail'),
+                                              context.l10n.reviewSvgDetail,
                                             ),
                                           ),
                                           if (vectorPreview == part.id)
@@ -974,11 +970,13 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                               ),
                                             ),
                                           Text(
-                                            context.tr(
-                                              part.svgCandidate != null
-                                                  ? 'Vector preview — not yet approved'
-                                                  : 'Approved SVG element',
-                                            ),
+                                            (part.svgCandidate != null
+                                                ? context
+                                                      .l10n
+                                                      .vectorPreviewNotYetApproved
+                                                : context
+                                                      .l10n
+                                                      .approvedSvgElement),
                                           ),
                                           if (part.svgCandidate != null)
                                             FilledButton(
@@ -989,9 +987,7 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                                       part.id,
                                                     ),
                                               child: Text(
-                                                context.tr(
-                                                  'Approve SVG element',
-                                                ),
+                                                context.l10n.approveSvgElement,
                                               ),
                                             ),
                                         ],
@@ -1020,12 +1016,11 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                             onRestart: s.busy
                                                 ? null
                                                 : () async {
-                                                    final instruction =
-                                                        await ask(
-                                                          context.tr(
-                                                            'Describe an image revision',
-                                                          ),
-                                                        );
+                                                    final instruction = await ask(
+                                                      context
+                                                          .l10n
+                                                          .describeImageRevision,
+                                                    );
                                                     if (instruction != null &&
                                                         instruction
                                                             .trim()
@@ -1054,9 +1049,9 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                                     part.id,
                                                   ),
                                             child: Text(
-                                              context.tr(
-                                                'Approve element revision',
-                                              ),
+                                              context
+                                                  .l10n
+                                                  .approveElementRevision,
                                             ),
                                           ),
                                         ],
@@ -1082,21 +1077,21 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              context.tr(s.message),
+                              context.localizeMessage(s.message),
                               textAlign: TextAlign.center,
                             ),
                             if (s.generationFailure != null) ...[
                               Text(
-                                context.tr('Stage: {stage}', {
-                                  'stage': context.tr(
+                                context.l10n.generationStageValue(
+                                  context.localizeMessage(
                                     s.generationFailure!.stageLabel,
                                   ),
-                                }),
+                                ),
                               ),
                               SelectableText(
-                                context.tr('Diagnostic code: {code}', {
-                                  'code': s.generationFailure!.code,
-                                }),
+                                context.l10n.diagnosticCode(
+                                  s.generationFailure!.code,
+                                ),
                               ),
                             ],
                             if (s.details?.isNotEmpty ?? false)
@@ -1115,7 +1110,7 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                             selecting = false;
                           }),
                     icon: Icon(advanced ? Icons.expand_less : Icons.tune),
-                    label: Text(context.tr('Advanced adjustments')),
+                    label: Text(context.l10n.advancedAdjustments),
                   ),
                 if (advanced &&
                     doc.boards.any(
@@ -1144,25 +1139,23 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                             }
                           },
                     icon: const Icon(Icons.auto_fix_high),
-                    label: Text(
-                      context.tr('Repair and update approved artwork'),
-                    ),
+                    label: Text(context.l10n.repairUpdateApprovedArtwork),
                   ),
                 if (s.preparation case final progress?) ...[
                   Text(
-                    '${context.tr('Scene')} ${progress.scene} / ${progress.total} — '
-                    '${context.tr(progress.stage == ReferencePreparationStage.separating ? 'Separating elements' : 'Converting elements to SVG')}'
+                    '${context.l10n.scene} ${progress.scene} / ${progress.total} — '
+                    '${(progress.stage == ReferencePreparationStage.separating ? context.l10n.separatingElements : context.l10n.convertingElementsSvg)}'
                     '${progress.elements > 0 ? ' (${progress.element}/${progress.elements})' : ''}',
                   ),
                   TextButton(
                     onPressed: cubit.cancelPreparation,
-                    child: Text(context.tr('Stop preparation')),
+                    child: Text(context.l10n.stopPreparation),
                   ),
                 ] else
                   Text(
-                    context.tr(
-                      'Technical scenes already contain editable elements. Image boards are separated and converted as needed. Completed work is reused.',
-                    ),
+                    context
+                        .l10n
+                        .technicalScenesAlreadyContainEditableElementsImageBoardsSeparatedConvertedAsNeeded,
                   ),
                 SafeArea(
                   child: Padding(
@@ -1187,11 +1180,9 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                             )
                           : const Icon(Icons.playlist_add_check),
                       label: Text(
-                        context.tr(
-                          s.busy
-                              ? 'Processing…'
-                              : 'Prepare and add approved scenes',
-                        ),
+                        (s.busy
+                            ? context.l10n.processing
+                            : context.l10n.prepareAddApprovedScenes),
                       ),
                     ),
                   ),

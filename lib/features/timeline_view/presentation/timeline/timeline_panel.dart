@@ -152,9 +152,9 @@ class _TimelinePanelState extends State<TimelinePanel> {
                   final active = widget.playbackFit ?? state.fit;
                   final narrow = constraints.maxWidth < 1100;
                   final entries = [
-                    (TimelineFit.project, 'Fit project'),
-                    (TimelineFit.scene, 'Fit current scene'),
-                    (TimelineFit.selection, 'Fit selection'),
+                    (TimelineFit.project, context.l10n.fitProject),
+                    (TimelineFit.scene, context.l10n.fitCurrentScene),
+                    (TimelineFit.selection, context.l10n.fitSelection),
                   ];
                   bool enabled(TimelineFit mode) =>
                       mode != TimelineFit.selection ||
@@ -187,13 +187,13 @@ class _TimelinePanelState extends State<TimelinePanel> {
                             onPressed: enabled(mode)
                                 ? () => _choose(mode)
                                 : null,
-                            child: Text(context.tr(title)),
+                            child: Text(title),
                           ),
                       ],
                     ),
                   );
                   final scopeMenu = PopupMenuButton<TimelineFit>(
-                    tooltip: context.tr('Display and playback range'),
+                    tooltip: context.l10n.displayPlaybackRange,
                     onSelected: _choose,
                     itemBuilder: (_) => [
                       for (final (mode, title) in entries)
@@ -201,7 +201,7 @@ class _TimelinePanelState extends State<TimelinePanel> {
                           value: mode,
                           checked: active == mode,
                           enabled: enabled(mode),
-                          child: Text(context.tr(title)),
+                          child: Text(title),
                         ),
                     ],
                     child: Padding(
@@ -210,13 +210,11 @@ class _TimelinePanelState extends State<TimelinePanel> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
-                            context.tr(
-                              entries
-                                      .where((e) => e.$1 == active)
-                                      .firstOrNull
-                                      ?.$2 ??
-                                  'Timeline view',
-                            ),
+                            entries
+                                    .where((e) => e.$1 == active)
+                                    .firstOrNull
+                                    ?.$2 ??
+                                context.l10n.timelineView,
                           ),
                           const Icon(Icons.expand_more, size: 18),
                         ],
@@ -235,25 +233,25 @@ class _TimelinePanelState extends State<TimelinePanel> {
                           }
                         },
                         icon: const Icon(Icons.my_location, size: 18),
-                        label: Text(context.tr('Show playhead')),
+                        label: Text(context.l10n.showPlayhead),
                       ),
                       Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           IconButton(
-                            tooltip: context.tr('Timeline Zoom Out'),
+                            tooltip: context.l10n.timelineZoomOut,
                             onPressed: () => _zoom(1.25),
                             icon: const Icon(Icons.remove),
                           ),
                           Tooltip(
-                            message: context.tr('Visible time'),
+                            message: context.l10n.visibleTime,
                             child: Text(
-                              '${context.tr('Displayed period')}: \u2066${state.span.toStringAsFixed(1)}\u2069 ${context.tr('s')}',
+                              '${context.l10n.displayedPeriod}: \u2066${state.span.toStringAsFixed(1)}\u2069 ${context.l10n.secondsUnit}',
                               style: Theme.of(context).textTheme.labelMedium,
                             ),
                           ),
                           IconButton(
-                            tooltip: context.tr('Timeline Zoom In'),
+                            tooltip: context.l10n.timelineZoom,
                             onPressed: () => _zoom(.8),
                             icon: const Icon(Icons.add),
                           ),
@@ -276,7 +274,7 @@ class _TimelinePanelState extends State<TimelinePanel> {
                                       horizontal: 12,
                                     ),
                                     child: Text(
-                                      context.tr('Display and playback range'),
+                                      context.l10n.displayPlaybackRange,
                                       style: Theme.of(context)
                                           .textTheme
                                           .labelLarge,
@@ -285,7 +283,7 @@ class _TimelinePanelState extends State<TimelinePanel> {
                                   fits,
                                 ],
                                 IconButton(
-                                  tooltip: context.tr('Add Scene'),
+                                  tooltip: context.l10n.addSceneMenuAction,
                                   onPressed: widget.onAdd,
                                   icon: const Icon(Icons.add_box_outlined),
                                 ),
@@ -296,7 +294,7 @@ class _TimelinePanelState extends State<TimelinePanel> {
                                 children: [
                                   Expanded(
                                     child: Text(
-                                      context.tr('Display and playback range'),
+                                      context.l10n.displayPlaybackRange,
                                       style: Theme.of(context)
                                           .textTheme
                                           .labelMedium,

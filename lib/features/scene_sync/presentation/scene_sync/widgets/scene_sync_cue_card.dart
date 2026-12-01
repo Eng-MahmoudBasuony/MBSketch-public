@@ -35,7 +35,7 @@ class SceneSyncCueCard extends StatelessWidget {
         .join(' ');
     String? timing(String? text) {
       final error = validateSyncNumber(text, maximum: 3600);
-      return error == null ? null : context.tr(error);
+      return error == null ? null : context.localizeMessage(error);
     }
 
     String? word(String? text) {
@@ -44,7 +44,7 @@ class SceneSyncCueCard extends StatelessWidget {
         maximum: (transcript.words.length - 1).toDouble(),
         integer: true,
       );
-      return error == null ? null : context.tr(error);
+      return error == null ? null : context.localizeMessage(error);
     }
 
     return Card(
@@ -59,7 +59,7 @@ class SceneSyncCueCard extends StatelessWidget {
               onChanged: busy ? null : (v) => onSelect(v ?? false),
               title: Text(name),
               subtitle: Text(
-                cue.isEmphasis ? context.tr('Pen emphasis') : phrase,
+                cue.isEmphasis ? context.l10n.penEmphasis : phrase,
               ),
             ),
             if (cue.reason.isNotEmpty)
@@ -68,7 +68,7 @@ class SceneSyncCueCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: NumericField(
-                    label: 'Start (s)',
+                    label: context.l10n.startS,
                     value: cue.start,
                     enabled: !busy,
                     validator: timing,
@@ -79,7 +79,7 @@ class SceneSyncCueCard extends StatelessWidget {
                   ),
                 ),
                 IconButton(
-                  tooltip: context.tr('Pin start'),
+                  tooltip: context.l10n.pinStart,
                   onPressed: busy
                       ? null
                       : () => onEdit(cue.copyWith(pinStart: !cue.pinStart)),
@@ -87,7 +87,7 @@ class SceneSyncCueCard extends StatelessWidget {
                 ),
                 Expanded(
                   child: NumericField(
-                    label: 'Duration (s)',
+                    label: context.l10n.durationS,
                     validator: timing,
                     onValidityChanged: (valid) =>
                         onFieldValidity('${cue.id}:duration', valid),
@@ -98,7 +98,7 @@ class SceneSyncCueCard extends StatelessWidget {
                   ),
                 ),
                 IconButton(
-                  tooltip: context.tr('Pin duration'),
+                  tooltip: context.l10n.pinDuration,
                   onPressed: busy
                       ? null
                       : () =>
@@ -115,18 +115,18 @@ class SceneSyncCueCard extends StatelessWidget {
                       key: ValueKey(cue.emphasis),
                       initialValue: cue.emphasis,
                       decoration: InputDecoration(
-                        labelText: context.tr('Emphasis'),
+                        labelText: context.l10n.emphasis,
                       ),
                       items: [
                         for (final type in SyncEmphasis.values)
                           DropdownMenuItem(
                             value: type,
                             child: LText(switch (type) {
-                              SyncEmphasis.none => 'None',
-                              SyncEmphasis.underline => 'Underline',
-                              SyncEmphasis.ring => 'Circle',
-                              SyncEmphasis.corners => 'Card corners',
-                              SyncEmphasis.pointer => 'Short pointer',
+                              SyncEmphasis.none => AppString.noneLabel,
+                              SyncEmphasis.underline => AppString.underline,
+                              SyncEmphasis.ring => AppString.circle,
+                              SyncEmphasis.corners => AppString.cardCorners,
+                              SyncEmphasis.pointer => AppString.shortPointer,
                             }),
                           ),
                       ],
@@ -142,7 +142,7 @@ class SceneSyncCueCard extends StatelessWidget {
                     ),
                   ),
                   IconButton(
-                    tooltip: context.tr('Pin emphasis'),
+                    tooltip: context.l10n.pinEmphasis,
                     onPressed: busy
                         ? null
                         : () => onEdit(
@@ -157,7 +157,7 @@ class SceneSyncCueCard extends StatelessWidget {
                 children: [
                   Expanded(
                     child: NumericField(
-                      label: 'First spoken word',
+                      label: context.l10n.firstSpokenWord,
                       validator: word,
                       onValidityChanged: (valid) =>
                           onFieldValidity('${cue.id}:first', valid),
@@ -169,7 +169,7 @@ class SceneSyncCueCard extends StatelessWidget {
                   const SizedBox(width: 8),
                   Expanded(
                     child: NumericField(
-                      label: 'Last spoken word',
+                      label: context.l10n.lastSpokenWord,
                       validator: word,
                       onValidityChanged: (valid) =>
                           onFieldValidity('${cue.id}:last', valid),

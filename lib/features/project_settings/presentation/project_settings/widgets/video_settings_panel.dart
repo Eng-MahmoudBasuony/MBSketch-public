@@ -1,3 +1,4 @@
+import 'package:mbsketch/l10n/app_strings.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../core/document/domain/project.dart';
@@ -17,8 +18,6 @@ class VideoSettingsPanel extends StatelessWidget {
   final TextEditingController width, height, timecode;
   @override
   Widget build(BuildContext context) {
-    final ar = Localizations.localeOf(context).languageCode == 'ar';
-    String t(String en, String arabic) => ar ? arabic : en;
     final colors = Theme.of(context).colorScheme;
     Widget menu<T>(
       String label,
@@ -68,10 +67,7 @@ class VideoSettingsPanel extends StatelessWidget {
                 int.tryParse(height.text),
               )
               ? null
-              : t(
-                  'Even dimensions: 64–8192; max 33.5 MP',
-                  'أبعاد زوجية: 64–8192؛ أقصى مساحة 33.5 ميجابكسل',
-                ),
+              : context.l10n.evenDimensions648192Max335Mp,
         );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -106,7 +102,7 @@ class VideoSettingsPanel extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      t('Video format', 'تنسيق الفيديو'),
+                      context.l10n.videoFormat,
                       style: Theme.of(context).textTheme.titleSmall,
                     ),
                     Text(
@@ -121,16 +117,10 @@ class VideoSettingsPanel extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         menu<int>(
-          t('Quick presets', 'مقاسات جاهزة'),
+          context.l10n.quickPresets,
           -1,
           [
-            (
-              -1,
-              t(
-                'Choose a destination or edit dimensions',
-                'اختار المنصة أو عدّل الأبعاد',
-              ),
-            ),
+            (-1, context.l10n.chooseDestinationEditDimensions),
             for (final (i, p) in VideoPreset.all.indexed) (i, p.name),
           ],
           (i) {
@@ -146,9 +136,9 @@ class VideoSettingsPanel extends StatelessWidget {
         const SizedBox(height: 6),
         Row(
           children: [
-            Expanded(child: dimension(t('Width', 'العرض'), width)),
+            Expanded(child: dimension(context.l10n.width, width)),
             IconButton(
-              tooltip: t('Swap dimensions', 'تبديل الأبعاد'),
+              tooltip: context.l10n.swapDimensions,
               onPressed: () {
                 final w = width.text;
                 width.text = height.text;
@@ -157,30 +147,23 @@ class VideoSettingsPanel extends StatelessWidget {
               },
               icon: const Icon(Icons.swap_horiz),
             ),
-            Expanded(child: dimension(t('Height', 'الارتفاع'), height)),
+            Expanded(child: dimension(context.l10n.height, height)),
           ],
         ),
-        menu<VideoRate>(
-          t('Frame rate · progressive', 'معدل الإطارات · تدريجي'),
-          settings.videoRate,
-          [for (final rate in VideoRate.values) (rate, '${rate.label} fps')],
-          (rate) => onChanged(settings.copyWith(videoRate: rate)),
-        ),
+        menu<VideoRate>(context.l10n.frameRateProgressive, settings.videoRate, [
+          for (final rate in VideoRate.values) (rate, '${rate.label} fps'),
+        ], (rate) => onChanged(settings.copyWith(videoRate: rate))),
         Text(
-          t(
-            'Resolution changes keep drawing coordinates. A different aspect ratio changes the visible canvas.',
-            'تغيير الدقة يحافظ على إحداثيات الرسم. تغيير نسبة الأبعاد يغيّر مساحة اللوحة الظاهرة.',
-          ),
+          context
+              .l10n
+              .resolutionChangesKeepDrawingCoordinatesDifferentAspectRatioChangesVisibleCanvas,
           style: Theme.of(context).textTheme.bodySmall,
         ),
         const SizedBox(height: 8),
         FormField<bool>(
           validator: (_) =>
               settings.isTransparent && !settings.movCodec.supportsAlpha
-              ? t(
-                  'Choose ProRes 4444 or 4444 XQ for transparency.',
-                  'اختار ProRes 4444 أو 4444 XQ للشفافية.',
-                )
+              ? context.l10n.chooseProRes44444444XqTransparency
               : null,
           builder: (field) => field.hasError
               ? Padding(
@@ -195,57 +178,42 @@ class VideoSettingsPanel extends StatelessWidget {
         ExpansionTile(
           maintainState: true,
           tilePadding: EdgeInsets.zero,
-          title: Text(t('Editing & audio', 'المونتاج والصوت')),
+          title: Text(context.l10n.editingAudio),
           subtitle: Text(
             '${settings.movCodec.label} · ${settings.audioSampleRate / 1000} kHz',
           ),
           children: [
-            menu<MovCodec>(t('MOV codec', 'ترميز MOV'), settings.movCodec, [
+            menu<MovCodec>(context.l10n.movCodec, settings.movCodec, [
               for (final c in MovCodec.values) (c, c.label),
             ], (c) => onChanged(settings.copyWith(movCodec: c))),
             if (settings.isTransparent && !settings.movCodec.supportsAlpha)
               Text(
-                t(
-                  'Transparency requires ProRes 4444 / 4444 XQ.',
-                  'الشفافية تحتاج ProRes 4444 أو 4444 XQ.',
-                ),
+                context.l10n.transparencyProResCodecRequirement,
                 style: TextStyle(color: colors.error),
               ),
             Text(
-              t(
-                'MOV: Rec.709 SDR · MP4: H.264. ProRes does not add HDR or source bit depth.',
-                'MOV: Rec.709 SDR · MP4: H.264. اختيار ProRes لا يضيف HDR أو عمق ألوان للمصدر.',
-              ),
+              context.l10n.movRec709SdrMp4H264ProResDoesNotAdd,
               style: Theme.of(context).textTheme.bodySmall,
             ),
-            menu<int>(
-              t('Audio channels', 'قنوات الصوت'),
-              settings.audioChannels,
-              [(1, t('Mono', 'أحادي')), (2, t('Stereo', 'ستيريو'))],
-              (v) => onChanged(settings.copyWith(audioChannels: v)),
-            ),
-            menu<int>(
-              t('Audio sample rate', 'معدل عينات الصوت'),
-              settings.audioSampleRate,
-              [(44100, '44.1 kHz'), (48000, '48 kHz'), (96000, '96 kHz · MOV')],
-              (v) => onChanged(settings.copyWith(audioSampleRate: v)),
-            ),
+            menu<int>(context.l10n.audioChannels, settings.audioChannels, [
+              (1, context.l10n.mono),
+              (2, context.l10n.stereo),
+            ], (v) => onChanged(settings.copyWith(audioChannels: v))),
+            menu<int>(context.l10n.audioSampleRate, settings.audioSampleRate, [
+              (44100, '44.1 kHz'),
+              (48000, '48 kHz'),
+              (96000, '96 kHz · MOV'),
+            ], (v) => onChanged(settings.copyWith(audioSampleRate: v))),
             TextFormField(
               controller: timecode,
               textDirection: TextDirection.ltr,
               decoration: InputDecoration(
-                labelText: t(
-                  'Starting timecode · NDF · MOV',
-                  'تايم كود MOV الابتدائي · NDF',
-                ),
+                labelText: context.l10n.startingTimecodeNdfMov,
                 hintText: '00:00:00:00',
               ),
               validator: (v) => validTimecode(v ?? '', settings.videoRate)
                   ? null
-                  : t(
-                      'Use HH:MM:SS:FF within the selected rate',
-                      'استخدم HH:MM:SS:FF ضمن معدل الإطارات المختار',
-                    ),
+                  : context.l10n.useHhMmSsFfWithinSelectedRate,
               onChanged: (v) {
                 if (validTimecode(v, settings.videoRate)) {
                   onChanged(settings.copyWith(startTimecode: v));
@@ -254,10 +222,9 @@ class VideoSettingsPanel extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              t(
-                'Progressive, square pixels. Interlaced, anamorphic, HDR, 360° and stereoscopic projects are not supported.',
-                'فيديو تدريجي وبكسلات مربعة. المتداخل والأنامورفيك وHDR و360° والمجسّم غير مدعومة.',
-              ),
+              context
+                  .l10n
+                  .progressiveSquarePixelsInterlacedAnamorphicHdr360StereoscopicProjectsNotSupported,
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ],

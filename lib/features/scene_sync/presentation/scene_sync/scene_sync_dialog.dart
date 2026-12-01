@@ -128,7 +128,7 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
     await showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const LText('Edit audio'),
+        title: const LText(AppString.editAudio),
         content: SizedBox(
           width: 600,
           height: MediaQuery.sizeOf(ctx).height * .65,
@@ -173,10 +173,12 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
                   if (state.busy) const CircularProgressIndicator(),
                   Padding(
                     padding: const EdgeInsets.all(16),
-                    child: LText(
-                      state.busy
-                          ? state.stage
-                          : 'Analyze narration to prepare an editable preview.',
+                    child: Text(
+                      (state.busy
+                          ? context.localizeMessage(state.stage)
+                          : context
+                                .l10n
+                                .analyzeNarrationPrepareEditablePreview),
                     ),
                   ),
                   if (state.busy &&
@@ -216,7 +218,8 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
           ),
           const SizedBox(height: 8),
           const LText(
-            'Narration is analyzed locally. Scene artwork and text are sent to the existing Script Studio connection for semantic linking.',
+            AppString
+                .narrationAnalyzedLocallySceneArtworkTextSentExistingScriptStudioConnectionSemantic,
           ),
           const SizedBox(height: 8),
           Row(
@@ -225,13 +228,13 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
                 child: OutlinedButton.icon(
                   onPressed: state.busy ? null : addAudio,
                   icon: const Icon(Icons.audio_file_outlined),
-                  label: const LText('Add narration'),
+                  label: const LText(AppString.addNarration),
                 ),
               ),
               const SizedBox(width: 8),
               IconButton(
                 onPressed: state.busy ? null : readScript,
-                tooltip: context.tr('Import script'),
+                tooltip: context.l10n.importScript,
                 icon: const Icon(Icons.description_outlined),
               ),
             ],
@@ -241,13 +244,13 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
               dense: true,
               title: Text(clip.clip.name),
               subtitle: Text(
-                context.tr('{seconds}s', {
-                  'seconds': clip.duration.toStringAsFixed(2),
-                }),
+                context.l10n.secondsAbbreviationValue(
+                  clip.duration.toStringAsFixed(2),
+                ),
               ),
               onTap: state.busy ? null : () => editAudio(clip),
               trailing: IconButton(
-                tooltip: context.tr('Remove'),
+                tooltip: context.l10n.remove,
                 onPressed: state.busy
                     ? null
                     : () => widget.cubit.setClips(
@@ -262,8 +265,8 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
             maxLines: 6,
             maxLength: 16000,
             decoration: InputDecoration(
-              labelText: context.tr('Narration script (optional)'),
-              helperText: context.tr('The recording is the timing authority.'),
+              labelText: context.l10n.narrationScriptOptional,
+              helperText: context.l10n.recordingTimingAuthority,
             ),
             onChanged: (v) {
               reviewed = false;
@@ -272,17 +275,15 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
           ),
           DropdownButtonFormField<String>(
             initialValue: state.language,
-            decoration: InputDecoration(
-              labelText: context.tr('Speech language'),
-            ),
+            decoration: InputDecoration(labelText: context.l10n.speechLanguage),
             items: [
               for (final value in ['auto', 'ar', 'en'])
                 DropdownMenuItem(
                   value: value,
                   child: LText(switch (value) {
-                    'ar' => 'Arabic',
-                    'en' => 'English',
-                    _ => 'Detect automatically',
+                    'ar' => AppString.arabicLanguage,
+                    'en' => AppString.englishLanguage,
+                    _ => AppString.detectAutomatically,
                   }),
                 ),
             ],
@@ -296,9 +297,10 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
             onChanged: state.busy
                 ? null
                 : (v) => widget.cubit.setPolicy(semanticOrder: v),
-            title: const LText('Allow reviewed semantic drawing order'),
+            title: const LText(AppString.allowReviewedSemanticDrawingOrder),
             subtitle: const LText(
-              'Drawing order also changes layer compositing. Review overlapping artwork.',
+              AppString
+                  .drawingOrderAlsoChangesLayerCompositingReviewOverlappingArtwork,
             ),
           ),
           CheckboxListTile(
@@ -307,39 +309,36 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
             onChanged: state.busy
                 ? null
                 : (v) => widget.cubit.setPolicy(preserveExisting: v),
-            title: const LText('Pin all existing element timings'),
+            title: const LText(AppString.pinAllExistingElementTimings),
           ),
           if (!state.modelReady)
             OutlinedButton.icon(
               onPressed: state.busy ? null : widget.cubit.downloadModel,
               icon: const Icon(Icons.download),
-              label: const LText('Download local speech model (547 MB)'),
+              label: const LText(AppString.downloadLocalSpeechModel547Mb),
             ),
           FilledButton.icon(
             onPressed: state.busy || !state.modelReady
                 ? null
                 : widget.cubit.analyze,
             icon: const Icon(Icons.auto_awesome),
-            label: const LText('Analyze and synchronize'),
+            label: const LText(AppString.analyzeSynchronize),
           ),
           if (state.busy)
             TextButton(
               onPressed: widget.cubit.cancel,
-              child: const LText('Cancel analysis'),
+              child: const LText(AppString.cancelAnalysis),
             ),
           if (transcript != null)
             Text(
-              context.tr(
-                'New pen accents: {count}. Existing marks are retained. The hand appears during drawing, using Project Settings.',
-                {
-                  'count':
-                      '${state.schedule?.cues.where((c) => c.isEmphasis && c.emphasis != SyncEmphasis.none).length ?? 0}',
-                },
-              ),
+              context.l10n
+                  .newPenAccentsExistingMarksRetainedHandAppearsDuringDrawingUsingProject(
+                    '${state.schedule?.cues.where((c) => c.isEmphasis && c.emphasis != SyncEmphasis.none).length ?? 0}',
+                  ),
             ),
           if (transcript != null)
             ExpansionTile(
-              title: const LText('Recognized speech and timing'),
+              title: const LText(AppString.recognizedSpeechTiming),
               children: [
                 SizedBox(
                   height: 180,
@@ -362,7 +361,8 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
           if (cues.isNotEmpty) ...[
             const Divider(),
             const LText(
-              'Select elements to resynchronize only that part. Edited values are pinned automatically.',
+              AppString
+                  .selectElementsResynchronizeOnlyPartEditedValuesPinnedAutomatically,
             ),
             Row(
               children: [
@@ -371,7 +371,7 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
                     onPressed: state.busy
                         ? null
                         : () => widget.cubit.resynchronize(),
-                    child: const LText('Resynchronize scene'),
+                    child: const LText(AppString.resynchronizeScene),
                   ),
                 ),
                 const SizedBox(width: 6),
@@ -380,7 +380,7 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
                     onPressed: state.busy || state.selected.isEmpty
                         ? null
                         : () => widget.cubit.resynchronize(selectedOnly: true),
-                    child: const LText('Resynchronize selection'),
+                    child: const LText(AppString.resynchronizeSelection),
                   ),
                 ),
               ],
@@ -411,7 +411,7 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
         ],
       );
       return AlertDialog(
-        title: const LText('Synchronize scene with narration'),
+        title: const LText(AppString.synchronizeSceneNarration),
         content: SizedBox(
           width: 1260,
           height: MediaQuery.sizeOf(context).height * .78,
@@ -421,7 +421,7 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Text(
-                    context.tr(error),
+                    context.localizeMessage(error),
                     style: TextStyle(color: colors.error),
                   ),
                 ),
@@ -442,8 +442,8 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
                             children: [
                               const TabBar(
                                 tabs: [
-                                  Tab(child: LText('Preview')),
-                                  Tab(child: LText('Timing')),
+                                  Tab(child: LText(AppString.preview)),
+                                  Tab(child: LText(AppString.timing)),
                                 ],
                               ),
                               Expanded(
@@ -463,7 +463,7 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
                     children: [
                       for (final issue in state.schedule!.issues)
                         Text(
-                          '${issue.blocking ? '⚠' : '•'} ${context.tr(issue.message)}${issue.cueId == null ? '' : ' · ${widget.cubit.sourceScene.graphics.where((g) => g.id == issue.cueId).firstOrNull?.name ?? issue.cueId}'}',
+                          '${issue.blocking ? '⚠' : '•'} ${context.localizeMessage(issue.message)}${issue.cueId == null ? '' : ' · ${widget.cubit.sourceScene.graphics.where((g) => g.id == issue.cueId).firstOrNull?.name ?? issue.cueId}'}',
                           style: TextStyle(
                             color: issue.blocking
                                 ? colors.error
@@ -480,7 +480,7 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
                     ? (v) => setState(() => reviewed = v ?? false)
                     : null,
                 title: const LText(
-                  'I reviewed the narration, timing and emphasis preview.',
+                  AppString.iReviewedNarrationTimingEmphasisPreview,
                 ),
               ),
             ],
@@ -489,7 +489,7 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const LText('Cancel'),
+            child: const LText(AppString.cancel),
           ),
           FilledButton(
             onPressed: reviewed && state.canApply
@@ -503,7 +503,7 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
                     }
                   }
                 : null,
-            child: const LText('Apply'),
+            child: const LText(AppString.apply),
           ),
         ],
       );

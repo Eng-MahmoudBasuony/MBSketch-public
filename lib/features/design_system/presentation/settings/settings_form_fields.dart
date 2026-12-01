@@ -34,12 +34,15 @@ class SettingsIndexedChoice extends StatelessWidget {
     padding: const EdgeInsets.symmetric(vertical: 8),
     child: AppMenuField<int>(
       initialValue: selected,
-      decoration: InputDecoration(labelText: context.tr(title)),
+      decoration: InputDecoration(labelText: context.localizeMessage(title)),
       items: [
         for (final (index, value) in values.indexed)
           DropdownMenuItem(
             value: index,
-            child: Text(context.tr(value), overflow: TextOverflow.ellipsis),
+            child: Text(
+              context.localizeMessage(value),
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
       ],
       onChanged: (value) {

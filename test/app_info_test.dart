@@ -52,7 +52,14 @@ void main() {
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          home: AppInfoPage(releases: releases, history: false),
+          home: AppInfoPage(
+            releases: releases,
+            installedVersion: AppVersion(
+              version: releases.first.version,
+              buildNumber: releases.first.build.toString(),
+            ),
+            history: false,
+          ),
         ),
       );
       await tester.pumpAndSettle();

@@ -22,14 +22,20 @@ class TimelineRangeControls extends StatelessWidget {
   Widget build(BuildContext context) {
     final range = scope.range;
     final type = switch (scope.mode) {
-      PlaybackScope.project => 'Project',
-      PlaybackScope.scene => 'Scene',
-      PlaybackScope.selection => 'Selection',
+      PlaybackScope.project => context.l10n.project,
+      PlaybackScope.scene => context.l10n.scene,
+      PlaybackScope.selection => context.l10n.selection,
     };
+    final reason = scope.reason;
+    final scopeLabel = scope.name.isEmpty
+        ? reason == null
+              ? context.l10n.noPlayableSegmentAvailable
+              : context.localizeMessage(reason)
+        : scope.name;
     Widget bound(String label, double? value) => Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(context.tr(label), style: Theme.of(context).textTheme.labelMedium),
+        Text(label, style: Theme.of(context).textTheme.labelMedium),
         const SizedBox(width: 8),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
@@ -53,21 +59,19 @@ class TimelineRangeControls extends StatelessWidget {
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         Tooltip(
-          message: scope.name.isEmpty
-              ? context.tr(scope.reason ?? 'No playable segment is available.')
-              : scope.name,
+          message: scopeLabel,
           child: SizedBox(
             width: 160,
             child: Text(
-              '${context.tr(type)} · ${scope.name.isEmpty ? context.tr(scope.reason ?? 'No playable segment is available.') : scope.name}',
+              '$type · $scopeLabel',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.labelLarge,
             ),
           ),
         ),
-        bound('Range start', range?.start),
-        bound('Range end', range?.end),
+        bound(context.l10n.rangeStart, range?.start),
+        bound(context.l10n.rangeEnd, range?.end),
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -78,7 +82,7 @@ class TimelineRangeControls extends StatelessWidget {
                   : null,
             ),
             Text(
-              context.tr('Loop range'),
+              context.l10n.loopRange,
               style: Theme.of(context).textTheme.labelMedium,
             ),
           ],
@@ -87,7 +91,7 @@ class TimelineRangeControls extends StatelessWidget {
           TextButton.icon(
             onPressed: range == null ? null : onAdjustRange,
             icon: const Icon(Icons.timelapse, size: 18),
-            label: Text(context.tr('Adjust preview range')),
+            label: Text(context.l10n.adjustPreviewRange),
           ),
       ],
     );

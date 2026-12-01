@@ -46,45 +46,46 @@ class DrawingOrderControls extends StatelessWidget {
         runSpacing: _controlGap,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          const LText('Drawing order'),
+          const LText(AppString.drawingOrder),
           if (!active) ...[
             OutlinedButton.icon(
               onPressed: previewBusy ? null : onStartScene,
               icon: const Icon(Icons.format_list_numbered),
-              label: const LText('Order whole scene'),
+              label: const LText(AppString.orderWholeScene),
             ),
             OutlinedButton.icon(
               onPressed: canStartSelection && !previewBusy
                   ? onStartSelection
                   : null,
               icon: const Icon(Icons.select_all),
-              label: const LText('Order selection'),
+              label: const LText(AppString.orderSelection),
             ),
           ] else ...[
-            Text(
-              context.tr('Remaining elements: {count}', {
-                'count': remainingCount,
-              }),
-            ),
+            Text(context.l10n.remainingElements(remainingCount)),
             OutlinedButton.icon(
               onPressed: canUndo && !previewBusy ? onUndo : null,
               icon: const Icon(Icons.undo),
-              label: const LText('Undo last choice'),
+              label: const LText(AppString.undoLastChoice),
             ),
             OutlinedButton.icon(
               onPressed: previewBusy ? null : onReset,
               icon: const Icon(Icons.restart_alt),
-              label: const LText('Restart order'),
+              label: const LText(AppString.restartOrder),
             ),
             OutlinedButton.icon(
               onPressed: previewBusy ? null : onPreview,
               icon: Icon(previewing ? Icons.stop : Icons.play_arrow),
-              label: LText(previewing ? 'Stop preview' : 'Preview'),
+              label: LText(
+                previewing ? AppString.stopPreview : AppString.preview,
+              ),
             ),
-            TextButton(onPressed: onCancel, child: const LText('Cancel')),
+            TextButton(
+              onPressed: onCancel,
+              child: const LText(AppString.cancel),
+            ),
             FilledButton(
               onPressed: previewBusy ? null : onApply,
-              child: const LText('Apply'),
+              child: const LText(AppString.apply),
             ),
           ],
         ],
@@ -93,12 +94,15 @@ class DrawingOrderControls extends StatelessWidget {
         const SizedBox(height: _controlGap),
         LText(
           selectionOnly
-              ? 'Selected elements keep their slots; clicks change their order within those slots.'
-              : 'Clicked elements draw first; the remaining elements keep their relative order.',
+              ? AppString
+                    .selectedElementsKeepTheirSlotsClicksChangeTheirOrderWithinSlots
+              : AppString
+                    .clickedElementsDrawFirstRemainingElementsKeepTheirRelativeOrder,
           style: Theme.of(context).textTheme.bodySmall,
         ),
         LText(
-          'Visible group members keep their relative order; hidden elements keep their positions.',
+          AppString
+              .visibleGroupMembersKeepTheirRelativeOrderHiddenElementsKeepTheirPositions,
           style: Theme.of(context).textTheme.bodySmall,
         ),
       ],
@@ -106,7 +110,7 @@ class DrawingOrderControls extends StatelessWidget {
         const SizedBox(height: _controlGap),
         Semantics(
           liveRegion: true,
-          child: LText(
+          child: LText.message(
             error,
             style: TextStyle(color: Theme.of(context).colorScheme.error),
           ),

@@ -28,68 +28,68 @@ class VideoExportDialog extends StatelessWidget {
   final VideoExportCubit owner;
 
   @override
-  Widget build(BuildContext context) =>
-      BlocBuilder<VideoExportCubit, VideoExportState>(
-        bloc: owner,
-        builder: (context, state) => PopScope<void>(
-          canPop: !state.busy,
-          child: AlertDialog(
-            title: Text(context.tr('Export MP4')),
-            content: switch (state.phase) {
-              VideoExportPhase.rendering ||
-              VideoExportPhase.saving => ExportProgressContent(
-                progress: state.phase == VideoExportPhase.saving
-                    ? 1
-                    : state.total == 0
-                    ? 0
-                    : state.completed / state.total,
-              ),
-              VideoExportPhase.cancelling => Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const LinearProgressIndicator(),
-                  const SizedBox(height: 12),
-                  Text(context.tr('Cancelling export…')),
-                ],
-              ),
-              _ => SizedBox(
-                width: 420,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      context.tr(switch (state.phase) {
-                        VideoExportPhase.succeeded => 'Video saved.',
-                        VideoExportPhase.cancelled => 'Export cancelled.',
-                        _ =>
-                          state.path == null
-                              ? 'Video export could not be completed.'
-                              : 'The video was saved, but temporary resources could not be released.',
-                      }),
-                    ),
-                    if (state.path != null) ...[
-                      const SizedBox(height: 12),
-                      SelectableText(
-                        state.path!,
-                        textDirection: TextDirection.ltr,
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-            },
-            actions: [
-              TextButton(
-                onPressed: state.phase == VideoExportPhase.cancelling
-                    ? null
-                    : state.busy
-                    ? owner.cancel
-                    : () => Navigator.of(context).pop(),
-                child: Text(context.tr(state.busy ? 'Cancel' : 'Close')),
-              ),
+  Widget build(
+    BuildContext context,
+  ) => BlocBuilder<VideoExportCubit, VideoExportState>(
+    bloc: owner,
+    builder: (context, state) => PopScope<void>(
+      canPop: !state.busy,
+      child: AlertDialog(
+        title: Text(context.l10n.exportMp4),
+        content: switch (state.phase) {
+          VideoExportPhase.rendering ||
+          VideoExportPhase.saving => ExportProgressContent(
+            progress: state.phase == VideoExportPhase.saving
+                ? 1
+                : state.total == 0
+                ? 0
+                : state.completed / state.total,
+          ),
+          VideoExportPhase.cancelling => Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const LinearProgressIndicator(),
+              const SizedBox(height: 12),
+              Text(context.l10n.cancellingExport),
             ],
           ),
-        ),
-      );
+          _ => SizedBox(
+            width: 420,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(switch (state.phase) {
+                  VideoExportPhase.succeeded => context.l10n.videoSaved,
+                  VideoExportPhase.cancelled => context.l10n.exportCancelled,
+                  _ =>
+                    (state.path == null
+                        ? context.l10n.videoExportCouldNotCompleted
+                        : context
+                              .l10n
+                              .videoSavedButTemporaryResourcesCouldNotReleased),
+                }),
+                if (state.path != null) ...[
+                  const SizedBox(height: 12),
+                  SelectableText(state.path!, textDirection: TextDirection.ltr),
+                ],
+              ],
+            ),
+          ),
+        },
+        actions: [
+          TextButton(
+            onPressed: state.phase == VideoExportPhase.cancelling
+                ? null
+                : state.busy
+                ? owner.cancel
+                : () => Navigator.of(context).pop(),
+            child: Text(
+              (state.busy ? context.l10n.cancel : context.l10n.close),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 }

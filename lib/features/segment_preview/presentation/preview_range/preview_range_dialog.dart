@@ -88,7 +88,7 @@ class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
         fit: true,
       );
     } on FormatException catch (e) {
-      setState(() => error = context.tr(e.message));
+      setState(() => error = context.localizeMessage(e.message));
     }
   }
 
@@ -107,8 +107,8 @@ class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
     controller: controller,
     textDirection: TextDirection.ltr,
     decoration: InputDecoration(
-      labelText: context.tr(label),
-      suffixText: context.tr('s'),
+      labelText: context.localizeMessage(label),
+      suffixText: context.l10n.secondsUnit,
     ),
     keyboardType: const TextInputType.numberWithOptions(decimal: true),
     onChanged: (_) => typed(),
@@ -118,7 +118,7 @@ class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
           !v.isFinite ||
           v < 0 ||
           v > widget.plan.duration + .005 + 1e-9) {
-        return context.tr('Enter a valid time.');
+        return context.l10n.enterValidTime;
       }
       final a = double.tryParse(start.text), b = double.tryParse(end.text);
       if (!isStart &&
@@ -127,7 +127,7 @@ class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
           a >= 0 &&
           b != null &&
           b - a < .1 - 1e-9) {
-        return context.tr('Preview end must follow its start.');
+        return context.l10n.previewEndMustFollowStart;
       }
       return null;
     },
@@ -138,7 +138,7 @@ class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
       children: [
         const Icon(Icons.play_circle_outline),
         const SizedBox(width: 12),
-        Expanded(child: Text(context.tr('Preview selected segment'))),
+        Expanded(child: Text(context.l10n.previewSelectedSegment)),
       ],
     ),
     content: SizedBox(
@@ -151,14 +151,12 @@ class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                context.tr('Temporary playback · with audio'),
+                context.l10n.temporaryPlaybackAudio,
                 style: TextStyle(color: Theme.of(context).colorScheme.primary),
               ),
               const SizedBox(height: 8),
               Text(
-                context.tr(
-                  'Temporary playback range. Your project and export stay unchanged.',
-                ),
+                context.l10n.temporaryPlaybackRangeProjectExportStayUnchanged,
                 style: Theme.of(context).textTheme.bodySmall,
               ),
               const SizedBox(height: 24),
@@ -181,7 +179,7 @@ class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
                     range.end.toStringAsFixed(2),
                   ),
                   semanticFormatterCallback: (v) =>
-                      '${v.toStringAsFixed(2)} ${context.tr('s')}',
+                      '${v.toStringAsFixed(2)} ${context.l10n.secondsUnit}',
                   onChanged: (v) {
                     if (v.end - v.start >= .1 - 1e-9) {
                       setRange(range.copyWith(start: v.start, end: v.end));
@@ -195,13 +193,13 @@ class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
                   TextButton.icon(
                     onPressed: () => setState(() => window = zoomed(range)),
                     icon: const Icon(Icons.zoom_in),
-                    label: Text(context.tr('Fit range')),
+                    label: Text(context.l10n.fitRange),
                   ),
                   TextButton(
                     onPressed: () => setState(
                       () => window = RangeValues(0, widget.plan.duration),
                     ),
-                    child: Text(context.tr('Full timeline')),
+                    child: Text(context.l10n.fullTimeline),
                   ),
                 ],
               ),
@@ -210,10 +208,10 @@ class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
                 ExpansionTile(
                   maintainState: true,
                   tilePadding: EdgeInsets.zero,
-                  title: Text(context.tr('Time around selection')),
+                  title: Text(context.l10n.timeAroundSelection),
                   children: [
                     TimingField(
-                      label: 'Before selection (s)',
+                      label: context.l10n.beforeSelectionS,
                       value: before,
                       max: 30,
                       onChanged: (v) {
@@ -222,7 +220,7 @@ class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
                       },
                     ),
                     TimingField(
-                      label: 'After selection (s)',
+                      label: context.l10n.afterSelectionS,
                       value: after,
                       max: 30,
                       onChanged: (v) {
@@ -234,8 +232,10 @@ class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
                 ),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: Text(context.tr('Loop this segment')),
-                subtitle: Text(context.tr(range.loop ? 'Loop on' : 'Loop off')),
+                title: Text(context.l10n.loopSegment),
+                subtitle: Text(
+                  (range.loop ? context.l10n.loopOn : context.l10n.loopOff),
+                ),
                 value: range.loop,
                 onChanged: (v) =>
                     setState(() => range = range.copyWith(loop: v)),
@@ -253,7 +253,7 @@ class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: Text(context.tr('Cancel')),
+        child: Text(context.l10n.cancel),
       ),
       FilledButton.icon(
         onPressed: () {
@@ -262,7 +262,7 @@ class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
           }
         },
         icon: const Icon(Icons.play_arrow),
-        label: Text(context.tr('Preview')),
+        label: Text(context.l10n.preview),
       ),
     ],
   );

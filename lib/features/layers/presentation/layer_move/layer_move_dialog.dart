@@ -85,26 +85,19 @@ class _LayerMoveDialogState extends State<LayerMoveDialog> {
                     children: [
                       Expanded(
                         child: Text(
-                          context
-                              .tr('Move {count} elements')
-                              .replaceAll(
-                                '{count}',
-                                draft.selected.length.toString(),
-                              ),
+                          context.l10n.moveElements(draft.selected.length),
                           style: theme.textTheme.titleLarge,
                         ),
                       ),
                       IconButton(
-                        tooltip: context.tr('Close'),
+                        tooltip: context.l10n.close,
                         onPressed: () => Navigator.pop(context),
                         icon: const Icon(Icons.close),
                       ),
                     ],
                   ),
                   Text(
-                    context.tr(
-                      'Choose a destination. Internal order is preserved.',
-                    ),
+                    context.l10n.chooseDestinationInternalOrderPreserved,
                     style: theme.textTheme.bodySmall,
                   ),
                   const SizedBox(height: 18),
@@ -118,13 +111,11 @@ class _LayerMoveDialogState extends State<LayerMoveDialog> {
                             segments: [
                               ButtonSegment(
                                 value: true,
-                                label: Text(
-                                  context.tr('Relative to an element'),
-                                ),
+                                label: Text(context.l10n.relativeElement),
                               ),
                               ButtonSegment(
                                 value: false,
-                                label: Text(context.tr('Position in order')),
+                                label: Text(context.l10n.positionOrder),
                               ),
                             ],
                             selected: {relative},
@@ -137,7 +128,7 @@ class _LayerMoveDialogState extends State<LayerMoveDialog> {
                           const SizedBox(height: 16),
                           if (relative) ...[
                             Text(
-                              context.tr('Reference element'),
+                              context.l10n.referenceElement,
                               style: theme.textTheme.titleSmall,
                             ),
                             if (picking || reference == null) ...[
@@ -145,9 +136,7 @@ class _LayerMoveDialogState extends State<LayerMoveDialog> {
                                 controller: search,
                                 onChanged: (_) => setState(() {}),
                                 decoration: InputDecoration(
-                                  hintText: context.tr(
-                                    'Search by name or thumbnail…',
-                                  ),
+                                  hintText: context.l10n.searchByNameThumbnail,
                                   prefixIcon: const Icon(
                                     Icons.search,
                                     size: 18,
@@ -208,7 +197,7 @@ class _LayerMoveDialogState extends State<LayerMoveDialog> {
                               ),
                             const SizedBox(height: 16),
                             Text(
-                              context.tr('New position'),
+                              context.l10n.newPosition,
                               style: theme.textTheme.titleSmall,
                             ),
                             const SizedBox(height: 8),
@@ -217,13 +206,11 @@ class _LayerMoveDialogState extends State<LayerMoveDialog> {
                               segments: [
                                 ButtonSegment(
                                   value: LayerPlacement.before,
-                                  label: Text(
-                                    context.tr('Draw before element'),
-                                  ),
+                                  label: Text(context.l10n.drawBeforeElement),
                                 ),
                                 ButtonSegment(
                                   value: LayerPlacement.after,
-                                  label: Text(context.tr('Draw after element')),
+                                  label: Text(context.l10n.drawAfterElement),
                                 ),
                               ],
                               selected: {state.placement},
@@ -231,7 +218,7 @@ class _LayerMoveDialogState extends State<LayerMoveDialog> {
                             ),
                           ] else
                             NumericField(
-                              label: 'Drawing position',
+                              label: context.l10n.drawingPosition,
                               value: state.position.toDouble(),
                               validator: (text) {
                                 final value = int.tryParse(text ?? '');
@@ -239,9 +226,7 @@ class _LayerMoveDialogState extends State<LayerMoveDialog> {
                                         value >= 1 &&
                                         value <= draft.positionCount
                                     ? null
-                                    : context.tr(
-                                        'Enter a valid drawing position.',
-                                      );
+                                    : context.l10n.enterValidDrawingPosition;
                               },
                               onValidityChanged: (v) {
                                 if (validPosition != v) {
@@ -260,18 +245,18 @@ class _LayerMoveDialogState extends State<LayerMoveDialog> {
                               TextButton(
                                 onPressed: () =>
                                     draft.choose(LayerPlacement.first),
-                                child: Text(context.tr('Draw first')),
+                                child: Text(context.l10n.drawFirst),
                               ),
                               TextButton(
                                 onPressed: () =>
                                     draft.choose(LayerPlacement.last),
-                                child: Text(context.tr('Draw last')),
+                                child: Text(context.l10n.drawLast),
                               ),
                             ],
                           ),
                           const Divider(),
                           Text(
-                            context.tr('Drawing order preview'),
+                            context.l10n.drawingOrderPreview,
                             style: theme.textTheme.titleSmall,
                           ),
                           const SizedBox(height: 8),
@@ -326,9 +311,7 @@ class _LayerMoveDialogState extends State<LayerMoveDialog> {
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            context.tr(
-                              'Reordering changes drawing timing and overlap.',
-                            ),
+                            context.l10n.reorderingChangesDrawingTimingOverlap,
                             style: theme.textTheme.bodySmall,
                           ),
                         ],
@@ -341,7 +324,7 @@ class _LayerMoveDialogState extends State<LayerMoveDialog> {
                       child: Semantics(
                         liveRegion: true,
                         child: Text(
-                          context.tr(state.error!),
+                          context.localizeMessage(state.error!),
                           style: TextStyle(color: theme.colorScheme.error),
                         ),
                       ),
@@ -352,7 +335,7 @@ class _LayerMoveDialogState extends State<LayerMoveDialog> {
                     children: [
                       TextButton(
                         onPressed: () => Navigator.pop(context),
-                        child: Text(context.tr('Cancel')),
+                        child: Text(context.l10n.cancel),
                       ),
                       const Spacer(),
                       FilledButton(
@@ -364,7 +347,7 @@ class _LayerMoveDialogState extends State<LayerMoveDialog> {
                             : () {
                                 if (draft.apply()) Navigator.pop(context);
                               },
-                        child: Text(context.tr('Apply move')),
+                        child: Text(context.l10n.applyMove),
                       ),
                     ],
                   ),

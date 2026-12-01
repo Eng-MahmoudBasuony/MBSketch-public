@@ -86,7 +86,7 @@ class _DrawingPresetPickerState extends State<DrawingPresetPicker> {
         ),
       ],
       builder: (context, controller, _) => Tooltip(
-        message: context.tr('Doodle presets'),
+        message: context.l10n.doodlePresets,
         child: TextButton(
           key: const ValueKey('drawing-presets-button'),
           style: TextButton.styleFrom(
@@ -119,7 +119,7 @@ class _DrawingPresetPickerState extends State<DrawingPresetPicker> {
                   ),
                 ),
               const SizedBox(width: 6),
-              Text(context.tr('Shapes')),
+              Text(context.l10n.shapes),
               const SizedBox(width: 4),
               const Icon(Icons.expand_more, size: 16),
             ],
@@ -181,12 +181,12 @@ class _PresetPanelState extends State<_PresetPanel> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        context.tr('Doodle library'),
+                        context.l10n.doodleLibrary,
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                     ),
                     IconButton(
-                      tooltip: context.tr('Close'),
+                      tooltip: context.l10n.close,
                       icon: const Icon(Icons.close, size: 18),
                       visualDensity: VisualDensity.compact,
                       onPressed: () => MenuController.maybeOf(context)?.close(),
@@ -250,7 +250,9 @@ class _PresetPanelState extends State<_PresetPanel> {
                                                 ),
                                             child: ChoiceChip(
                                               label: Text(
-                                                context.tr(value.label),
+                                                context.localizeMessage(
+                                                  value.label,
+                                                ),
                                               ),
                                               selected:
                                                   !showFavorites &&
@@ -283,7 +285,7 @@ class _PresetPanelState extends State<_PresetPanel> {
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
-                        context.tr('Choose a shape, then drag on the canvas'),
+                        context.l10n.chooseShapeThenDragOnCanvas,
                         style: Theme.of(context).textTheme.bodySmall
                             ?.copyWith(color: colors.onSurfaceVariant),
                       ),
@@ -303,14 +305,14 @@ class _PresetPanelState extends State<_PresetPanel> {
     DrawingFavoritesState favorites, {
     required bool wide,
   }) {
-    final label = '${context.tr('Favorites')} (${favorites.tools.length})';
+    final label = '${context.l10n.favorites} (${favorites.tools.length})';
     final icon = favorites.saveFailed ? Icons.error_outline : Icons.star_border;
     void select() => setState(() => showFavorites = true);
     if (!wide) {
       return Tooltip(
         message: favorites.saveFailed
-            ? context.tr('Could not save favorites. Try again.')
-            : context.tr('Favorites'),
+            ? context.l10n.couldNotSaveFavoritesTryAgain
+            : context.l10n.favorites,
         child: ChoiceChip(
           key: const ValueKey('doodle-category-favorites'),
           avatar: Icon(icon, size: 18),
@@ -325,8 +327,8 @@ class _PresetPanelState extends State<_PresetPanel> {
       padding: const EdgeInsets.only(bottom: 6),
       child: Tooltip(
         message: favorites.saveFailed
-            ? context.tr('Could not save favorites. Try again.')
-            : context.tr('Favorites'),
+            ? context.l10n.couldNotSaveFavoritesTryAgain
+            : context.l10n.favorites,
         child: TextButton(
           key: const ValueKey('doodle-category-favorites'),
           style: TextButton.styleFrom(
@@ -378,7 +380,9 @@ class _PresetPanelState extends State<_PresetPanel> {
           children: [
             Icon(_categoryIcon(value), size: 18),
             const SizedBox(width: 8),
-            Expanded(child: Text(context.tr(value.label), maxLines: 2)),
+            Expanded(
+              child: Text(context.localizeMessage(value.label), maxLines: 2),
+            ),
           ],
         ),
       ),
@@ -402,12 +406,12 @@ class _PresetPanelState extends State<_PresetPanel> {
               Icon(Icons.star_border, size: 32, color: colors.onSurfaceVariant),
               const SizedBox(height: 12),
               Text(
-                context.tr('Star a shape to find it here.'),
+                context.l10n.starShapeFindItHere,
                 textAlign: TextAlign.center,
               ),
               TextButton(
                 onPressed: () => setState(() => showFavorites = false),
-                child: Text(context.tr('Browse shapes')),
+                child: Text(context.l10n.browseShapes),
               ),
             ],
           ),
@@ -436,7 +440,7 @@ class _PresetPanelState extends State<_PresetPanel> {
                 child: Semantics(
                   selected: selected,
                   child: Tooltip(
-                    message: context.tr(preset.label),
+                    message: context.localizeMessage(preset.label),
                     child: OutlinedButton(
                       key: ValueKey('doodle-preset-${preset.tool.name}'),
                       style: OutlinedButton.styleFrom(
@@ -492,7 +496,7 @@ class _PresetPanelState extends State<_PresetPanel> {
                           ),
                           const SizedBox(height: 6),
                           Text(
-                            context.tr(preset.label),
+                            context.localizeMessage(preset.label),
                             maxLines: 2,
                             textAlign: TextAlign.center,
                             style: Theme.of(context).textTheme.labelSmall
@@ -514,11 +518,9 @@ class _PresetPanelState extends State<_PresetPanel> {
                 child: IconButton(
                   key: ValueKey('doodle-favorite-${preset.tool.name}'),
                   isSelected: favorites.tools.contains(preset.tool),
-                  tooltip: context.tr(
-                    favorites.tools.contains(preset.tool)
-                        ? 'Remove from favorites'
-                        : 'Add to favorites',
-                  ),
+                  tooltip: (favorites.tools.contains(preset.tool)
+                      ? context.l10n.removeFavorites
+                      : context.l10n.addFavorites),
                   icon: Icon(
                     favorites.tools.contains(preset.tool)
                         ? Icons.star

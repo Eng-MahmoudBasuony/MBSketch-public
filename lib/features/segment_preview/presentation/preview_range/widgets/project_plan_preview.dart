@@ -98,11 +98,7 @@ class _ProjectPlanPreviewState extends State<ProjectPlanPreview>
     future: widget.plan,
     builder: (context, snapshot) {
       if (snapshot.hasError) {
-        return Text(
-          context.tr(
-            'Could not preview this scene. Try revising its drawings.',
-          ),
-        );
+        return Text(context.l10n.couldNotPreviewSceneTryRevisingDrawings);
       }
       final plan = snapshot.data;
       if (plan == null) return const Center(child: CircularProgressIndicator());
@@ -126,11 +122,9 @@ class _ProjectPlanPreviewState extends State<ProjectPlanPreview>
             Row(
               children: [
                 IconButton(
-                  tooltip: context.tr(
-                    controller.isAnimating
-                        ? 'Pause preview'
-                        : 'Preview drawing',
-                  ),
+                  tooltip: (controller.isAnimating
+                      ? context.l10n.pausePreview
+                      : context.l10n.previewDrawing),
                   onPressed: () => _toggle(plan),
                   icon: Icon(
                     controller.isAnimating ? Icons.pause : Icons.play_arrow,
@@ -151,10 +145,9 @@ class _ProjectPlanPreviewState extends State<ProjectPlanPreview>
                   ),
                 ),
                 Text(
-                  context.tr('{seconds}s', {
-                    'seconds': (controller.value * plan.duration)
-                        .toStringAsFixed(1),
-                  }),
+                  context.l10n.secondsAbbreviationValue(
+                    (controller.value * plan.duration).toStringAsFixed(1),
+                  ),
                 ),
               ],
             ),

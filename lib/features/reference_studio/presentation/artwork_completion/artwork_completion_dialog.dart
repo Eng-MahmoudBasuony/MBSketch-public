@@ -62,7 +62,7 @@ Future<void> openArtworkCompletion(
           await showDialog<void>(
             context: context,
             builder: (reviewContext) => AlertDialog(
-              title: const LText('Review repaired scene'),
+              title: const LText(AppString.reviewRepairedScene),
               scrollable: true,
               content: SizedBox(
                 width: 960,
@@ -74,7 +74,7 @@ Future<void> openArtworkCompletion(
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(reviewContext),
-                  child: const LText('Close'),
+                  child: const LText(AppString.close),
                 ),
               ],
             ),
@@ -93,9 +93,7 @@ Future<void> openArtworkCompletion(
         )) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
-            context.tr('The project changed. Reopen artwork completion.'),
-          ),
+          content: Text(context.l10n.projectChangedReopenArtworkCompletion),
         ),
       );
     }
@@ -142,7 +140,7 @@ class _ArtworkCompletionDialogState extends State<ArtworkCompletionDialog> {
       return PopScope(
         canPop: !state.busy,
         child: AlertDialog(
-          title: const LText('Complete selected artwork with AI'),
+          title: const LText(AppString.completeSelectedArtworkAi),
           content: SizedBox(
             width: 960,
             child: SingleChildScrollView(
@@ -150,13 +148,14 @@ class _ArtworkCompletionDialogState extends State<ArtworkCompletionDialog> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const LText(
-                    'Mark transparent missing areas and describe the missing part. Existing pixels are protected by default. Hidden details are inferred; review each proposal before applying.',
+                    AppString
+                        .markTransparentMissingAreasDescribeMissingPartExistingPixelsProtectedByDefault,
                   ),
                   if (item?.error != null || state.error != null)
                     Padding(
                       padding: const EdgeInsets.all(12),
                       child: Text(
-                        context.tr(item?.error ?? state.error!),
+                        context.localizeMessage(item?.error ?? state.error!),
                         style: TextStyle(
                           color: Theme.of(context).colorScheme.error,
                         ),
@@ -201,9 +200,7 @@ class _ArtworkCompletionDialogState extends State<ArtworkCompletionDialog> {
                         Expanded(
                           child: Column(
                             children: [
-                              const LText(
-                                'Original · drag to mark the repair area',
-                              ),
+                              const LText(AppString.originalDragMarkRepairArea),
                               AspectRatio(
                                 aspectRatio: item.size.aspectRatio,
                                 child: LayoutBuilder(
@@ -281,7 +278,7 @@ class _ArtworkCompletionDialogState extends State<ArtworkCompletionDialog> {
                           child: Column(
                             children: [
                               const LText(
-                                'Proposed drawing · inspect before approval',
+                                AppString.proposedDrawingInspectBeforeApproval,
                               ),
                               AspectRatio(
                                 aspectRatio: item.size.aspectRatio,
@@ -303,7 +300,7 @@ class _ArtworkCompletionDialogState extends State<ArtworkCompletionDialog> {
                               index,
                               completionWholeRegion,
                             ),
-                      child: const LText('Mark entire element'),
+                      child: const LText(AppString.markEntireElement),
                     ),
                     TextField(
                       controller: guidance,
@@ -312,7 +309,7 @@ class _ArtworkCompletionDialogState extends State<ArtworkCompletionDialog> {
                       maxLength: completionGuidanceLimit,
                       maxLengthEnforcement: MaxLengthEnforcement.none,
                       decoration: InputDecoration(
-                        labelText: context.tr('Describe the missing part'),
+                        labelText: context.l10n.describeMissingPart,
                       ),
                       onChanged: (text) =>
                           widget.cubit.setGuidance(index, text),
@@ -326,10 +323,11 @@ class _ArtworkCompletionDialogState extends State<ArtworkCompletionDialog> {
                               value ?? false,
                             ),
                       title: const LText(
-                        'Allow replacing existing pixels inside this area',
+                        AppString.allowReplacingExistingPixelsInsideArea,
                       ),
                       subtitle: const LText(
-                        'Use for damaged cut edges. Pixels outside the marked area remain protected. Review again after changing this option.',
+                        AppString
+                            .useDamagedCutEdgesPixelsOutsideMarkedAreaRemainProtectedReviewAgain,
                       ),
                     ),
                     CheckboxListTile(
@@ -338,7 +336,7 @@ class _ArtworkCompletionDialogState extends State<ArtworkCompletionDialog> {
                           ? null
                           : (value) =>
                                 widget.cubit.approve(index, value ?? false),
-                      title: const LText('I reviewed and approve this element'),
+                      title: const LText(AppString.iReviewedApproveElement),
                     ),
                     if (state.busy) const LinearProgressIndicator(),
                     FilledButton.icon(
@@ -349,11 +347,12 @@ class _ArtworkCompletionDialogState extends State<ArtworkCompletionDialog> {
                           ? null
                           : () => widget.cubit.generate(index, guidance.text),
                       icon: const Icon(Icons.auto_fix_high),
-                      label: const LText('Generate repair proposal'),
+                      label: const LText(AppString.generateRepairProposal),
                     ),
                     if (state.items.length > 1)
                       const LText(
-                        'Describe each marked element before batch generation.',
+                        AppString
+                            .describeEachMarkedElementBeforeBatchGeneration,
                       ),
                     if (state.items.length > 1)
                       TextButton.icon(
@@ -361,7 +360,9 @@ class _ArtworkCompletionDialogState extends State<ArtworkCompletionDialog> {
                             ? null
                             : () => widget.cubit.generateMarked(),
                         icon: const Icon(Icons.auto_fix_high),
-                        label: const LText('Generate all marked proposals'),
+                        label: const LText(
+                          AppString.generateAllMarkedProposals,
+                        ),
                       ),
                   ],
                 ],
@@ -376,20 +377,20 @@ class _ArtworkCompletionDialogState extends State<ArtworkCompletionDialog> {
                     ? null
                     : widget.onReviewScene,
                 icon: const Icon(Icons.play_arrow),
-                label: const LText('Review repaired scene'),
+                label: const LText(AppString.reviewRepairedScene),
               ),
             TextButton(
               onPressed: () async {
                 await widget.cubit.cancel();
                 if (context.mounted) Navigator.pop(context, false);
               },
-              child: const LText('Cancel'),
+              child: const LText(AppString.cancel),
             ),
             FilledButton(
               onPressed: state.busy || !state.items.any((i) => i.approved)
                   ? null
                   : () => Navigator.pop(context, true),
-              child: const LText('Apply approved repairs'),
+              child: const LText(AppString.applyApprovedRepairs),
             ),
           ],
         ),

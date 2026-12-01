@@ -1,3 +1,5 @@
+import 'support/arb_catalog.dart';
+
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 import 'package:flutter/material.dart';
@@ -16,7 +18,6 @@ import 'package:mbsketch/core/rendering/waveform.dart';
 import 'package:mbsketch/core/platform/file_picker_memory.dart';
 import 'package:mbsketch/features/scene_audio/presentation/audio_editor/scene_audio_dialog.dart';
 import 'package:mbsketch/features/scene_audio/presentation/audio_editor/widgets/audio_settings_content.dart';
-import 'package:mbsketch/l10n/app_strings.dart';
 import 'package:mbsketch/features/design_system/presentation/fields/numeric_field.dart';
 
 class Editor extends EditorCubit {
@@ -167,7 +168,7 @@ void main() {
           await tester.tap(find.text('open'));
           await tester.pumpAndSettle();
           String tr(String text) =>
-              language == 'ar' ? arabicStrings[text]! : text;
+              language == 'ar' ? arbArabicStrings[text]! : text;
           final warning = find.text(
             tr(
               'Audio exceeds the scene. Extend the scene hold or adjust timing.',
@@ -290,7 +291,9 @@ void main() {
           await tester.pumpAndSettle();
           expect(editor.state.scene, same(source));
           await tester.tap(
-            find.text(language == 'ar' ? arabicStrings['Cancel']! : 'Cancel'),
+            find.text(
+              language == 'ar' ? arbArabicStrings['Cancel']! : 'Cancel',
+            ),
           );
           await tester.pumpAndSettle();
           expect(editor.state.scene, same(source));

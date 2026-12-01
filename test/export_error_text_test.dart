@@ -1,7 +1,8 @@
+import 'support/arb_catalog.dart';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/export_session/presentation/export/export_error_text.dart';
-import 'package:mbsketch/l10n/app_strings.dart';
 
 void main() {
   for (final code in [
@@ -24,7 +25,7 @@ void main() {
         expect(text, isNot(contains(code)));
         expect(text, isNot(contains('diagnostic')));
         expect(text, isNot(contains('/private')));
-        expect(arabicStrings[text], isNotNull);
+        expect(arbArabicStrings[text], isNotNull);
       },
     );
   }

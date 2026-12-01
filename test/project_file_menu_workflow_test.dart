@@ -1,3 +1,5 @@
+import 'support/arb_catalog.dart';
+
 // Prospective new test: offline preparation only; never executed yet.
 // Intended placement: test/project_file_menu_workflow_test.dart in an isolated
 // reviewed checkout after the current frozen validation tree is released.
@@ -18,7 +20,9 @@ class ProjectFileMenuFixture {
   dynamic get window => base.window;
   WidgetTester get tester => base.tester;
   Finder get button => find.byWidgetPredicate(
-    (w) => w is AppMenuButton<String> && w.tooltip == window.tr('File'),
+    (w) =>
+        w is AppMenuButton<String> &&
+        w.tooltip == expectedUiText(window.context as BuildContext, 'File'),
   );
   Finder get popupItems =>
       find.byWidgetPredicate((w) => w is PopupMenuItem<String>);
@@ -91,7 +95,12 @@ void main() {
           'close',
         ]);
         expect(f.item('save').enabled, isTrue);
-        expect(find.text(f.window.tr('Save Project')), findsOneWidget);
+        expect(
+          find.text(
+            expectedUiText(f.window.context as BuildContext, 'Save Project'),
+          ),
+          findsOneWidget,
+        );
         await f.choose('close');
         expect(f.window.launched, isFalse);
         await f.open();
@@ -149,15 +158,30 @@ void main() {
       expect(tester.widget<AppMenuButton<String>>(f.button), same(before));
       await tester.tap(f.button);
       await f.base.settle();
-      expect(find.text(f.window.tr('Update Project')), findsOneWidget);
+      expect(
+        find.text(
+          expectedUiText(f.window.context as BuildContext, 'Update Project'),
+        ),
+        findsOneWidget,
+      );
       expect(f.item('save').enabled, isTrue);
       f.window.projectSave.attach();
       await f.base.settle();
       // Popup route items were built at opening; owner updates are not a new menu.
-      expect(find.text(f.window.tr('Update Project')), findsOneWidget);
+      expect(
+        find.text(
+          expectedUiText(f.window.context as BuildContext, 'Update Project'),
+        ),
+        findsOneWidget,
+      );
       await f.dismiss();
       await f.open();
-      expect(find.text(f.window.tr('Save Project')), findsOneWidget);
+      expect(
+        find.text(
+          expectedUiText(f.window.context as BuildContext, 'Save Project'),
+        ),
+        findsOneWidget,
+      );
       await f.dismiss();
       expect(f.window.editor.state.project, same(original));
       expect(tester.takeException(), isNull);
@@ -198,7 +222,12 @@ void main() {
       await tester.tap(f.button);
       await f.base.until(() => entered);
       await f.base.settle();
-      expect(find.text(f.window.tr('Saving project…')), findsOneWidget);
+      expect(
+        find.text(
+          expectedUiText(f.window.context as BuildContext, 'Saving project…'),
+        ),
+        findsOneWidget,
+      );
       expect(f.item('save').enabled, isFalse);
       expect(f.item('saveCopy').enabled, isFalse);
       expect(f.item('close').enabled, isTrue);
@@ -211,7 +240,12 @@ void main() {
       await f.dismiss();
       await f.open();
       expect(f.item('save').enabled, isTrue);
-      expect(find.text(f.window.tr('Save Project')), findsOneWidget);
+      expect(
+        find.text(
+          expectedUiText(f.window.context as BuildContext, 'Save Project'),
+        ),
+        findsOneWidget,
+      );
       await f.dismiss();
       expect(f.window.editor.state.project, same(original));
       expect(tester.takeException(), isNull);
@@ -313,7 +347,12 @@ void main() {
     await f.open();
     await f.choose('save');
     await f.base.until(() => calls == 2 && !f.window.projectSave.state.saving);
-    expect(find.text(f.window.tr('Project updated')), findsOneWidget);
+    expect(
+      find.text(
+        expectedUiText(f.window.context as BuildContext, 'Project updated'),
+      ),
+      findsOneWidget,
+    );
     expect(f.window.editor.state.project, same(original));
     expect(tester.takeException(), isNull);
   });

@@ -57,12 +57,12 @@ class _CameraPanelState extends State<CameraPanel> {
               child: Row(
                 children: [
                   Text(
-                    context.tr('Camera'),
+                    context.l10n.camera,
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const Spacer(),
                   IconButton(
-                    tooltip: context.tr('Back to library'),
+                    tooltip: context.l10n.backLibrary,
                     onPressed: widget.onCancel,
                     icon: const Icon(Icons.arrow_back),
                   ),
@@ -81,13 +81,13 @@ class _CameraPanelState extends State<CameraPanel> {
                         segments: [
                           ButtonSegment(
                             value: CameraCreationMode.focus,
-                            label: Text(context.tr('Focus on elements')),
+                            label: Text(context.l10n.focusOnElements),
                             enabled:
                                 widget.draft.targets.isNotEmpty || f != null,
                           ),
                           ButtonSegment(
                             value: CameraCreationMode.free,
-                            label: Text(context.tr('Free movement')),
+                            label: Text(context.l10n.freeMovement),
                           ),
                         ],
                         selected: {state.mode},
@@ -117,9 +117,7 @@ class _CameraPanelState extends State<CameraPanel> {
                               ? null
                               : widget.draft.refreshFraming,
                           icon: const Icon(Icons.refresh),
-                          label: Text(
-                            context.tr('Update framing from elements'),
-                          ),
+                          label: Text(context.l10n.updateFramingElements),
                         ),
                       ],
                       const SizedBox(height: 12),
@@ -127,11 +125,11 @@ class _CameraPanelState extends State<CameraPanel> {
                         segments: [
                           ButtonSegment(
                             value: false,
-                            label: Text(context.tr('Start frame')),
+                            label: Text(context.l10n.startFrame),
                           ),
                           ButtonSegment(
                             value: true,
-                            label: Text(context.tr('End frame')),
+                            label: Text(context.l10n.endFrame),
                           ),
                         ],
                         selected: {state.endFrame},
@@ -147,20 +145,18 @@ class _CameraPanelState extends State<CameraPanel> {
                             ? null
                             : widget.onCurrentView,
                         icon: const Icon(Icons.fit_screen),
-                        label: Text(context.tr('Use current view')),
+                        label: Text(context.l10n.useCurrentView),
                       ),
                       const SizedBox(height: 12),
                       Text(
-                        context.tr(
-                          'Camera times are relative to the current scene.',
-                        ),
+                        context.l10n.cameraTimesRelativeCurrentScene,
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        context.tr(
-                          'Framing preview shows completed artwork. Scene playback keeps the drawing timing.',
-                        ),
+                        context
+                            .l10n
+                            .framingPreviewShowsCompletedArtworkScenePlaybackKeepsDrawingTiming,
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                       const SizedBox(height: 8),
@@ -188,7 +184,7 @@ class _CameraPanelState extends State<CameraPanel> {
                         ),
                         SwitchListTile(
                           contentPadding: EdgeInsets.zero,
-                          title: Text(context.tr('Return to previous view')),
+                          title: Text(context.l10n.returnPreviousView),
                           value: f.returnToStart,
                           onChanged: widget.previewing
                               ? null
@@ -209,7 +205,7 @@ class _CameraPanelState extends State<CameraPanel> {
                         ),
                         SwitchListTile(
                           contentPadding: EdgeInsets.zero,
-                          title: Text(context.tr('Enabled')),
+                          title: Text(context.l10n.enabled),
                           value: f.enabled,
                           onChanged: widget.previewing
                               ? null
@@ -219,22 +215,19 @@ class _CameraPanelState extends State<CameraPanel> {
                         DropdownButtonFormField<CameraEase>(
                           initialValue: m.ease,
                           decoration: InputDecoration(
-                            labelText: context.tr('Easing'),
+                            labelText: context.l10n.easing,
                           ),
                           items: [
                             for (final ease in CameraEase.values)
                               DropdownMenuItem(
                                 value: ease,
-                                child: Text(
-                                  context.tr(
-                                    [
-                                      'Linear',
-                                      'Ease In',
-                                      'Ease Out',
-                                      'Ease In Out',
-                                    ][ease.index],
-                                  ),
-                                ),
+                                child: Text(switch (ease) {
+                                  CameraEase.linear => context.l10n.linear,
+                                  CameraEase.easeIn => context.l10n.easeIn,
+                                  CameraEase.easeOut => context.l10n.easeOut,
+                                  CameraEase.easeInOut =>
+                                    context.l10n.easeInOut,
+                                }),
                               ),
                           ],
                           onChanged: widget.previewing
@@ -245,7 +238,7 @@ class _CameraPanelState extends State<CameraPanel> {
                         ),
                         const SizedBox(height: 12),
                         ExpansionTile(
-                          title: Text(context.tr('Advanced')),
+                          title: Text(context.l10n.advanced),
                           children: [
                             number(
                               'Start focus X',
@@ -288,7 +281,7 @@ class _CameraPanelState extends State<CameraPanel> {
                       ],
                       if (state.error != null)
                         Text(
-                          context.tr(state.error!),
+                          context.localizeMessage(state.error!),
                           style: TextStyle(
                             color: Theme.of(context).colorScheme.error,
                           ),
@@ -316,9 +309,9 @@ class _CameraPanelState extends State<CameraPanel> {
                       widget.previewing ? Icons.stop : Icons.play_arrow,
                     ),
                     label: Text(
-                      context.tr(
-                        widget.previewing ? 'Stop Preview' : 'Preview movement',
-                      ),
+                      (widget.previewing
+                          ? context.l10n.stopPreviewMenuAction
+                          : context.l10n.previewMovement),
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -333,13 +326,13 @@ class _CameraPanelState extends State<CameraPanel> {
                                   }
                                 }
                               : null,
-                          child: Text(context.tr('Save movement')),
+                          child: Text(context.l10n.saveMovement),
                         ),
                       ),
                       const SizedBox(width: 8),
                       TextButton(
                         onPressed: widget.onCancel,
-                        child: Text(context.tr('Cancel')),
+                        child: Text(context.l10n.cancel),
                       ),
                     ],
                   ),
@@ -348,7 +341,7 @@ class _CameraPanelState extends State<CameraPanel> {
                     TextButton.icon(
                       onPressed: widget.onDelete,
                       icon: const Icon(Icons.delete_outline),
-                      label: Text(context.tr('Delete movement')),
+                      label: Text(context.l10n.deleteMovement),
                       style: TextButton.styleFrom(
                         foregroundColor: Theme.of(context).colorScheme.error,
                       ),

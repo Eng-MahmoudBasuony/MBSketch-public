@@ -1,9 +1,10 @@
+import 'support/arb_catalog.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/reference_studio/application/artwork_completion_cubit.dart';
 import 'package:mbsketch/features/reference_studio/presentation/artwork_completion/artwork_completion_dialog.dart';
-import 'package:mbsketch/l10n/app_strings.dart';
 
 import 'artwork_completion_test.dart' as helpers;
 
@@ -47,7 +48,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
         final approvedLabel = config.$2 == 'ar'
-            ? arabicStrings['Apply approved repairs']!
+            ? arbArabicStrings['Apply approved repairs']!
             : 'Apply approved repairs';
         final apply = find.widgetWithText(FilledButton, approvedLabel);
         expect(tester.widget<FilledButton>(apply).onPressed, isNull);

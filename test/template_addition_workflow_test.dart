@@ -1,3 +1,5 @@
+import 'support/arb_catalog.dart';
+
 import 'support/legacy_demo_project.dart';
 import 'support/async_test_driver.dart';
 
@@ -161,7 +163,10 @@ class TemplateAssets {
 
 Future<void> tapTemplate(LibrarySidebarFixture f, String name) async {
   await f.tab('Templates');
-  final tile = find.widgetWithText(ListTile, f.window.tr(name) as String);
+  final tile = find.widgetWithText(
+    ListTile,
+    expectedUiText(f.window.context as BuildContext, name),
+  );
   await f.tester.scrollUntilVisible(
     tile,
     150,

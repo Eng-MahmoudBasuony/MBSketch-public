@@ -48,19 +48,19 @@ class _DrawingPalettesPanelState extends State<DrawingPalettesPanel> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(context.tr('Delete palette?')),
+        title: Text(context.l10n.deletePaletteConfirmation),
         content: Text(palette.name),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: Text(context.tr('Cancel')),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             style: TextButton.styleFrom(
               foregroundColor: Theme.of(context).colorScheme.error,
             ),
             onPressed: () => Navigator.pop(context, true),
-            child: Text(context.tr('Delete')),
+            child: Text(context.l10n.delete),
           ),
         ],
       ),
@@ -84,7 +84,7 @@ class _DrawingPalettesPanelState extends State<DrawingPalettesPanel> {
         tilePadding: EdgeInsets.zero,
         childrenPadding: const EdgeInsets.only(bottom: 8),
         title: Text(
-          context.tr('Saved palettes'),
+          context.l10n.savedPalettes,
           style: Theme.of(context).textTheme.titleSmall,
         ),
         children: [
@@ -92,7 +92,7 @@ class _DrawingPalettesPanelState extends State<DrawingPalettesPanel> {
             Padding(
               padding: const EdgeInsets.all(12),
               child: Semantics(
-                label: context.tr('Loading palettes'),
+                label: context.l10n.loadingPalettes,
                 child: const SizedBox(
                   width: 20,
                   height: 20,
@@ -105,11 +105,9 @@ class _DrawingPalettesPanelState extends State<DrawingPalettesPanel> {
               children: [
                 Expanded(
                   child: Text(
-                    context.tr(
-                      state.loadFailed
-                          ? 'Could not load palettes'
-                          : 'Could not save palettes',
-                    ),
+                    (state.loadFailed
+                        ? context.l10n.couldNotLoadPalettes
+                        : context.l10n.couldNotSavePalettes),
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.error,
                     ),
@@ -117,7 +115,7 @@ class _DrawingPalettesPanelState extends State<DrawingPalettesPanel> {
                 ),
                 TextButton(
                   onPressed: widget.cubit.retry,
-                  child: Text(context.tr('Retry')),
+                  child: Text(context.l10n.retry),
                 ),
               ],
             ),
@@ -148,7 +146,7 @@ class _DrawingPalettesPanelState extends State<DrawingPalettesPanel> {
                     ),
                   ),
                   IconButton(
-                    tooltip: context.tr('Delete palette'),
+                    tooltip: context.l10n.deletePalette,
                     onPressed: () => deletePalette(palette),
                     icon: const Icon(Icons.delete_outline, size: 20),
                   ),
@@ -173,11 +171,7 @@ class _DrawingPalettesPanelState extends State<DrawingPalettesPanel> {
             ] else
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
-                child: Text(
-                  context.tr(
-                    'Save your current and recent colors as a named palette.',
-                  ),
-                ),
+                child: Text(context.l10n.saveCurrentRecentColorsAsNamedPalette),
               ),
             Align(
               alignment: AlignmentDirectional.centerStart,
@@ -187,15 +181,15 @@ class _DrawingPalettesPanelState extends State<DrawingPalettesPanel> {
                     ? savePalette
                     : null,
                 icon: const Icon(Icons.add, size: 18),
-                label: Text(context.tr('Save palette')),
+                label: Text(context.l10n.savePalette),
               ),
             ),
             Text(
-              context.tr(
-                state.palettes.length >= DrawingPalettesCubit.limit
-                    ? 'Up to 12 palettes. Delete one to save another.'
-                    : 'Includes current and recent colors. Saved separately from the drawing.',
-              ),
+              (state.palettes.length >= DrawingPalettesCubit.limit
+                  ? context.l10n.up12PalettesDeleteOneSaveAnother
+                  : context
+                        .l10n
+                        .includesCurrentRecentColorsSavedSeparatelyDrawing),
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ],
@@ -244,7 +238,7 @@ class _PaletteNameDialogState extends State<_PaletteNameDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: Text(context.tr('Save palette')),
+    title: Text(context.l10n.savePalette),
     content: SizedBox(
       width: 280,
       child: TextField(
@@ -253,8 +247,8 @@ class _PaletteNameDialogState extends State<_PaletteNameDialog> {
         autofocus: true,
         maxLength: DrawingPalette.nameLimit,
         decoration: InputDecoration(
-          labelText: context.tr('Palette name'),
-          errorText: error == null ? null : context.tr(error!),
+          labelText: context.l10n.paletteName,
+          errorText: error == null ? null : context.localizeMessage(error!),
         ),
         onSubmitted: (_) => submit(),
         onChanged: (_) {
@@ -265,9 +259,9 @@ class _PaletteNameDialogState extends State<_PaletteNameDialog> {
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: Text(context.tr('Cancel')),
+        child: Text(context.l10n.cancel),
       ),
-      FilledButton(onPressed: submit, child: Text(context.tr('Save'))),
+      FilledButton(onPressed: submit, child: Text(context.l10n.save)),
     ],
   );
 }

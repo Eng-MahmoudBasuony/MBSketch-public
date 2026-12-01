@@ -1,3 +1,5 @@
+import 'support/arb_catalog.dart';
+
 import 'support/async_test_driver.dart';
 
 import 'dart:convert';
@@ -31,7 +33,9 @@ class SettingsApplicationFixture {
   Finder get dialog => find.byType(Dialog).last;
   Finder text(String english) => find.descendant(
     of: dialog,
-    matching: find.text(window.tr(english) as String),
+    matching: find.text(
+      expectedUiText(window.context as BuildContext, english),
+    ),
   );
   Future<void> action(String english) async {
     final target = text(english);
@@ -504,7 +508,9 @@ void main() {
         final original = f.editor.state.project;
         for (final title in ['Scene Settings', 'Project Settings']) {
           final button = find.ancestor(
-            of: find.text(f.window.tr(title) as String),
+            of: find.text(
+              expectedUiText(f.window.context as BuildContext, title),
+            ),
             matching: find.byWidgetPredicate((w) => w is ButtonStyleButton),
           );
           expect(button, findsOneWidget);
@@ -535,8 +541,11 @@ void main() {
     expect(f.editor.state.project, same(original));
     expect(
       find.text(
-        f.window.tr('Camera {start}s → {end}s', {'start': 0.0, 'end': 4.0})
-            as String,
+        expectedUiText(
+          f.window.context as BuildContext,
+          'Camera {start}s → {end}s',
+          {'start': 0.0, 'end': 4.0},
+        ),
       ),
       findsOneWidget,
     );

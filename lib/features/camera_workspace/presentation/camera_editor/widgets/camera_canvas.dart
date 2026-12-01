@@ -228,9 +228,9 @@ class _CameraCanvasState extends State<CameraCanvas> {
                         child: Padding(
                           padding: const EdgeInsets.all(4),
                           child: Text(
-                            context.tr(
-                              state.endFrame ? 'End frame' : 'Start frame',
-                            ),
+                            (state.endFrame
+                                ? context.l10n.endFrame
+                                : context.l10n.startFrame),
                             style: TextStyle(
                               color: Theme.of(context).colorScheme.onPrimary,
                             ),

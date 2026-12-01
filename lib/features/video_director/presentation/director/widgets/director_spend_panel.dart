@@ -25,32 +25,33 @@ class DirectorSpendPanel extends StatelessWidget {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, refresh) => AlertDialog(
-          title: const LText('Operation request limits'),
+          title: const LText(AppString.operationRequestLimits),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 const LText(
-                  'Limits count generation requests, not money or tokens. Failures, cancellations and uncertain results remain counted. Raising a limit authorizes more requests for this operation.',
+                  AppString
+                      .limitsCountGenerationRequestsNotMoneyTokensFailuresCancellationsUncertainResultsRemain,
                 ),
                 NumericField(
-                  label: 'Text and vision requests',
+                  label: context.l10n.textVisionRequests,
                   value: text,
                   onChanged: (value) => text = value,
                 ),
                 NumericField(
-                  label: 'Image requests',
+                  label: context.l10n.imageRequests,
                   value: images,
                   onChanged: (value) => images = value,
                 ),
-                if (error != null) LText(error!),
+                if (error != null) LText.message(error!),
               ],
             ),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const LText('Cancel'),
+              child: const LText(AppString.cancel),
             ),
             FilledButton(
               onPressed: () {
@@ -63,7 +64,7 @@ class DirectorSpendPanel extends StatelessWidget {
                   refresh(() => error = e.message);
                 }
               },
-              child: const LText('Apply'),
+              child: const LText(AppString.apply),
             ),
           ],
         ),
@@ -78,14 +79,6 @@ class DirectorSpendPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final record = state.spending.record, estimate = state.spending.estimate;
     final limits = record?.limits ?? director.spending!.requestedLimits;
-    String replace(String key, Map<String, Object> values) {
-      var result = context.tr(key);
-      for (final entry in values.entries) {
-        result = result.replaceAll('{${entry.key}}', '${entry.value}');
-      }
-      return result;
-    }
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -94,46 +87,43 @@ class DirectorSpendPanel extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Text(
-              replace(
-                'Operation requests: text {text}/{textLimit}, images {images}/{imageLimit}',
-                {
-                  'text': record?.used(DirectorSpendKind.text) ?? 0,
-                  'textLimit': limits.text,
-                  'images': record?.used(DirectorSpendKind.image) ?? 0,
-                  'imageLimit': limits.images,
-                },
+              context.l10n.operationRequestsTextImages(
+                record?.used(DirectorSpendKind.text) ?? 0,
+                limits.text,
+                record?.used(DirectorSpendKind.image) ?? 0,
+                limits.images,
               ),
             ),
             TextButton(
               key: const ValueKey('director-spend-limits'),
               onPressed: state.busy ? null : () => _limits(context),
-              child: const LText('Operation request limits'),
+              child: const LText(AppString.operationRequestLimits),
             ),
             TextButton(
               key: const ValueKey('director-new-operation'),
               onPressed: state.busy ? null : director.startNewSpendOperation,
-              child: const LText('Start new operation'),
+              child: const LText(AppString.startNewOperation),
             ),
           ],
         ),
         if (state.spending.newOperationRequested)
           const LText(
-            'A new operation starts on the next request. Previous reservations remain in history.',
+            AppString
+                .newOperationStartsOnNextRequestPreviousReservationsRemainHistory,
           ),
         if (estimate == null)
           const LText(
-            'Planning uses requests too. The scene structure and request minimum are unknown until planning finishes; retries and repairs may need more.',
+            AppString
+                .planningUsesRequestsTooSceneStructureRequestMinimumUnknownUntilPlanningFinishes,
           ),
         if (estimate != null)
           Text(
-            replace(
-              'Minimum remaining: {minimum} text requests; {illustrated} if unknown boards need illustrations. Known images: {images}. Retries and repairs are additional.',
-              {
-                'minimum': estimate.textRemaining,
-                'illustrated': estimate.illustrationTextRemaining,
-                'images': estimate.imagesRemaining,
-              },
-            ),
+            context.l10n
+                .minimumRemainingTextRequestsIfUnknownBoardsNeedIllustrationsKnownImagesRetries(
+                  estimate.textRemaining,
+                  estimate.illustrationTextRemaining,
+                  estimate.imagesRemaining,
+                ),
           ),
       ],
     );

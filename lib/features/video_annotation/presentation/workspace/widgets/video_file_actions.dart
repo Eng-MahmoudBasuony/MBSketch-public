@@ -25,9 +25,9 @@ class VideoFileActions extends StatelessWidget {
                 children: [
                   if (saved.error != null || state.error != null)
                     Tooltip(
-                      message: context.tr(
-                        'Video document could not be saved. The previous file is unchanged.',
-                      ),
+                      message: context
+                          .l10n
+                          .videoDocumentCouldNotSavedPreviousFileUnchanged,
                       child: Icon(
                         Icons.error_outline,
                         color: Theme.of(context).colorScheme.error,
@@ -42,14 +42,14 @@ class VideoFileActions extends StatelessWidget {
                       ),
                     ),
                   IconButton(
-                    tooltip: context.tr(
-                      saved.dirty ? 'Save unsaved changes' : 'Save',
-                    ),
+                    tooltip: (saved.dirty
+                        ? context.l10n.saveUnsavedChanges
+                        : context.l10n.save),
                     onPressed: busy ? null : files.save,
                     icon: Icon(saved.dirty ? Icons.save_outlined : Icons.save),
                   ),
                   IconButton(
-                    tooltip: context.tr('Save video document as…'),
+                    tooltip: context.l10n.saveVideoDocumentAs,
                     onPressed: busy
                         ? null
                         : () => files.save(chooseNewDestination: true),

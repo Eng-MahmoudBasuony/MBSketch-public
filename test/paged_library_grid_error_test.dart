@@ -1,10 +1,11 @@
+import 'support/arb_catalog.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/l10n/app_strings.dart';
 import 'package:mbsketch/features/library/presentation/library_manager/widgets/paged_library_grid.dart';
 
 Widget host(Widget child, [String language = 'en']) => MaterialApp(
@@ -21,7 +22,7 @@ void main() {
       (tester) async {
         final requests = <Completer<void>>[];
         String tr(String key) =>
-            language == 'ar' ? arabicStrings[key] ?? key : key;
+            language == 'ar' ? arbArabicStrings[key] ?? key : key;
         await tester.pumpWidget(
           host(
             PagedLibraryGrid(

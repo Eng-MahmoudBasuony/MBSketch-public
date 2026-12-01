@@ -95,7 +95,7 @@ class _NativeAppMenuState extends State<NativeAppMenu> {
           ? widget.commands[label]
           : null;
       return PlatformMenuItem(
-        label: context.tr(label),
+        label: context.localizeMessage(label),
         shortcut: key == null
             ? null
             : SingleActivator(key, meta: true, shift: shift),
@@ -143,7 +143,7 @@ class _NativeAppMenuState extends State<NativeAppMenu> {
           ],
         ),
         PlatformMenu(
-          label: context.tr('File'),
+          label: context.l10n.file,
           menus: [
             item('New Project', key: LogicalKeyboardKey.keyN),
             item('Open Project', key: LogicalKeyboardKey.keyO),
@@ -169,7 +169,7 @@ class _NativeAppMenuState extends State<NativeAppMenu> {
           ],
         ),
         PlatformMenu(
-          label: context.tr('Edit'),
+          label: context.l10n.edit,
           menus: [
             item('Undo', key: LogicalKeyboardKey.keyZ),
             item('Redo', key: LogicalKeyboardKey.keyZ, shift: true),
@@ -187,7 +187,7 @@ class _NativeAppMenuState extends State<NativeAppMenu> {
           ],
         ),
         PlatformMenu(
-          label: context.tr('View'),
+          label: context.l10n.view,
           menus: [
             item('Zoom In', key: LogicalKeyboardKey.equal),
             item('Zoom Out', key: LogicalKeyboardKey.minus),
@@ -197,18 +197,18 @@ class _NativeAppMenuState extends State<NativeAppMenu> {
               members: [item('Preview'), item('Stop Preview')],
             ),
             PlatformMenu(
-              label: context.tr('Appearance'),
+              label: context.l10n.appearance,
               menus: [item('light'), item('dark'), item('system')],
             ),
             PlatformMenu(
-              label: context.tr('Language'),
+              label: context.l10n.language,
               menus: [item('English'), item('العربية')],
             ),
             native(PlatformProvidedMenuItemType.toggleFullScreen),
           ],
         ),
         PlatformMenu(
-          label: context.tr('Window'),
+          label: context.l10n.window,
           menus: [
             native(PlatformProvidedMenuItemType.minimizeWindow),
             native(PlatformProvidedMenuItemType.zoomWindow),
@@ -216,7 +216,7 @@ class _NativeAppMenuState extends State<NativeAppMenu> {
           ],
         ),
         PlatformMenu(
-          label: context.tr('Help'),
+          label: context.l10n.help,
           menus: [item('About MBSketch'), item('What’s New')],
         ),
       ];

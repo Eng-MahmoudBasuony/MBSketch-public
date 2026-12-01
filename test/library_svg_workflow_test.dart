@@ -1,3 +1,5 @@
+import 'support/arb_catalog.dart';
+
 import 'support/legacy_demo_project.dart';
 
 // Prepared OFFLINE only. Never run; copy into an isolated authorized test tree
@@ -112,7 +114,7 @@ class BatchFixture {
     await settle();
   }
 
-  String tr(String key) => window.tr(key) as String;
+  String tr(String key) => expectedUiText(window.context as BuildContext, key);
   Finder get manager => find.byType(LibraryManager);
   Finder get importButton => find.descendant(
     of: manager,

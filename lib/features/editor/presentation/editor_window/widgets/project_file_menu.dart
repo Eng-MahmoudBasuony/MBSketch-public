@@ -23,37 +23,37 @@ class ProjectFileMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AppMenuButton<String>(
-    tooltip: context.tr('File'),
+    tooltip: context.l10n.file,
     icon: compact ? const Icon(Icons.folder_outlined) : null,
     onSelected: onSelected,
     itemBuilder: (_) => [
-      AppMenuItem(value: 'new', child: LText('New Project')),
-      AppMenuItem(value: 'open', child: LText('Open Project')),
+      AppMenuItem(value: 'new', child: LText(AppString.newProject)),
+      AppMenuItem(value: 'open', child: LText(AppString.openProject)),
       if (isLaunched()) ...[
         AppMenuItem(
           value: 'save',
           enabled: !isSaving(),
           child: LText(
             isSaving()
-                ? 'Saving project…'
+                ? AppString.savingProjectStatus
                 : canUpdate()
-                ? 'Update Project'
-                : 'Save Project',
+                ? AppString.updateProject
+                : AppString.saveProject,
           ),
         ),
         AppMenuItem(
           value: 'saveCopy',
           enabled: !isSaving(),
-          child: LText('Save a New Copy'),
+          child: LText(AppString.saveNewCopy),
         ),
-        AppMenuItem(value: 'close', child: LText('Close Project')),
+        AppMenuItem(value: 'close', child: LText(AppString.closeProject)),
       ],
     ],
     child: compact
         ? null
         : const Padding(
             padding: HeaderMenuTokens.labelPadding,
-            child: LText('File'),
+            child: LText(AppString.file),
           ),
   );
 }

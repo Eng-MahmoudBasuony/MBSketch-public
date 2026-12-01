@@ -23,7 +23,7 @@ Future<void> showSceneSettingsDialog(
     builder: (ctx) => BlocBuilder<SceneSettingsCubit, SceneSettingsState>(
       bloc: draft,
       builder: (ctx, state) => SettingsDialog(
-        title: const LText('Scene Settings'),
+        title: const LText(AppString.sceneSettings),
         content: SizedBox(
           width: 460,
           child: SingleChildScrollView(
@@ -33,7 +33,7 @@ Future<void> showSceneSettingsDialog(
               children: [
                 TextFormField(
                   initialValue: state.scene.name,
-                  decoration: InputDecoration(labelText: ctx.tr('Scene name')),
+                  decoration: InputDecoration(labelText: ctx.l10n.sceneName),
                   onChanged: (v) => draft.update(state.scene.copyWith(name: v)),
                 ),
                 const SizedBox(height: 12),
@@ -50,11 +50,12 @@ Future<void> showSceneSettingsDialog(
                   (v) => draft.update(state.scene.copyWith(holdDuration: v)),
                 ),
                 const LText(
-                  'Keep the completed scene visible while narration continues. 0 adds no extra time.',
+                  AppString
+                      .keepCompletedSceneVisibleWhileNarrationContinues0AddsNoExtraTime,
                 ),
                 if (state.error != null)
                   Text(
-                    ctx.tr(state.error!),
+                    ctx.localizeMessage(state.error!),
                     style: TextStyle(color: Theme.of(ctx).colorScheme.error),
                   ),
                 const SettingsSection('Camera and voice'),
@@ -73,19 +74,17 @@ Future<void> showSceneSettingsDialog(
                       leading: const Icon(Icons.videocam_outlined),
                       title: Text(
                         FocusEffect.of(camera) != null
-                            ? ctx.tr(
-                                camera.enabled
-                                    ? 'Focus on selection'
-                                    : 'Focus disabled',
-                              )
-                            : ctx.tr('Camera {start}s → {end}s', {
-                                'start': camera.start,
-                                'end': camera.end,
-                              }),
+                            ? (camera.enabled
+                                  ? ctx.l10n.focusOnSelection
+                                  : ctx.l10n.focusDisabled)
+                            : ctx.l10n.cameraTimeRange(
+                                camera.start,
+                                camera.end,
+                              ),
                       ),
                       subtitle: Text('${camera.fromZoom}× → ${camera.toZoom}×'),
                       trailing: IconButton(
-                        tooltip: ctx.tr('Delete'),
+                        tooltip: ctx.l10n.delete,
                         icon: const Icon(Icons.delete_outline),
                         onPressed: () => draft.update(
                           state.scene.copyWith(
@@ -121,7 +120,7 @@ Future<void> showSceneSettingsDialog(
                     }
                   },
                   icon: Icons.add_rounded,
-                  label: ctx.tr('Add Camera Effect'),
+                  label: ctx.l10n.addCameraEffect,
                 ),
                 SettingsAction(
                   onTap: () async {
@@ -131,7 +130,7 @@ Future<void> showSceneSettingsDialog(
                   icon: Icons.mic_none_rounded,
                   label:
                       editor.state.scene.voiceover?.name ??
-                      ctx.tr('Scene Voiceover'),
+                      ctx.l10n.sceneVoiceover,
                 ),
               ],
             ),
@@ -144,7 +143,7 @@ Future<void> showSceneSettingsDialog(
                 : () {
                     if (draft.cancel()) Navigator.pop(ctx);
                   },
-            child: const LText('Cancel'),
+            child: const LText(AppString.cancel),
           ),
           FilledButton(
             onPressed: state.finished
@@ -152,7 +151,7 @@ Future<void> showSceneSettingsDialog(
                 : () {
                     if (draft.apply()) Navigator.pop(ctx);
                   },
-            child: const LText('Apply'),
+            child: const LText(AppString.apply),
           ),
         ],
       ),

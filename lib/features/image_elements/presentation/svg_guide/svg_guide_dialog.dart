@@ -50,10 +50,12 @@ const svgGuidePromptIntro =
     "Create a complete, valid SVG for: [describe your drawing]. Prepare it for sequential pen drawing in MBSketch using the requirements below. Do not add hidden or duplicate guide paths. Deliver the SVG file.";
 
 String svgGuideText(BuildContext context, {bool forAi = false}) => [
-  context.tr(forAi ? svgGuidePromptIntro : 'SVG drawing guide'),
-  context.tr(svgGuideColorNote),
+  (forAi
+      ? context.localizeMessage(svgGuidePromptIntro)
+      : context.l10n.svgDrawingGuide),
+  context.localizeMessage(svgGuideColorNote),
   for (final (title, body) in svgGuideSections)
-    '${context.tr(title)}\n${context.tr(body)}',
+    '${context.localizeMessage(title)}\n${context.localizeMessage(body)}',
 ].join('\n\n');
 
 class SvgGuideButton extends StatelessWidget {
@@ -66,7 +68,7 @@ class SvgGuideButton extends StatelessWidget {
       builder: (_) => const SvgGuideDialog(),
     ),
     icon: const Icon(Icons.help_outline, size: 18),
-    label: Text(context.tr('SVG drawing guide')),
+    label: Text(context.l10n.svgDrawingGuide),
   );
 }
 
@@ -81,14 +83,14 @@ class SvgGuideDialog extends StatelessWidget {
       if (!context.mounted) return;
       AppFeedback.show(
         context,
-        context.tr('Copied to clipboard'),
+        context.l10n.copiedClipboard,
         kind: FeedbackKind.success,
       );
     } catch (_) {
       if (!context.mounted) return;
       AppFeedback.show(
         context,
-        context.tr('Could not copy. Select the text and copy it manually.'),
+        context.l10n.couldNotCopySelectTextCopyItManually,
         kind: FeedbackKind.error,
       );
     }
@@ -98,7 +100,7 @@ class SvgGuideDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return AlertDialog(
-      title: Text(context.tr('SVG drawing guide')),
+      title: Text(context.l10n.svgDrawingGuide),
       content: SizedBox(
         width: 640,
         child: SingleChildScrollView(
@@ -107,7 +109,7 @@ class SvgGuideDialog extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  context.tr('Clean paths make better pen animation.'),
+                  context.l10n.cleanPathsMakeBetterPenAnimation,
                   style: theme.textTheme.titleMedium,
                 ),
                 const SizedBox(height: 16),
@@ -121,14 +123,14 @@ class SvgGuideDialog extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        context.tr('How colors appear'),
+                        context.l10n.howColorsAppear,
                         style: theme.textTheme.titleSmall?.copyWith(
                           color: theme.colorScheme.onSecondaryContainer,
                         ),
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        context.tr(svgGuideColorNote),
+                        context.localizeMessage(svgGuideColorNote),
                         style: TextStyle(
                           color: theme.colorScheme.onSecondaryContainer,
                         ),
@@ -138,9 +140,12 @@ class SvgGuideDialog extends StatelessWidget {
                 ),
                 for (final (title, body) in svgGuideSections) ...[
                   const SizedBox(height: 20),
-                  Text(context.tr(title), style: theme.textTheme.titleSmall),
+                  Text(
+                    context.localizeMessage(title),
+                    style: theme.textTheme.titleSmall,
+                  ),
                   const SizedBox(height: 6),
-                  Text(context.tr(body)),
+                  Text(context.localizeMessage(body)),
                 ],
               ],
             ),
@@ -150,17 +155,17 @@ class SvgGuideDialog extends StatelessWidget {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: Text(context.tr('Close')),
+          child: Text(context.l10n.close),
         ),
         OutlinedButton.icon(
           onPressed: () => _copy(context),
           icon: const Icon(Icons.copy_outlined),
-          label: Text(context.tr('Copy guide')),
+          label: Text(context.l10n.copyGuide),
         ),
         FilledButton.icon(
           onPressed: () => _copy(context, forAi: true),
           icon: const Icon(Icons.copy),
-          label: Text(context.tr('Copy AI prompt')),
+          label: Text(context.l10n.copyAiPrompt),
         ),
       ],
     );

@@ -142,7 +142,7 @@ class _ReviewDialogState extends State<_ReviewDialog> {
         AnnotationTiming.durationFromSeconds(double.tryParse(text ?? '')) !=
             null
         ? null
-        : context.tr('Enter a non-negative duration.'),
+        : context.l10n.enterNonNegativeDuration,
     onValidityChanged: (valid) => setState(() {
       if (valid) {
         invalid.remove(label);
@@ -163,7 +163,7 @@ class _ReviewDialogState extends State<_ReviewDialog> {
     builder: (context, state) {
       final path = state.path;
       return AlertDialog(
-        title: Text(context.tr('Review tracking')),
+        title: Text(context.l10n.reviewTracking),
         content: SizedBox(
           width: 800,
           child: SingleChildScrollView(
@@ -236,14 +236,14 @@ class _ReviewDialogState extends State<_ReviewDialog> {
                           }
                         : null,
                     icon: const Icon(Icons.edit_location_alt_outlined),
-                    label: Text(context.tr('Correct target on this frame')),
+                    label: Text(context.l10n.correctTargetOnFrame),
                   ),
                 ),
                 if (correctionFrame != null)
                   Text(
-                    context.tr(
-                      'Draw a box around the same target on the paused frame. Only this frame is corrected; reanalyse from here to update the following interval.',
-                    ),
+                    context
+                        .l10n
+                        .drawBoxAroundSameTargetOnPausedFrameOnlyFrameCorrectedReanalyse,
                   ),
                 Row(
                   children: [
@@ -271,32 +271,30 @@ class _ReviewDialogState extends State<_ReviewDialog> {
                   ],
                 ),
                 Text(
-                  context.tr(
-                    'Only this interval is analysed. Manual corrections and other intervals are preserved.',
-                  ),
+                  context
+                      .l10n
+                      .onlyIntervalAnalysedManualCorrectionsOtherIntervalsPreserved,
                 ),
                 if (path != null)
                   Text(
-                    context
-                        .tr('Valid tracking frames: {valid} / {total}')
-                        .replaceAll('{valid}', '${path.validSampleCount}')
-                        .replaceAll('{total}', '${path.samples.length}'),
+                    context.l10n.validTrackingFrames(
+                      path.validSampleCount,
+                      path.samples.length,
+                    ),
                   ),
                 if (busy) const LinearProgressIndicator(),
                 if (failed)
                   Text(
-                    context.tr(
-                      'Tracking could not be prepared. Check the selected interval and retry.',
-                    ),
+                    context
+                        .l10n
+                        .trackingCouldNotPreparedCheckSelectedIntervalRetry,
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.error,
                     ),
                   ),
                 if (stale)
                   Text(
-                    context.tr(
-                      'The target or video changed. Reopen tracking review.',
-                    ),
+                    context.l10n.targetVideoChangedReopenTrackingReview,
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.error,
                     ),
@@ -308,17 +306,17 @@ class _ReviewDialogState extends State<_ReviewDialog> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: Text(context.tr('Cancel')),
+            child: Text(context.l10n.cancel),
           ),
           if (busy)
             TextButton(
               onPressed: widget.review.cancelAnalysis,
-              child: Text(context.tr('Cancel analysis')),
+              child: Text(context.l10n.cancelAnalysis),
             ),
           if (!busy)
             OutlinedButton(
               onPressed: invalid.isEmpty && !stale ? analyze : null,
-              child: Text(context.tr('Analyse interval')),
+              child: Text(context.l10n.analyseInterval),
             ),
           FilledButton(
             onPressed:
@@ -330,7 +328,7 @@ class _ReviewDialogState extends State<_ReviewDialog> {
                     widget.preview.ink.state.error == null
                 ? apply
                 : null,
-            child: Text(context.tr('Apply')),
+            child: Text(context.l10n.apply),
           ),
         ],
       );

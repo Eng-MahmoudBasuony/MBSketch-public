@@ -430,7 +430,7 @@ class _TimelineStripState extends State<TimelineStrip> {
         child: MouseRegion(
           cursor: SystemMouseCursors.grab,
           child: Tooltip(
-            message: context.tr('Drag to reorder scenes'),
+            message: context.l10n.dragReorderScenes,
             child: Padding(
               key: ValueKey('scene-drag-${scene.id}'),
               padding: const EdgeInsets.symmetric(horizontal: 3),
@@ -477,7 +477,7 @@ class _TimelineStripState extends State<TimelineStrip> {
                               ),
                               if (item.width >= 280)
                                 Text(
-                                  '${item.duration.toStringAsFixed(1)} ${context.tr('s')}',
+                                  '${item.duration.toStringAsFixed(1)} ${context.l10n.secondsUnit}',
                                   style: Theme.of(context).textTheme.labelSmall,
                                 ),
                             ],
@@ -597,7 +597,7 @@ class _TimelineStripState extends State<TimelineStrip> {
                       shape: const CircleBorder(),
                       child: IconButton(
                         key: ValueKey('scene-preview-${scene.id}'),
-                        tooltip: context.tr('Preview Scene'),
+                        tooltip: context.l10n.previewScene,
                         style: IconButton.styleFrom(
                           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         ),
@@ -685,7 +685,7 @@ class _TimelineStripState extends State<TimelineStrip> {
                     width: item.width,
                     height: 20,
                     child: Tooltip(
-                      message: context.tr('Add scene voiceover'),
+                      message: context.l10n.addSceneVoiceover,
                       child: InkWell(
                         onTap: () => onAudio(item.index),
                         child: Align(
@@ -723,11 +723,9 @@ class _TimelineStripState extends State<TimelineStrip> {
                       height: 20,
                       child: band(
                         FocusEffect.of(camera) != null
-                            ? context.tr(
-                                camera.enabled
-                                    ? 'Focus on selection'
-                                    : 'Focus disabled',
-                              )
+                            ? (camera.enabled
+                                  ? context.l10n.focusOnSelection
+                                  : context.l10n.focusDisabled)
                             : '${camera.start.toStringAsFixed(1)}–${camera.end.toStringAsFixed(1)}s',
                         camera.enabled
                             ? Icons.videocam_outlined
@@ -752,7 +750,7 @@ class _TimelineStripState extends State<TimelineStrip> {
                     height: 20,
                     child: Tooltip(
                       message:
-                          '${context.tr(item.transition.name)} · ${project.settings.transitionDuration}${context.tr('s')}',
+                          '${context.localizeMessage(item.transition.name)} · ${project.settings.transitionDuration}${context.l10n.secondsUnit}',
                       child: Icon(
                         item.transition == Transition.wipe
                             ? Icons.swipe_right
@@ -798,7 +796,7 @@ class _TimelineStripState extends State<TimelineStrip> {
                 width: layout.realWidth,
                 height: 20,
                 child: band(
-                  project.music?.name ?? context.tr('Add background music'),
+                  project.music?.name ?? context.l10n.addBackgroundMusic,
                   Icons.music_note,
                   onMusic,
                   music: true,
@@ -849,7 +847,7 @@ class _TimelineStripState extends State<TimelineStrip> {
         border: Border(bottom: BorderSide(color: colors.outlineVariant)),
       ),
       child: Tooltip(
-        message: context.tr(title),
+        message: context.localizeMessage(title),
         child: Row(
           children: [
             Icon(icon, size: 17),
@@ -859,13 +857,13 @@ class _TimelineStripState extends State<TimelineStrip> {
                 viewportWidth < 300)
               IconButton(
                 visualDensity: VisualDensity.compact,
-                tooltip: context.tr('Add camera movement'),
+                tooltip: context.l10n.addCameraMovement,
                 onPressed: widget.onAddCamera,
                 icon: const Icon(Icons.add, size: 16),
               ),
             Expanded(
               child: Text(
-                context.tr(title),
+                context.localizeMessage(title),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.labelMedium,
@@ -950,7 +948,7 @@ class _TimelineStripState extends State<TimelineStrip> {
                         ),
                       )
                     : Tooltip(
-                        message: context.tr('Add scene voiceover'),
+                        message: context.l10n.addSceneVoiceover,
                         child: InkWell(
                           onTap: () => widget.onAudio(item.index),
                           child: const Align(
@@ -984,7 +982,7 @@ class _TimelineStripState extends State<TimelineStrip> {
                   height: 28,
                   child: Tooltip(
                     message:
-                        '${context.tr(item.transition.name)} · ${widget.project.settings.transitionDuration} ${context.tr('s')}',
+                        '${context.localizeMessage(item.transition.name)} · ${widget.project.settings.transitionDuration} ${context.l10n.secondsUnit}',
                     child: Icon(
                       item.transition == Transition.wipe
                           ? Icons.swipe_right
@@ -1035,7 +1033,7 @@ class _TimelineStripState extends State<TimelineStrip> {
                 onPressed: widget.onAddCamera,
                 icon: const Icon(Icons.add, size: 16),
                 label: Text(
-                  context.tr('Add camera movement'),
+                  context.l10n.addCameraMovement,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -1063,7 +1061,7 @@ class _TimelineStripState extends State<TimelineStrip> {
               width: math.max(100, viewportWidth),
               height: 40,
               child: band(
-                context.tr('Add background music'),
+                context.l10n.addBackgroundMusic,
                 Icons.music_note,
                 widget.onMusic,
               ),
@@ -1128,7 +1126,7 @@ class _TimelineStripState extends State<TimelineStrip> {
                         label('Voiceover', Icons.mic, 48),
                         label('Camera', Icons.videocam_outlined, 48),
                         PopupMenuButton<int>(
-                          tooltip: context.tr('Scenes'),
+                          tooltip: context.l10n.scenes,
                           onSelected: widget.onSelect,
                           itemBuilder: (_) => [
                             for (final (index, scene)
@@ -1263,20 +1261,20 @@ class _TimelineStripState extends State<TimelineStrip> {
   ) {
     final effect = FocusEffect.of(camera);
     var title =
-        '${camera.start.toStringAsFixed(2)}–${camera.end.toStringAsFixed(2)} ${context.tr('s')}';
+        '${camera.start.toStringAsFixed(2)}–${camera.end.toStringAsFixed(2)} ${context.l10n.secondsUnit}';
     if (effect != null) {
       final targets = widget.project.scenes[index].graphics.where(
         (g) => effect.targetIds.contains(g.id),
       );
       title =
-          '${context.tr(camera.enabled ? 'Focus' : 'Focus disabled')}: ${targets.isEmpty ? context.tr('Missing focus targets') : targets.map((g) => g.name).join(' · ')}';
+          '${(camera.enabled ? context.l10n.focus : context.l10n.focusDisabled)}: ${targets.isEmpty ? context.l10n.missingFocusTargets : targets.map((g) => g.name).join(' · ')}';
     }
     final item = widget.plan!.segments[index];
     final interval =
-        '\u2066${(item.contentStart + camera.start).toStringAsFixed(2)}–${(item.contentStart + (effect?.end ?? camera.end)).toStringAsFixed(2)}\u2069 ${context.tr('s')}';
+        '\u2066${(item.contentStart + camera.start).toStringAsFixed(2)}–${(item.contentStart + (effect?.end ?? camera.end)).toStringAsFixed(2)}\u2069 ${context.l10n.secondsUnit}';
     final details = effect == null
         ? '$title · $interval'
-        : '$title · $interval\n${context.tr('Focus transition (s)')}: ${effect.transition.toStringAsFixed(2)} · ${context.tr('Focus hold (s)')}: ${effect.hold.toStringAsFixed(2)}${effect.returnToStart ? ' · ${context.tr('Return transition (s)')}: ${effect.returnTransition.toStringAsFixed(2)}' : ''}';
+        : '$title · $interval\n${context.l10n.focusTransitionS}: ${effect.transition.toStringAsFixed(2)} · ${context.l10n.focusHoldS}: ${effect.hold.toStringAsFixed(2)}${effect.returnToStart ? ' · ${context.l10n.returnTransitionS}: ${effect.returnTransition.toStringAsFixed(2)}' : ''}';
     return GestureDetector(
       onSecondaryTapDown: widget.onCameraMenu == null
           ? null

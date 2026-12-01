@@ -21,46 +21,39 @@ class ProfileGenerationSessionPanel extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            context.tr('Saved generation session'),
+            context.l10n.savedGenerationSession,
             style: Theme.of(context).textTheme.titleSmall,
           ),
           Text(
-            context.tr('Stage: {stage}', {
-              'stage': context.tr(
+            context.l10n.generationStageValue(
+              context.localizeMessage(
                 profileGenerationStageLabel(
                   session.failure?.stage ?? session.stage,
                 ),
               ),
-            }),
+            ),
           ),
           Text(
-            context.tr(
-              'Completed images: {images}. Review and planning requests: {turns}.',
-              {
-                'images': session.imagesCompleted,
-                'turns': session.textRequests,
-              },
+            context.l10n.completedImagesReviewPlanningRequests(
+              session.imagesCompleted,
+              session.textRequests,
             ),
           ),
           if (session.failure != null)
-            Text(context.tr(session.failure!.message)),
+            Text(context.localizeMessage(session.failure!.message)),
           if (session.failure?.code.isNotEmpty == true)
-            SelectableText(
-              context.tr('Diagnostic code: {code}', {
-                'code': session.failure!.code,
-              }),
-            ),
+            SelectableText(context.l10n.diagnosticCode(session.failure!.code)),
           Wrap(
             spacing: 8,
             children: [
               FilledButton.icon(
                 onPressed: onResume,
                 icon: const Icon(Icons.play_arrow),
-                label: Text(context.tr('Resume saved generation')),
+                label: Text(context.l10n.resumeSavedGeneration),
               ),
               TextButton(
                 onPressed: onRestart,
-                child: Text(context.tr('Start a new generation')),
+                child: Text(context.l10n.startNewGeneration),
               ),
             ],
           ),

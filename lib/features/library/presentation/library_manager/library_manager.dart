@@ -54,7 +54,7 @@ class LibraryManager extends StatelessWidget {
       if (context.mounted) {
         AppFeedback.show(
           context,
-          context.tr('Unable to update the library. Please try again.'),
+          context.l10n.unableUpdateLibraryPleaseTryAgain,
           kind: FeedbackKind.error,
         );
       }
@@ -68,9 +68,9 @@ class LibraryManager extends StatelessWidget {
       await showDialog<void>(
         context: context,
         builder: (dialogContext) => AlertDialog(
-          title: Text(context.tr('Library cleanup')),
+          title: Text(context.l10n.libraryCleanup),
           content: result.removed.isEmpty
-              ? Text(context.tr('No invalid graphics found.'))
+              ? Text(context.l10n.noInvalidGraphicsFound)
               : SizedBox(
                   width: 420,
                   child: Column(
@@ -78,9 +78,9 @@ class LibraryManager extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        context.tr('Removed {count} invalid graphics.', {
-                          'count': result.removed.length,
-                        }),
+                        context.l10n.removedInvalidGraphics(
+                          result.removed.length,
+                        ),
                       ),
                       const SizedBox(height: 12),
                       for (final graphic in result.removed)
@@ -95,7 +95,7 @@ class LibraryManager extends StatelessWidget {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
-              child: Text(context.tr('Close')),
+              child: Text(context.l10n.close),
             ),
           ],
         ),
@@ -119,12 +119,12 @@ class LibraryManager extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      context.tr('Manage library'),
+                      context.l10n.manageLibrary,
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                   ),
                   IconButton(
-                    tooltip: context.tr('Close'),
+                    tooltip: context.l10n.close,
                     onPressed: () => Navigator.pop(context),
                     icon: const Icon(Icons.close),
                   ),
@@ -132,9 +132,9 @@ class LibraryManager extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                context.tr(
-                  'Library changes do not remove graphics already placed in scenes.',
-                ),
+                context
+                    .l10n
+                    .libraryChangesDoNotRemoveGraphicsAlreadyPlacedScenes,
               ),
               const SizedBox(height: 16),
               Builder(
@@ -147,7 +147,7 @@ class LibraryManager extends StatelessWidget {
                   },
                   decoration: InputDecoration(
                     prefixIcon: const Icon(Icons.search),
-                    hintText: context.tr('Search library'),
+                    hintText: context.l10n.searchLibrary,
                   ),
                 ),
               ),
@@ -163,13 +163,13 @@ class LibraryManager extends StatelessWidget {
                           ? null
                           : () => _run(context, onImport),
                       icon: const Icon(Icons.add_photo_alternate_outlined),
-                      label: Text(context.tr('Import SVG')),
+                      label: Text(context.l10n.importSvg),
                     ),
                     const SvgGuideButton(),
                     OutlinedButton.icon(
                       onPressed: state.busy ? null : () => _cleanup(context),
                       icon: const Icon(Icons.cleaning_services_outlined),
-                      label: Text(context.tr('Scan and clean')),
+                      label: Text(context.l10n.scanClean),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: Theme.of(context).colorScheme.error,
                       ),
@@ -195,9 +195,7 @@ class LibraryManager extends StatelessWidget {
                               : matches.take(search.limit).toList();
                           if (graphics.isEmpty) {
                             return Center(
-                              child: Text(
-                                context.tr('No saved graphics found.'),
-                              ),
+                              child: Text(context.l10n.noSavedGraphicsFound),
                             );
                           }
                           return Column(
@@ -294,9 +292,7 @@ class LibraryManager extends StatelessWidget {
                                       }
                                     },
                                     icon: const Icon(Icons.expand_more),
-                                    label: Text(
-                                      context.tr('Load more graphics'),
-                                    ),
+                                    label: Text(context.l10n.loadMoreGraphics),
                                   ),
                                 ),
                             ],

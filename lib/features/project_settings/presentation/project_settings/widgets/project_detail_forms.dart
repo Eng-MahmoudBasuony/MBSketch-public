@@ -27,7 +27,7 @@ class ProjectDrawingForm extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SettingsInlineMenu<Entrance>(
-          label: 'Entrance Style',
+          label: context.l10n.entranceStyle,
           value: settings.entrance,
           items: [
             for (final (i, label) in [
@@ -35,16 +35,19 @@ class ProjectDrawingForm extends StatelessWidget {
               'Fade In',
               'Pop In',
             ].indexed)
-              DropdownMenuItem(value: Entrance.values[i], child: LText(label)),
+              DropdownMenuItem(
+                value: Entrance.values[i],
+                child: LText.message(label),
+              ),
           ],
           onChanged: (v) => cubit.settings(settings.copyWith(entrance: v)),
         ),
         const SizedBox(height: 16),
         SwitchListTile.adaptive(
           contentPadding: EdgeInsets.zero,
-          title: const LText('Animate reference images'),
+          title: const LText(AppString.animateReferenceImages),
           subtitle: const LText(
-            'Off: show each image immediately. On: use the selected entrance style.',
+            AppString.offShowEachImageImmediatelyOnUseSelectedEntranceStyle,
           ),
           value: settings.revealRasterImages,
           onChanged: (v) =>
@@ -60,8 +63,8 @@ class ProjectDrawingForm extends StatelessWidget {
             onPressed: onPickCustomHand,
             child: LText(
               settings.customHand == null
-                  ? 'Choose PNG hand'
-                  : 'Change PNG hand',
+                  ? AppString.choosePngHand
+                  : AppString.changePngHand,
             ),
           ),
         const SizedBox(height: 16),
@@ -92,7 +95,7 @@ class ProjectEditingForm extends StatelessWidget {
     Widget note(String text) => Padding(
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: Text(
-        context.tr(text),
+        context.localizeMessage(text),
         style: Theme.of(context).textTheme.bodySmall,
       ),
     );
@@ -100,7 +103,7 @@ class ProjectEditingForm extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SettingsInlineMenu<MovCodec>(
-          label: 'MOV codec',
+          label: context.l10n.movCodec,
           value: settings.movCodec,
           items: [
             for (final value in MovCodec.values)
@@ -116,22 +119,22 @@ class ProjectEditingForm extends StatelessWidget {
         ),
         if (settings.isTransparent && !settings.movCodec.supportsAlpha)
           Text(
-            context.tr('Choose ProRes 4444 or 4444 XQ for transparency.'),
+            context.l10n.chooseProRes44444444XqTransparency,
             style: TextStyle(color: Theme.of(context).colorScheme.error),
           ),
         const SizedBox(height: 12),
         SettingsInlineMenu<int>(
-          label: 'Audio channels',
+          label: context.l10n.audioChannels,
           value: settings.audioChannels,
           items: const [
-            DropdownMenuItem(value: 1, child: LText('Mono')),
-            DropdownMenuItem(value: 2, child: LText('Stereo')),
+            DropdownMenuItem(value: 1, child: LText(AppString.mono)),
+            DropdownMenuItem(value: 2, child: LText(AppString.stereo)),
           ],
           onChanged: (v) => cubit.settings(settings.copyWith(audioChannels: v)),
         ),
         const SizedBox(height: 16),
         SettingsInlineMenu<int>(
-          label: 'Audio sample rate',
+          label: context.l10n.audioSampleRate,
           value: settings.audioSampleRate,
           items: const [
             DropdownMenuItem(value: 44100, child: Text('44.1 kHz')),
@@ -146,7 +149,7 @@ class ProjectEditingForm extends StatelessWidget {
           controller: timecode,
           textDirection: TextDirection.ltr,
           decoration: InputDecoration(
-            labelText: context.tr('Starting timecode · NDF · MOV'),
+            labelText: context.l10n.startingTimecodeNdfMov,
             hintText: '00:00:00:00',
           ),
           onChanged: cubit.timecode,
@@ -156,20 +159,20 @@ class ProjectEditingForm extends StatelessWidget {
         ),
         const SettingsSection('Transitions and audio'),
         SettingsInlineMenu<Transition>(
-          label: 'Scene Transition',
+          label: context.l10n.sceneTransition,
           value: settings.transition,
           items: [
             for (final (i, label) in ['None', 'Crossfade', 'Wipe'].indexed)
               DropdownMenuItem(
                 value: Transition.values[i],
-                child: LText(label),
+                child: LText.message(label),
               ),
           ],
           onChanged: (v) => cubit.settings(settings.copyWith(transition: v)),
         ),
         const SizedBox(height: 16),
         NumericField(
-          label: 'Transition duration (s)',
+          label: context.l10n.transitionDurationS,
           value: settings.transitionDuration,
           onChanged: (v) => cubit.settings(
             cubit.state.settings.copyWith(
@@ -182,7 +185,7 @@ class ProjectEditingForm extends StatelessWidget {
           onPressed: onMusic,
           icon: const Icon(Icons.music_note_outlined),
           label: Text(
-            cubit.state.music?.name ?? context.tr('Background Music'),
+            cubit.state.music?.name ?? context.l10n.backgroundMusicHeading,
             overflow: TextOverflow.ellipsis,
           ),
         ),

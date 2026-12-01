@@ -66,9 +66,7 @@ class _MBSketchAppState extends State<MBSketchApp> {
     } else {
       AppFeedback.show(
         target,
-        target.tr(
-          'Appearance preference was not saved. This session keeps your choice.',
-        ),
+        target.l10n.appearancePreferenceNotSavedSessionKeepsChoice,
         id: _appearanceSaveNotice,
         kind: FeedbackKind.warning,
       );
@@ -85,8 +83,9 @@ class _MBSketchAppState extends State<MBSketchApp> {
       builder: (context, choice) => BlocBuilder<LanguageCubit, LanguageState>(
         builder: (context, state) => MaterialApp(
           locale: Locale(state.code),
-          supportedLocales: const [Locale('en'), Locale('ar')],
+          supportedLocales: AppLocalizations.supportedLocales,
           localizationsDelegates: const [
+            AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,

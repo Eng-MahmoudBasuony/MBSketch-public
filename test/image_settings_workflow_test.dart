@@ -1,3 +1,5 @@
+import 'support/arb_catalog.dart';
+
 // Characterizes the original real EditorWindow image-settings consumer.
 
 import 'package:flutter/material.dart';
@@ -16,7 +18,7 @@ class ImageSettingsFixture {
   dynamic get editor => base.editor;
   WidgetTester get tester => base.tester;
   Graphic get image => base.value();
-  String tr(String key) => window.tr(key) as String;
+  String tr(String key) => expectedUiText(window.context as BuildContext, key);
   Finder get dialog => find.byType(ImageElementDialog);
   Finder get button => find.descendant(
     of: find.byKey(const ValueKey('layer-inspector-selected')),

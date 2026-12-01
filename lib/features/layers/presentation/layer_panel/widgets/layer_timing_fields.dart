@@ -1,3 +1,4 @@
+import 'package:mbsketch/l10n/app_strings.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../design_system/presentation/fields/numeric_field.dart';
@@ -23,7 +24,7 @@ class LayerTimingFields extends StatelessWidget {
       Expanded(
         child: NumericField(
           key: const ValueKey('Delay (s)'),
-          label: 'Delay (s)',
+          label: context.l10n.delayS,
           value: delay,
           onChanged: onDelayChanged,
         ),
@@ -32,7 +33,7 @@ class LayerTimingFields extends StatelessWidget {
       Expanded(
         child: NumericField(
           key: const ValueKey('Duration (s)'),
-          label: 'Duration (s)',
+          label: context.l10n.durationS,
           value: duration,
           onChanged: onDurationChanged,
         ),

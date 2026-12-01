@@ -19,7 +19,7 @@ class VideoTrackingTargetMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => PopupMenuButton<String>(
-    tooltip: context.tr('Review saved tracking'),
+    tooltip: context.l10n.reviewSavedTracking,
     enabled: enabled && document.targets.isNotEmpty,
     icon: const Icon(Icons.manage_search),
     onSelected: onReview,
@@ -27,7 +27,7 @@ class VideoTrackingTargetMenu extends StatelessWidget {
       for (var index = 0; index < document.targets.length; index++)
         PopupMenuItem(
           value: document.targets[index].id,
-          child: Text('${context.tr('Tracking target')} ${index + 1}'),
+          child: Text('${context.l10n.trackingTarget} ${index + 1}'),
         ),
     ],
   );

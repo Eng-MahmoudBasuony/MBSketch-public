@@ -63,9 +63,7 @@ class _CustomHandAlignmentState extends State<CustomHandAlignment> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const LText(
-          'Click the pen tip in the image to align it with the drawing.',
-        ),
+        const LText(AppString.clickPenTipImageAlignItDrawing),
         const SizedBox(height: 8),
         if (bytes != null && aspect != null)
           SizedBox(
@@ -75,7 +73,7 @@ class _CustomHandAlignmentState extends State<CustomHandAlignment> {
                 aspectRatio: aspect!,
                 child: LayoutBuilder(
                   builder: (context, bounds) => Semantics(
-                    label: context.tr('Pen tip alignment'),
+                    label: context.l10n.penTipAlignment,
                     child: GestureDetector(
                       onTapDown: (details) => widget.onChanged(
                         CustomHandPlacement(
@@ -141,7 +139,7 @@ class _CustomHandAlignmentState extends State<CustomHandAlignment> {
         ),
         Row(
           children: [
-            const Expanded(child: LText('Imported hand size')),
+            const Expanded(child: LText(AppString.importedHandSize)),
             Text('${(value.scale * 100).round()}%'),
           ],
         ),
@@ -162,7 +160,7 @@ class _CustomHandAlignmentState extends State<CustomHandAlignment> {
           alignment: AlignmentDirectional.centerEnd,
           child: TextButton(
             onPressed: () => widget.onChanged(CustomHandPlacement.legacy),
-            child: const LText('Reset hand alignment'),
+            child: const LText(AppString.resetHandAlignment),
           ),
         ),
       ],
@@ -180,7 +178,7 @@ class _CustomHandAlignmentState extends State<CustomHandAlignment> {
     validator: (text) {
       final parsed = double.tryParse(text ?? '');
       if (parsed == null || !parsed.isFinite || parsed < 0 || parsed > 100) {
-        return context.tr('Enter a percentage from 0 to 100.');
+        return context.l10n.enterPercentage0100;
       }
       return null;
     },

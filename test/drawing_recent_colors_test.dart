@@ -1,3 +1,5 @@
+import 'support/arb_catalog.dart';
+
 import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -12,7 +14,6 @@ import 'package:mbsketch/features/drawing/application/drawing_recent_colors_cubi
 import 'package:mbsketch/features/drawing/domain/drawing_stroke.dart';
 import 'package:mbsketch/features/drawing/presentation/drawing_canvas/widgets/drawing_toolbar.dart';
 import 'package:mbsketch/features/drawing/data/drawing_recent_colors_store.dart';
-import 'package:mbsketch/l10n/app_strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
@@ -192,7 +193,7 @@ void main() {
         }
         final snapshot = GlobalKey();
         String tr(String s) =>
-            config.locale == 'ar' ? arabicStrings[s] ?? s : s;
+            config.locale == 'ar' ? arbArabicStrings[s] ?? s : s;
         await tester.pumpWidget(
           RepaintBoundary(
             key: snapshot,

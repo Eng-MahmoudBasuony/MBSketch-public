@@ -1,3 +1,5 @@
+import 'support/arb_catalog.dart';
+
 import 'support/legacy_demo_project.dart';
 
 import 'dart:async';
@@ -9,7 +11,6 @@ import 'package:shared_preferences_platform_interface/in_memory_shared_preferenc
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 import 'package:mbsketch/app/bootstrap/mbsketch_app.dart';
 import 'package:mbsketch/features/appearance/application/language_cubit.dart';
-import 'package:mbsketch/l10n/app_strings.dart';
 import 'package:mbsketch/features/timeline_view/presentation/timeline/widgets/timeline_strip.dart';
 import 'package:mbsketch/core/rendering/renderer.dart';
 
@@ -54,30 +55,25 @@ void main() {
     expect(cubit.state.code, 'ar');
     await cubit.close();
   });
-  test('static localized text has Arabic dictionary entries', () {
-    final sources = Directory('lib')
-        .listSync(recursive: true, followLinks: false)
-        .whereType<File>()
-        .where((file) => file.path.endsWith('.dart'))
-        .toList();
-    expect(sources, isNotEmpty, reason: 'The localization scan needs sources.');
-    final checkedKeys = <String>{};
-    for (final file in sources) {
-      for (final match in RegExp(
-        r"LText\(\s*'([^'\n]*)'",
-      ).allMatches(file.readAsStringSync())) {
-        final key = match[1]!;
-        if (key == 'MBSketch') continue;
-        checkedKeys.add(key);
-        expect(
-          arabicStrings.containsKey(key),
-          isTrue,
-          reason: 'Missing $key in ${file.path}',
-        );
-      }
-    }
-    expect(checkedKeys, containsAll(['Project Settings', 'Cancel', 'Done']));
-    expect(arabicStrings['Done'], 'تم');
+  test('static UI and authored ARB catalogs use generated localization', () {
+    final result = Process.runSync('python3', [
+      'tool/localization/check_localization.py',
+    ]);
+    expect(result.exitCode, 0, reason: '${result.stdout}\n${result.stderr}');
+    final generated = Process.runSync('python3', [
+      'tool/localization/generate_message_adapter.py',
+      '--check',
+    ]);
+    expect(
+      generated.exitCode,
+      0,
+      reason: '${generated.stdout}\n${generated.stderr}',
+    );
+    expect(
+      arbArabicStrings.keys,
+      containsAll(['Project Settings', 'Cancel', 'Done']),
+    );
+    expect(arbArabicStrings['Done'], 'تم');
   });
   testWidgets(
     'Arabic mirrors interface but preserves timeline direction and project content',

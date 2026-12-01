@@ -1,3 +1,5 @@
+import 'support/arb_catalog.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -11,7 +13,6 @@ import 'package:mbsketch/features/audio_leveling/application/audio_leveling_cubi
 import 'package:mbsketch/features/audio_leveling/data/loudness_engine.dart';
 import 'package:mbsketch/features/audio_leveling/presentation/audio_leveling/audio_leveling_dialog.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:mbsketch/l10n/app_strings.dart';
 
 import 'support/async_test_driver.dart';
 
@@ -282,7 +283,7 @@ void main() {
         if (size.height >= 700) {
           expect(find.byIcon(Icons.equalizer), findsOneWidget);
         }
-        String tr(String key) => arabic ? arabicStrings[key]! : key;
+        String tr(String key) => arabic ? arbArabicStrings[key]! : key;
         final apply = find.widgetWithText(FilledButton, tr('Apply'));
         Future<void> showFooter() async {
           if (size.height < 700) {

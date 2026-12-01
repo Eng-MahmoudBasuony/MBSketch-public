@@ -97,7 +97,7 @@ class _ProjectSettingsDialogState extends State<ProjectSettingsDialog> {
       builder: (ctx) => BlocBuilder<ProjectSettingsCubit, ProjectSettingsDraft>(
         bloc: widget.cubit,
         builder: (ctx, draft) => SettingsDialog(
-          title: const LText('Drawing background'),
+          title: const LText(AppString.drawingBackground),
           content: SingleChildScrollView(
             child: SizedBox(
               width: 460,
@@ -112,7 +112,7 @@ class _ProjectSettingsDialogState extends State<ProjectSettingsDialog> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const LText('Done'),
+              child: const LText(AppString.done),
             ),
           ],
         ),
@@ -227,9 +227,9 @@ class _ProjectSettingsDialogState extends State<ProjectSettingsDialog> {
         ),
       );
       return SettingsWorkspace(
-        title: 'Project Settings',
+        title: context.l10n.projectSettings,
         error: draft.error,
-        subtitle: 'Set up your video and board appearance before export.',
+        subtitle: context.l10n.setUpVideoBoardAppearanceBeforeExport,
         onClose: () => Navigator.pop(context),
         onReset: widget.cubit.restoreDefaults,
         onSave: () {
@@ -331,7 +331,7 @@ class _SectionNavigation extends StatelessWidget {
             child: TextButton.icon(
               onPressed: () => onSelect(section),
               icon: Icon(icon, size: 24),
-              label: Text(context.tr(label)),
+              label: Text(context.localizeMessage(label)),
               style: TextButton.styleFrom(
                 alignment: AlignmentDirectional.centerStart,
                 foregroundColor: selected == section

@@ -17,7 +17,7 @@ class LibraryItemMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AppMenuButton<String>(
-    tooltip: context.tr('Manage {name}', {'name': name}),
+    tooltip: context.l10n.manage(name),
     onSelected: (action) async {
       if (action == 'delete') {
         await onDelete();
@@ -30,8 +30,8 @@ class LibraryItemMenu extends StatelessWidget {
       }
     },
     itemBuilder: (_) => [
-      AppMenuItem(value: 'rename', child: LText('Rename')),
-      AppMenuItem(value: 'delete', child: LText('Delete')),
+      AppMenuItem(value: 'rename', child: LText(AppString.rename)),
+      AppMenuItem(value: 'delete', child: LText(AppString.delete)),
     ],
   );
 }
@@ -60,24 +60,24 @@ class _RenameDialogState extends State<_RenameDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: const LText('Rename library item'),
+    title: const LText(AppString.renameLibraryItem),
     content: Form(
       key: form,
       child: TextFormField(
         controller: controller,
         autofocus: true,
-        decoration: InputDecoration(labelText: context.tr('Name')),
+        decoration: InputDecoration(labelText: context.l10n.name),
         validator: (value) =>
-            (value ?? '').trim().isEmpty ? context.tr('Enter a name') : null,
+            (value ?? '').trim().isEmpty ? context.l10n.enterName : null,
         onFieldSubmitted: (_) => save(),
       ),
     ),
     actions: [
       TextButton(
         onPressed: () => Navigator.of(context).pop(),
-        child: const LText('Cancel'),
+        child: const LText(AppString.cancel),
       ),
-      FilledButton(onPressed: save, child: const LText('Save')),
+      FilledButton(onPressed: save, child: const LText(AppString.save)),
     ],
   );
 }

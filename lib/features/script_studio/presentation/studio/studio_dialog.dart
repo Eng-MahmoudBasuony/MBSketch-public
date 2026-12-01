@@ -175,7 +175,7 @@ class _StudioDialogState extends State<StudioDialog> {
       if (mounted) {
         AppFeedback.show(
           context,
-          context.tr('Unable to open this font file.'),
+          context.l10n.unableOpenFontFile,
           kind: FeedbackKind.error,
         );
       }
@@ -188,7 +188,7 @@ class _StudioDialogState extends State<StudioDialog> {
     final common = title ? design.titleFont : design.bodyFont;
     final id = title ? 'title' : 'body';
     String name(StudioTextFont font) =>
-        font.automatic ? context.tr('Automatic by text language') : font.name;
+        font.automatic ? context.l10n.automaticByTextLanguage : font.name;
     Widget choose(StudioTextFont font, {bool? arabic}) => OutlinedButton.icon(
       key: ValueKey(
         'studio-$id-${arabic == null
@@ -202,11 +202,7 @@ class _StudioDialogState extends State<StudioDialog> {
         arabic == null ? Icons.font_download_outlined : Icons.translate,
       ),
       label: Text(
-        '${context.tr(arabic == null
-            ? (title ? 'Title font' : 'Body font')
-            : arabic
-            ? 'Arabic font'
-            : 'English font')}: ${name(font)}',
+        '${(arabic == null ? ((title ? context.l10n.titleFont : context.l10n.bodyFont)) : (arabic ? context.l10n.arabicFont : context.l10n.englishFont))}: ${name(font)}',
       ),
     );
     return Column(
@@ -218,7 +214,7 @@ class _StudioDialogState extends State<StudioDialog> {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Text(
-              context.tr(title ? 'Title font' : 'Body font'),
+              (title ? context.l10n.titleFont : context.l10n.bodyFont),
               style: Theme.of(context).textTheme.titleSmall,
             ),
             DropdownButton<bool>(
@@ -227,11 +223,11 @@ class _StudioDialogState extends State<StudioDialog> {
               items: [
                 DropdownMenuItem(
                   value: false,
-                  child: Text(context.tr('One font for both languages')),
+                  child: Text(context.l10n.oneFontBothLanguages),
                 ),
                 DropdownMenuItem(
                   value: true,
-                  child: Text(context.tr('Separate Arabic and English fonts')),
+                  child: Text(context.l10n.separateArabicEnglishFonts),
                 ),
               ],
               onChanged: s.busy
@@ -270,9 +266,7 @@ class _StudioDialogState extends State<StudioDialog> {
           Padding(
             padding: const EdgeInsets.only(top: 6),
             child: Text(
-              context.tr(
-                'Mixed text uses each language font within the same editable text.',
-              ),
+              context.l10n.mixedTextUsesEachLanguageFontWithinSameEditableText,
             ),
           ),
       ],
@@ -287,7 +281,7 @@ class _StudioDialogState extends State<StudioDialog> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              context.tr('Text and drawing style'),
+              context.l10n.textDrawingStyle,
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 8),
@@ -306,11 +300,11 @@ class _StudioDialogState extends State<StudioDialog> {
                   items: [
                     DropdownMenuItem(
                       value: classicStudioStyle,
-                      child: Text(context.tr('Classic line art')),
+                      child: Text(context.l10n.classicLineArt),
                     ),
                     DropdownMenuItem(
                       value: sketchStudioStyle,
-                      child: Text(context.tr('Colored sketchnote')),
+                      child: Text(context.l10n.coloredSketchnote),
                     ),
                   ],
                   onChanged: s.busy
@@ -328,15 +322,15 @@ class _StudioDialogState extends State<StudioDialog> {
             ),
             const SizedBox(height: 8),
             Text(
-              context.tr(
-                'Fonts affect editable text only. Drawings keep their own shapes and colors.',
-              ),
+              context
+                  .l10n
+                  .fontsAffectEditableTextOnlyDrawingsKeepTheirOwnShapesColors,
             ),
             if (s.document.design.style == sketchStudioStyle)
               Text(
-                context.tr(
-                  'Clean board, connected visual ideas, dark ink and restrained pastel fills. Review every scene before approval.',
-                ),
+                context
+                    .l10n
+                    .cleanBoardConnectedVisualIdeasDarkInkRestrainedPastelFillsReviewEvery,
               ),
             const SizedBox(height: 8),
             DesignProfilePicker(
@@ -373,7 +367,7 @@ class _StudioDialogState extends State<StudioDialog> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              context.tr('Composition review'),
+              context.l10n.compositionReview,
               style: Theme.of(context).textTheme.titleSmall,
             ),
             DropdownButton<String>(
@@ -384,14 +378,12 @@ class _StudioDialogState extends State<StudioDialog> {
                 for (final layout in studioLayouts)
                   DropdownMenuItem(
                     value: layout,
-                    child: Text(
-                      context.tr(switch (layout) {
-                        'hub' => 'Central idea and branches',
-                        'process' => 'Sequential steps',
-                        'comparison' => 'Two-column comparison',
-                        _ => 'Custom layout',
-                      }),
-                    ),
+                    child: Text(switch (layout) {
+                      'hub' => context.l10n.centralIdeaBranches,
+                      'process' => context.l10n.sequentialSteps,
+                      'comparison' => context.l10n.twoColumnComparison,
+                      _ => context.l10n.customLayout,
+                    }),
                   ),
               ],
               onChanged:
@@ -403,11 +395,12 @@ class _StudioDialogState extends State<StudioDialog> {
                     },
             ),
             Text(
-              context.tr(
-                'Check the focal idea, readable captions and meaningful connections before approval.',
-              ),
+              context
+                  .l10n
+                  .checkFocalIdeaReadableCaptionsMeaningfulConnectionsBeforeApproval,
             ),
-            for (final issue in issues) Text('• ${context.tr(issue)}'),
+            for (final issue in issues)
+              Text('• ${context.localizeMessage(issue)}'),
             TextButton.icon(
               key: const ValueKey('studio-improve-composition'),
               onPressed: state.busy
@@ -419,7 +412,7 @@ class _StudioDialogState extends State<StudioDialog> {
                       'Fix these review findings: ${issues.join(' ')}. Do not invent facts or additional claims.',
                     ),
               icon: const Icon(Icons.auto_fix_high),
-              label: Text(context.tr('Improve this composition')),
+              label: Text(context.l10n.improveComposition),
             ),
           ],
         ),
@@ -448,20 +441,20 @@ class _StudioDialogState extends State<StudioDialog> {
       final yes = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: Text(context.tr('Replace this draft plan?')),
+          title: Text(context.l10n.replaceDraftPlan),
           content: Text(
-            context.tr(
-              'A new plan replaces these draft scenes after successful generation. Approved library drawings and your project stay available.',
-            ),
+            context
+                .l10n
+                .newPlanReplacesDraftScenesAfterSuccessfulGenerationApprovedLibraryDrawingsProject,
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: Text(context.tr('Cancel')),
+              child: Text(context.l10n.cancel),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: Text(context.tr('Create new plan')),
+              child: Text(context.l10n.createNewPlan),
             ),
           ],
         ),
@@ -489,12 +482,12 @@ class _StudioDialogState extends State<StudioDialog> {
     final result = await showDialog<StudioAsset>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(context.tr('Choose an approved drawing')),
+        title: Text(context.l10n.chooseApprovedDrawing),
         content: SizedBox(
           width: 520,
           height: 420,
           child: values.isEmpty
-              ? Text(context.tr('No approved drawings yet.'))
+              ? Text(context.l10n.noApprovedDrawingsYet)
               : ListView.builder(
                   itemCount: values.length,
                   itemBuilder: (context, i) {
@@ -510,7 +503,9 @@ class _StudioDialogState extends State<StudioDialog> {
                             ? a.element.nameAr
                             : a.element.name,
                       ),
-                      subtitle: Text(context.tr(a.element.category)),
+                      subtitle: Text(
+                        context.localizeMessage(a.element.category),
+                      ),
                       onTap: () => Navigator.pop(context, a),
                     );
                   },
@@ -519,7 +514,7 @@ class _StudioDialogState extends State<StudioDialog> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(context.tr('Close')),
+            child: Text(context.l10n.close),
           ),
         ],
       ),
@@ -532,24 +527,24 @@ class _StudioDialogState extends State<StudioDialog> {
     final instruction = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(context.tr('Redraw this element')),
+        title: Text(context.l10n.redrawElement),
         content: TextField(
           controller: input,
           maxLength: 1000,
           minLines: 2,
           maxLines: 5,
           decoration: InputDecoration(
-            labelText: context.tr('Describe the drawing change'),
+            labelText: context.l10n.describeDrawingChange,
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(context.tr('Cancel')),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, input.text),
-            child: Text(context.tr('Generate revised drawing')),
+            child: Text(context.l10n.generateRevisedDrawing),
           ),
         ],
       ),
@@ -580,7 +575,7 @@ class _StudioDialogState extends State<StudioDialog> {
           child: Scaffold(
             appBar: AppBar(
               automaticallyImplyLeading: false,
-              title: Text(context.tr('Script studio')),
+              title: Text(context.l10n.scriptStudio),
               actions: [
                 if (!kIsWeb)
                   TextButton.icon(
@@ -617,19 +612,19 @@ class _StudioDialogState extends State<StudioDialog> {
                               if (context.mounted) {
                                 AppFeedback.show(
                                   context,
-                                  context.tr(
-                                    'Unable to open visual reference studio. Your project is unchanged.',
-                                  ),
+                                  context
+                                      .l10n
+                                      .unableOpenVisualReferenceStudioProjectUnchanged,
                                   kind: FeedbackKind.error,
                                 );
                               }
                             }
                           },
                     icon: const Icon(Icons.palette_outlined),
-                    label: Text(context.tr('Visual reference studio')),
+                    label: Text(context.l10n.visualReferenceStudio),
                   ),
                 IconButton(
-                  tooltip: context.tr('Close'),
+                  tooltip: context.l10n.close,
                   onPressed: s.busy ? null : _close,
                   icon: const Icon(Icons.close),
                 ),
@@ -663,11 +658,9 @@ class _StudioDialogState extends State<StudioDialog> {
                                   : Icons.link,
                             ),
                             label: Text(
-                              context.tr(
-                                s.connection.signedIn
-                                    ? 'Refresh connection'
-                                    : 'Connect Codex',
-                              ),
+                              (s.connection.signedIn
+                                  ? context.l10n.refreshConnection
+                                  : context.l10n.connectCodex),
                             ),
                           ),
                           if (!s.connection.signedIn)
@@ -676,29 +669,25 @@ class _StudioDialogState extends State<StudioDialog> {
                                   s.busy || s.loginPending || s.connecting
                                   ? null
                                   : cubit.login,
-                              child: Text(context.tr('Sign in with ChatGPT')),
+                              child: Text(context.l10n.signChatGpt),
                             ),
                           if (s.connection.signedIn) ...[
                             Text(
-                              context.tr('Signed in as {account}', {
-                                'account': s.connection.email.isEmpty
+                              context.l10n.signedAs(
+                                s.connection.email.isEmpty
                                     ? 'ChatGPT'
                                     : s.connection.email,
-                              }),
+                              ),
                             ),
                             if (s.connection.plan.isNotEmpty)
-                              Text(
-                                context.tr('Plan: {plan}', {
-                                  'plan': s.connection.plan,
-                                }),
-                              ),
+                              Text(context.l10n.plan(s.connection.plan)),
                             TextButton(
                               onPressed: s.busy ? null : cubit.logout,
-                              child: Text(context.tr('Sign out')),
+                              child: Text(context.l10n.signOut),
                             ),
                           ],
                           if (s.connection.models.isNotEmpty)
-                            Text(context.tr('Model')),
+                            Text(context.l10n.model),
                           if (s.connection.models.isNotEmpty)
                             DropdownButton<String>(
                               key: const ValueKey('studio-model'),
@@ -717,7 +706,7 @@ class _StudioDialogState extends State<StudioDialog> {
                             Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Text(context.tr('Reasoning effort')),
+                                Text(context.l10n.reasoningEffort),
                                 const SizedBox(width: 8),
                                 DropdownButton<String>(
                                   key: const ValueKey('studio-effort'),
@@ -727,12 +716,18 @@ class _StudioDialogState extends State<StudioDialog> {
                                         in s.connection.efforts[s.model]!)
                                       DropdownMenuItem(
                                         value: effort,
-                                        child: Text(
-                                          context.tr('effort.$effort') ==
-                                                  'effort.$effort'
-                                              ? effort
-                                              : context.tr('effort.$effort'),
-                                        ),
+                                        child: Text(switch (effort) {
+                                          'none' => context.l10n.effortNone,
+                                          'minimal' =>
+                                            context.l10n.effortMinimal,
+                                          'low' => context.l10n.effortLow,
+                                          'medium' => context.l10n.effortMedium,
+                                          'high' => context.l10n.effortHigh,
+                                          'xhigh' => context.l10n.effortXhigh,
+                                          'max' => context.l10n.effortMax,
+                                          'ultra' => context.l10n.effortUltra,
+                                          _ => effort,
+                                        }),
                                       ),
                                   ],
                                   onChanged: s.busy
@@ -746,19 +741,16 @@ class _StudioDialogState extends State<StudioDialog> {
                               ],
                             ),
                           Text(
-                            context.tr(
-                              'Tokens this session: {input} in / {output} out',
-                              {
-                                'input': s.inputTokens,
-                                'output': s.outputTokens,
-                              },
+                            context.l10n.tokensSessionOut(
+                              s.inputTokens,
+                              s.outputTokens,
                             ),
                           ),
                           if (s.busy)
                             TextButton.icon(
                               onPressed: cubit.cancel,
                               icon: const Icon(Icons.stop),
-                              label: Text(context.tr('Stop')),
+                              label: Text(context.l10n.stop),
                             ),
                         ],
                       ),
@@ -773,7 +765,7 @@ class _StudioDialogState extends State<StudioDialog> {
                     ),
                     child: Semantics(
                       liveRegion: true,
-                      child: Text(context.tr(s.message)),
+                      child: Text(context.localizeMessage(s.message)),
                     ),
                   ),
                 Padding(
@@ -787,7 +779,7 @@ class _StudioDialogState extends State<StudioDialog> {
                         (2, 'Approved library'),
                       ])
                         ChoiceChip(
-                          label: Text(context.tr(item.$2)),
+                          label: Text(context.localizeMessage(item.$2)),
                           selected: _page == item.$1,
                           onSelected: (_) => setState(() => _page = item.$1),
                         ),
@@ -802,9 +794,7 @@ class _StudioDialogState extends State<StudioDialog> {
                               ? const CircularProgressIndicator()
                               : FilledButton(
                                   onPressed: cubit.load,
-                                  child: Text(
-                                    context.tr('Retry loading drafts'),
-                                  ),
+                                  child: Text(context.l10n.retryLoadingDrafts),
                                 ),
                         )
                       : switch (_page) {
@@ -814,16 +804,16 @@ class _StudioDialogState extends State<StudioDialog> {
                               _designControls(s),
                               const SizedBox(height: 16),
                               Text(
-                                context.tr(
-                                  'Plan first, reuse approved drawings, then generate only what is missing.',
-                                ),
+                                context
+                                    .l10n
+                                    .planFirstReuseApprovedDrawingsThenGenerateOnlyWhatMissing,
                                 style: Theme.of(context).textTheme.titleLarge,
                               ),
                               const SizedBox(height: 12),
                               Text(
-                                context.tr(
-                                  'Codex receives your script, brief and matching library descriptions when you generate. Uses your ChatGPT account limits; no API key is used.',
-                                ),
+                                context
+                                    .l10n
+                                    .codexReceivesScriptBriefMatchingLibraryDescriptionsWhenYouGenerateUsesChat,
                               ),
                               const SizedBox(height: 16),
                               TextField(
@@ -834,7 +824,7 @@ class _StudioDialogState extends State<StudioDialog> {
                                 maxLength: 24000,
                                 onChanged: _inputChanged,
                                 decoration: InputDecoration(
-                                  labelText: context.tr('Video script'),
+                                  labelText: context.l10n.videoScript,
                                   alignLabelWithHint: true,
                                   border: const OutlineInputBorder(),
                                 ),
@@ -848,19 +838,21 @@ class _StudioDialogState extends State<StudioDialog> {
                                 maxLength: 2000,
                                 onChanged: _inputChanged,
                                 decoration: InputDecoration(
-                                  labelText: context.tr(
-                                    'Audience, style and recurring characters',
-                                  ),
+                                  labelText: context
+                                      .l10n
+                                      .audienceStyleRecurringCharacters,
                                   border: const OutlineInputBorder(),
                                 ),
                               ),
                               const SizedBox(height: 12),
                               Text(
-                                context.tr(
-                                  s.document.design.style == sketchStudioStyle
-                                      ? 'Colored sketchnote · editable text and SVG · colors appear on completion'
-                                      : 'Whiteboard Classic · editable SVG drawings · original colors appear on completion',
-                                ),
+                                (s.document.design.style == sketchStudioStyle
+                                    ? context
+                                          .l10n
+                                          .coloredSketchnoteEditableTextSvgColorsAppearOnCompletion
+                                    : context
+                                          .l10n
+                                          .whiteboardClassicEditableSvgDrawingsOriginalColorsAppearOnCompletion),
                               ),
                               const SizedBox(height: 16),
                               Align(
@@ -868,7 +860,7 @@ class _StudioDialogState extends State<StudioDialog> {
                                 child: FilledButton.icon(
                                   onPressed: s.busy ? null : _plan,
                                   icon: const Icon(Icons.auto_awesome_outlined),
-                                  label: Text(context.tr('Plan scenes')),
+                                  label: Text(context.l10n.planScenes),
                                 ),
                               ),
                             ],
@@ -877,9 +869,7 @@ class _StudioDialogState extends State<StudioDialog> {
                             scene == null
                                 ? Center(
                                     child: Text(
-                                      context.tr(
-                                        'Start with your script to plan scenes.',
-                                      ),
+                                      context.l10n.startScriptPlanScenes,
                                     ),
                                   )
                                 : LayoutBuilder(
@@ -953,9 +943,9 @@ class _StudioDialogState extends State<StudioDialog> {
                                                     24,
                                                   ),
                                                   child: Text(
-                                                    context.tr(
-                                                      'This scene has missing drawings. Generate them or choose approved library assets.',
-                                                    ),
+                                                    context
+                                                        .l10n
+                                                        .sceneHasMissingDrawingsGenerateThemChooseApprovedLibraryAssets,
                                                   ),
                                                 ),
                                               ),
@@ -975,9 +965,9 @@ class _StudioDialogState extends State<StudioDialog> {
                                                     Icons.draw_outlined,
                                                   ),
                                                   label: Text(
-                                                    context.tr(
-                                                      'Generate missing drawings',
-                                                    ),
+                                                    context
+                                                        .l10n
+                                                        .generateMissingDrawings,
                                                   ),
                                                 ),
                                                 OutlinedButton.icon(
@@ -994,14 +984,12 @@ class _StudioDialogState extends State<StudioDialog> {
                                                       : cubit.approveScene,
                                                   icon: const Icon(Icons.check),
                                                   label: Text(
-                                                    context.tr(
-                                                      s.document.approved
-                                                              .contains(
-                                                                scene.id,
-                                                              )
-                                                          ? 'Approved'
-                                                          : 'Approve scene and save drawings',
-                                                    ),
+                                                    (s.document.approved
+                                                            .contains(scene.id)
+                                                        ? context.l10n.approved
+                                                        : context
+                                                              .l10n
+                                                              .approveSceneSaveDrawings),
                                                   ),
                                                 ),
                                               ],
@@ -1042,24 +1030,31 @@ class _StudioDialogState extends State<StudioDialog> {
                                                       : entry.$2.name,
                                                 ),
                                                 subtitle: Text(
-                                                  context.tr(
-                                                    entry.$2.isText
-                                                        ? 'Editable text'
-                                                        : s.library.any(
-                                                            (a) =>
-                                                                a.id ==
-                                                                entry
-                                                                    .$2
-                                                                    .assetId,
-                                                          )
-                                                        ? 'Reused from library'
-                                                        : s.document.assetFor(
-                                                                entry.$2,
-                                                              ) !=
-                                                              null
-                                                        ? 'Draft drawing'
-                                                        : 'New drawing needed',
-                                                  ),
+                                                  (entry.$2.isText
+                                                      ? context
+                                                            .l10n
+                                                            .editableText
+                                                      : (s.library.any(
+                                                              (a) =>
+                                                                  a.id ==
+                                                                  entry
+                                                                      .$2
+                                                                      .assetId,
+                                                            )
+                                                            ? context
+                                                                  .l10n
+                                                                  .reusedLibrary
+                                                            : (s.document.assetFor(
+                                                                        entry
+                                                                            .$2,
+                                                                      ) !=
+                                                                      null
+                                                                  ? context
+                                                                        .l10n
+                                                                        .draftDrawing
+                                                                  : context
+                                                                        .l10n
+                                                                        .newDrawingNeeded))),
                                                 ),
                                                 trailing: entry.$2.isText
                                                     ? null
@@ -1068,9 +1063,9 @@ class _StudioDialogState extends State<StudioDialog> {
                                                             MainAxisSize.min,
                                                         children: [
                                                           IconButton(
-                                                            tooltip: context.tr(
-                                                              'Choose an approved drawing',
-                                                            ),
+                                                            tooltip: context
+                                                                .l10n
+                                                                .chooseApprovedDrawing,
                                                             onPressed: s.busy
                                                                 ? null
                                                                 : () =>
@@ -1084,9 +1079,9 @@ class _StudioDialogState extends State<StudioDialog> {
                                                             ),
                                                           ),
                                                           IconButton(
-                                                            tooltip: context.tr(
-                                                              'Redraw this element',
-                                                            ),
+                                                            tooltip: context
+                                                                .l10n
+                                                                .redrawElement,
                                                             onPressed: s.busy
                                                                 ? null
                                                                 : () => _redraw(
@@ -1106,9 +1101,9 @@ class _StudioDialogState extends State<StudioDialog> {
                                               enabled: !s.busy,
                                               maxLength: 1000,
                                               decoration: InputDecoration(
-                                                labelText: context.tr(
-                                                  'Describe a change to this scene',
-                                                ),
+                                                labelText: context
+                                                    .l10n
+                                                    .describeChangeScene,
                                               ),
                                             ),
                                             Align(
@@ -1126,9 +1121,7 @@ class _StudioDialogState extends State<StudioDialog> {
                                                   Icons.edit_outlined,
                                                 ),
                                                 label: Text(
-                                                  context.tr(
-                                                    'Revise this scene only',
-                                                  ),
+                                                  context.l10n.reviseSceneOnly,
                                                 ),
                                               ),
                                             ),
@@ -1161,9 +1154,8 @@ class _StudioDialogState extends State<StudioDialog> {
                                 controller: librarySearch,
                                 onChanged: (_) => setState(() {}),
                                 decoration: InputDecoration(
-                                  labelText: context.tr(
-                                    'Search names, categories and tags',
-                                  ),
+                                  labelText:
+                                      context.l10n.searchNamesCategoriesTags,
                                   prefixIcon: const Icon(Icons.search),
                                 ),
                               ),
@@ -1172,13 +1164,11 @@ class _StudioDialogState extends State<StudioDialog> {
                                 child: TextButton.icon(
                                   onPressed: s.busy ? null : cubit.openLibrary,
                                   icon: const Icon(Icons.folder_open),
-                                  label: Text(
-                                    context.tr('Open library folder'),
-                                  ),
+                                  label: Text(context.l10n.openLibraryFolder),
                                 ),
                               ),
                               if (s.library.isEmpty)
-                                Text(context.tr('No approved drawings yet.')),
+                                Text(context.l10n.noApprovedDrawingsYet),
                               for (final a in searchAssets(
                                 cubit.availableAssets,
                                 librarySearch.text,
@@ -1200,7 +1190,7 @@ class _StudioDialogState extends State<StudioDialog> {
                                           : a.element.name,
                                     ),
                                     subtitle: Text(
-                                      '${a.model == 'built-in' ? context.tr('Built-in illustration') : context.tr(a.element.category)} · ${a.element.tags.join('، ')}',
+                                      '${a.model == 'built-in' ? context.l10n.builtIllustration : context.localizeMessage(a.element.category)} · ${a.element.tags.join('، ')}',
                                     ),
                                   ),
                                 ),
@@ -1217,9 +1207,9 @@ class _StudioDialogState extends State<StudioDialog> {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Text(
-                        context.tr('Approved scenes: {count}', {
-                          'count': s.document.approved.length,
-                        }),
+                        context.l10n.approvedSceneCount(
+                          s.document.approved.length,
+                        ),
                       ),
                       FilledButton.icon(
                         onPressed: s.busy || pending.isEmpty
@@ -1242,9 +1232,7 @@ class _StudioDialogState extends State<StudioDialog> {
                                 }
                               },
                         icon: const Icon(Icons.add_to_photos_outlined),
-                        label: Text(
-                          context.tr('Add approved scenes to project'),
-                        ),
+                        label: Text(context.l10n.addApprovedScenesProject),
                       ),
                     ],
                   ),

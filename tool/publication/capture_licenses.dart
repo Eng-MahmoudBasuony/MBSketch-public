@@ -5,10 +5,11 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:mbsketch/features/appearance/application/appearance_cubit.dart';
+import 'package:mbsketch/l10n/app_strings.dart';
 import 'package:mbsketch/features/app_info/presentation/app_info/app_info_page.dart';
+import 'package:mbsketch/features/app_info/data/app_info_repository.dart';
 import 'package:mbsketch/features/design_system/presentation/theme/mbsketch_themes.dart';
 
 void visit(Element node, void Function(Element) action) {
@@ -33,14 +34,19 @@ Future<void> capture(GlobalKey key, String path) async {
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final releases =
-      (jsonDecode(await rootBundle.loadString('assets/releases/history.json'))
-              as List)
-          .map((value) => ReleaseEntry.fromJson(value as Map<String, dynamic>))
-          .toList();
-  final output = await Directory(
-    '${Directory.systemTemp.path}/mbsketch-branding-qa',
-  ).create(recursive: true);
+  final repository = AppInfoRepository();
+  final installed = await repository.readInstalledVersion();
+  if (installed == null) {
+    throw StateError('Installed package metadata unavailable');
+  }
+  const expectedVersion = String.fromEnvironment('EXPECTED_APP_VERSION');
+  const expectedBuild = String.fromEnvironment('EXPECTED_APP_BUILD');
+  if ((expectedVersion.isNotEmpty && installed.version != expectedVersion) ||
+      (expectedBuild.isNotEmpty && installed.buildNumber != expectedBuild)) {
+    throw StateError('Unexpected installed package: ${installed.fullVersion}');
+  }
+  final releases = await repository.readReleaseHistory();
+  final output = await Directory.systemTemp.createTemp('mbsketch-branding-qa-');
   final checked = <String>[];
   try {
     for (final locale in ['en', 'ar']) {
@@ -52,8 +58,9 @@ Future<void> main() async {
             key: ValueKey(locale),
             debugShowCheckedModeBanner: false,
             locale: Locale(locale),
-            supportedLocales: const [Locale('en'), Locale('ar')],
+            supportedLocales: AppLocalizations.supportedLocales,
             localizationsDelegates: const [
+              AppLocalizations.delegate,
               GlobalMaterialLocalizations.delegate,
               GlobalWidgetsLocalizations.delegate,
               GlobalCupertinoLocalizations.delegate,
@@ -63,7 +70,11 @@ Future<void> main() async {
               locale,
               AppearancePalette.reference,
             ),
-            home: AppInfoPage(releases: releases, history: false),
+            home: AppInfoPage(
+              releases: releases,
+              installedVersion: installed,
+              history: false,
+            ),
           ),
         ),
       );
@@ -76,6 +87,10 @@ Future<void> main() async {
         throw StateError(
           'Upstream notice unexpectedly appears in product About branding',
         );
+      }
+      if (!texts.any((text) => text.endsWith(' ${installed.version}')) ||
+          !texts.any((text) => text.endsWith(' ${installed.buildNumber}'))) {
+        throw StateError('About does not show installed package metadata');
       }
       await capture(key, '${output.path}/about-$locale.png');
       ListTile? licenses;
@@ -113,19 +128,25 @@ Future<void> main() async {
       )) {
         throw StateError('Required source notice missing in licenses');
       }
+      if (!legal.contains(installed.fullVersion)) {
+        throw StateError('Licenses do not show installed package metadata');
+      }
       await capture(key, '${output.path}/licenses-$locale.png');
       checked.add(locale);
     }
     await File('${output.path}/validation.json').writeAsString(
       jsonEncode({
         'locales': checked,
-        'version': releases.first.version,
+        'installedVersion': installed.version,
+        'installedBuild': installed.buildNumber,
+        'catalogVersion': releases.firstOrNull?.version,
+        'catalogBuild': releases.firstOrNull?.build,
         'aboutUsesProductBranding': true,
         'sourceAttributionRetainedInLicenses': true,
       }),
     );
     stdout.writeln('Native branding and license checks passed: ${output.path}');
-    exit(0);
+    if (!const bool.fromEnvironment('MBSKETCH_REVIEW_HOLD')) exit(0);
   } catch (error, stack) {
     stderr.writeln('$error\n$stack');
     exit(1);
