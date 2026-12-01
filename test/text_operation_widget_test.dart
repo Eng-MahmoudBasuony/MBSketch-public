@@ -1,3 +1,4 @@
+import 'support/ui_golden_profile.dart';
 import 'support/legacy_demo_project.dart';
 import 'support/async_test_driver.dart';
 
@@ -18,6 +19,7 @@ void main() {
   // Global platform changes alter unrelated dialogs and native integration.
   setUp(() => rootBundle.clear());
   setUpAll(() async {
+    await initializeUiGoldenProfile();
     for (final font in [
       ('Inter', 'assets/fonts/Inter-Regular.ttf'),
       ('Tajawal', 'assets/fonts/Tajawal-Regular.ttf'),
@@ -120,7 +122,7 @@ void main() {
           await settleDialog();
           await expectLater(
             find.byType(MBSketchApp),
-            matchesGoldenFile('goldens/text-create-$language-$theme.png'),
+            matchesUiGoldenFile('goldens/text-create-$language-$theme.png'),
           );
           await tester.tap(find.text(language == 'ar' ? 'إلغاء' : 'Cancel'));
           await settleOperation(operation);
@@ -170,7 +172,7 @@ void main() {
           await settleDialog();
           await expectLater(
             find.byType(MBSketchApp),
-            matchesGoldenFile('goldens/text-edit-$language-$theme.png'),
+            matchesUiGoldenFile('goldens/text-edit-$language-$theme.png'),
           );
           await tester.tap(
             find.descendant(

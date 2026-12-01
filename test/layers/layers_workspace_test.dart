@@ -1,3 +1,4 @@
+import '../support/ui_golden_profile.dart';
 import '../support/async_test_driver.dart';
 import '../support/numeric_field_finder.dart';
 
@@ -24,6 +25,7 @@ void main() {
   // before checking debug invariants; touch targets have separate coverage.
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async {
+    await initializeUiGoldenProfile();
     for (final font in [
       ('Inter', 'assets/fonts/Inter-Regular.ttf'),
       ('Tajawal', 'assets/fonts/Tajawal-Regular.ttf'),
@@ -143,7 +145,7 @@ void main() {
               await tester.pumpAndSettle();
               await expectLater(
                 find.byKey(key),
-                matchesGoldenFile('../goldens/layers-$language-dark.png'),
+                matchesUiGoldenFile('../goldens/layers-$language-dark.png'),
               );
             }
             if (size.height > 500) {
@@ -198,7 +200,9 @@ void main() {
               if (brightness == Brightness.dark && size.width == 400) {
                 await expectLater(
                   find.byType(LayerMoveDialog),
-                  matchesGoldenFile('../goldens/layer-move-$language-dark.png'),
+                  matchesUiGoldenFile(
+                    '../goldens/layer-move-$language-dark.png',
+                  ),
                 );
               }
               await tester.tap(

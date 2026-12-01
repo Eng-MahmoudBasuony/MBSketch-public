@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "policy": "Exactly one qualified OS/SDK/ABI profile and one declared strict reference per image. No tolerance, try-both fallback, masking or skip. OS/SDK/font updates require explicit requalification.",
+  "renderer": {
+    "frameworkVersion": "3.47.9",
+    "frameworkRevision": "c197ca5199e9ee5661e865596c9c07294dfab51c",
+    "engineRevision": "89c39edfdfae2949f6806e4a315c0c08522238b7",
+    "engineContentHash": "9e025265bef30b838c0c1b68cad19decf97048f2",
+    "dartSdkVersion": "3.13.7"
+  },
+  "fontAssets": {
+    "assets/fonts/Inter-Regular.ttf": "40d692fce188e4471e2b3cba937be967878f631ad3ebbbdcd587687c7ebe0c82",
+    "assets/fonts/Tajawal-Regular.ttf": "6882892da3e03527d5db2bbab3b48bde6ef2e878a43f522d1a4eebda90010a19",
+    "assets/fonts/Outfit.ttf": "fc7287273e66929776e2ba54f144fe699080bec29f61bf649d70d871468aeade",
+    "fonts/MaterialIcons-Regular.otf": "d9865b671a09d683d13a863089d8825e0f61a37696ce5d7d448bc8023aa62453"
+  },
+  "masters": {
+    "layer-move-ar-dark.png": {
+      "path": "layer-move-ar-dark.png",
+      "sha256": "6608ab01a379a237a700e1d28084af88616566190144e82cf9893442cef673d2"
+    },
+    "layer-move-en-dark.png": {
+      "path": "layer-move-en-dark.png",
+      "sha256": "c4172378040dd63803b315a9edc6aa832078ee45d59ef60f9272aa5ea2ea43d8"
+    },
+    "layers-ar-dark.png": {
+      "path": "layers-ar-dark.png",
+      "sha256": "2a44b224980a674cfd589f6eb9c5541d41c06153caf66fcb20bb78f375eca95d"
+    },
+    "layers-en-dark.png": {
+      "path": "layers-en-dark.png",
+      "sha256": "192d9ac1adddb941021b840bae7297546bce825afc9c08a370a030a5ea9e891b"
+    },
+    "project-settings-ar-dark.png": {
+      "path": "project-settings-ar-dark.png",
+      "sha256": "7473700660b895f1c429f35d8dd3eb76a94fea8a01d5f1fd5c64fbaf8ee81aa1"
+    },
+    "project-settings-en-dark.png": {
+      "path": "project-settings-en-dark.png",
+      "sha256": "65e3da53b526e4551ddae84f2bb2c2b45498cc5800267b64c13c7ec44a907543"
+    },
+    "startup-ar-dark-1000.png": {
+      "path": "startup-ar-dark-1000.png",
+      "sha256": "48eb4512c7fd1b24ae0381d48db22530cd86773110dda19267c9a2144f051429"
+    },
+    "startup-ar-dark-360.png": {
+      "path": "startup-ar-dark-360.png",
+      "sha256": "6da1b3f705f89d159c5faae04057b7e8a818cd6e5b90772955bf3c1720afbba9"
+    },
+    "startup-ar-light-1000.png": {
+      "path": "startup-ar-light-1000.png",
+      "sha256": "48eb4512c7fd1b24ae0381d48db22530cd86773110dda19267c9a2144f051429"
+    },
+    "startup-ar-light-360.png": {
+      "path": "startup-ar-light-360.png",
+      "sha256": "6da1b3f705f89d159c5faae04057b7e8a818cd6e5b90772955bf3c1720afbba9"
+    },
+    "startup-en-dark-1000.png": {
+      "path": "startup-en-dark-1000.png",
+      "sha256": "e43b3a28cd18b284ffb904c61b98185c37245c7d23541507355600025d41a083"
+    },
+    "startup-en-dark-360.png": {
+      "path": "startup-en-dark-360.png",
+      "sha256": "18a3b417f664a603b8da06d94496fb39fc94c9de561f6700e6a8d4fff174299f"
+    },
+    "startup-en-light-1000.png": {
+      "path": "startup-en-light-1000.png",
+      "sha256": "e43b3a28cd18b284ffb904c61b98185c37245c7d23541507355600025d41a083"
+    },
+    "startup-en-light-360.png": {
+      "path": "startup-en-light-360.png",
+      "sha256": "18a3b417f664a603b8da06d94496fb39fc94c9de561f6700e6a8d4fff174299f"
+    },
+    "svg-import-ar.png": {
+      "path": "svg-import-ar.png",
+      "sha256": "44732acab6cddf38f8046443b0c27e2fc2e47f0756f44d4160d889950b4720db"
+    },
+    "svg-import-en.png": {
+      "path": "svg-import-en.png",
+      "sha256": "bf94843a542c82c340cb64cd4b22a626f2f4835f451b409ef8765ae65bbc54e1"
+    },
+    "text-create-ar-dark.png": {
+      "path": "text-create-ar-dark.png",
+      "sha256": "9ee8b65abef78d5f1337491f1e869009871e1e1bc5df67e6defc192f28643bff"
+    },
+    "text-create-ar-light.png": {
+      "path": "text-create-ar-light.png",
+      "sha256": "41c4a281a8c3b91e0704353f997adc73f12ac4ed204643844283278607ad4404"
+    },
+    "text-create-en-dark.png": {
+      "path": "text-create-en-dark.png",
+      "sha256": "25a0729eac62407d7fc91bea6fefa04f391d0b70f1501ff7f1399a4318525e90"
+    },
+    "text-create-en-light.png": {
+      "path": "text-create-en-light.png",
+      "sha256": "b669802f21714333d515696d8d9b30c51bff94d34b3cef3d3319928c83106c7c"
+    },
+    "text-edit-ar-dark.png": {
+      "path": "text-edit-ar-dark.png",
+      "sha256": "a9624e9bc819639dc2cbedb00905616bd29dde8309167a0f5dc667bdd87dc786"
+    },
+    "text-edit-ar-light.png": {
+      "path": "text-edit-ar-light.png",
+      "sha256": "aad52707d053f1c75b5046c95a69958a805af344c4adef5084596a54509e2306"
+    },
+    "text-edit-en-dark.png": {
+      "path": "text-edit-en-dark.png",
+      "sha256": "1cdb361cd0ca7ffc1b04c2a5c4e64401d63f139c6ae5fc2b8beb1e0b42ef2f3a"
+    },
+    "text-edit-en-light.png": {
+      "path": "text-edit-en-light.png",
+      "sha256": "2483ac0e534a2b6e00c0be5191f44fdfcbd524e3c4da33d60427a9dcdf89a8d8"
+    }
+  },
+  "profiles": [
+    {
+      "id": "macos-15.8.2-arm64",
+      "environment": {
+        "operatingSystem": "macos",
+        "osVersion": "15.8.2",
+        "architecture": "arm64"
+      },
+      "references": {
+        "layer-move-ar-dark.png": {
+          "path": "macos15/layer-move-ar-dark.png",
+          "sha256": "0df4e8f01253f4d57bb471e9d060c80c52ca2403c8be1ee37f99665e2b83f5d1"
+        },
+        "layer-move-en-dark.png": {
+          "path": "macos15/layer-move-en-dark.png",
+          "sha256": "9c7b56c200d594d491891a233225d2bfacb5c9af129512a1b001e5f93102387c"
+        },
+        "layers-ar-dark.png": {
+          "path": "macos15/layers-ar-dark.png",
+          "sha256": "3c6177dbd60e706eecebe6fd950c101cb7666db3894fdf2938e1c2b4b34878fa"
+        },
+        "layers-en-dark.png": {
+          "path": "macos15/layers-en-dark.png",
+          "sha256": "24ec5bc8ac9b034ea8812cf86c38fc135213a3f6dcc61d6a80263cbe295d129e"
+        },
+        "project-settings-ar-dark.png": {
+          "path": "macos15/project-settings-ar-dark.png",
+          "sha256": "3c7dcebb5938e93a7e43185145aa7248ebe03e289761163668dbeea2eef8335d"
+        },
+        "project-settings-en-dark.png": {
+          "path": "macos15/project-settings-en-dark.png",
+          "sha256": "0aac89e8cbc5552fa855d44c2141cf8703c354a534c79fe576bcc839c686801c"
+        },
+        "startup-ar-dark-1000.png": {
+          "path": "startup-ar-dark-1000.png",
+          "sha256": "48eb4512c7fd1b24ae0381d48db22530cd86773110dda19267c9a2144f051429"
+        },
+        "startup-ar-dark-360.png": {
+          "path": "macos15/startup-ar-dark-360.png",
+          "sha256": "f5fd04b844e0764d16c23d0ead5fe2842b1f2a6879b26a7034c0e0f4956d2285"
+        },
+        "startup-ar-light-1000.png": {
+          "path": "startup-ar-light-1000.png",
+          "sha256": "48eb4512c7fd1b24ae0381d48db22530cd86773110dda19267c9a2144f051429"
+        },
+        "startup-ar-light-360.png": {
+          "path": "macos15/startup-ar-light-360.png",
+          "sha256": "f5fd04b844e0764d16c23d0ead5fe2842b1f2a6879b26a7034c0e0f4956d2285"
+        },
+        "startup-en-dark-1000.png": {
+          "path": "macos15/startup-en-dark-1000.png",
+          "sha256": "b28da3dfc4b27a11796a9792add759bf5a44c037ff00b8503b419557422ddd37"
+        },
+        "startup-en-dark-360.png": {
+          "path": "macos15/startup-en-dark-360.png",
+          "sha256": "c85c975728500c949229054a1f4e1743e5c961dd0a59bb4f8882b3c1c7b42b6b"
+        },
+        "startup-en-light-1000.png": {
+          "path": "macos15/startup-en-light-1000.png",
+          "sha256": "b28da3dfc4b27a11796a9792add759bf5a44c037ff00b8503b419557422ddd37"
+        },
+        "startup-en-light-360.png": {
+          "path": "macos15/startup-en-light-360.png",
+          "sha256": "c85c975728500c949229054a1f4e1743e5c961dd0a59bb4f8882b3c1c7b42b6b"
+        },
+        "svg-import-ar.png": {
+          "path": "macos15/svg-import-ar.png",
+          "sha256": "6af32cb1ceed2d596b5781c51b9ac4bd2fde533ea86b8a12dd4b9f5db0fb36dd"
+        },
+        "svg-import-en.png": {
+          "path": "macos15/svg-import-en.png",
+          "sha256": "6c366d4a9c3e39a49530c8511a7e62d473f58ff709daaec06e67e4a2a4b4f8ff"
+        },
+        "text-create-ar-dark.png": {
+          "path": "macos15/text-create-ar-dark.png",
+          "sha256": "ea26b556ac11c754ffe4639bd25ffa921a09663821ad6e06545315cfb380b181"
+        },
+        "text-create-ar-light.png": {
+          "path": "macos15/text-create-ar-light.png",
+          "sha256": "4dff61b93e7287d9d79878ad9a254f319fd29f6535363de943ac02182c282b29"
+        },
+        "text-create-en-dark.png": {
+          "path": "macos15/text-create-en-dark.png",
+          "sha256": "7b3848478ae763b5c1f97a9c3de7db490f467c08a1ef7209bbb80b72f5244363"
+        },
+        "text-create-en-light.png": {
+          "path": "macos15/text-create-en-light.png",
+          "sha256": "544d3a1b7c771bdf29196bf81b8814ef3cd0bd927d529f2937abb04cbd04c445"
+        },
+        "text-edit-ar-dark.png": {
+          "path": "macos15/text-edit-ar-dark.png",
+          "sha256": "bb405281cd423c5e460adaddb81137765a3833029b37b137dd48a8ed5b85def2"
+        },
+        "text-edit-ar-light.png": {
+          "path": "macos15/text-edit-ar-light.png",
+          "sha256": "fb40515aebd5572c3d65776388eca6278fe157786f7e9220a27c1e91eaae90e6"
+        },
+        "text-edit-en-dark.png": {
+          "path": "macos15/text-edit-en-dark.png",
+          "sha256": "ec9f03af0e78267a5ba89231e70d834447d11cdfcdcfe8006871147a6549036e"
+        },
+        "text-edit-en-light.png": {
+          "path": "macos15/text-edit-en-light.png",
+          "sha256": "518949d71dab8487fcc75f4f02269d3d753ac624f72ab741cb028e2dd5e50451"
+        }
+      }
+    },
+    {
+      "id": "macos-27.2.1-arm64",
+      "environment": {
+        "operatingSystem": "macos",
+        "osVersion": "27.2.1",
+        "architecture": "arm64"
+      },
+      "references": {
+        "layer-move-ar-dark.png": {
+          "path": "layer-move-ar-dark.png",
+          "sha256": "6608ab01a379a237a700e1d28084af88616566190144e82cf9893442cef673d2"
+        },
+        "layer-move-en-dark.png": {
+          "path": "layer-move-en-dark.png",
+          "sha256": "c4172378040dd63803b315a9edc6aa832078ee45d59ef60f9272aa5ea2ea43d8"
+        },
+        "layers-ar-dark.png": {
+          "path": "layers-ar-dark.png",
+          "sha256": "2a44b224980a674cfd589f6eb9c5541d41c06153caf66fcb20bb78f375eca95d"
+        },
+        "layers-en-dark.png": {
+          "path": "layers-en-dark.png",
+          "sha256": "192d9ac1adddb941021b840bae7297546bce825afc9c08a370a030a5ea9e891b"
+        },
+        "project-settings-ar-dark.png": {
+          "path": "project-settings-ar-dark.png",
+          "sha256": "7473700660b895f1c429f35d8dd3eb76a94fea8a01d5f1fd5c64fbaf8ee81aa1"
+        },
+        "project-settings-en-dark.png": {
+          "path": "project-settings-en-dark.png",
+          "sha256": "65e3da53b526e4551ddae84f2bb2c2b45498cc5800267b64c13c7ec44a907543"
+        },
+        "startup-ar-dark-1000.png": {
+          "path": "startup-ar-dark-1000.png",
+          "sha256": "48eb4512c7fd1b24ae0381d48db22530cd86773110dda19267c9a2144f051429"
+        },
+        "startup-ar-dark-360.png": {
+          "path": "startup-ar-dark-360.png",
+          "sha256": "6da1b3f705f89d159c5faae04057b7e8a818cd6e5b90772955bf3c1720afbba9"
+        },
+        "startup-ar-light-1000.png": {
+          "path": "startup-ar-light-1000.png",
+          "sha256": "48eb4512c7fd1b24ae0381d48db22530cd86773110dda19267c9a2144f051429"
+        },
+        "startup-ar-light-360.png": {
+          "path": "startup-ar-light-360.png",
+          "sha256": "6da1b3f705f89d159c5faae04057b7e8a818cd6e5b90772955bf3c1720afbba9"
+        },
+        "startup-en-dark-1000.png": {
+          "path": "startup-en-dark-1000.png",
+          "sha256": "e43b3a28cd18b284ffb904c61b98185c37245c7d23541507355600025d41a083"
+        },
+        "startup-en-dark-360.png": {
+          "path": "startup-en-dark-360.png",
+          "sha256": "18a3b417f664a603b8da06d94496fb39fc94c9de561f6700e6a8d4fff174299f"
+        },
+        "startup-en-light-1000.png": {
+          "path": "startup-en-light-1000.png",
+          "sha256": "e43b3a28cd18b284ffb904c61b98185c37245c7d23541507355600025d41a083"
+        },
+        "startup-en-light-360.png": {
+          "path": "startup-en-light-360.png",
+          "sha256": "18a3b417f664a603b8da06d94496fb39fc94c9de561f6700e6a8d4fff174299f"
+        },
+        "svg-import-ar.png": {
+          "path": "svg-import-ar.png",
+          "sha256": "44732acab6cddf38f8046443b0c27e2fc2e47f0756f44d4160d889950b4720db"
+        },
+        "svg-import-en.png": {
+          "path": "svg-import-en.png",
+          "sha256": "bf94843a542c82c340cb64cd4b22a626f2f4835f451b409ef8765ae65bbc54e1"
+        },
+        "text-create-ar-dark.png": {
+          "path": "text-create-ar-dark.png",
+          "sha256": "9ee8b65abef78d5f1337491f1e869009871e1e1bc5df67e6defc192f28643bff"
+        },
+        "text-create-ar-light.png": {
+          "path": "text-create-ar-light.png",
+          "sha256": "41c4a281a8c3b91e0704353f997adc73f12ac4ed204643844283278607ad4404"
+        },
+        "text-create-en-dark.png": {
+          "path": "text-create-en-dark.png",
+          "sha256": "25a0729eac62407d7fc91bea6fefa04f391d0b70f1501ff7f1399a4318525e90"
+        },
+        "text-create-en-light.png": {
+          "path": "text-create-en-light.png",
+          "sha256": "b669802f21714333d515696d8d9b30c51bff94d34b3cef3d3319928c83106c7c"
+        },
+        "text-edit-ar-dark.png": {
+          "path": "text-edit-ar-dark.png",
+          "sha256": "a9624e9bc819639dc2cbedb00905616bd29dde8309167a0f5dc667bdd87dc786"
+        },
+        "text-edit-ar-light.png": {
+          "path": "text-edit-ar-light.png",
+          "sha256": "aad52707d053f1c75b5046c95a69958a805af344c4adef5084596a54509e2306"
+        },
+        "text-edit-en-dark.png": {
+          "path": "text-edit-en-dark.png",
+          "sha256": "1cdb361cd0ca7ffc1b04c2a5c4e64401d63f139c6ae5fc2b8beb1e0b42ef2f3a"
+        },
+        "text-edit-en-light.png": {
+          "path": "text-edit-en-light.png",
+          "sha256": "2483ac0e534a2b6e00c0be5191f44fdfcbd524e3c4da33d60427a9dcdf89a8d8"
+        }
+      }
+    }
+  ],
+  "provenance": {
+    "productBaseCommit": "240a10b626d189c5f84d1a17cd3c72b6abbd54dd",
+    "productLibTree": "b6023daca657f72c8e42fa1ecba3c228e2ae3e25",
+    "observedBuilds": {
+      "macos-15.8.2-arm64": "24H232",
+      "macos-27.2.1-arm64": "26B131"
+    },
+    "hostedCaptureRuns": [
+      46650501458,
+      46651012895
+    ],
+    "artifactSha256": [
+      "0182101470571d7270b6903f431a6b2183e1f57cb495c5c68ce62c0b9e6c7e6b",
+      "02c496cb08e1c7e1dbfed4c8d49727abc6e7d4e20d28a1a13bd00b18b74ca46d"
+    ],
+    "repeatPngAndRgbaEquality": true,
+    "reviewedDifference": "All22 changes occur at text/font-icon glyph raster edges; image sizes, geometry, panels, colors and assets retained. Counts exactly match preexisting public-baseline failures.",
+    "originalReferencesPreserved": 24,
+    "hostedVariantsAdded": 22,
+    "sharedReferences": [
+      "startup-ar-dark-1000.png",
+      "startup-ar-light-1000.png"
+    ],
+    "reviewReceipts": [
+      "artifacts/hosted-ui-goldens/pixel-analysis-first-capture.json",
+      "artifacts/hosted-ui-goldens/repeat-proof.json",
+      "artifacts/hosted-quality-repair/root-independent-render-repeat-proof.json"
+    ],
+    "primarySources": [
+      "https://github.com/flutter/flutter/issues/184182",
+      "https://api.flutter.dev/flutter/flutter_test/matchesGoldenFile.html"
+    ]
+  }
+}

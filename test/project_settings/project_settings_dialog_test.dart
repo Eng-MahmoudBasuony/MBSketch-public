@@ -1,3 +1,4 @@
+import '../support/ui_golden_profile.dart';
 import '../support/async_test_driver.dart';
 
 import 'dart:io';
@@ -25,6 +26,7 @@ import 'package:mbsketch/features/design_system/presentation/theme/mbsketch_them
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(initializeUiGoldenProfile);
   setUp(() {
     SharedPreferencesAsyncPlatform.instance =
         InMemorySharedPreferencesAsync.empty();
@@ -130,7 +132,7 @@ void main() {
           if (size == const Size(1584, 991) && brightness == Brightness.dark) {
             await expectLater(
               find.byKey(capture),
-              matchesGoldenFile(
+              matchesUiGoldenFile(
                 '../goldens/project-settings-$language-dark.png',
               ),
             );

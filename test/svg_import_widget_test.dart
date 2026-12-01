@@ -1,3 +1,4 @@
+import 'support/ui_golden_profile.dart';
 import 'support/legacy_demo_project.dart';
 import 'support/async_test_driver.dart';
 
@@ -27,6 +28,7 @@ void main() {
   // Global platform changes alter unrelated dialogs and native integration.
   setUp(() => rootBundle.clear());
   setUpAll(() async {
+    await initializeUiGoldenProfile();
     for (final font in [
       ('Inter', 'assets/fonts/Inter-Regular.ttf'),
       ('Tajawal', 'assets/fonts/Tajawal-Regular.ttf'),
@@ -152,7 +154,7 @@ void main() {
         await tester.pumpAndSettle();
         await expectLater(
           find.byType(MBSketchApp),
-          matchesGoldenFile('goldens/svg-import-${config.locale}.png'),
+          matchesUiGoldenFile('goldens/svg-import-${config.locale}.png'),
         );
         editor.undo();
         expect(editor.state.project, same(original));

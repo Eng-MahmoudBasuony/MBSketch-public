@@ -1,3 +1,4 @@
+import 'support/ui_golden_profile.dart';
 import 'support/arb_catalog.dart';
 
 import 'package:flutter/material.dart';
@@ -53,6 +54,7 @@ Widget host({
 
 void main() {
   setUpAll(() async {
+    await initializeUiGoldenProfile();
     artwork = StartupArtworkAssets();
     await artwork.load();
     expect(artwork.error, isNull);
@@ -141,7 +143,7 @@ void main() {
           await tester.pumpAndSettle();
           await expectLater(
             find.byType(StartupView),
-            matchesGoldenFile(
+            matchesUiGoldenFile(
               'goldens/startup-$language-${brightness.name}-${width.toInt()}.png',
             ),
           );
