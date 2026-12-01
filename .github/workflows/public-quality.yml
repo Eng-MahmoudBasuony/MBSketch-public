@@ -2,23 +2,81 @@ name: Public source quality
 on:
   pull_request:
   workflow_dispatch:
+    inputs:
+      suite:
+        description: Full quality gate or focused hosted-failure diagnosis
+        type: choice
+        options: [full, hosted-failures, visuals]
+        default: full
 permissions:
   contents: read
+concurrency:
+  group: public-quality-${{ github.event_name }}-${{ github.head_ref || github.ref }}-${{ inputs.suite || 'full' }}
+  cancel-in-progress: true
 jobs:
   macos:
+    name: ${{ github.event_name == 'workflow_dispatch' && inputs.suite != 'full' && 'macos-diagnostics' || 'macos' }}
     runs-on: macos-15
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.47.9'
           channel: stable
           cache: true
       - run: brew install cmake ffmpeg
-      - run: flutter pub get
+      - name: Record renderer and encoder environment
+        run: |
+          mkdir -p artifacts/hosted-quality
+          {
+            git rev-parse HEAD
+            sw_vers
+            uname -m
+            flutter --version --machine
+            ffmpeg -version
+            ffprobe -version
+          } > artifacts/hosted-quality/environment.log 2>&1
+      - run: flutter pub get --enforce-lockfile
       - run: python3 tool/sync_releases.py --check
       - run: python3 tool/regression/check.py
       - run: flutter analyze
-      - run: flutter test --concurrency=1 --dart-define=NATIVE_EXPORT_TEST=true --reporter=expanded
-      - run: flutter build macos --release
+      - name: Run tests without suppressing failures
+        env:
+          QUALITY_SUITE: ${{ inputs.suite || 'full' }}
+          CI_DIAGNOSTICS_DIR: artifacts/hosted-quality/export-probes
+        run: |
+          tests=()
+          case "$QUALITY_SUITE" in
+            full) ;;
+            visuals|hosted-failures)
+              tests=(
+                test/startup_view_test.dart
+                test/layers/layers_workspace_test.dart
+                test/project_settings/project_settings_dialog_test.dart
+                test/svg_import_widget_test.dart
+                test/text_operation_widget_test.dart
+              )
+              if [[ "$QUALITY_SUITE" == hosted-failures ]]; then
+                tests+=(
+                  test/video_director_automatic_test.dart
+                  test/focus_export_test.dart
+                  test/platform_export_native_test.dart
+                )
+              fi
+              ;;
+            *) exit 2 ;;
+          esac
+          set -o pipefail
+          flutter test --concurrency=1 --dart-define=NATIVE_EXPORT_TEST=true --reporter=expanded --file-reporter=json:artifacts/hosted-quality/tests.jsonl "${tests[@]}" 2>&1 | tee artifacts/hosted-quality/tests.log
+      - if: github.event_name != 'workflow_dispatch' || inputs.suite == 'full'
+        run: flutter build macos --release
+      - name: Retain strict golden differences and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: macos-quality-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            artifacts/hosted-quality/
+            test/**/failures/**
+          retention-days: 14
