@@ -5,24 +5,33 @@ class FontDownloadState {
     this.fonts = const [],
     this.saved = const {},
     this.busy,
-    this.error,
+    this.catalogError,
+    this.downloadError,
     this.loading = true,
   });
   final List<DownloadableFont> fonts;
   final Set<String> saved;
-  final String? busy, error;
+  final String? busy, catalogError, downloadError;
+  String? get error => downloadError ?? catalogError;
   final bool loading;
   FontDownloadState copyWith({
     List<DownloadableFont>? fonts,
     Set<String>? saved,
     String? busy,
-    String? error,
+    bool clearBusy = false,
+    String? catalogError,
+    bool clearCatalogError = false,
+    String? downloadError,
+    bool clearDownloadError = false,
     bool? loading,
   }) => FontDownloadState(
     fonts: fonts ?? this.fonts,
     saved: saved ?? this.saved,
-    busy: busy,
-    error: error,
+    busy: clearBusy ? null : busy ?? this.busy,
+    catalogError: clearCatalogError ? null : catalogError ?? this.catalogError,
+    downloadError: clearDownloadError
+        ? null
+        : downloadError ?? this.downloadError,
     loading: loading ?? this.loading,
   );
 }

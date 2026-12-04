@@ -10,6 +10,8 @@ abstract final class SettingsWorkspaceTokens {
   static const maxWidth = 1250.0, maxHeight = 850.0;
   static const widthFraction = .79;
   static const wideBreakpoint = 1000.0;
+  static const surfaceWideBreakpoint = 1100.0;
+  static const maxChromeHeightFraction = .35;
   static const radius = 14.0, gap = 24.0, fieldHeight = 42.0;
 }
 
@@ -32,7 +34,8 @@ class SettingsWorkspace extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context), colors = theme.colorScheme;
     final viewport = MediaQuery.sizeOf(context);
-    final wide = viewport.width >= 1100;
+    final wide =
+        viewport.width >= SettingsWorkspaceTokens.surfaceWideBreakpoint;
     final width = math.min(
       SettingsWorkspaceTokens.maxWidth,
       wide
@@ -41,7 +44,10 @@ class SettingsWorkspace extends StatelessWidget {
     );
     final height = math.min(
       SettingsWorkspaceTokens.maxHeight,
-      viewport.height - 32,
+      math.max(
+        0.0,
+        viewport.height - MediaQuery.viewInsetsOf(context).vertical - 32,
+      ),
     );
     final border = colors.outlineVariant.withValues(alpha: .65);
     return Theme(
@@ -83,79 +89,108 @@ class SettingsWorkspace extends StatelessWidget {
           borderRadius: BorderRadius.circular(SettingsWorkspaceTokens.radius),
           side: BorderSide(color: border),
         ),
-        child: SizedBox(
-          width: width,
-          height: height,
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 24,
-                  vertical: 16,
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final surfaceHeight = math.min(height, constraints.maxHeight);
+            final chromeHeight =
+                surfaceHeight * SettingsWorkspaceTokens.maxChromeHeightFraction;
+            return SizedBox(
+              width: math.min(width, constraints.maxWidth),
+              height: surfaceHeight,
+              child: Column(
+                children: [
+                  _WorkspaceChrome(
+                    maxHeight: chromeHeight,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 24,
+                        vertical: 16,
+                      ),
+                      child: Row(
                         children: [
-                          Text(
-                            context.localizeMessage(title),
-                            style: theme.textTheme.titleLarge?.copyWith(
-                              fontWeight: FontWeight.w700,
-                              fontSize: 24,
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  context.localizeMessage(title),
+                                  style: theme.textTheme.titleLarge?.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 24,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  context.localizeMessage(subtitle),
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                    fontSize: 14,
+                                    color: colors.onSurfaceVariant,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                          const SizedBox(height: 4),
-                          Text(
-                            context.localizeMessage(subtitle),
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              fontSize: 14,
-                              color: colors.onSurfaceVariant,
-                            ),
+                          IconButton(
+                            tooltip: context.l10n.close,
+                            onPressed: onClose,
+                            icon: const Icon(Icons.close),
                           ),
                         ],
                       ),
                     ),
-                    IconButton(
-                      tooltip: context.l10n.close,
-                      onPressed: onClose,
-                      icon: const Icon(Icons.close),
+                  ),
+                  Divider(height: 1, color: border),
+                  if (error != null)
+                    _WorkspaceChrome(
+                      maxHeight: surfaceHeight * .2,
+                      child: Semantics(
+                        liveRegion: true,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
+                          child: Text(
+                            context.localizeMessage(error!),
+                            style: TextStyle(color: colors.error),
+                          ),
+                        ),
+                      ),
                     ),
-                  ],
-                ),
-              ),
-              Divider(height: 1, color: border),
-              if (error != null)
-                Semantics(
-                  liveRegion: true,
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
-                    child: Text(
-                      context.localizeMessage(error!),
-                      style: TextStyle(color: colors.error),
+                  Expanded(child: body),
+                  Divider(height: 1, color: border),
+                  _WorkspaceChrome(
+                    maxHeight: chromeHeight,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 14,
+                      ),
+                      child: _WorkspaceActions(
+                        onClose: onClose,
+                        onSave: onSave,
+                        onReset: onReset,
+                      ),
                     ),
                   ),
-                ),
-              Expanded(child: body),
-              Divider(height: 1, color: border),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 14,
-                ),
-                child: _WorkspaceActions(
-                  onClose: onClose,
-                  onSave: onSave,
-                  onReset: onReset,
-                ),
+                ],
               ),
-            ],
-          ),
+            );
+          },
         ),
       ),
     );
   }
+}
+
+/// Bound chrome independently so enlarged text keeps the body bounded and
+/// leaves all header/action content reachable by scrolling.
+class _WorkspaceChrome extends StatelessWidget {
+  const _WorkspaceChrome({required this.maxHeight, required this.child});
+  final double maxHeight;
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: BoxConstraints(maxHeight: maxHeight),
+    child: SingleChildScrollView(primary: false, child: child),
+  );
 }
 
 /// A visible label remains outside the control, matching desktop form scanning.
@@ -191,7 +226,10 @@ class _WorkspaceActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      final compact = box.maxWidth < 520;
+      final labelSize = Theme.of(context).textTheme.labelLarge?.fontSize ?? 14;
+      final textScale =
+          MediaQuery.textScalerOf(context).scale(labelSize) / labelSize;
+      final compact = box.maxWidth < 520 * textScale;
       final buttons = <Widget>[
         FilledButton(
           onPressed: onSave,
@@ -223,12 +261,12 @@ class _WorkspaceActions extends StatelessWidget {
           ? Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Row(
-                  children: [
-                    Expanded(child: buttons[0]),
-                    buttons[1],
-                    buttons[2],
-                  ],
+                OverflowBar(
+                  spacing: 12,
+                  overflowSpacing: 8,
+                  alignment: MainAxisAlignment.start,
+                  overflowAlignment: OverflowBarAlignment.start,
+                  children: [buttons[0], buttons[2]],
                 ),
                 Align(alignment: AlignmentDirectional.centerEnd, child: reset),
               ],

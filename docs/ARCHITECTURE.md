@@ -161,6 +161,15 @@ commit through `EditorCubit`. They borrow dependencies, preserve history and
 stale-result checks, and do not duplicate document planning or resource ownership.
 No MCP transport or plugin is introduced by this structure change.
 
+Future MCP/CLI adapters translate immutable request payloads into these existing
+operations. Read tools return a snapshot; preparation returns a reviewable
+proposal; application uses the validated commit operation with its original
+document/scene identity. The feature operation retains eligibility, cancellation,
+stale-result handling and one-step Undo/Redo. The adapter must not evaluate
+arbitrary Dart or manipulate the project's JSON/history behind `EditorCubit`.
+Transport exposure and user-facing review are separate implementation work,
+not implied by preparing this shared command boundary.
+
 ## The Dart rendering engine
 
 ### `ArtworkStore` — decoding and cache

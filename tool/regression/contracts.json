@@ -353,7 +353,7 @@
     },
     {
       "id": "project-settings-workspace",
-      "behavior": "Settings drafts never mutate documents until save; one history step preserves scene/audio/source data, stale sessions are rejected, no-op creates no history, global validation survives section changes. Shared preview reuses loaded scene planning. Arabic/English, light/dark and narrow layouts keep actions accessible.",
+      "behavior": "Settings drafts never mutate documents until save; one history step preserves scene/audio/source data, stale sessions are rejected, no-op creates no history, global validation survives section changes. Shared preview reuses loaded scene planning. Arabic/English, light/dark and narrow layouts keep actions accessible. Bounded independently scrollable header/error/actions keep the body constrained and all commands reachable with 200% text, long bilingual content, narrow/short windows and keyboard insets; approved desktop references remain unchanged.",
       "tests": [
         "test/project_settings/project_settings_cubit_test.dart",
         "test/project_settings/project_settings_dialog_test.dart",
@@ -362,7 +362,8 @@
         "test/project_settings/background_picker_test.dart",
         "test/camera_audio_settings_workflow_test.dart",
         "test/preset_color_consumers_test.dart",
-        "test/language_test.dart"
+        "test/language_test.dart",
+        "test/settings_workspace_test.dart"
       ],
       "fixtures": [
         "test/goldens/project-settings-ar-dark.png",
@@ -1483,6 +1484,22 @@
         "Run the full sequential native-export-enabled hosted suite and a macOS Release build on the same candidate. A passing focused diagnostic is not a passing full gate. Retain exact source, SDK/engine, OS/ABI and encoder/probe versions.",
         "Requalify visual references only with captured actual/master/diff images, independent repeated pixel equality and review of all changed regions. Preserve original masters and record capture/asset provenance; keep zero-tolerance comparison and reject unknown profiles or references.",
         "When encoder versions change, inspect actual MP4 colr, H.264 VUI, decoded frame metadata and unchanged media hashes. Verify all destination policies and decoded content without weakening stream, timing, alpha or camera assertions."
+      ]
+    },
+    {
+      "id": "downloadable-font-operation-ownership",
+      "behavior": "Catalog/cache reads and font downloads have independent loading/error ownership. Catalog completion or failure cannot release a pending download or erase its failure. Superseded read success/failure and closed dialogs cannot publish results. Retain downloads completed during an older cache snapshot, reject duplicate obtains, expose immutable snapshots and preserve hash verification, bounded download size, offline reuse and original project embedding.",
+      "tests": [
+        "test/font_download_lifecycle_test.dart",
+        "test/font_download_test.dart",
+        "test/font_download_dialog_test.dart"
+      ],
+      "fixtures": [
+        "assets/fonts/download-catalog.json"
+      ],
+      "nativeTests": [],
+      "manualChecks": [
+        "In the actual font picker, verify Arabic/English narrow layout, offline selection and failure/retry. Close during an in-flight operation and confirm no late selection/navigation. Unit-controlled requests do not establish live Google Fonts availability or physical interaction latency."
       ]
     }
   ]

@@ -21,7 +21,14 @@ Preserve existing project files, canvas fonts, rendering/timing, Arabic RTL and 
 - Give controllers, subscriptions, timers, caches and native resources an explicit owner. Borrowed dependencies must not be disposed by borrowers. Cancel or supersede outdated asynchronous work, reject stale results, and release owned resources at the appropriate lifecycle boundary.
 - Prepare reusable playback data ahead of rendering. Bound caches and invalidate them when their inputs change; avoid unnecessary decoding, planning, allocations and document rebuilding during selection, dragging, scrolling or playback. Move heavy work off the UI isolate where supported without violating Flutter or native-resource constraints.
 - Before accepting a refactor, document its scope, preserved contracts, responsibility changes and validation evidence. For changes affecting performance, compare matched before/after workloads, including representative real projects and larger fixtures; report frame-time distributions and outliers, interaction latency, and memory behavior. Distinguish measured results from hypotheses and do not claim zero lag from a successful build or subjective observation.
-- Keep behavior-preserving refactoring distinguishable from new feature behavior. Validate each small change with relevant existing tests and focused regression coverage; apply the mandatory full-suite, native/manual and Release-build gates below when shared code is affected. Do not accept unexplained failures, altered output or unaddressed performance regressions.
+- Keep behavior-preserving refactoring distinguishable from new feature behavior. Validate each small change with relevant existing tests and focused regression coverage. Follow [affected checks](quality/affected-checks.md) for routine source changes; unknown impact and release preparation retain the complete gates. Do not accept unexplained failures, altered output or unaddressed performance regressions.
+
+### Feature workflows and responsive presentation
+
+- Keep screen-specific views, Cubits, State parts and private widgets together. Reuse shared controls/layout in `features/design_system/presentation`; the screen retains its business composition. Add use cases for actual orchestration or rules, not a pass-through around every repository call.
+- Separate independent asynchronous operations' loading and errors. Catalog/read completion must not clear a pending download/write or its failure. Coordinate repeated reads, retain newer successful writes, reject late responses and release pending work on close/failure.
+- Keep navigation/dialog presentation in the view or existing completion adapter. Headless operations return typed results and preserve the existing prepare/validate/commit boundary.
+- Verify settings/dialog constraints with long bilingual text, supported text scaling, narrow and short windows and keyboard insets. Keep bounded independently scrollable content, visible/reachable actions, focus and keyboard semantics. Screen scaling alone does not establish responsiveness.
 
 ### Drawing order: one source of truth
 
@@ -38,7 +45,7 @@ Preserve existing project files, canvas fonts, rendering/timing, Arabic RTL and 
 ### Permanent regression gate
 
 - Register every new verified bug fix in `tool/regression/contracts.json` with the preserved behavior, durable test/fixture paths and native/manual gates. Extend an existing contract when appropriate.
-- Before accepting related edits, run `python3 tool/regression/check.py --run --contract <id>` and the applicable native/manual checks. Shared changes still require the full suite and Release build.
+- Before accepting related edits, run `python3 tool/regression/check.py --run --contract <id>` and the applicable native/manual checks. Select transitive consumers using the [affected-check policy](quality/affected-checks.md); unqualified impact and release preparation retain the full suite and Release build.
 - Do not delete, skip or weaken a registered regression to accommodate a new implementation. An intentional behavior change requires explicit owner agreement, replacement coverage for retained behavior, and a documented contract update.
 - Catalog existence checks do not establish behavioral correctness. `docs/quality/regression-protection.md` defines execution and evidence requirements.
 
@@ -56,7 +63,7 @@ Preserve existing project files, canvas fonts, rendering/timing, Arabic RTL and 
 - Treat backward compatibility as a requirement for every change. Preserve saved projects, user assets, rendering, timing, preview/export parity, localization, themes and unrelated working flows.
 - Fix the root cause with the smallest safe scope. Do not remove working behavior or weaken/delete an existing test merely to make a new change pass.
 - Add a focused regression test for every bug fix or behavior change. The test must prove the previous behavior still works alongside the new behavior when both are expected to coexist.
-- Run all relevant existing tests after every change. If shared engine, persistence, localization, export, or cross-feature code changes, run the full suite and the platform Release build before calling the work complete.
+- Run relevant existing tests and transitive consumers after every change. Use the current affected-check policy rather than assuming every shared-code edit needs every test. Unknown runtime/build impact and release preparation require the complete suite and platform Release build.
 - Investigate every new failure. Do not mark work complete while a regression, unexplained changed output, or skipped required validation remains.
 
 For every user-visible change:
