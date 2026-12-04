@@ -227,8 +227,10 @@ class _WorkspaceActions extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
       final labelSize = Theme.of(context).textTheme.labelLarge?.fontSize ?? 14;
-      final textScale =
-          MediaQuery.textScalerOf(context).scale(labelSize) / labelSize;
+      final textScale = math.max(
+        1.0,
+        MediaQuery.textScalerOf(context).scale(labelSize) / labelSize,
+      );
       final compact = box.maxWidth < 520 * textScale;
       final buttons = <Widget>[
         FilledButton(

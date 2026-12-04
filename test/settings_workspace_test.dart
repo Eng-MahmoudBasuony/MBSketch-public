@@ -17,10 +17,11 @@ void main() {
     for (final brightness in Brightness.values) {
       for (final layout in const [
         (Size(320, 540), 140.0),
+        (Size(500, 540), 140.0),
         (Size(700, 520), 120.0),
         (Size(1400, 900), 0.0),
       ]) {
-        for (final scale in [1.0, 2.0]) {
+        for (final scale in [.8, 1.0, 2.0]) {
           testWidgets(
             'workspace retains controls $language $brightness ${layout.$1} scale=$scale',
             (tester) async {
