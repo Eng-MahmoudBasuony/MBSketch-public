@@ -94,6 +94,9 @@ class SettingsWorkspace extends StatelessWidget {
             final surfaceHeight = math.min(height, constraints.maxHeight);
             final chromeHeight =
                 surfaceHeight * SettingsWorkspaceTokens.maxChromeHeightFraction;
+            final compactLargeText =
+                constraints.maxWidth < SettingsWorkspaceTokens.wideBreakpoint &&
+                MediaQuery.textScalerOf(context).scale(24) > 24;
             return SizedBox(
               width: math.min(width, constraints.maxWidth),
               height: surfaceHeight,
@@ -107,6 +110,9 @@ class SettingsWorkspace extends StatelessWidget {
                         vertical: 16,
                       ),
                       child: Row(
+                        crossAxisAlignment: compactLargeText
+                            ? CrossAxisAlignment.start
+                            : CrossAxisAlignment.center,
                         children: [
                           Expanded(
                             child: Column(
@@ -182,14 +188,37 @@ class SettingsWorkspace extends StatelessWidget {
 
 /// Bound chrome independently so enlarged text keeps the body bounded and
 /// leaves all header/action content reachable by scrolling.
-class _WorkspaceChrome extends StatelessWidget {
+class _WorkspaceChrome extends StatefulWidget {
   const _WorkspaceChrome({required this.maxHeight, required this.child});
   final double maxHeight;
   final Widget child;
   @override
+  State<_WorkspaceChrome> createState() => _WorkspaceChromeState();
+}
+
+class _WorkspaceChromeState extends State<_WorkspaceChrome> {
+  final _scroll = ScrollController();
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) => ConstrainedBox(
-    constraints: BoxConstraints(maxHeight: maxHeight),
-    child: SingleChildScrollView(primary: false, child: child),
+    constraints: BoxConstraints(maxHeight: widget.maxHeight),
+    child: Scrollbar(
+      controller: _scroll,
+      thumbVisibility: true,
+      child: ScrollConfiguration(
+        behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
+        child: SingleChildScrollView(
+          controller: _scroll,
+          primary: false,
+          child: widget.child,
+        ),
+      ),
+    ),
   );
 }
 
