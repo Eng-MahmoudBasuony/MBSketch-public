@@ -9,7 +9,7 @@ part 'platform_export_state.dart';
 class PlatformExportCubit extends Cubit<PlatformExportState> {
   PlatformExportCubit() : super(PlatformExportState());
   void mode(bool platforms) {
-    if (state.preparing) return;
+    if (isClosed || state.preparing) return;
     emit(
       PlatformExportState(
         platforms: platforms,
@@ -20,7 +20,9 @@ class PlatformExportCubit extends Cubit<PlatformExportState> {
   }
 
   void toggle(String id) {
-    if (state.preparing || !ExportDestination.all.any((d) => d.id == id)) {
+    if (isClosed ||
+        state.preparing ||
+        !ExportDestination.all.any((d) => d.id == id)) {
       return;
     }
     final selected = {...state.selected};
@@ -34,14 +36,19 @@ class PlatformExportCubit extends Cubit<PlatformExportState> {
     );
   }
 
-  void choose(String sizeKey, String id) => emit(
-    PlatformExportState(
-      platforms: state.platforms,
-      preparing: state.preparing,
-      selected: state.selected,
-      preferred: {...state.preferred, sizeKey: id},
-    ),
-  );
+  void choose(String sizeKey, String id) {
+    if (isClosed) return;
+    // Preparation also uses this command to select its newly approved version.
+    emit(
+      PlatformExportState(
+        platforms: state.platforms,
+        preparing: state.preparing,
+        selected: state.selected,
+        preferred: {...state.preferred, sizeKey: id},
+      ),
+    );
+  }
+
   Future<void> prepare(
     Iterable<OutputBinding> bindings,
     Future<bool> Function(OutputBinding) action,

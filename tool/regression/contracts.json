@@ -1501,6 +1501,20 @@
       "manualChecks": [
         "In the actual font picker, verify Arabic/English narrow layout, offline selection and failure/retry. Close during an in-flight operation and confirm no late selection/navigation. Unit-controlled requests do not establish live Google Fonts availability or physical interaction latency."
       ]
+    },
+    {
+      "id": "platform-export-session-lifecycle",
+      "behavior": "Platform export session commands ignore callbacks after close without emitting or throwing. Closing during preparation rejects its late version selection and stops the remaining batch. Open preparation still selects its newly approved version; mode and destination changes remain locked, duplicate preparation stays serialized, and cancellation/failure releases the session for retry without losing prior choices. Document mutation, output validation and export rendering remain in their existing owners.",
+      "tests": [
+        "test/platform_export_lifecycle_test.dart",
+        "test/platform_export_test.dart",
+        "test/platform_export_widget_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [],
+      "manualChecks": [
+        "In an isolated native app, prepare and approve a named platform composition, verify that it remains selected, cancel a review and retry, and dismiss the export chooser. Confirm no late session exception. Automated controller tests do not qualify native modal/picker interaction or export encoding."
+      ]
     }
   ]
 }
