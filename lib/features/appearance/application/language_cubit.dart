@@ -1,18 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 abstract interface class LanguageStore {
   Future<String?> read();
   Future<void> write(String code);
-}
-
-class PreferencesLanguageStore implements LanguageStore {
-  final _prefs = SharedPreferencesAsync();
-  static const key = 'mbsketch.language';
-  @override
-  Future<String?> read() => _prefs.getString(key);
-  @override
-  Future<void> write(String code) => _prefs.setString(key, code);
 }
 
 class LanguageState {

@@ -8,6 +8,7 @@ import '../../core/document/domain/project.dart';
 import '../../features/appearance/application/appearance_cubit.dart';
 import '../../features/appearance/application/language_cubit.dart';
 import '../../features/appearance/data/appearance_store.dart';
+import '../../features/appearance/data/language_store.dart';
 import '../../features/design_system/presentation/feedback/app_feedback.dart';
 import '../../features/design_system/presentation/theme/mbsketch_themes.dart';
 import '../../features/editor/presentation/editor_window/editor_app.dart';

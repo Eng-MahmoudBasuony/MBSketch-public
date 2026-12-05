@@ -1515,6 +1515,21 @@
       "manualChecks": [
         "In an isolated native app, prepare and approve a named platform composition, verify that it remains selected, cancel a review and retry, and dismiss the export chooser. Confirm no late session exception. Automated controller tests do not qualify native modal/picker interaction or export encoding."
       ]
+    },
+    {
+      "id": "language-preference-ownership",
+      "behavior": "The application-owned LanguageStore contract remains independent of the preferences implementation. The data adapter retains the existing mbsketch.language key, English default policy, saved English/Arabic values and unrelated appearance/recovery data. Validation, ordered writes, failure recovery and stale read protection remain owned by LanguageCubit; failed persistence never reports a saved selection. Bootstrap explicitly injects the data adapter and saved Arabic still loads with responsive launch controls.",
+      "tests": [
+        "test/language_store_test.dart",
+        "test/language_test.dart",
+        "test/language_launch_test.dart",
+        "test/app/bootstrap/mbsketch_app_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [],
+      "manualChecks": [
+        "In a fresh isolated native application identity, seed the existing language key, load Arabic through LanguageCubit, persist English, recreate the store and verify the retained value after hot restart while unrelated preferences remain unchanged. Never use the real user preferences domain for this check."
+      ]
     }
   ]
 }

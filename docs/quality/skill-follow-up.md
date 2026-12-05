@@ -29,3 +29,19 @@ the task's ignored `artifacts/skill-follow-up` directory. Controller/widget
 tests do not establish physical interaction performance, native picker behavior
 or encoder fidelity. No new layer, transport, state manager or dependency is
 required by this change.
+
+## Language persistence ownership
+
+The language preference implementation now lives in
+`features/appearance/data/language_store.dart`, alongside the existing appearance
+preference implementation. Bootstrap supplies it to the unchanged `LanguageStore`
+contract. The Cubit retains supported-language validation, ordered writes, failure
+recovery and stale-load protection without importing a persistence plugin.
+
+This extraction retains `mbsketch.language`, the English default and all stored
+values. It adds the same optional preferences injection already used by the
+appearance store. No new layer, use case, migration, translation catalog or UI
+state is needed. Tests cover pre-existing English/Arabic preferences, unrelated
+settings/recovery, unavailable storage and the existing fallback policy. Native
+preference verification uses an isolated application identity, never real user
+settings.
