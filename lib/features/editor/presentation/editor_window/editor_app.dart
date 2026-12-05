@@ -146,6 +146,12 @@ import '../../../../core/media/export_service.dart';
 import '../../../export_session/application/export_session_cubit.dart';
 import '../../../../core/platform/file_picker_memory.dart';
 import '../../../../core/media/video_encoder.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
+import '../../../design_system/presentation/fields/app_text_field.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 class EditorWindow extends StatefulWidget {
   const EditorWindow({
@@ -307,7 +313,7 @@ class _EditorWindowState extends State<EditorWindow>
           builder: (ctx, refresh) {
             cameraModalContext = ctx;
             refreshCameraModal = refresh;
-            return Dialog(
+            return AppDialog.surface(
               child: SizedBox(
                 width: 960,
                 height: MediaQuery.sizeOf(ctx).height * .8,
@@ -677,21 +683,21 @@ class _EditorWindowState extends State<EditorWindow>
     final route = DialogRoute<String>(
       context: context,
       themes: InheritedTheme.capture(from: context, to: navigator.context),
-      builder: (ctx) => AlertDialog(
-        title: const LText(AppString.unsavedChanges),
-        content: const LText(AppString.saveProjectBeforeClosing),
+      builder: (ctx) => AppDialog.alert(
+        title: AppText(ctx.l10n.unsavedChanges),
+        content: AppText(ctx.l10n.saveProjectBeforeClosing),
         actions: [
-          TextButton(
+          AppButton.text(
             onPressed: () => Navigator.pop(ctx, 'cancel'),
-            child: const LText(AppString.cancel),
+            child: AppText(ctx.l10n.cancel),
           ),
-          TextButton(
+          AppButton.text(
             onPressed: () => Navigator.pop(ctx, 'discard'),
-            child: const LText(AppString.discard),
+            child: AppText(ctx.l10n.discard),
           ),
-          ElevatedButton(
+          AppButton.elevated(
             onPressed: () => Navigator.pop(ctx, 'save'),
-            child: const LText(AppString.save),
+            child: AppText(ctx.l10n.save),
           ),
         ],
       ),
@@ -1143,8 +1149,8 @@ class _EditorWindowState extends State<EditorWindow>
     if (!mounted) return;
     await showDialog<void>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const LText(AppString.svgImportResults),
+      builder: (ctx) => AppDialog.alert(
+        title: AppText(ctx.l10n.svgImportResults),
         content: SizedBox(
           width: 440,
           child: SingleChildScrollView(
@@ -1152,29 +1158,29 @@ class _EditorWindowState extends State<EditorWindow>
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                AppText(
                   localize(AppString.importedGraphics, {
                     'count': result.graphics.length,
                   }),
                 ),
                 if (result.failed.isNotEmpty) ...[
                   const SizedBox(height: 12),
-                  const LText(AppString.couldNotImportFiles),
-                  for (final name in result.failed) Text(name),
+                  AppText(ctx.l10n.couldNotImportFiles),
+                  for (final name in result.failed) AppText(name),
                 ],
                 if (result.warnings.isNotEmpty) ...[
                   const SizedBox(height: 12),
-                  const LText(AppString.previewGraphicsBeforeExporting),
-                  for (final name in result.warnings) Text(name),
+                  AppText(ctx.l10n.previewGraphicsBeforeExporting),
+                  for (final name in result.warnings) AppText(name),
                 ],
               ],
             ),
           ),
         ),
         actions: [
-          TextButton(
+          AppButton.text(
             onPressed: () => Navigator.pop(ctx),
-            child: const LText(AppString.close),
+            child: AppText(ctx.l10n.close),
           ),
         ],
       ),
@@ -1900,12 +1906,12 @@ class _EditorWindowState extends State<EditorWindow>
           AppMenuItem(
             value: 'en',
             selected: context.read<LanguageCubit>().state.code == 'en',
-            child: const Text('English'),
+            child: const AppText('English'),
           ),
           AppMenuItem(
             value: 'ar',
             selected: context.read<LanguageCubit>().state.code == 'ar',
-            child: const Text('العربية'),
+            child: const AppText('العربية'),
           ),
         ],
       ),
@@ -1955,7 +1961,7 @@ class _EditorWindowState extends State<EditorWindow>
               enabled:
                   (e.$1 != 'completeArtwork' && e.$1 != 'separateArtwork') ||
                   (!s.busy && !completingArtwork && s.selection.isNotEmpty),
-              child: Text(localizeMessage(e.$2)),
+              child: AppText(localizeMessage(e.$2)),
             ),
         ],
         icon: width < HeaderMenuTokens.compactBreakpoint
@@ -1963,9 +1969,9 @@ class _EditorWindowState extends State<EditorWindow>
             : null,
         child: width < HeaderMenuTokens.compactBreakpoint
             ? null
-            : const Padding(
+            : Padding(
                 padding: HeaderMenuTokens.labelPadding,
-                child: LText(AppString.edit),
+                child: AppText(context.l10n.edit),
               ),
       ),
     AppMenuButton<Object>(
@@ -1983,13 +1989,13 @@ class _EditorWindowState extends State<EditorWindow>
         AppMenuItem<Object>(
           value: 'startupSound',
           selected: intro.state.soundEnabled,
-          child: Text(localize(AppString.startupSound)),
+          child: AppText(localize(AppString.startupSound)),
         ),
         for (final m in ThemeMode.values)
           AppMenuItem(
             value: m,
             selected: widget.themeMode == m,
-            child: Text(localizeMessage(m.name)),
+            child: AppText(localizeMessage(m.name)),
           ),
         const PopupMenuDivider(),
         for (final palette in AppearancePalette.values)
@@ -1997,10 +2003,10 @@ class _EditorWindowState extends State<EditorWindow>
             value: palette,
             enabled: widget.onPalette != null,
             selected: widget.palette == palette,
-            child: LText(
+            child: AppText(
               palette == AppearancePalette.reference
-                  ? AppString.referencePalette
-                  : AppString.classicPalette,
+                  ? context.l10n.referencePalette
+                  : context.l10n.classicPalette,
             ),
           ),
       ],
@@ -2009,9 +2015,9 @@ class _EditorWindowState extends State<EditorWindow>
           : null,
       child: width < HeaderMenuTokens.compactBreakpoint
           ? null
-          : const Padding(
+          : Padding(
               padding: HeaderMenuTokens.labelPadding,
-              child: LText(AppString.view),
+              child: AppText(context.l10n.view),
             ),
     ),
 
@@ -2029,23 +2035,23 @@ class _EditorWindowState extends State<EditorWindow>
           AppMenuItem(
             value: 'settings',
             enabled: nativeCommands(s)['Scene Settings'] != null,
-            child: const LText(AppString.sceneSettings),
+            child: AppText(context.l10n.sceneSettings),
           ),
           AppMenuItem(
             value: 'sync',
             enabled:
                 nativeCommands(s)['Synchronize scene with narration'] != null,
-            child: const LText(AppString.synchronizeSceneNarration),
+            child: AppText(context.l10n.synchronizeSceneNarration),
           ),
           AppMenuItem(
             value: 'level',
             enabled: nativeCommands(s)['Unify narration loudness'] != null,
-            child: const LText(AppString.unifyNarrationLoudness),
+            child: AppText(context.l10n.unifyNarrationLoudness),
           ),
         ],
-        child: const Padding(
+        child: Padding(
           padding: HeaderMenuTokens.labelPadding,
-          child: LText(AppString.scene),
+          child: AppText(context.l10n.scene),
         ),
       ),
     if (launched)
@@ -2054,9 +2060,9 @@ class _EditorWindowState extends State<EditorWindow>
         icon: compact ? const Icon(Icons.tune_rounded) : null,
         child: compact
             ? null
-            : const Padding(
+            : Padding(
                 padding: HeaderMenuTokens.labelPadding,
-                child: LText(AppString.tools),
+                child: AppText(context.l10n.tools),
               ),
         onSelected: (value) {
           switch (value) {
@@ -2089,18 +2095,18 @@ class _EditorWindowState extends State<EditorWindow>
           AppMenuItem(
             value: 'en',
             selected: context.read<LanguageCubit>().state.code == 'en',
-            child: const Text('English'),
+            child: const AppText('English'),
           ),
           AppMenuItem(
             value: 'ar',
             selected: context.read<LanguageCubit>().state.code == 'ar',
-            child: const Text('العربية'),
+            child: const AppText('العربية'),
           ),
           const PopupMenuDivider(),
           if (!kIsWeb)
             AppMenuItem(
               value: 'studio',
-              child: const LText(AppString.visualReferenceStudio),
+              child: AppText(context.l10n.visualReferenceStudio),
             ),
           if (!kIsWeb)
             AppMenuItem(
@@ -2108,45 +2114,45 @@ class _EditorWindowState extends State<EditorWindow>
               enabled:
                   nativeCommands(s)['Save Project'] != null &&
                   cameraDraft == null,
-              child: const LText(AppString.videoDirector),
+              child: AppText(context.l10n.videoDirector),
             ),
           AppMenuItem(
             value: 'snap',
             selected: snap,
-            child: LText(
-              snap ? AppString.disableSnapping : AppString.enableSnapping,
+            child: AppText(
+              snap ? context.l10n.disableSnapping : context.l10n.enableSnapping,
             ),
           ),
           AppMenuItem(
             value: 'project',
             enabled: nativeCommands(s)['Project Settings'] != null,
-            child: const LText(AppString.projectSettings),
+            child: AppText(context.l10n.projectSettings),
           ),
           AppMenuItem(
             value: 'scene',
             enabled: nativeCommands(s)['Scene Settings'] != null,
-            child: const LText(AppString.sceneSettings),
+            child: AppText(context.l10n.sceneSettings),
           ),
           if (compact) ...[
             AppMenuItem(
               value: 'sync',
               enabled:
                   nativeCommands(s)['Synchronize scene with narration'] != null,
-              child: const LText(AppString.synchronizeSceneNarration),
+              child: AppText(context.l10n.synchronizeSceneNarration),
             ),
             AppMenuItem(
               value: 'level',
               enabled: nativeCommands(s)['Unify narration loudness'] != null,
-              child: const LText(AppString.unifyNarrationLoudness),
+              child: AppText(context.l10n.unifyNarrationLoudness),
             ),
             const PopupMenuDivider(),
             AppMenuItem(
               value: 'about',
-              child: const LText(AppString.aboutMbsketch),
+              child: AppText(context.l10n.aboutMbsketch),
             ),
             AppMenuItem(
               value: 'history',
-              child: const LText(AppString.whatSNew),
+              child: AppText(context.l10n.whatSNew),
             ),
           ],
         ],
@@ -2157,15 +2163,15 @@ class _EditorWindowState extends State<EditorWindow>
         icon: !launched || compact ? const Icon(Icons.help_outline) : null,
         child: !launched || compact
             ? null
-            : const Padding(
+            : Padding(
                 padding: HeaderMenuTokens.labelPadding,
-                child: LText(AppString.help),
+                child: AppText(context.l10n.help),
               ),
         onSelected: (history) =>
             guarded(() => AppInfoPage.open(context, history: history)),
         itemBuilder: (_) => [
-          AppMenuItem(value: false, child: LText(AppString.aboutMbsketch)),
-          AppMenuItem(value: true, child: LText(AppString.whatSNew)),
+          AppMenuItem(value: false, child: AppText(context.l10n.aboutMbsketch)),
+          AppMenuItem(value: true, child: AppText(context.l10n.whatSNew)),
         ],
       ),
   ];
@@ -2528,7 +2534,7 @@ class _EditorWindowState extends State<EditorWindow>
             child: LayoutBuilder(
               builder: (context, box) {
                 if (plan == null) {
-                  return const Center(child: CircularProgressIndicator());
+                  return const Center(child: AppProgressIndicator());
                 }
                 final size = plan.project.settings.size;
                 final fit = math
@@ -2933,7 +2939,7 @@ class _EditorWindowState extends State<EditorWindow>
                               !s.busy &&
                               !exporting &&
                               s.scene.graphics.any((g) => g.visible),
-                          child: const LText(AppString.orderWholeScene),
+                          child: AppText(context.l10n.orderWholeScene),
                         ),
                         AppMenuItem(
                           value: DrawingOrderScope.selection,
@@ -2943,7 +2949,7 @@ class _EditorWindowState extends State<EditorWindow>
                               s.scene.graphics.any(
                                 (g) => g.visible && s.selection.contains(g.id),
                               ),
-                          child: const LText(AppString.orderSelection),
+                          child: AppText(context.l10n.orderSelection),
                         ),
                       ],
                     ),
@@ -3008,7 +3014,7 @@ class _EditorWindowState extends State<EditorWindow>
               left: 0,
               right: 0,
               bottom: 0,
-              child: LinearProgressIndicator(minHeight: 2),
+              child: AppLinearProgressIndicator(minHeight: 2),
             ),
         ],
       ),
@@ -3266,7 +3272,7 @@ class _EditorWindowState extends State<EditorWindow>
                                 (g) => editor.state.selection.contains(g.id),
                               )
                               .every(canSaveGraphicFile)),
-            child: Text(localizeMessage(e.$2)),
+            child: AppText(localizeMessage(e.$2)),
           ),
       ],
     );
@@ -3280,13 +3286,13 @@ class _EditorWindowState extends State<EditorWindow>
           padding: const EdgeInsets.all(12),
           child: Row(
             children: [
-              const Expanded(
-                child: LText(
-                  AppString.libraryLabel,
+              Expanded(
+                child: AppText(
+                  context.l10n.libraryLabel,
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
               ),
-              IconButton(
+              AppIconButton(
                 tooltip: localize(AppString.manageLibrary),
                 icon: const Icon(Icons.folder_open_outlined),
                 onPressed: () async {
@@ -3310,7 +3316,7 @@ class _EditorWindowState extends State<EditorWindow>
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: TextField(
+          child: AppTextField(
             onChanged: (v) {
               final value = v.toLowerCase();
               setState(() => filter = value);
@@ -3333,7 +3339,7 @@ class _EditorWindowState extends State<EditorWindow>
               (Icons.text_fields, 'Text'),
               (Icons.dashboard_outlined, 'Templates'),
             ].indexed)
-              IconButton(
+              AppIconButton(
                 tooltip: localizeMessage(item.$2),
                 color: libraryTab == i
                     ? Theme.of(context).colorScheme.primary
@@ -3353,17 +3359,18 @@ class _EditorWindowState extends State<EditorWindow>
               ? ListView(
                   padding: const EdgeInsets.all(16),
                   children: [
-                    const LText(AppString.text, style: TextStyle(fontSize: 20)),
+                    AppText(context.l10n.text, style: TextStyle(fontSize: 20)),
                     const SizedBox(height: 12),
-                    const LText(
-                      AppString
+                    AppText(
+                      context
+                          .l10n
                           .chooseFontAdjustStylePreviewActualDrawingBeforeAddingIt,
                     ),
                     const SizedBox(height: 16),
-                    ElevatedButton.icon(
+                    AppButton.elevatedIcon(
                       onPressed: () => guarded(() => textEditor()),
                       icon: const Icon(Icons.text_fields),
-                      label: const LText(AppString.addText),
+                      label: AppText(context.l10n.addText),
                     ),
                   ],
                 )
@@ -3401,15 +3408,15 @@ class _EditorWindowState extends State<EditorWindow>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              OutlinedButton.icon(
+              AppButton.secondaryIcon(
                 onPressed: () => guarded(importImage),
                 icon: const Icon(Icons.add_photo_alternate_outlined),
-                label: const LText(AppString.importPngJpeg),
+                label: AppText(context.l10n.importPngJpeg),
               ),
-              OutlinedButton.icon(
+              AppButton.secondaryIcon(
                 onPressed: () => guarded(importSvg),
                 icon: const Icon(Icons.add_photo_alternate_outlined),
-                label: const LText(AppString.importSvg),
+                label: AppText(context.l10n.importSvg),
               ),
               const SvgGuideButton(),
             ],
@@ -3455,10 +3462,10 @@ class _EditorWindowState extends State<EditorWindow>
       child: Column(
         children: [
           if (!headerOwnsCommands) ...[
-            const Padding(
+            Padding(
               padding: EdgeInsets.all(12),
-              child: LText(
-                AppString.action,
+              child: AppText(
+                context.l10n.action,
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
             ),
@@ -3555,7 +3562,7 @@ class _EditorWindowState extends State<EditorWindow>
               children: [
                 Tooltip(
                   message: localizeMessage(label),
-                  child: FilledButton.icon(
+                  child: AppButton.primaryIcon(
                     key: const ValueKey('timeline-play'),
                     style: FilledButton.styleFrom(
                       minimumSize: const Size(180, 44),
@@ -3577,19 +3584,18 @@ class _EditorWindowState extends State<EditorWindow>
                       playing ? Icons.pause : Icons.play_arrow,
                       size: 26,
                     ),
-                    label: Text(localizeMessage(label)),
+                    label: AppText(localizeMessage(label)),
                   ),
                 ),
                 if (preview) icon(Icons.stop, 'Stop Preview', stop),
                 SizedBox(
                   width: compact ? 170 : 190,
-                  child: Text(
+                  child: AppText.title(
                     '${timelineTimeLabel(currentTime)} / ${timelineTimeLabel(duration)}',
                     key: const ValueKey('timeline-current-time'),
                     textDirection: TextDirection.ltr,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
               ],
@@ -3677,14 +3683,14 @@ class _EditorWindowState extends State<EditorWindow>
       position: contextMenuPosition(context, point),
       shape: menuShape(context),
       items: [
-        AppMenuItem(value: 'edit', child: Text(localize(AppString.edit))),
+        AppMenuItem(value: 'edit', child: AppText(localize(AppString.edit))),
         AppMenuItem(
           value: 'duplicate',
-          child: Text(localize(AppString.duplicate)),
+          child: AppText(localize(AppString.duplicate)),
         ),
         AppMenuItem(
           value: 'toggle',
-          child: Text(
+          child: AppText(
             (camera.enabled
                 ? localize(AppString.disableWithoutRemovingSettings)
                 : localize(AppString.enableCameraMovement)),
@@ -3692,7 +3698,7 @@ class _EditorWindowState extends State<EditorWindow>
         ),
         AppMenuItem(
           value: 'delete',
-          child: Text(localize(AppString.deleteMovement)),
+          child: AppText(localize(AppString.deleteMovement)),
         ),
       ],
     );
@@ -3733,7 +3739,7 @@ class _EditorWindowState extends State<EditorWindow>
           ('template', 'Save as Template'),
           ('delete', 'Delete Scene'),
         ])
-          AppMenuItem(value: v, child: Text(localizeMessage(l))),
+          AppMenuItem(value: v, child: AppText(localizeMessage(l))),
       ],
     );
     await guarded(() async {
@@ -3837,22 +3843,22 @@ class _EditorWindowState extends State<EditorWindow>
         context: context,
         builder: (ctx) {
           var value = initial;
-          return AlertDialog(
-            title: Text(localizeMessage(title)),
-            content: TextFormField(
+          return AppDialog.alert(
+            title: AppText(localizeMessage(title)),
+            content: AppTextField.form(
               initialValue: initial,
               autofocus: true,
               onChanged: (v) => value = v,
               onFieldSubmitted: (v) => Navigator.pop(ctx, v),
             ),
             actions: [
-              TextButton(
+              AppButton.text(
                 onPressed: () => Navigator.pop(ctx),
-                child: const LText(AppString.cancel),
+                child: AppText(ctx.l10n.cancel),
               ),
-              ElevatedButton(
+              AppButton.elevated(
                 onPressed: () => Navigator.pop(ctx, value),
-                child: const LText(AppString.create),
+                child: AppText(ctx.l10n.create),
               ),
             ],
           );
@@ -3869,7 +3875,7 @@ class _EditorWindowState extends State<EditorWindow>
   );
 
   Widget icon(IconData data, String tooltip, VoidCallback? action) =>
-      IconButton(
+      AppIconButton(
         tooltip: localizeMessage(tooltip),
         icon: Icon(data, size: 19),
         onPressed: action,

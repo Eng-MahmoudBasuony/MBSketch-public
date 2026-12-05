@@ -18,6 +18,12 @@ import '../../../../l10n/app_strings.dart';
 import '../../../segment_preview/presentation/preview_range/widgets/project_plan_preview.dart';
 import '../../domain/output_composition.dart';
 import 'output_draft_cubit.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
+import '../../../design_system/presentation/fields/app_text_field.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 Future<OutputVariant?> showOutputPreparation(
   BuildContext context,
@@ -131,8 +137,8 @@ class _OutputDialogState extends State<_OutputDialog> {
       }
       return PopScope(
         canPop: !state.busy,
-        child: AlertDialog(
-          title: const LText(AppString.prepareOutputVersion),
+        child: AppDialog.alert(
+          title: AppText(context.l10n.prepareOutputVersion),
           content: SizedBox(
             width: 820,
             child: SingleChildScrollView(
@@ -140,8 +146,9 @@ class _OutputDialogState extends State<_OutputDialog> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const LText(
-                    AppString
+                  AppText(
+                    context
+                        .l10n
                         .artworkAudioSharedVersionOnlyChangesCompositionReviewEverySceneBeforeApproval,
                   ),
                   const SizedBox(height: 16),
@@ -156,7 +163,7 @@ class _OutputDialogState extends State<_OutputDialog> {
                         (1920, 1080),
                       ])
                         ChoiceChip(
-                          label: Text(
+                          label: AppText(
                             '${size.$1} × ${size.$2}',
                             textDirection: TextDirection.ltr,
                           ),
@@ -175,7 +182,7 @@ class _OutputDialogState extends State<_OutputDialog> {
                     ],
                   ),
                   const SizedBox(height: 12),
-                  TextField(
+                  AppTextField(
                     controller: outputName,
                     enabled: !state.busy,
                     maxLength: outputNameLimit,
@@ -183,7 +190,7 @@ class _OutputDialogState extends State<_OutputDialog> {
                       labelText: context.l10n.outputName,
                     ),
                   ),
-                  TextField(
+                  AppTextField(
                     controller: feedback,
                     enabled: !state.busy,
                     maxLength: 1000,
@@ -196,13 +203,15 @@ class _OutputDialogState extends State<_OutputDialog> {
                     ),
                   ),
                   if (state.busy) ...[
-                    const LinearProgressIndicator(),
-                    Text(context.l10n.preparingScene('${state.completed + 1}')),
+                    const AppLinearProgressIndicator(),
+                    AppText(
+                      context.l10n.preparingScene('${state.completed + 1}'),
+                    ),
                   ] else
                     Wrap(
                       spacing: 8,
                       children: [
-                        FilledButton.icon(
+                        AppButton.primaryIcon(
                           onPressed: () => cubit.prepare(
                             width,
                             height,
@@ -211,23 +220,23 @@ class _OutputDialogState extends State<_OutputDialog> {
                             id: outputDraftId(widget.existing, width, height),
                           ),
                           icon: const Icon(Icons.auto_awesome),
-                          label: const LText(AppString.smartPreparation),
+                          label: AppText(context.l10n.smartPreparation),
                         ),
-                        TextButton(
+                        AppButton.text(
                           onPressed: () => cubit.fit(
                             width,
                             height,
                             id: outputDraftId(widget.existing, width, height),
                             name: outputName.text.trim(),
                           ),
-                          child: const LText(AppString.fitIntactArtwork),
+                          child: AppText(context.l10n.fitIntactArtwork),
                         ),
                       ],
                     ),
                   if (state.error != null)
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 12),
-                      child: Text(
+                      child: AppText(
                         context.localizeMessage(state.error!),
                         style: TextStyle(
                           color: Theme.of(context).colorScheme.error,
@@ -244,7 +253,7 @@ class _OutputDialogState extends State<_OutputDialog> {
                           (e) => e.$2.graphics.isNotEmpty,
                         ))
                           ChoiceChip(
-                            label: Text(entry.$2.name),
+                            label: AppText(entry.$2.name),
                             selected: selectedScene == entry.$1,
                             onSelected: (_) =>
                                 setState(() => selectedScene = entry.$1),
@@ -273,9 +282,9 @@ class _OutputDialogState extends State<_OutputDialog> {
                         ),
                       ),
                     ),
-                    TextButton.icon(
+                    AppButton.textIcon(
                       icon: const Icon(Icons.fullscreen),
-                      label: const LText(AppString.openLargerPreview),
+                      label: AppText(context.l10n.openLargerPreview),
                       onPressed: () async {
                         setState(() => previewEpoch++);
                         await widget.audio.pause();
@@ -284,12 +293,12 @@ class _OutputDialogState extends State<_OutputDialog> {
                         try {
                           await showDialog<void>(
                             context: context,
-                            builder: (ctx) => Dialog.fullscreen(
+                            builder: (ctx) => AppDialog.fullscreen(
                               child: Column(
                                 children: [
                                   Align(
                                     alignment: AlignmentDirectional.centerEnd,
-                                    child: IconButton(
+                                    child: AppIconButton(
                                       tooltip: ctx.l10n.close,
                                       icon: const Icon(Icons.close),
                                       onPressed: () => Navigator.pop(ctx),
@@ -337,8 +346,9 @@ class _OutputDialogState extends State<_OutputDialog> {
                       onChanged: state.busy
                           ? null
                           : (v) => setState(() => reviewed = v ?? false),
-                      title: const LText(
-                        AppString
+                      title: AppText(
+                        context
+                            .l10n
                             .iReviewedCompositionLetteringRelationshipsEveryScene,
                       ),
                     ),
@@ -348,14 +358,14 @@ class _OutputDialogState extends State<_OutputDialog> {
             ),
           ),
           actions: [
-            TextButton(
+            AppButton.text(
               onPressed: () async {
                 await cubit.cancel();
                 if (context.mounted) Navigator.pop(context);
               },
-              child: const LText(AppString.cancel),
+              child: AppText(context.l10n.cancel),
             ),
-            FilledButton(
+            AppButton.primary(
               onPressed: !state.busy && state.draft != null && reviewed
                   ? () {
                       try {
@@ -367,13 +377,15 @@ class _OutputDialogState extends State<_OutputDialog> {
                       } on OutputValidationFailure catch (e) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: Text(context.localizeMessage(e.message)),
+                            content: AppText(
+                              context.localizeMessage(e.message),
+                            ),
                           ),
                         );
                       }
                     }
                   : null,
-              child: const LText(AppString.approveOutputVersion),
+              child: AppText(context.l10n.approveOutputVersion),
             ),
           ],
         ),

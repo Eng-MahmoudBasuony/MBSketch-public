@@ -13,6 +13,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'drawing_preset_preview.dart';
 import '../../../domain/drawing_stroke.dart';
 import '../../../domain/drawing_tool_catalog.dart';
+import '../../../../design_system/presentation/buttons/app_button.dart';
+import '../../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 IconData _categoryIcon(DoodleCategory category) => switch (category) {
   DoodleCategory.underlines => Icons.format_underlined,
@@ -87,7 +90,7 @@ class _DrawingPresetPickerState extends State<DrawingPresetPicker> {
       ],
       builder: (context, controller, _) => Tooltip(
         message: context.l10n.doodlePresets,
-        child: TextButton(
+        child: AppButton.text(
           key: const ValueKey('drawing-presets-button'),
           style: TextButton.styleFrom(
             backgroundColor: selected == null
@@ -119,7 +122,7 @@ class _DrawingPresetPickerState extends State<DrawingPresetPicker> {
                   ),
                 ),
               const SizedBox(width: 6),
-              Text(context.l10n.shapes),
+              AppText(context.l10n.shapes),
               const SizedBox(width: 4),
               const Icon(Icons.expand_more, size: 16),
             ],
@@ -179,13 +182,8 @@ class _PresetPanelState extends State<_PresetPanel> {
                   children: [
                     Icon(Icons.draw_outlined, color: colors.primary, size: 20),
                     const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        context.l10n.doodleLibrary,
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                    ),
-                    IconButton(
+                    Expanded(child: AppText.title(context.l10n.doodleLibrary)),
+                    AppIconButton(
                       tooltip: context.l10n.close,
                       icon: const Icon(Icons.close, size: 18),
                       visualDensity: VisualDensity.compact,
@@ -249,7 +247,7 @@ class _PresetPanelState extends State<_PresetPanel> {
                                                   end: 6,
                                                 ),
                                             child: ChoiceChip(
-                                              label: Text(
+                                              label: AppText(
                                                 context.localizeMessage(
                                                   value.label,
                                                 ),
@@ -284,7 +282,7 @@ class _PresetPanelState extends State<_PresetPanel> {
                     ),
                     const SizedBox(width: 6),
                     Expanded(
-                      child: Text(
+                      child: AppText(
                         context.l10n.chooseShapeThenDragOnCanvas,
                         style: Theme.of(context).textTheme.bodySmall
                             ?.copyWith(color: colors.onSurfaceVariant),
@@ -316,7 +314,7 @@ class _PresetPanelState extends State<_PresetPanel> {
         child: ChoiceChip(
           key: const ValueKey('doodle-category-favorites'),
           avatar: Icon(icon, size: 18),
-          label: Text(label),
+          label: AppText(label),
           selected: showFavorites,
           onSelected: (_) => select(),
         ),
@@ -329,7 +327,7 @@ class _PresetPanelState extends State<_PresetPanel> {
         message: favorites.saveFailed
             ? context.l10n.couldNotSaveFavoritesTryAgain
             : context.l10n.favorites,
-        child: TextButton(
+        child: AppButton.text(
           key: const ValueKey('doodle-category-favorites'),
           style: TextButton.styleFrom(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
@@ -345,7 +343,7 @@ class _PresetPanelState extends State<_PresetPanel> {
             children: [
               Icon(icon, size: 18),
               const SizedBox(width: 8),
-              Expanded(child: Text(label)),
+              Expanded(child: AppText(label)),
             ],
           ),
         ),
@@ -358,7 +356,7 @@ class _PresetPanelState extends State<_PresetPanel> {
     final active = !showFavorites && category == value;
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),
-      child: TextButton(
+      child: AppButton.text(
         key: ValueKey('doodle-category-${value.name}'),
         style: TextButton.styleFrom(
           foregroundColor: active
@@ -381,7 +379,7 @@ class _PresetPanelState extends State<_PresetPanel> {
             Icon(_categoryIcon(value), size: 18),
             const SizedBox(width: 8),
             Expanded(
-              child: Text(context.localizeMessage(value.label), maxLines: 2),
+              child: AppText(context.localizeMessage(value.label), maxLines: 2),
             ),
           ],
         ),
@@ -405,13 +403,13 @@ class _PresetPanelState extends State<_PresetPanel> {
             children: [
               Icon(Icons.star_border, size: 32, color: colors.onSurfaceVariant),
               const SizedBox(height: 12),
-              Text(
+              AppText(
                 context.l10n.starShapeFindItHere,
                 textAlign: TextAlign.center,
               ),
-              TextButton(
+              AppButton.text(
                 onPressed: () => setState(() => showFavorites = false),
-                child: Text(context.l10n.browseShapes),
+                child: AppText(context.l10n.browseShapes),
               ),
             ],
           ),
@@ -441,7 +439,7 @@ class _PresetPanelState extends State<_PresetPanel> {
                   selected: selected,
                   child: Tooltip(
                     message: context.localizeMessage(preset.label),
-                    child: OutlinedButton(
+                    child: AppButton.secondary(
                       key: ValueKey('doodle-preset-${preset.tool.name}'),
                       style: OutlinedButton.styleFrom(
                         visualDensity: VisualDensity.standard,
@@ -495,7 +493,7 @@ class _PresetPanelState extends State<_PresetPanel> {
                             ),
                           ),
                           const SizedBox(height: 6),
-                          Text(
+                          AppText(
                             context.localizeMessage(preset.label),
                             maxLines: 2,
                             textAlign: TextAlign.center,
@@ -515,7 +513,7 @@ class _PresetPanelState extends State<_PresetPanel> {
               PositionedDirectional(
                 top: 2,
                 end: 2,
-                child: IconButton(
+                child: AppIconButton(
                   key: ValueKey('doodle-favorite-${preset.tool.name}'),
                   isSelected: favorites.tools.contains(preset.tool),
                   tooltip: (favorites.tools.contains(preset.tool)

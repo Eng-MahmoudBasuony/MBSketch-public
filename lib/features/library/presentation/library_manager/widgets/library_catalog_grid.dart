@@ -2,12 +2,13 @@ import 'built_in_asset_preview.dart';
 import '../../../../../core/rendering/local_trace_svg.dart';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../../core/document/domain/project.dart';
 import '../../../../../l10n/app_strings.dart';
 import 'library_item_menu.dart';
 import 'paged_library_grid.dart';
+import '../../../../design_system/presentation/images/app_image.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 /// Filtered catalog presentation. The consumer owns mutations and feedback;
 /// the existing grid owns its local batch and scroll state.
@@ -73,11 +74,11 @@ class LibraryCatalogGrid extends StatelessWidget {
                         color: Colors.white,
                         child: item['reveal'] == contourPaintReveal
                             ? BuiltInAssetPreview(asset: item['asset'])
-                            : Center(child: SvgPicture.asset(item['asset'])),
+                            : Center(child: AppImage.svgAsset(item['asset'])),
                       ),
                     ),
                     const SizedBox(height: 6),
-                    Text(
+                    AppText(
                       context.localizeMessage(item['name']),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -102,15 +103,15 @@ class LibraryCatalogGrid extends StatelessWidget {
                       color: Colors.white,
                       child: Center(
                         child: g.svg == null
-                            ? Text(g.text ?? '')
-                            : SvgPicture.string(g.svg!),
+                            ? AppText(g.text ?? '')
+                            : AppImage.svgString(g.svg!),
                       ),
                     ),
                   ),
                   Row(
                     children: [
                       Expanded(
-                        child: Text(
+                        child: AppText(
                           g.name,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,

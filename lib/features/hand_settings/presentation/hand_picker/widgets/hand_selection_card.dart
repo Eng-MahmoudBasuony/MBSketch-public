@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import '../../../../../l10n/app_strings.dart';
 import '../hand_gallery.dart';
 import '../custom_hand_preview_bytes.dart';
+import '../../../../design_system/presentation/images/app_image.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 class HandSelectionCard extends StatefulWidget {
   const HandSelectionCard({
@@ -81,14 +83,14 @@ class _HandSelectionCardState extends State<HandSelectionCard> {
     if (index >= 6) {
       preview = DrawingHandPreview(hand: additionalHands[index - 6]);
     } else if (index < 4) {
-      preview = Image.asset(
+      preview = AppImage.asset(
         'assets/hands/${HandGallery.assets[index]}.png',
         fit: BoxFit.contain,
       );
     } else if (index == 5 && customHand != null) {
       preview = customBytes == null
           ? const Icon(Icons.add_photo_alternate_outlined)
-          : Image.memory(
+          : AppImage.memory(
               customBytes!,
               fit: BoxFit.contain,
               errorBuilder: (_, _, _) =>
@@ -100,7 +102,7 @@ class _HandSelectionCardState extends State<HandSelectionCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          AppText(
             context.l10n.handStyle,
             style: Theme.of(context).textTheme.labelMedium,
           ),
@@ -136,9 +138,8 @@ class _HandSelectionCardState extends State<HandSelectionCard> {
                       ),
                       const SizedBox(width: 14),
                       Expanded(
-                        child: Text(
+                        child: AppText.body(
                           context.localizeMessage(HandGallery.labels[index]),
-                          style: Theme.of(context).textTheme.bodyMedium,
                         ),
                       ),
                       const SizedBox(width: 8),

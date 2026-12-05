@@ -9,6 +9,7 @@ import '../../../../../core/rendering/timeline.dart';
 import '../../../../../l10n/app_strings.dart';
 import '../camera_draft_cubit.dart';
 import '../../../domain/camera_frame_geometry.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 /// Editor-only frame interaction. Preview paints through the existing scene renderer.
 class CameraCanvas extends StatefulWidget {
@@ -227,7 +228,7 @@ class _CameraCanvasState extends State<CameraCanvas> {
                         ),
                         child: Padding(
                           padding: const EdgeInsets.all(4),
-                          child: Text(
+                          child: AppText(
                             (state.endFrame
                                 ? context.l10n.endFrame
                                 : context.l10n.startFrame),

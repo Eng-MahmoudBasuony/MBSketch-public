@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../l10n/app_strings.dart';
+import '../../../../design_system/presentation/buttons/app_button.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 class LibraryBatchState {
   const LibraryBatchState({
@@ -79,14 +81,14 @@ class PagedLibraryGrid extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
               child: Semantics(
                 liveRegion: true,
-                child: Text(
+                child: AppText(
                   context.l10n.couldNotLoadMoreGraphicsTryAgain,
                   style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
               ),
             ),
           if (state.visible < itemCount || hasMore)
-            TextButton.icon(
+            AppButton.textIcon(
               onPressed: state.loading
                   ? null
                   : () => context.read<LibraryBatchCubit>().loadMore(
@@ -94,7 +96,7 @@ class PagedLibraryGrid extends StatelessWidget {
                       onLoadMore: onLoadMore,
                     ),
               icon: const Icon(Icons.expand_more),
-              label: Text(context.l10n.loadMoreGraphics),
+              label: AppText(context.l10n.loadMoreGraphics),
             ),
         ],
       ),

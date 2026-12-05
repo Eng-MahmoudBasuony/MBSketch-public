@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import '../../../../../l10n/app_strings.dart';
 import '../../../domain/profile_generation_failure.dart';
 import '../../../domain/profile_generation_snapshot.dart';
+import '../../../../design_system/presentation/buttons/app_button.dart';
+import '../../../../design_system/presentation/typography/app_selectable_text.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 class ProfileGenerationSessionPanel extends StatelessWidget {
   const ProfileGenerationSessionPanel({
@@ -20,11 +23,11 @@ class ProfileGenerationSessionPanel extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          AppText(
             context.l10n.savedGenerationSession,
             style: Theme.of(context).textTheme.titleSmall,
           ),
-          Text(
+          AppText(
             context.l10n.generationStageValue(
               context.localizeMessage(
                 profileGenerationStageLabel(
@@ -33,27 +36,29 @@ class ProfileGenerationSessionPanel extends StatelessWidget {
               ),
             ),
           ),
-          Text(
+          AppText(
             context.l10n.completedImagesReviewPlanningRequests(
               session.imagesCompleted,
               session.textRequests,
             ),
           ),
           if (session.failure != null)
-            Text(context.localizeMessage(session.failure!.message)),
+            AppText(context.localizeMessage(session.failure!.message)),
           if (session.failure?.code.isNotEmpty == true)
-            SelectableText(context.l10n.diagnosticCode(session.failure!.code)),
+            AppSelectableText(
+              context.l10n.diagnosticCode(session.failure!.code),
+            ),
           Wrap(
             spacing: 8,
             children: [
-              FilledButton.icon(
+              AppButton.primaryIcon(
                 onPressed: onResume,
                 icon: const Icon(Icons.play_arrow),
-                label: Text(context.l10n.resumeSavedGeneration),
+                label: AppText(context.l10n.resumeSavedGeneration),
               ),
-              TextButton(
+              AppButton.text(
                 onPressed: onRestart,
-                child: Text(context.l10n.startNewGeneration),
+                child: AppText(context.l10n.startNewGeneration),
               ),
             ],
           ),

@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../../../../l10n/app_strings.dart';
 import '../../../application/playback_scope_cubit.dart';
 import '../timeline_time_label.dart';
+import '../../../../design_system/presentation/buttons/app_button.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 /// Range presentation only. The caller owns scope truth and dialog coordination.
 /// No clock listener, controller or playback resource is owned by this Widget.
@@ -35,7 +37,7 @@ class TimelineRangeControls extends StatelessWidget {
     Widget bound(String label, double? value) => Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(label, style: Theme.of(context).textTheme.labelMedium),
+        AppText(label, style: Theme.of(context).textTheme.labelMedium),
         const SizedBox(width: 8),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
@@ -46,7 +48,7 @@ class TimelineRangeControls extends StatelessWidget {
             ),
             borderRadius: BorderRadius.circular(5),
           ),
-          child: Text(
+          child: AppText(
             value == null ? '--:--' : timelineTimeLabel(value),
             textDirection: TextDirection.ltr,
           ),
@@ -62,11 +64,10 @@ class TimelineRangeControls extends StatelessWidget {
           message: scopeLabel,
           child: SizedBox(
             width: 160,
-            child: Text(
+            child: AppText.label(
               '$type · $scopeLabel',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.labelLarge,
             ),
           ),
         ),
@@ -81,17 +82,17 @@ class TimelineRangeControls extends StatelessWidget {
                   ? (v) => onLoopChanged(v ?? false)
                   : null,
             ),
-            Text(
+            AppText(
               context.l10n.loopRange,
               style: Theme.of(context).textTheme.labelMedium,
             ),
           ],
         ),
         if (scope.mode == PlaybackScope.selection)
-          TextButton.icon(
+          AppButton.textIcon(
             onPressed: range == null ? null : onAdjustRange,
             icon: const Icon(Icons.timelapse, size: 18),
-            label: Text(context.l10n.adjustPreviewRange),
+            label: AppText(context.l10n.adjustPreviewRange),
           ),
       ],
     );

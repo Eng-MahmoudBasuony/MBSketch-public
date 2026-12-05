@@ -1396,7 +1396,7 @@
     },
     {
       "id": "generated-localization-and-legacy-boundaries",
-      "behavior": "English and Arabic interface wording is authored once in ARB catalogs with stable semantic IDs, generated typed properties/parameters and ICU scene-count plurals. Static Text, LText, tooltips and helper labels use typed resources; existing application/status/asset and presentation-label strings retain a generated compatibility boundary, with unknown user content passed through. Translation parity, placeholders, bidi isolation, RTL and prior exact UI expectations remain covered.",
+      "behavior": "English and Arabic interface wording is authored once in ARB catalogs with stable semantic IDs, generated typed properties/parameters and ICU scene-count plurals. Static AppText, tooltips and helper labels use typed resources; existing application/status/asset and presentation-label strings retain a generated compatibility boundary, with unknown user content passed through. Translation parity, placeholders, bidi isolation, RTL and prior exact UI expectations remain covered.",
       "tests": [
         "test/language_test.dart",
         "test/generated_localizations_test.dart"
@@ -1405,7 +1405,9 @@
         "lib/l10n/arb/app_en.arb",
         "lib/l10n/arb/app_ar.arb",
         "tool/localization/check_localization.py",
-        "tool/localization/generate_message_adapter.py"
+        "tool/localization/generate_message_adapter.py",
+        "tool/localization/test_check_localization.py",
+        "tool/localization/ui_literal_exceptions.json"
       ],
       "nativeTests": [],
       "manualChecks": [
@@ -1529,6 +1531,28 @@
       "nativeTests": [],
       "manualChecks": [
         "In a fresh isolated native application identity, seed the existing language key, load Arabic through LanguageCubit, persist English, recreate the store and verify the retained value after hot restart while unrelated preferences remain unchanged. Never use the real user preferences domain for this check."
+      ]
+    },
+    {
+      "id": "shared-native-ui-components",
+      "behavior": "Common application UI uses custom AppText, AppSelectableText, AppButton, AppIconButton, AppTextField, AppDialog, AppImage and progress Widgets over native Flutter primitives. Resolve typed localization before display, retain inherited or semantic TextTheme styles, RTL/LTR, theme/text scaling, native keyboard/disabled behavior, loading geometry, form validation and borrowed controller/focus/image ownership. Explicit raster and SVG sources preserve original assets, decoding defaults, semantics and caller error/loading handling; native file access is conditionally isolated from Web. Document/canvas rendering, saved data and history remain unchanged. Existing shared settings, numeric, menu and responsive components compose these controls. The retired LText API cannot reappear.",
+      "tests": [
+        "test/features/design_system/shared_ui_contract_test.dart",
+        "test/features/design_system/app_image_test.dart",
+        "test/generated_localizations_test.dart",
+        "test/numeric_field_validation_test.dart",
+        "test/settings_workspace_test.dart",
+        "test/font_download_lifecycle_test.dart",
+        "test/project_settings/project_settings_dialog_test.dart",
+        "test/built_in_asset_preview_test.dart",
+        "test/unified_brand_test.dart"
+      ],
+      "fixtures": [
+        "docs/architecture/shared-ui.md"
+      ],
+      "nativeTests": [],
+      "manualChecks": [
+        "Hot restart an isolated owned native QA app using the validated source and inspect translated/shared text, keyboard focus, controller lifetime, loading/disabled actions and raster/SVG rendering in both themes/locales. Compile Web Release; do not claim physical input latency or other-platform acceptance from widget tests. Preserve existing strict golden references and original asset hashes."
       ]
     }
   ]

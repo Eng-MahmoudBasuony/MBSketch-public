@@ -10,6 +10,10 @@ import '../../../../core/document/domain/project.dart';
 import '../../../../core/media/audio_source.dart';
 import '../../../../l10n/app_strings.dart';
 import '../../../design_system/presentation/settings/settings_widgets.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 class AudioPreviewState {
   const AudioPreviewState({this.id, this.loading = false, this.error = false});
@@ -96,7 +100,7 @@ class AudioPresetDialog extends StatelessWidget {
             children: [
               Icon(Icons.graphic_eq, color: colors.primary),
               const SizedBox(width: 12),
-              const Expanded(child: LText(AppString.backgroundMusicHeading)),
+              Expanded(child: AppText(context.l10n.backgroundMusicHeading)),
             ],
           ),
           content: SizedBox(
@@ -106,7 +110,7 @@ class AudioPresetDialog extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(
+                  AppText(
                     context.l10n.previewSoundThenSelectIt,
                     style: TextStyle(color: colors.onSurfaceVariant),
                   ),
@@ -138,24 +142,21 @@ class AudioPresetDialog extends StatelessWidget {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(
+                                    AppText(
                                       context.localizeMessage(item.$2),
                                       style: Theme.of(context)
                                           .textTheme
                                           .titleSmall,
                                     ),
                                     const SizedBox(height: 4),
-                                    Text(
+                                    AppText.caption(
                                       context.l10n.value12SecondsWritingSound,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodySmall,
                                     ),
                                   ],
                                 ),
                               ),
                               const SizedBox(width: 8),
-                              IconButton.outlined(
+                              AppIconButton.outlined(
                                 tooltip: (state.id == item.$1
                                     ? context.l10n.stopPreview
                                     : context.l10n.previewSound),
@@ -166,7 +167,7 @@ class AudioPresetDialog extends StatelessWidget {
                                     ? const SizedBox(
                                         width: 18,
                                         height: 18,
-                                        child: CircularProgressIndicator(
+                                        child: AppProgressIndicator(
                                           strokeWidth: 2,
                                         ),
                                       )
@@ -186,24 +187,24 @@ class AudioPresetDialog extends StatelessWidget {
                   if (state.error)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 12),
-                      child: Text(
+                      child: AppText(
                         context.l10n.unablePreviewAudio,
                         style: TextStyle(color: colors.error),
                       ),
                     ),
-                  OutlinedButton.icon(
+                  AppButton.secondaryIcon(
                     onPressed: () => choose('file'),
                     icon: const Icon(Icons.audio_file_outlined),
-                    label: const LText(AppString.chooseAudioFile),
+                    label: AppText(context.l10n.chooseAudioFile),
                   ),
                 ],
               ),
             ),
           ),
           actions: [
-            TextButton(
+            AppButton.text(
               onPressed: () => Navigator.pop(context),
-              child: const LText(AppString.cancel),
+              child: AppText(context.l10n.cancel),
             ),
           ],
         );

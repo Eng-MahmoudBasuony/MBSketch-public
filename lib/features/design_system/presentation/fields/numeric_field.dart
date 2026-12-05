@@ -2,6 +2,8 @@ import '../../../../l10n/app_strings.dart';
 
 import 'package:flutter/material.dart';
 
+import 'app_text_field.dart';
+
 /// Keeps the editing buffer stable while timeline recompilation updates the UI.
 class NumericField extends StatefulWidget {
   const NumericField({
@@ -90,7 +92,7 @@ class _NumericFieldState extends State<NumericField> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: widget.validator == null
-          ? TextField(
+          ? AppTextField(
               enabled: widget.enabled,
               textDirection: TextDirection.ltr,
               controller: controller,
@@ -101,7 +103,7 @@ class _NumericFieldState extends State<NumericField> {
               onTapOutside: (_) => focus.unfocus(),
               onSubmitted: (_) => focus.unfocus(),
             )
-          : TextFormField(
+          : AppTextField.form(
               autovalidateMode: widget.onValidityChanged == null
                   ? AutovalidateMode.disabled
                   : AutovalidateMode.onUserInteraction,

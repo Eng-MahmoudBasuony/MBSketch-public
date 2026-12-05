@@ -10,6 +10,9 @@ import '../../../../core/rendering/board_background_painter.dart';
 import '../../../../l10n/app_strings.dart';
 import '../../../design_system/presentation/fields/numeric_field.dart';
 import 'element_exit_cubit.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 Future<void> showElementExitDialog(
   BuildContext context,
@@ -58,8 +61,8 @@ class _ElementExitDialogState extends State<_ElementExitDialog>
     BuildContext context,
   ) => BlocBuilder<ElementExitCubit, ElementExitDraftState>(
     bloc: draft,
-    builder: (context, state) => AlertDialog(
-      title: Text(context.l10n.afterDrawing),
+    builder: (context, state) => AppDialog.alert(
+      title: AppText(context.l10n.afterDrawing),
       content: SizedBox(
         width: 460,
         child: SingleChildScrollView(
@@ -75,11 +78,11 @@ class _ElementExitDialogState extends State<_ElementExitDialog>
                 items: [
                   DropdownMenuItem(
                     value: false,
-                    child: Text(context.l10n.keepVisible),
+                    child: AppText(context.l10n.keepVisible),
                   ),
                   DropdownMenuItem(
                     value: true,
-                    child: Text(context.l10n.disappearAfterDrawing),
+                    child: AppText(context.l10n.disappearAfterDrawing),
                   ),
                 ],
                 onChanged: (v) {
@@ -107,7 +110,7 @@ class _ElementExitDialogState extends State<_ElementExitDialog>
                     for (final v in ExitMotion.values)
                       DropdownMenuItem(
                         value: v,
-                        child: Text(switch (v) {
+                        child: AppText(switch (v) {
                           ExitMotion.fade => context.l10n.fadeOut,
                           ExitMotion.shrink => context.l10n.shrinkOut,
                           ExitMotion.slide => context.l10n.slideOut,
@@ -129,7 +132,7 @@ class _ElementExitDialogState extends State<_ElementExitDialog>
                       for (final v in ExitDirection.values)
                         DropdownMenuItem(
                           value: v,
-                          child: Text(switch (v) {
+                          child: AppText(switch (v) {
                             ExitDirection.left => context.l10n.left,
                             ExitDirection.right => context.l10n.right,
                             ExitDirection.up => context.l10n.up,
@@ -152,13 +155,13 @@ class _ElementExitDialogState extends State<_ElementExitDialog>
                   onValidityChanged: (v) => draft.update(durationInputValid: v),
                   onChanged: (v) => edit(() => draft.update(duration: v)),
                 ),
-                Text(
+                AppText(
                   context
                       .l10n
                       .exitStartsAfterDrawingCompletesChosenHoldSceneAudioTimingStayUnchanged,
                 ),
                 if (!state.valid)
-                  Text(
+                  AppText(
                     context.l10n.holdMust03600SecondsExitDurationMust010Seconds,
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.error,
@@ -166,14 +169,14 @@ class _ElementExitDialogState extends State<_ElementExitDialog>
                   ),
               ],
               if (draft.exceedsScene)
-                Text(
+                AppText(
                   context
                       .l10n
                       .exitExceedsSceneEndIncreaseSceneHoldShortenBehaviorSeeFullExit,
                   style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
               const SizedBox(height: 12),
-              OutlinedButton.icon(
+              AppButton.secondaryIcon(
                 onPressed: state.valid && !state.preparing
                     ? () async {
                         playback.stop();
@@ -192,14 +195,14 @@ class _ElementExitDialogState extends State<_ElementExitDialog>
                       }
                     : null,
                 icon: const Icon(Icons.preview_outlined),
-                label: Text(
+                label: AppText(
                   (state.preparing
                       ? context.l10n.preparingPreview
                       : context.l10n.previewExit),
                 ),
               ),
               if (state.failed)
-                Text(context.l10n.previewCouldNotPreparedRetryReopenDraft),
+                AppText(context.l10n.previewCouldNotPreparedRetryReopenDraft),
               if (state.preview case final plan?)
                 AnimatedBuilder(
                   animation: playback,
@@ -228,16 +231,16 @@ class _ElementExitDialogState extends State<_ElementExitDialog>
                             playback.value = v;
                           },
                         ),
-                        Text(
+                        AppText(
                           context.l10n.previewTimeS(time.toStringAsFixed(2)),
                         ),
-                        TextButton.icon(
+                        AppButton.textIcon(
                           icon: Icon(
                             playback.isAnimating
                                 ? Icons.pause
                                 : Icons.play_arrow,
                           ),
-                          label: Text(
+                          label: AppText(
                             (playback.isAnimating
                                 ? context.l10n.pause
                                 : context.l10n.play),
@@ -287,8 +290,8 @@ class _ElementExitDialogState extends State<_ElementExitDialog>
                   },
                 ),
               if (stale)
-                Text(context.l10n.sceneChangedReopenDraftBeforeApplying),
-              Text(
+                AppText(context.l10n.sceneChangedReopenDraftBeforeApplying),
+              AppText(
                 context
                     .l10n
                     .appliesSelectedUnlockedElementsCancelLeavesProjectUnchanged,
@@ -298,11 +301,11 @@ class _ElementExitDialogState extends State<_ElementExitDialog>
         ),
       ),
       actions: [
-        TextButton(
+        AppButton.text(
           onPressed: () => Navigator.pop(context),
-          child: Text(context.l10n.cancel),
+          child: AppText(context.l10n.cancel),
         ),
-        FilledButton(
+        AppButton.primary(
           onPressed: state.valid
               ? () {
                   if (draft.apply()) {
@@ -312,7 +315,7 @@ class _ElementExitDialogState extends State<_ElementExitDialog>
                   }
                 }
               : null,
-          child: Text(context.l10n.apply),
+          child: AppText(context.l10n.apply),
         ),
       ],
     ),

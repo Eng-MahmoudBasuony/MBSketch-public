@@ -7,6 +7,9 @@ import '../../application/video_document_cubit.dart';
 import 'video_timing_draft_cubit.dart';
 import '../../domain/annotation_timing.dart';
 import '../../domain/video_annotation_document.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 /// The dialog owns only its draft and numeric editing buffers. The document
 /// controller is borrowed; cancelling never changes playback or Undo history.
@@ -103,8 +106,8 @@ class _VideoTimingDialogState extends State<_VideoTimingDialog> {
     bloc: draft,
     builder: (context, state) {
       final timing = state.timing;
-      return AlertDialog(
-        title: Text(context.l10n.annotationTiming),
+      return AppDialog.alert(
+        title: AppText(context.l10n.annotationTiming),
         content: SizedBox(
           width: 460,
           child: SingleChildScrollView(
@@ -112,7 +115,7 @@ class _VideoTimingDialogState extends State<_VideoTimingDialog> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(widget.annotation.graphic.name),
+                AppText(widget.annotation.graphic.name),
                 secondsField(
                   label: context.l10n.startS,
                   value: timing.start,
@@ -127,7 +130,7 @@ class _VideoTimingDialogState extends State<_VideoTimingDialog> {
                 ),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: Text(context.l10n.disappearAfterDrawing),
+                  title: AppText(context.l10n.disappearAfterDrawing),
                   value: timing.hold != null,
                   onChanged: (enabled) {
                     // Newly shown optional fields start at zero, with no hidden
@@ -151,20 +154,20 @@ class _VideoTimingDialogState extends State<_VideoTimingDialog> {
                   ),
                 ],
                 if (state.conflicts.isNotEmpty)
-                  Text(
+                  AppText(
                     context.l10n.reviewAnnotationTimingConflictsBeforeExporting,
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.error,
                     ),
                   ),
                 if (stale)
-                  Text(
+                  AppText(
                     context.l10n.annotationVideoChangedReopenProperties,
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.error,
                     ),
                   ),
-                Text(
+                AppText(
                   context
                       .l10n
                       .timingChangesAppliedTogetherCancelKeepsDocumentUnchanged,
@@ -174,13 +177,13 @@ class _VideoTimingDialogState extends State<_VideoTimingDialog> {
           ),
         ),
         actions: [
-          TextButton(
+          AppButton.text(
             onPressed: () => Navigator.of(context).pop(),
-            child: Text(context.l10n.cancel),
+            child: AppText(context.l10n.cancel),
           ),
-          FilledButton(
+          AppButton.primary(
             onPressed: invalid.isEmpty && !stale ? apply : null,
-            child: Text(context.l10n.apply),
+            child: AppText(context.l10n.apply),
           ),
         ],
       );

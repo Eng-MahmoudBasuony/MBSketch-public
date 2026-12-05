@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../l10n/app_strings.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 /// Shared gain display/input. The caller owns validation and draft/commit policy.
 class AudioVolumeControl extends StatelessWidget {
@@ -32,7 +33,7 @@ class AudioVolumeControl extends StatelessWidget {
       ),
       SizedBox(
         width: 48,
-        child: Text(
+        child: AppText(
           '${(volume * 100).round()}%',
           textDirection: TextDirection.ltr,
           textAlign: TextAlign.center,

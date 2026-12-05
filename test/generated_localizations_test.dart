@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/l10n/app_strings.dart';
+import 'package:mbsketch/features/design_system/presentation/typography/app_text.dart';
 
 import 'support/arb_catalog.dart';
 
@@ -96,7 +97,10 @@ void main() {
           home: Scaffold(
             body: Builder(
               builder: (context) => Column(
-                children: [Text(done.resolve(context.l10n)), LText(done)],
+                children: [
+                  Text(done.resolve(context.l10n)),
+                  AppText(done.resolve(context.l10n)),
+                ],
               ),
             ),
           ),

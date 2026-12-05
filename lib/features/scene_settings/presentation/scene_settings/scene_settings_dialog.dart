@@ -9,6 +9,10 @@ import '../../../../l10n/app_strings.dart';
 import '../../../design_system/presentation/dialog_completion.dart';
 import '../../../design_system/presentation/settings/settings_form_fields.dart';
 import '../../../design_system/presentation/settings/settings_widgets.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../design_system/presentation/fields/app_text_field.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 Future<void> showSceneSettingsDialog(
   BuildContext context, {
@@ -23,7 +27,7 @@ Future<void> showSceneSettingsDialog(
     builder: (ctx) => BlocBuilder<SceneSettingsCubit, SceneSettingsState>(
       bloc: draft,
       builder: (ctx, state) => SettingsDialog(
-        title: const LText(AppString.sceneSettings),
+        title: AppText(ctx.l10n.sceneSettings),
         content: SizedBox(
           width: 460,
           child: SingleChildScrollView(
@@ -31,7 +35,7 @@ Future<void> showSceneSettingsDialog(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                TextFormField(
+                AppTextField.form(
                   initialValue: state.scene.name,
                   decoration: InputDecoration(labelText: ctx.l10n.sceneName),
                   onChanged: (v) => draft.update(state.scene.copyWith(name: v)),
@@ -49,12 +53,13 @@ Future<void> showSceneSettingsDialog(
                   state.scene.holdDuration,
                   (v) => draft.update(state.scene.copyWith(holdDuration: v)),
                 ),
-                const LText(
-                  AppString
+                AppText(
+                  ctx
+                      .l10n
                       .keepCompletedSceneVisibleWhileNarrationContinues0AddsNoExtraTime,
                 ),
                 if (state.error != null)
-                  Text(
+                  AppText(
                     ctx.localizeMessage(state.error!),
                     style: TextStyle(color: Theme.of(ctx).colorScheme.error),
                   ),
@@ -72,7 +77,7 @@ Future<void> showSceneSettingsDialog(
                         ),
                       ),
                       leading: const Icon(Icons.videocam_outlined),
-                      title: Text(
+                      title: AppText(
                         FocusEffect.of(camera) != null
                             ? (camera.enabled
                                   ? ctx.l10n.focusOnSelection
@@ -82,8 +87,10 @@ Future<void> showSceneSettingsDialog(
                                 camera.end,
                               ),
                       ),
-                      subtitle: Text('${camera.fromZoom}× → ${camera.toZoom}×'),
-                      trailing: IconButton(
+                      subtitle: AppText(
+                        '${camera.fromZoom}× → ${camera.toZoom}×',
+                      ),
+                      trailing: AppIconButton(
                         tooltip: ctx.l10n.delete,
                         icon: const Icon(Icons.delete_outline),
                         onPressed: () => draft.update(
@@ -137,21 +144,21 @@ Future<void> showSceneSettingsDialog(
           ),
         ),
         actions: [
-          TextButton(
+          AppButton.text(
             onPressed: state.finished
                 ? null
                 : () {
                     if (draft.cancel()) Navigator.pop(ctx);
                   },
-            child: const LText(AppString.cancel),
+            child: AppText(ctx.l10n.cancel),
           ),
-          FilledButton(
+          AppButton.primary(
             onPressed: state.finished
                 ? null
                 : () {
                     if (draft.apply()) Navigator.pop(ctx);
                   },
-            child: const LText(AppString.apply),
+            child: AppText(ctx.l10n.apply),
           ),
         ],
       ),

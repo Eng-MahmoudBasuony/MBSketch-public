@@ -3,6 +3,11 @@ import '../../../../../l10n/app_strings.dart';
 
 import 'package:flutter/material.dart';
 
+import '../../../../design_system/presentation/buttons/app_button.dart';
+import '../../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../../design_system/presentation/fields/app_text_field.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
+
 /// Shared library actions; mutations remain owned by LibraryCubit.
 class LibraryItemMenu extends StatelessWidget {
   const LibraryItemMenu({
@@ -30,8 +35,8 @@ class LibraryItemMenu extends StatelessWidget {
       }
     },
     itemBuilder: (_) => [
-      AppMenuItem(value: 'rename', child: LText(AppString.rename)),
-      AppMenuItem(value: 'delete', child: LText(AppString.delete)),
+      AppMenuItem(value: 'rename', child: AppText(context.l10n.rename)),
+      AppMenuItem(value: 'delete', child: AppText(context.l10n.delete)),
     ],
   );
 }
@@ -59,11 +64,11 @@ class _RenameDialogState extends State<_RenameDialog> {
   }
 
   @override
-  Widget build(BuildContext context) => AlertDialog(
-    title: const LText(AppString.renameLibraryItem),
+  Widget build(BuildContext context) => AppDialog.alert(
+    title: AppText(context.l10n.renameLibraryItem),
     content: Form(
       key: form,
-      child: TextFormField(
+      child: AppTextField.form(
         controller: controller,
         autofocus: true,
         decoration: InputDecoration(labelText: context.l10n.name),
@@ -73,11 +78,11 @@ class _RenameDialogState extends State<_RenameDialog> {
       ),
     ),
     actions: [
-      TextButton(
+      AppButton.text(
         onPressed: () => Navigator.of(context).pop(),
-        child: const LText(AppString.cancel),
+        child: AppText(context.l10n.cancel),
       ),
-      FilledButton(onPressed: save, child: const LText(AppString.save)),
+      AppButton.primary(onPressed: save, child: AppText(context.l10n.save)),
     ],
   );
 }

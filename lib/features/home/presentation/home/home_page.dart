@@ -6,6 +6,9 @@ import '../../../../l10n/app_strings.dart';
 import '../../../startup/data/startup_artwork_assets.dart';
 import 'widgets/recent_projects.dart';
 import 'widgets/home_brand.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/images/app_image.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 abstract final class HomeLayout {
   static const maxWidth = 1440.0;
@@ -67,7 +70,7 @@ class HomePage extends StatelessWidget {
           if (referenceBackground &&
               Theme.of(context).brightness == Brightness.dark)
             Positioned.fill(
-              child: Image.asset(
+              child: AppImage.asset(
                 'assets/startup/paper.png',
                 fit: BoxFit.cover,
                 excludeFromSemantics: true,
@@ -138,7 +141,7 @@ class WelcomeHeader extends StatelessWidget {
             child: HomeBrand(),
           ),
           const SizedBox(height: 16),
-          Text.rich(
+          AppText.rich(
             TextSpan(
               children: context.l10n
                   .ideas(highlightMarker)
@@ -164,8 +167,8 @@ class WelcomeHeader extends StatelessWidget {
                 ?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
-          LText(
-            AppString.turnIdeasIntoDrawnVideo,
+          AppText(
+            context.l10n.turnIdeasIntoDrawnVideo,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
               color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -182,7 +185,7 @@ class WelcomeHeader extends StatelessWidget {
       );
       final board = ClipRRect(
         borderRadius: BorderRadius.circular(16),
-        child: Image.asset(
+        child: AppImage.asset(
           HomeLayout.boardAsset,
           fit: BoxFit.contain,
           excludeFromSemantics: true,
@@ -231,23 +234,23 @@ class ProjectStartActions extends StatelessWidget {
     spacing: 16,
     runSpacing: 12,
     children: [
-      ElevatedButton.icon(
+      AppButton.elevatedIcon(
         onPressed: onNew,
         icon: const Icon(Icons.add),
         style: ElevatedButton.styleFrom(minimumSize: const Size(180, 48)),
-        label: const LText(AppString.newProject),
+        label: AppText(context.l10n.newProject),
       ),
-      OutlinedButton.icon(
+      AppButton.secondaryIcon(
         onPressed: onOpen,
         icon: const Icon(Icons.folder_open),
         style: OutlinedButton.styleFrom(minimumSize: const Size(180, 48)),
-        label: const LText(AppString.openProject),
+        label: AppText(context.l10n.openProject),
       ),
       if (onVideo != null)
-        OutlinedButton.icon(
+        AppButton.secondaryIcon(
           onPressed: videoEnabled ? onVideo : null,
           icon: const Icon(Icons.video_library_outlined),
-          label: const LText(AppString.videoAnnotation),
+          label: AppText(context.l10n.videoAnnotation),
         ),
     ],
   );
@@ -278,25 +281,25 @@ class RecoveryBanner extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                LText(
-                  AppString.continueWhereYouLeftOff,
+                AppText(
+                  context.l10n.continueWhereYouLeftOff,
                   style: Theme.of(context).textTheme.titleMedium
                       ?.copyWith(fontWeight: FontWeight.bold),
                 ),
-                Text(
+                AppText(
                   project.title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   textDirection: TextDirection.ltr,
                 ),
-                const LText(AppString.automaticallySavedOnDevice),
+                AppText(context.l10n.automaticallySavedOnDevice),
               ],
             ),
           ),
           const SizedBox(width: 12),
-          OutlinedButton(
+          AppButton.secondary(
             onPressed: onRecover,
-            child: const LText(AppString.restore),
+            child: AppText(context.l10n.restore),
           ),
         ],
       ),

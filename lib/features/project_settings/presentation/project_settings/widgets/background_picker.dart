@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../../../../core/document/domain/project.dart';
 import '../../../../../core/rendering/board_background_painter.dart';
 import '../../../../../core/rendering/parchment_background.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 enum BackgroundTileStyle { card, swatch }
 
@@ -36,8 +37,8 @@ class BackgroundPicker extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (showTitle)
-          const LText(
-            AppString.drawingBackground,
+          AppText(
+            context.l10n.drawingBackground,
             style: TextStyle(fontWeight: FontWeight.w600),
           ),
         if (showTitle) const SizedBox(height: 8),
@@ -154,7 +155,7 @@ class BackgroundPicker extends StatelessWidget {
                               ? 8
                               : 6,
                         ),
-                        Text(
+                        AppText(
                           context.localizeMessage(
                             labels[background] ?? background.label,
                           ),
@@ -170,17 +171,20 @@ class BackgroundPicker extends StatelessWidget {
           ],
         ),
         if (settings.isTransparent)
-          const Padding(
+          Padding(
             padding: EdgeInsets.only(top: 8),
-            child: LText(
-              AppString
+            child: AppText(
+              context
+                  .l10n
                   .checkerboardPreviewGuideOnlyExportProRes4444MovFinalCutPng,
             ),
           ),
         if (settings.boardBackground == BoardBackground.parchment)
-          const Padding(
+          Padding(
             padding: EdgeInsets.only(top: 8),
-            child: LText(AppString.paperFillsCanvasArtworkKeepsOriginalColors),
+            child: AppText(
+              context.l10n.paperFillsCanvasArtworkKeepsOriginalColors,
+            ),
           ),
       ],
     );

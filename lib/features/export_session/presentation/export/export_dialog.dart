@@ -4,6 +4,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/document/domain/project.dart';
 import 'widgets/export_summary.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 class ExportChoiceState {
   const ExportChoiceState(this.format);
@@ -113,13 +117,13 @@ class ExportDialog extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
+                              AppText(
                                 title,
                                 style: Theme.of(context).textTheme.titleMedium
                                     ?.copyWith(fontWeight: FontWeight.w600),
                               ),
                               const SizedBox(height: 5),
-                              Text(
+                              AppText(
                                 disabled ?? subtitle,
                                 style: TextStyle(
                                   color: disabled == null
@@ -130,7 +134,7 @@ class ExportDialog extends StatelessWidget {
                               ),
                               if (disabled == null) ...[
                                 const SizedBox(height: 8),
-                                Text(
+                                AppText(
                                   badge,
                                   style: TextStyle(
                                     color: colors.primary,
@@ -158,7 +162,7 @@ class ExportDialog extends StatelessWidget {
           );
         }
 
-        return AlertDialog(
+        return AppDialog.alert(
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(24),
           ),
@@ -166,7 +170,7 @@ class ExportDialog extends StatelessWidget {
             children: [
               Icon(Icons.movie_creation_outlined, color: colors.primary),
               const SizedBox(width: 12),
-              Expanded(child: Text(context.l10n.exportProject)),
+              Expanded(child: AppText(context.l10n.exportProject)),
             ],
           ),
           content: SizedBox(
@@ -175,18 +179,17 @@ class ExportDialog extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(
+                  AppText.title(
                     projectTitle,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.titleMedium,
                   ),
                   ?headerControls,
                   ?outputControls,
                   const SizedBox(height: 8),
                   ExportSummary(settings: settings, duration: duration),
                   const SizedBox(height: 16),
-                  Text(
+                  AppText(
                     context.l10n.chooseFormatFitsNextStep,
                     style: TextStyle(color: colors.onSurfaceVariant),
                   ),
@@ -229,9 +232,8 @@ class ExportDialog extends StatelessWidget {
                         : context.l10n.losslessImagesNoAudio,
                     null,
                   ),
-                  Text(
+                  AppText.caption(
                     context.l10n.youLlChooseFileNameDestinationAfterRendering,
-                    style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ],
               ),
@@ -239,16 +241,16 @@ class ExportDialog extends StatelessWidget {
           ),
           actionsPadding: const EdgeInsetsDirectional.fromSTEB(24, 0, 24, 20),
           actions: [
-            TextButton(
+            AppButton.text(
               onPressed: () => Navigator.pop(context),
-              child: Text(context.l10n.cancel),
+              child: AppText(context.l10n.cancel),
             ),
-            FilledButton.icon(
+            AppButton.primaryIcon(
               onPressed: canExport
                   ? () => Navigator.pop(context, state.format)
                   : null,
               icon: const Icon(Icons.file_download_outlined),
-              label: Text(context.l10n.startExport),
+              label: AppText(context.l10n.startExport),
             ),
           ],
         );
@@ -271,7 +273,7 @@ class ExportProgressContent extends StatelessWidget {
           const SizedBox(height: 12),
           Icon(Icons.movie_creation_outlined, size: 42, color: colors.primary),
           const SizedBox(height: 20),
-          Text(
+          AppText(
             '${(progress.clamp(0, 1) * 100).round()}%',
             textDirection: TextDirection.ltr,
             style: Theme.of(context).textTheme.headlineMedium,
@@ -279,23 +281,22 @@ class ExportProgressContent extends StatelessWidget {
           const SizedBox(height: 16),
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
-            child: LinearProgressIndicator(
+            child: AppLinearProgressIndicator(
               value: progress < 1 ? progress.clamp(0, 1) : null,
               minHeight: 8,
             ),
           ),
           const SizedBox(height: 16),
-          Text(
+          AppText(
             progress < 1
                 ? (context.l10n.renderingProjectFrames)
                 : (context.l10n.finalizingExportFile),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 8),
-          Text(
+          AppText.caption(
             context.l10n.chooseWhereSaveWhenRenderingComplete,
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodySmall,
           ),
         ],
       ),

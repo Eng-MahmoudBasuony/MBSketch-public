@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../editor/application/editor_cubit.dart';
 import '../../../../../core/document/domain/project.dart';
 import 'layer_header.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 /// One mounted row observes only its own selection bit. Its immutable artwork,
 /// actions and drag index remain stable until the committed graphics change.
@@ -82,7 +83,7 @@ class LayerSelectionRow extends StatelessWidget {
                     Expanded(child: header),
                     SizedBox(
                       width: 20,
-                      child: Text(
+                      child: AppText(
                         '$position',
                         textAlign: TextAlign.center,
                         style: theme.textTheme.labelSmall?.copyWith(

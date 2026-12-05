@@ -3,6 +3,10 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../../l10n/app_strings.dart';
+import '../buttons/app_button.dart';
+import '../buttons/app_icon_button.dart';
+import '../dialogs/app_dialog.dart';
+import '../typography/app_text.dart';
 
 /// Shared, bounded settings surface: fixed header/actions and independently
 /// scrollable content. It keeps Flutter's route, focus and keyboard behavior.
@@ -79,7 +83,7 @@ class SettingsWorkspace extends StatelessWidget {
           ),
         ),
       ),
-      child: Dialog(
+      child: AppDialog.surface(
         elevation: 2,
         surfaceTintColor: Colors.transparent,
         insetPadding: const EdgeInsets.all(16),
@@ -118,7 +122,7 @@ class SettingsWorkspace extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
+                                AppText(
                                   context.localizeMessage(title),
                                   style: theme.textTheme.titleLarge?.copyWith(
                                     fontWeight: FontWeight.w700,
@@ -126,7 +130,7 @@ class SettingsWorkspace extends StatelessWidget {
                                   ),
                                 ),
                                 const SizedBox(height: 4),
-                                Text(
+                                AppText(
                                   context.localizeMessage(subtitle),
                                   style: theme.textTheme.bodySmall?.copyWith(
                                     fontSize: 14,
@@ -136,7 +140,7 @@ class SettingsWorkspace extends StatelessWidget {
                               ],
                             ),
                           ),
-                          IconButton(
+                          AppIconButton(
                             tooltip: context.l10n.close,
                             onPressed: onClose,
                             icon: const Icon(Icons.close),
@@ -153,7 +157,7 @@ class SettingsWorkspace extends StatelessWidget {
                         liveRegion: true,
                         child: Padding(
                           padding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
-                          child: Text(
+                          child: AppText(
                             context.localizeMessage(error!),
                             style: TextStyle(color: colors.error),
                           ),
@@ -235,7 +239,7 @@ class SettingsLabeledField extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      Text(
+      AppText(
         context.localizeMessage(label),
         style: Theme.of(context).textTheme.labelMedium,
       ),
@@ -262,7 +266,7 @@ class _WorkspaceActions extends StatelessWidget {
       );
       final compact = box.maxWidth < 520 * textScale;
       final buttons = <Widget>[
-        FilledButton(
+        AppButton.primary(
           onPressed: onSave,
           style: FilledButton.styleFrom(
             minimumSize: Size(compact ? 136 : 175, 44),
@@ -270,10 +274,10 @@ class _WorkspaceActions extends StatelessWidget {
               borderRadius: BorderRadius.circular(9),
             ),
           ),
-          child: const LText(AppString.saveChanges),
+          child: AppText(context.l10n.saveChanges),
         ),
         const SizedBox(width: 12),
-        OutlinedButton(
+        AppButton.secondary(
           onPressed: onClose,
           style: OutlinedButton.styleFrom(
             minimumSize: Size(compact ? 88 : 120, 44),
@@ -281,12 +285,12 @@ class _WorkspaceActions extends StatelessWidget {
               borderRadius: BorderRadius.circular(9),
             ),
           ),
-          child: const LText(AppString.cancel),
+          child: AppText(context.l10n.cancel),
         ),
       ];
-      final reset = TextButton(
+      final reset = AppButton.text(
         onPressed: onReset,
-        child: const LText(AppString.restoreDefaults),
+        child: AppText(context.l10n.restoreDefaults),
       );
       return compact
           ? Column(

@@ -11,6 +11,10 @@ import '../../domain/reference_region_policy.dart';
 import '../../data/reference_services.dart';
 import '../../application/artwork_separation_cubit.dart';
 import '../../domain/animation/artwork_separation_policy.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 Future<void> openArtworkSeparation(
   BuildContext context,
@@ -24,7 +28,9 @@ Future<void> openArtworkSeparation(
   if (selected.length != 1) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(context.l10n.selectOneReferenceArtworkSeparateConnectors),
+        content: AppText(
+          context.l10n.selectOneReferenceArtworkSeparateConnectors,
+        ),
       ),
     );
     return;
@@ -82,8 +88,8 @@ Future<void> openArtworkSeparation(
           );
           await showDialog<void>(
             context: context,
-            builder: (reviewContext) => AlertDialog(
-              title: const LText(AppString.reviewIndependentElementTiming),
+            builder: (reviewContext) => AppDialog.alert(
+              title: AppText(reviewContext.l10n.reviewIndependentElementTiming),
               scrollable: true,
               content: SizedBox(
                 width: 960,
@@ -93,9 +99,9 @@ Future<void> openArtworkSeparation(
                 ),
               ),
               actions: [
-                TextButton(
+                AppButton.text(
                   onPressed: () => Navigator.pop(reviewContext),
-                  child: const LText(AppString.close),
+                  child: AppText(reviewContext.l10n.close),
                 ),
               ],
             ),
@@ -116,7 +122,7 @@ Future<void> openArtworkSeparation(
         )) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(context.l10n.projectChangedReopenArtworkSeparation),
+          content: AppText(context.l10n.projectChangedReopenArtworkSeparation),
         ),
       );
     }
@@ -154,25 +160,26 @@ class _ArtworkSeparationDialogState extends State<ArtworkSeparationDialog> {
     listener: (_, state) {
       if (state.busy) setState(() => reviewed = false);
     },
-    builder: (context, state) => AlertDialog(
-      title: const LText(AppString.separateElementsIndependentTiming),
+    builder: (context, state) => AppDialog.alert(
+      title: AppText(context.l10n.separateElementsIndependentTiming),
       scrollable: true,
       content: SizedBox(
         width: 620,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const LText(
-              AppString
+            AppText(
+              context
+                  .l10n
                   .extractEachArrowIntoOwnElementUsingOriginalPixelsReviewBeforeApplying,
             ),
-            if (state.busy) const LinearProgressIndicator(),
+            if (state.busy) const AppLinearProgressIndicator(),
             if (state.error.isNotEmpty)
-              Text(context.localizeMessage(state.error)),
-            for (final issue in state.details) Text(issue),
+              AppText(context.localizeMessage(state.error)),
+            for (final issue in state.details) AppText(issue),
             if (state.parts.isNotEmpty) ...[
-              for (final part in state.parts) Text(part.graphic.name),
-              TextButton(
+              for (final part in state.parts) AppText(part.graphic.name),
+              AppButton.text(
                 onPressed: reviewing
                     ? null
                     : () async {
@@ -186,32 +193,32 @@ class _ArtworkSeparationDialogState extends State<ArtworkSeparationDialog> {
                           if (mounted) setState(() => reviewing = false);
                         }
                       },
-                child: const LText(AppString.reviewIndependentElementTiming),
+                child: AppText(context.l10n.reviewIndependentElementTiming),
               ),
             ],
           ],
         ),
       ),
       actions: [
-        TextButton(
+        AppButton.text(
           onPressed: reviewing
               ? null
               : () async {
                   await widget.cubit.cancel();
                   if (context.mounted) Navigator.pop(context, false);
                 },
-          child: const LText(AppString.cancel),
+          child: AppText(context.l10n.cancel),
         ),
-        OutlinedButton(
+        AppButton.secondary(
           onPressed: state.busy || reviewing ? null : widget.cubit.prepare,
-          child: const LText(AppString.analyzeElementSeparation),
+          child: AppText(context.l10n.analyzeElementSeparation),
         ),
-        FilledButton(
+        AppButton.primary(
           onPressed:
               !state.busy && !reviewing && reviewed && state.parts.isNotEmpty
               ? () => Navigator.pop(context, true)
               : null,
-          child: const LText(AppString.applySeparation),
+          child: AppText(context.l10n.applySeparation),
         ),
       ],
     ),

@@ -15,6 +15,10 @@ import '../widgets/video_transport.dart';
 import '../widgets/video_tracking_outline.dart';
 import 'widgets/video_tracking_correction_surface.dart';
 import '../widgets/video_dialog_viewport.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 /// Ownership of review transfers for this dialog. The workspace, player and
 /// artwork remain borrowed. Dismissal cancels analysis and waits for preparation.
@@ -162,8 +166,8 @@ class _ReviewDialogState extends State<_ReviewDialog> {
     bloc: widget.review.analysis,
     builder: (context, state) {
       final path = state.path;
-      return AlertDialog(
-        title: Text(context.l10n.reviewTracking),
+      return AppDialog.alert(
+        title: AppText(context.l10n.reviewTracking),
         content: SizedBox(
           width: 800,
           child: SingleChildScrollView(
@@ -220,7 +224,7 @@ class _ReviewDialogState extends State<_ReviewDialog> {
                 BlocSelector<VideoPlaybackCubit, VideoPlaybackState, bool>(
                   bloc: widget.session.media.playback,
                   selector: (media) => media.phase == VideoPlaybackPhase.paused,
-                  builder: (_, paused) => OutlinedButton.icon(
+                  builder: (_, paused) => AppButton.secondaryIcon(
                     onPressed: paused && path != null && !busy && !stale
                         ? () {
                             setState(() {
@@ -236,11 +240,11 @@ class _ReviewDialogState extends State<_ReviewDialog> {
                           }
                         : null,
                     icon: const Icon(Icons.edit_location_alt_outlined),
-                    label: Text(context.l10n.correctTargetOnFrame),
+                    label: AppText(context.l10n.correctTargetOnFrame),
                   ),
                 ),
                 if (correctionFrame != null)
-                  Text(
+                  AppText(
                     context
                         .l10n
                         .drawBoxAroundSameTargetOnPausedFrameOnlyFrameCorrectedReanalyse,
@@ -270,21 +274,21 @@ class _ReviewDialogState extends State<_ReviewDialog> {
                     ),
                   ],
                 ),
-                Text(
+                AppText(
                   context
                       .l10n
                       .onlyIntervalAnalysedManualCorrectionsOtherIntervalsPreserved,
                 ),
                 if (path != null)
-                  Text(
+                  AppText(
                     context.l10n.validTrackingFrames(
                       path.validSampleCount,
                       path.samples.length,
                     ),
                   ),
-                if (busy) const LinearProgressIndicator(),
+                if (busy) const AppLinearProgressIndicator(),
                 if (failed)
-                  Text(
+                  AppText(
                     context
                         .l10n
                         .trackingCouldNotPreparedCheckSelectedIntervalRetry,
@@ -293,7 +297,7 @@ class _ReviewDialogState extends State<_ReviewDialog> {
                     ),
                   ),
                 if (stale)
-                  Text(
+                  AppText(
                     context.l10n.targetVideoChangedReopenTrackingReview,
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.error,
@@ -304,21 +308,21 @@ class _ReviewDialogState extends State<_ReviewDialog> {
           ),
         ),
         actions: [
-          TextButton(
+          AppButton.text(
             onPressed: () => Navigator.of(context).pop(false),
-            child: Text(context.l10n.cancel),
+            child: AppText(context.l10n.cancel),
           ),
           if (busy)
-            TextButton(
+            AppButton.text(
               onPressed: widget.review.cancelAnalysis,
-              child: Text(context.l10n.cancelAnalysis),
+              child: AppText(context.l10n.cancelAnalysis),
             ),
           if (!busy)
-            OutlinedButton(
+            AppButton.secondary(
               onPressed: invalid.isEmpty && !stale ? analyze : null,
-              child: Text(context.l10n.analyseInterval),
+              child: AppText(context.l10n.analyseInterval),
             ),
-          FilledButton(
+          AppButton.primary(
             onPressed:
                 !busy &&
                     !stale &&
@@ -328,7 +332,7 @@ class _ReviewDialogState extends State<_ReviewDialog> {
                     widget.preview.ink.state.error == null
                 ? apply
                 : null,
-            child: Text(context.l10n.apply),
+            child: AppText(context.l10n.apply),
           ),
         ],
       );

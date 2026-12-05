@@ -6,6 +6,10 @@ import '../../../../core/rendering/timeline.dart';
 import '../../../../l10n/app_strings.dart';
 import '../../../design_system/presentation/widgets/timing_field.dart';
 import '../../domain/preview_range.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/fields/app_text_field.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 class PreviewRangeDialog extends StatefulWidget {
   const PreviewRangeDialog({
@@ -103,7 +107,7 @@ class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
     String label,
     TextEditingController controller,
     bool isStart,
-  ) => TextFormField(
+  ) => AppTextField.form(
     controller: controller,
     textDirection: TextDirection.ltr,
     decoration: InputDecoration(
@@ -133,12 +137,12 @@ class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
     },
   );
   @override
-  Widget build(BuildContext context) => AlertDialog(
+  Widget build(BuildContext context) => AppDialog.alert(
     title: Row(
       children: [
         const Icon(Icons.play_circle_outline),
         const SizedBox(width: 12),
-        Expanded(child: Text(context.l10n.previewSelectedSegment)),
+        Expanded(child: AppText(context.l10n.previewSelectedSegment)),
       ],
     ),
     content: SizedBox(
@@ -150,14 +154,13 @@ class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
+              AppText(
                 context.l10n.temporaryPlaybackAudio,
                 style: TextStyle(color: Theme.of(context).colorScheme.primary),
               ),
               const SizedBox(height: 8),
-              Text(
+              AppText.caption(
                 context.l10n.temporaryPlaybackRangeProjectExportStayUnchanged,
-                style: Theme.of(context).textTheme.bodySmall,
               ),
               const SizedBox(height: 24),
               Row(
@@ -190,16 +193,16 @@ class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
               Wrap(
                 spacing: 8,
                 children: [
-                  TextButton.icon(
+                  AppButton.textIcon(
                     onPressed: () => setState(() => window = zoomed(range)),
                     icon: const Icon(Icons.zoom_in),
-                    label: Text(context.l10n.fitRange),
+                    label: AppText(context.l10n.fitRange),
                   ),
-                  TextButton(
+                  AppButton.text(
                     onPressed: () => setState(
                       () => window = RangeValues(0, widget.plan.duration),
                     ),
-                    child: Text(context.l10n.fullTimeline),
+                    child: AppText(context.l10n.fullTimeline),
                   ),
                 ],
               ),
@@ -208,7 +211,7 @@ class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
                 ExpansionTile(
                   maintainState: true,
                   tilePadding: EdgeInsets.zero,
-                  title: Text(context.l10n.timeAroundSelection),
+                  title: AppText(context.l10n.timeAroundSelection),
                   children: [
                     TimingField(
                       label: context.l10n.beforeSelectionS,
@@ -232,8 +235,8 @@ class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
                 ),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: Text(context.l10n.loopSegment),
-                subtitle: Text(
+                title: AppText(context.l10n.loopSegment),
+                subtitle: AppText(
                   (range.loop ? context.l10n.loopOn : context.l10n.loopOff),
                 ),
                 value: range.loop,
@@ -241,7 +244,7 @@ class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
                     setState(() => range = range.copyWith(loop: v)),
               ),
               if (error != null)
-                Text(
+                AppText(
                   error!,
                   style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
@@ -251,18 +254,18 @@ class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
       ),
     ),
     actions: [
-      TextButton(
+      AppButton.text(
         onPressed: () => Navigator.pop(context),
-        child: Text(context.l10n.cancel),
+        child: AppText(context.l10n.cancel),
       ),
-      FilledButton.icon(
+      AppButton.primaryIcon(
         onPressed: () {
           if (form.currentState!.validate() && error == null) {
             Navigator.pop(context, range.bounded(widget.plan.duration));
           }
         },
         icon: const Icon(Icons.play_arrow),
-        label: Text(context.l10n.preview),
+        label: AppText(context.l10n.preview),
       ),
     ],
   );

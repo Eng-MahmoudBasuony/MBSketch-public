@@ -5,6 +5,7 @@ import '../../../../../core/rendering/renderer.dart';
 import '../../../../../core/rendering/timeline.dart';
 import '../../../../../core/rendering/board_background_painter.dart';
 import '../../../../../l10n/app_strings.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 /// Borrows the editor's loaded artwork/scene plan. A draft changes only the
 /// settings wrapper; no artwork loading or scene planning occurs on field edits.
@@ -67,14 +68,14 @@ class _ProjectSettingsPreviewState extends State<ProjectSettingsPreview> {
       padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
       child: Row(
         children: [
-          Text(
+          AppText(
             context.localizeMessage(label),
             style: theme.textTheme.bodySmall?.copyWith(
               color: colors.onSurfaceVariant,
             ),
           ),
           const Spacer(),
-          Text(
+          AppText(
             value,
             textDirection: numeric
                 ? TextDirection.ltr
@@ -100,7 +101,7 @@ class _ProjectSettingsPreviewState extends State<ProjectSettingsPreview> {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(10, 10, 10, 0),
-            child: Text(
+            child: AppText(
               context.l10n.boardPreview,
               style: theme.textTheme.titleSmall?.copyWith(
                 fontWeight: FontWeight.w600,
@@ -145,7 +146,7 @@ class _ProjectSettingsPreviewState extends State<ProjectSettingsPreview> {
                 color: colors.surface,
                 borderRadius: BorderRadius.circular(5),
               ),
-              child: Text(
+              child: AppText(
                 ratioLabel,
                 textDirection: TextDirection.ltr,
                 style: theme.textTheme.labelSmall,
@@ -167,7 +168,7 @@ class _ProjectSettingsPreviewState extends State<ProjectSettingsPreview> {
           ),
           const Divider(height: 1),
           const SizedBox(height: 18),
-          Text(
+          AppText(
             context.l10n.changesAppearHereBeforeApplying,
             style: theme.textTheme.bodySmall?.copyWith(
               color: colors.onSurfaceVariant,

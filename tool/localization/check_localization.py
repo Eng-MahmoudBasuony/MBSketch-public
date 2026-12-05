@@ -17,7 +17,35 @@ UI_PROPERTIES = {
 }
 
 NAMED_UI_PROPERTIES = {"Tooltip": {"message"}, "TextSpan": {"text"}, "Semantics": {"label", "hint"}}
-LITERAL_SINKS = UI_PROPERTIES | {"Text", "SelectableText"} | set().union(*NAMED_UI_PROPERTIES.values())
+LITERAL_SINKS = UI_PROPERTIES | {"Text", "SelectableText", "AppText", "AppSelectableText"} | set().union(*NAMED_UI_PROPERTIES.values())
+
+# Feature UI composes these small adapters; their implementations delegate to
+# Flutter. Styles/factories such as FilledButton.styleFrom remain available.
+SHARED_UI_IMPLEMENTATIONS = {
+    "typography/app_text.dart", "typography/app_selectable_text.dart",
+    "buttons/app_button.dart", "buttons/app_icon_button.dart",
+    "fields/app_text_field.dart", "dialogs/app_dialog.dart",
+    "images/app_image.dart", "feedback/app_progress_indicator.dart",
+}
+NATIVE_UI_CONSTRUCTORS = {
+    "Text": {None, "rich"}, "SelectableText": {None},
+    "FilledButton": {None, "icon", "tonal", "tonalIcon"},
+    "TextButton": {None, "icon"}, "OutlinedButton": {None, "icon"},
+    "ElevatedButton": {None, "icon"},
+    "IconButton": {None, "outlined", "filled", "filledTonal"},
+    "TextField": {None}, "TextFormField": {None},
+    "AlertDialog": {None}, "Dialog": {None, "fullscreen"},
+    "Image": {"asset", "memory", "network", "file"},
+    "RawImage": {None}, "SvgPicture": {"asset", "memory", "network", "string"},
+    "CircularProgressIndicator": {None}, "LinearProgressIndicator": {None},
+}
+
+
+def uses_shared_ui(path):
+    if not path.startswith("lib/features/") or "/presentation/" not in path:
+        return False
+    base = "lib/features/design_system/presentation/"
+    return not (path.startswith(base) and path[len(base):] in SHARED_UI_IMPLEMENTATIONS)
 
 
 def _unique_object(pairs):
@@ -319,11 +347,20 @@ def source_errors(source, path, exceptions=(), used=None):
             following = values[index + 1][1] if index + 1 < len(values) else None
             if kind == "word" and value == "arabicStrings":
                 errors.append(f"{path}:{line}: handwritten Arabic map API is forbidden")
+            if kind == "word" and value == "LText":
+                errors.append(f"{path}:{line}: retired text widget; resolve localization before AppText")
+            if kind == "word" and uses_shared_ui(path) and value in NATIVE_UI_CONSTRUCTORS:
+                constructor = None
+                is_call = following == "("
+                if following == "." and index + 3 < len(values):
+                    constructor = values[index + 2][1]
+                    is_call = values[index + 3][1] == "("
+                if is_call and constructor in NATIVE_UI_CONSTRUCTORS[value]:
+                    errors.append(f"{path}:{line}: use the shared UI component for {value}")
             if value == "tr" and previous == "." and following == "(":
                 errors.append(f"{path}:{line}: use generated typed localization, not .tr")
-            dynamic_constructor = value == "message" and index >= 2 and [token[1] for token in values[index - 2:index]] == ["LText", "."]
-            if kind == "word" and (value in {"LText", "localizeMessage"} or dynamic_constructor) and following == "(":
-                boundary_sink = "LText.message" if dynamic_constructor else value
+            if kind == "word" and value == "localizeMessage" and following == "(":
+                boundary_sink = value
                 stack = []
                 argument_previous = "("
                 for argument_index in range(index + 2, len(values)):
@@ -350,8 +387,14 @@ def source_errors(source, path, exceptions=(), used=None):
                 end += 1
             raw = any(token[0] == "raw-string" for token in values[index:end])
             before = [token[1] for token in values[max(0, index - 2):index]]
-            if len(before) == 2 and before[-1] == "(" and before[-2] in {"Text", "SelectableText"} and _has_static_words(value, raw=raw) and not allowed(before[-2], value):
-                errors.append(f"{path}:{line}: static {before[-2]} text must use an ARB resource")
+            text_sink = before[-2] if len(before) == 2 and before[-1] == "(" and before[-2] in {"Text", "SelectableText", "AppText", "AppSelectableText"} else None
+            if (text_sink is None and index >= 4
+                    and values[index - 4][1] == "AppText"
+                    and values[index - 3][1] == "."
+                    and values[index - 1][1] == "("):
+                text_sink = "AppText"
+            if text_sink and _has_static_words(value, raw=raw) and not allowed(text_sink, value):
+                errors.append(f"{path}:{line}: static {text_sink} text must use an ARB resource")
             named_property = len(before) == 2 and before[-1] == ":" and before[-2] in NAMED_UI_PROPERTIES.get(_enclosing_call(values, index), set())
             if len(before) == 2 and before[-1] == ":" and (before[-2] in UI_PROPERTIES or named_property) and _has_static_words(value, raw=raw) and not allowed(before[-2], value):
                 errors.append(f"{path}:{line}: static {before[-2]} must use an ARB resource")

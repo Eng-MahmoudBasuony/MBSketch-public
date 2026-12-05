@@ -49,12 +49,12 @@ class LocalizationGateTest(unittest.TestCase):
 
     def test_typed_ui_dynamic_messages_and_user_values_pass(self):
         source = """
-          Text(context.l10n.projectSettings);
-          LText(AppString.cancel);
-            LText.message(category.label);
-            LText(switch (value) {'ar' => AppString.arabic, 'en' => AppString.english, _ => AppString.auto});
-          Text(context.localizeMessage(state.message));
-          Text('$index'); Text('${project.title}'); Text('• ${project.title}');
+          AppText.title(context.l10n.projectSettings);
+          AppText(context.l10n.cancel);
+            AppText(context.localizeMessage(category.label));
+            AppText(switch (value) {'ar' => context.l10n.arabic, 'en' => context.l10n.english, _ => context.l10n.auto});
+          AppText(context.localizeMessage(state.message));
+          AppText('$index'); AppText('${project.title}'); AppText('• ${project.title}');
           // Text('A comment is not UI'); context.tr('Example');
           /* nested /* Text('Also a comment'); */ LText('Example'); */
           final prose = "Text('Not executable UI')";
@@ -77,9 +77,38 @@ class LocalizationGateTest(unittest.TestCase):
             "Text('Tracking target ${index + 1}')",
             "Text('123' 'Forgotten second segment')",
             "Text('${index}' 'Forgotten second segment')",
+            "AppText('Forgotten label')", "AppText.title('Forgotten title')",
+            "AppText.body(r'Raw label')", "AppSelectableText('Forgotten content')",
         ):
             with self.subTest(source=source):
                 self.assertTrue(source_errors(source, "example.dart"))
+
+    def test_feature_ui_uses_shared_components_and_native_adapters_remain_valid(self):
+        for source in (
+            'Text(context.l10n.save)', 'FilledButton(onPressed: save, child: child)',
+            'OutlinedButton.icon(onPressed: save, icon: icon, label: label)',
+            'TextField(controller: input)', 'TextFormField(validator: validate)',
+            'AlertDialog(content: content)', 'Image.asset(path)',
+            'SvgPicture.string(source)', 'RawImage(image: image)',
+            'CircularProgressIndicator()', 'LinearProgressIndicator(value: progress)',
+        ):
+            with self.subTest(source=source):
+                self.assertTrue(source_errors(source, 'lib/features/example/presentation/view.dart'))
+        source = '''
+          AppText(context.l10n.save);
+          AppText.body(project.title);
+          AppButton.primary(onPressed: save, child: label);
+          AppImage.svgString(source);
+          final style = FilledButton.styleFrom(padding: padding);
+          final example = "Text(context.l10n.save)";
+          // Text(context.l10n.save)
+        '''
+        self.assertEqual(source_errors(source, 'lib/features/example/presentation/view.dart'), [])
+        self.assertEqual(source_errors('Text(data)', 'lib/features/design_system/presentation/typography/app_text.dart'), [])
+        self.assertEqual(source_errors('Text(data)', 'lib/core/platform/native_adapter.dart'), [])
+
+    def test_retired_localization_widget_cannot_reappear(self):
+        self.assertTrue(source_errors('LText(AppString.save)', 'lib/view.dart'))
 
     def test_nested_interpolation_map_access_and_bidi_escapes_are_not_static_ui(self):
         for source in (

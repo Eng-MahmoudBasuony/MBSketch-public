@@ -11,6 +11,10 @@ import '../../../../l10n/app_strings.dart';
 import '../../../layers/presentation/layer_panel/widgets/layer_header.dart';
 import '../../../design_system/presentation/fields/numeric_field.dart';
 import '../../../design_system/presentation/settings/settings_widgets.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
+import '../../../design_system/presentation/fields/app_text_field.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 /// Edits a local draft. Cancel never changes project/history or source bytes.
 class ImageElementDialog extends StatefulWidget {
@@ -93,7 +97,7 @@ class _ImageElementDialogState extends State<ImageElementDialog> {
         value: value,
         onChanged: (v) => setState(() => changed(v)),
       );
-  Widget color(String label, String field, int fallback) => TextFormField(
+  Widget color(String label, String field, int fallback) => AppTextField.form(
     key: ValueKey('image-color-$field'),
     initialValue:
         '#${((style[field] as int?) ?? fallback).toRadixString(16).padLeft(8, '0')}',
@@ -118,7 +122,7 @@ class _ImageElementDialogState extends State<ImageElementDialog> {
   );
   @override
   Widget build(BuildContext context) => SettingsDialog(
-    title: Text(context.l10n.imageSettings),
+    title: AppText(context.l10n.imageSettings),
     content: SizedBox(
       width: 600,
       child: Scrollbar(
@@ -130,15 +134,17 @@ class _ImageElementDialogState extends State<ImageElementDialog> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(context.l10n.dragOnOriginalImageCropOriginalKept),
+              AppText(context.l10n.dragOnOriginalImageCropOriginalKept),
               const SizedBox(height: 12),
               FutureBuilder<Artwork>(
                 future: original,
                 builder: (context, snapshot) {
                   if (snapshot.hasError) {
-                    return Text(context.l10n.couldNotLoadImage);
+                    return AppText(context.l10n.couldNotLoadImage);
                   }
-                  if (!snapshot.hasData) return const LinearProgressIndicator();
+                  if (!snapshot.hasData) {
+                    return const AppLinearProgressIndicator();
+                  }
                   final art = snapshot.data!;
                   return LayoutBuilder(
                     builder: (context, constraints) {
@@ -190,11 +196,11 @@ class _ImageElementDialogState extends State<ImageElementDialog> {
                   );
                 },
               ),
-              TextButton.icon(
+              AppButton.textIcon(
                 onPressed: () =>
                     setState(() => crop = const Rect.fromLTWH(0, 0, 1, 1)),
                 icon: const Icon(Icons.crop_free),
-                label: Text(context.l10n.resetCrop),
+                label: AppText(context.l10n.resetCrop),
               ),
               Row(
                 children: [
@@ -254,7 +260,7 @@ class _ImageElementDialogState extends State<ImageElementDialog> {
                   ),
                 ],
               ),
-              Text(
+              AppText(
                 context
                     .l10n
                     .lockImageLayersThenUsePenLineArrowToolAboveItAnnotations,
@@ -295,7 +301,7 @@ class _ImageElementDialogState extends State<ImageElementDialog> {
                   }.entries)
                     DropdownMenuItem(
                       value: entry.key,
-                      child: Text(context.localizeMessage(entry.value)),
+                      child: AppText(context.localizeMessage(entry.value)),
                     ),
                 ],
                 onChanged: (value) => setState(() {
@@ -303,7 +309,7 @@ class _ImageElementDialogState extends State<ImageElementDialog> {
                   style['fadeIn'] = value == 'fadeIn';
                 }),
               ),
-              Text(
+              AppText(
                 context
                     .l10n
                     .imagesFollowDrawingOrderRemainVisibleUntilSceneEndsDurationControlsEntrance,
@@ -326,7 +332,7 @@ class _ImageElementDialogState extends State<ImageElementDialog> {
               ),
               color('Frame color', 'borderColor', 0xff000000),
               SwitchListTile(
-                title: Text(context.l10n.imageBackground),
+                title: AppText(context.l10n.imageBackground),
                 value: style['backgroundColor'] != null,
                 onChanged: (v) => setState(() {
                   style['backgroundColor'] = v ? 0xffffffff : null;
@@ -336,7 +342,7 @@ class _ImageElementDialogState extends State<ImageElementDialog> {
               if (style['backgroundColor'] != null)
                 color('Background color', 'backgroundColor', 0xffffffff),
               if (error != null)
-                Text(
+                AppText(
                   context.localizeMessage(error!),
                   style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
@@ -346,13 +352,13 @@ class _ImageElementDialogState extends State<ImageElementDialog> {
       ),
     ),
     actions: [
-      TextButton(
+      AppButton.text(
         onPressed: applying ? null : () => Navigator.pop(context),
-        child: Text(context.l10n.cancel),
+        child: AppText(context.l10n.cancel),
       ),
-      FilledButton(
+      AppButton.primary(
         onPressed: applying || invalidColors.isNotEmpty ? null : apply,
-        child: Text(context.l10n.apply),
+        child: AppText(context.l10n.apply),
       ),
     ],
   );

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../design_system/presentation/buttons/app_icon_button.dart';
+
 /// Shared ink swatch for history and saved palettes, including white ink.
 class DrawingColorSwatch extends StatelessWidget {
   const DrawingColorSwatch({
@@ -12,7 +14,7 @@ class DrawingColorSwatch extends StatelessWidget {
   final bool selected;
   final VoidCallback onPressed;
   @override
-  Widget build(BuildContext context) => IconButton(
+  Widget build(BuildContext context) => AppIconButton(
     tooltip:
         '#${(color & 0xffffff).toRadixString(16).padLeft(6, '0').toUpperCase()}',
     isSelected: selected,

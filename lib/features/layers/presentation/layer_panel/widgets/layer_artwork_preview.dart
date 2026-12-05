@@ -4,6 +4,9 @@ import '../../../../../core/document/domain/project.dart';
 import '../../../../../core/rendering/artwork.dart';
 import 'layer_header.dart';
 import '../../../../../l10n/app_strings.dart';
+import '../../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 /// Borrows cached artwork. Geometry, timing and selection edits retain the
 /// future; only a changed artwork key invalidates it. No image ownership here.
@@ -71,13 +74,13 @@ class _LayerArtworkPreviewState extends State<LayerArtworkPreview> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  IconButton(
+                  AppIconButton(
                     visualDensity: VisualDensity.compact,
                     tooltip: context.l10n.enlargeElement,
                     icon: const Icon(Icons.zoom_in, size: 18),
                     onPressed: () => showDialog<void>(
                       context: context,
-                      builder: (ctx) => Dialog(
+                      builder: (ctx) => AppDialog.surface(
                         child: ConstrainedBox(
                           constraints: const BoxConstraints(maxWidth: 680),
                           child: Padding(
@@ -89,9 +92,9 @@ class _LayerArtworkPreviewState extends State<LayerArtworkPreview> {
                                   Row(
                                     children: [
                                       Expanded(
-                                        child: Text(widget.graphic.name),
+                                        child: AppText(widget.graphic.name),
                                       ),
-                                      IconButton(
+                                      AppIconButton(
                                         tooltip: ctx.l10n.close,
                                         onPressed: () => Navigator.pop(ctx),
                                         icon: const Icon(Icons.close),
@@ -111,7 +114,7 @@ class _LayerArtworkPreviewState extends State<LayerArtworkPreview> {
                       ),
                     ),
                   ),
-                  IconButton(
+                  AppIconButton(
                     visualDensity: VisualDensity.compact,
                     tooltip: context.l10n.showOnBoard,
                     icon: const Icon(Icons.my_location, size: 18),

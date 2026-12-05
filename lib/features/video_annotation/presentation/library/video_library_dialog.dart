@@ -15,6 +15,11 @@ import '../../application/video_workspace_session.dart';
 import '../../domain/annotation_timing.dart';
 import '../widgets/video_dialog_viewport.dart';
 import '../widgets/video_ink_viewport.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
+import '../../../design_system/presentation/fields/app_text_field.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 /// Catalog storage and artwork resources remain borrowed. Only this insertion
 /// draft and rectangle gesture controller are owned by the dialog.
@@ -126,7 +131,7 @@ class _VideoLibraryDialogState extends State<_VideoLibraryDialog> {
       // The Cubit owns stale validation; leave the existing document intact.
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(context.l10n.videoChangedReopenLibraryInsertion),
+          content: AppText(context.l10n.videoChangedReopenLibraryInsertion),
         ),
       );
     }
@@ -137,15 +142,15 @@ class _VideoLibraryDialogState extends State<_VideoLibraryDialog> {
     BuildContext context,
   ) => BlocBuilder<VideoLibraryDraftCubit, VideoLibraryDraftState>(
     bloc: widget.draft,
-    builder: (context, state) => AlertDialog(
-      title: Text(context.l10n.addLibraryAnnotation),
+    builder: (context, state) => AppDialog.alert(
+      title: AppText(context.l10n.addLibraryAnnotation),
       content: SizedBox(
         width: 800,
         height: MediaQuery.sizeOf(context).height * .6,
         child: state.graphic == null
             ? Column(
                 children: [
-                  TextField(
+                  AppTextField(
                     controller: search,
                     onChanged: query,
                     decoration: InputDecoration(
@@ -155,10 +160,13 @@ class _VideoLibraryDialogState extends State<_VideoLibraryDialog> {
                   ),
                   SegmentedButton<int>(
                     segments: [
-                      ButtonSegment(value: 0, label: Text(context.l10n.shapes)),
+                      ButtonSegment(
+                        value: 0,
+                        label: AppText(context.l10n.shapes),
+                      ),
                       ButtonSegment(
                         value: 1,
-                        label: Text(context.l10n.graphics),
+                        label: AppText(context.l10n.graphics),
                       ),
                     ],
                     selected: {tab},
@@ -166,11 +174,11 @@ class _VideoLibraryDialogState extends State<_VideoLibraryDialog> {
                         ? null
                         : (values) => setState(() => tab = values.single),
                   ),
-                  if (state.preparing) const LinearProgressIndicator(),
+                  if (state.preparing) const AppLinearProgressIndicator(),
                   if (catalogFailed)
-                    Text(context.l10n.libraryArtworkCouldNotPrepared),
+                    AppText(context.l10n.libraryArtworkCouldNotPrepared),
                   if (state.error != null)
-                    Text(
+                    AppText(
                       (state.stale
                           ? context.l10n.videoChangedReopenLibraryInsertion
                           : context.l10n.libraryArtworkCouldNotPrepared),
@@ -204,17 +212,17 @@ class _VideoLibraryDialogState extends State<_VideoLibraryDialog> {
             : SingleChildScrollView(
                 child: Column(
                   children: [
-                    Text(
+                    AppText(
                       context
                           .l10n
                           .drawBoxWhereAnnotationShouldAppearProportionsPreserved,
                     ),
-                    TextButton.icon(
+                    AppButton.textIcon(
                       onPressed: state.stale
                           ? null
                           : () => intent(widget.draft.reset),
                       icon: const Icon(Icons.arrow_back),
-                      label: Text(context.l10n.chooseAnotherGraphic),
+                      label: AppText(context.l10n.chooseAnotherGraphic),
                     ),
                     VideoDialogViewport(
                       aspectRatio:
@@ -266,19 +274,19 @@ class _VideoLibraryDialogState extends State<_VideoLibraryDialog> {
                       ),
                     ),
                     if (state.stale)
-                      Text(context.l10n.videoChangedReopenLibraryInsertion),
+                      AppText(context.l10n.videoChangedReopenLibraryInsertion),
                   ],
                 ),
               ),
       ),
       actions: [
-        TextButton(
+        AppButton.text(
           onPressed: () => Navigator.pop(context, false),
-          child: Text(context.l10n.cancel),
+          child: AppText(context.l10n.cancel),
         ),
-        FilledButton(
+        AppButton.primary(
           onPressed: state.canApply ? confirm : null,
-          child: Text(context.l10n.addAnnotation),
+          child: AppText(context.l10n.addAnnotation),
         ),
       ],
     ),

@@ -20,6 +20,8 @@ import 'widgets/project_settings_preview.dart';
 import 'widgets/project_video_form.dart';
 import 'widgets/project_detail_forms.dart';
 import 'project_music_draft.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 Future<void> showProjectSettingsDialog(
   BuildContext context, {
@@ -97,7 +99,7 @@ class _ProjectSettingsDialogState extends State<ProjectSettingsDialog> {
       builder: (ctx) => BlocBuilder<ProjectSettingsCubit, ProjectSettingsDraft>(
         bloc: widget.cubit,
         builder: (ctx, draft) => SettingsDialog(
-          title: const LText(AppString.drawingBackground),
+          title: AppText(ctx.l10n.drawingBackground),
           content: SingleChildScrollView(
             child: SizedBox(
               width: 460,
@@ -110,9 +112,9 @@ class _ProjectSettingsDialogState extends State<ProjectSettingsDialog> {
             ),
           ),
           actions: [
-            TextButton(
+            AppButton.text(
               onPressed: () => Navigator.pop(ctx),
-              child: const LText(AppString.done),
+              child: AppText(ctx.l10n.done),
             ),
           ],
         ),
@@ -328,10 +330,10 @@ class _SectionNavigation extends StatelessWidget {
           padding: EdgeInsets.only(bottom: horizontal ? 0 : 8),
           child: Semantics(
             selected: selected == section,
-            child: TextButton.icon(
+            child: AppButton.textIcon(
               onPressed: () => onSelect(section),
               icon: Icon(icon, size: 24),
-              label: Text(context.localizeMessage(label)),
+              label: AppText(context.localizeMessage(label)),
               style: TextButton.styleFrom(
                 alignment: AlignmentDirectional.centerStart,
                 foregroundColor: selected == section

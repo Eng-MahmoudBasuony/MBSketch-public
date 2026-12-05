@@ -4,6 +4,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../l10n/app_strings.dart';
 import '../export/export_dialog.dart';
 import '../../application/export_session_cubit.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 class ExportSessionProgressDialog extends StatelessWidget {
   const ExportSessionProgressDialog({super.key, required this.session});
@@ -16,21 +19,21 @@ class ExportSessionProgressDialog extends StatelessWidget {
         bloc: session,
         builder: (_, state) => PopScope(
           canPop: false,
-          child: AlertDialog(
-            title: LText(
+          child: AppDialog.alert(
+            title: AppText(
               state.phase == ExportSessionPhase.delivering
-                  ? AppString.savingExport
-                  : AppString.exportingVideo,
+                  ? context.l10n.savingExport
+                  : context.l10n.exportingVideo,
             ),
             content: ExportProgressContent(progress: state.progress),
             actions: [
-              TextButton(
+              AppButton.text(
                 onPressed:
                     state.phase == ExportSessionPhase.encoding &&
                         !state.cancelRequested
                     ? session.cancel
                     : null,
-                child: const LText(AppString.cancelExport),
+                child: AppText(context.l10n.cancelExport),
               ),
             ],
           ),

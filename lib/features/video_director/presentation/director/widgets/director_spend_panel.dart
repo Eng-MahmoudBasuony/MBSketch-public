@@ -4,6 +4,9 @@ import '../../../../../l10n/app_strings.dart';
 import '../../../../design_system/presentation/fields/numeric_field.dart';
 import '../director_cubit.dart';
 import '../../../domain/director_spend.dart';
+import '../../../../design_system/presentation/buttons/app_button.dart';
+import '../../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 /// Displays the Cubit's immutable operation state. Local variables below are
 /// only the dialog's temporary number-editing buffers; domain parsing validates
@@ -24,14 +27,15 @@ class DirectorSpendPanel extends StatelessWidget {
     final changed = await showDialog<DirectorSpendLimits>(
       context: context,
       builder: (context) => StatefulBuilder(
-        builder: (context, refresh) => AlertDialog(
-          title: const LText(AppString.operationRequestLimits),
+        builder: (context, refresh) => AppDialog.alert(
+          title: AppText(context.l10n.operationRequestLimits),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const LText(
-                  AppString
+                AppText(
+                  context
+                      .l10n
                       .limitsCountGenerationRequestsNotMoneyTokensFailuresCancellationsUncertainResultsRemain,
                 ),
                 NumericField(
@@ -44,16 +48,16 @@ class DirectorSpendPanel extends StatelessWidget {
                   value: images,
                   onChanged: (value) => images = value,
                 ),
-                if (error != null) LText.message(error!),
+                if (error != null) AppText(context.localizeMessage(error!)),
               ],
             ),
           ),
           actions: [
-            TextButton(
+            AppButton.text(
               onPressed: () => Navigator.pop(context),
-              child: const LText(AppString.cancel),
+              child: AppText(context.l10n.cancel),
             ),
-            FilledButton(
+            AppButton.primary(
               onPressed: () {
                 try {
                   Navigator.pop(
@@ -64,7 +68,7 @@ class DirectorSpendPanel extends StatelessWidget {
                   refresh(() => error = e.message);
                 }
               },
-              child: const LText(AppString.apply),
+              child: AppText(context.l10n.apply),
             ),
           ],
         ),
@@ -86,7 +90,7 @@ class DirectorSpendPanel extends StatelessWidget {
         Wrap(
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Text(
+            AppText(
               context.l10n.operationRequestsTextImages(
                 record?.used(DirectorSpendKind.text) ?? 0,
                 limits.text,
@@ -94,30 +98,32 @@ class DirectorSpendPanel extends StatelessWidget {
                 limits.images,
               ),
             ),
-            TextButton(
+            AppButton.text(
               key: const ValueKey('director-spend-limits'),
               onPressed: state.busy ? null : () => _limits(context),
-              child: const LText(AppString.operationRequestLimits),
+              child: AppText(context.l10n.operationRequestLimits),
             ),
-            TextButton(
+            AppButton.text(
               key: const ValueKey('director-new-operation'),
               onPressed: state.busy ? null : director.startNewSpendOperation,
-              child: const LText(AppString.startNewOperation),
+              child: AppText(context.l10n.startNewOperation),
             ),
           ],
         ),
         if (state.spending.newOperationRequested)
-          const LText(
-            AppString
+          AppText(
+            context
+                .l10n
                 .newOperationStartsOnNextRequestPreviousReservationsRemainHistory,
           ),
         if (estimate == null)
-          const LText(
-            AppString
+          AppText(
+            context
+                .l10n
                 .planningUsesRequestsTooSceneStructureRequestMinimumUnknownUntilPlanningFinishes,
           ),
         if (estimate != null)
-          Text(
+          AppText(
             context.l10n
                 .minimumRemainingTextRequestsIfUnknownBoardsNeedIllustrationsKnownImagesRetries(
                   estimate.textRemaining,

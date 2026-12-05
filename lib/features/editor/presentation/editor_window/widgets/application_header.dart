@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../../../../l10n/app_strings.dart';
 import '../../../../design_system/presentation/menus/app_menu.dart';
 import '../../../../design_system/presentation/theme/header_menu_tokens.dart';
+import '../../../../design_system/presentation/buttons/app_button.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 /// Explicit layout variants for short and longer command labels.
 enum HeaderActionSize { standard, wide }
@@ -65,7 +67,7 @@ class ApplicationHeader extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 8),
                     child: Tooltip(
                       message: title,
-                      child: Text(
+                      child: AppText(
                         title,
                         maxLines: 1,
                         textAlign: TextAlign.center,
@@ -92,7 +94,7 @@ class ApplicationHeader extends StatelessWidget {
                                 Icon(action.icon, size: 20),
                                 const SizedBox(width: 8),
                                 Flexible(
-                                  child: Text(
+                                  child: AppText(
                                     context.localizeMessage(action.label),
                                   ),
                                 ),
@@ -145,7 +147,7 @@ class _HeaderActionButton extends StatelessWidget {
     height: HeaderMenuTokens.actionHeight,
     child: Tooltip(
       message: context.localizeMessage(action.tooltip ?? action.label),
-      child: TextButton(
+      child: AppButton.text(
         onPressed: action.onPressed,
         style: TextButton.styleFrom(
           foregroundColor: Theme.of(context).colorScheme.onSurface,
@@ -156,7 +158,7 @@ class _HeaderActionButton extends StatelessWidget {
           children: [
             Icon(action.icon, size: HeaderMenuTokens.actionIconSize),
             const SizedBox(height: HeaderMenuTokens.actionLabelGap),
-            Text(
+            AppText(
               context.localizeMessage(action.label),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

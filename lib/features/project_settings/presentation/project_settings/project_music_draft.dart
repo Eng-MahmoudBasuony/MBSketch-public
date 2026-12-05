@@ -10,6 +10,8 @@ import '../../../../l10n/app_strings.dart';
 import '../../../scene_audio/presentation/preset_picker/audio_preset_dialog.dart';
 import '../../../scene_audio/presentation/audio_editor/widgets/audio_settings_content.dart';
 import '../../../design_system/presentation/settings/settings_widgets.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 /// Returns temporary audio intent only. Project mutations/history belong to
 /// the settings session and are committed once with the other settings.
@@ -52,7 +54,7 @@ Future<({AudioClip? clip})?> editProjectMusic(
     context: context,
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, refresh) => SettingsDialog(
-        title: const LText(AppString.backgroundMusicHeading),
+        title: AppText(ctx.l10n.backgroundMusicHeading),
         content: AudioSettingsContent(
           name: source.name,
           start: start,
@@ -66,15 +68,15 @@ Future<({AudioClip? clip})?> editProjectMusic(
           onRemove: () => Navigator.pop(ctx, 'remove'),
         ),
         actions: [
-          TextButton(
+          AppButton.text(
             onPressed: () => Navigator.pop(ctx),
-            child: const LText(AppString.cancel),
+            child: AppText(ctx.l10n.cancel),
           ),
-          FilledButton(
+          AppButton.primary(
             onPressed: start >= 0 && (end == 0 || end > start)
                 ? () => Navigator.pop(ctx, 'apply')
                 : null,
-            child: const LText(AppString.apply),
+            child: AppText(ctx.l10n.apply),
           ),
         ],
       ),

@@ -14,6 +14,8 @@ import '../../../domain/layer_operations.dart';
 import 'layer_artwork_preview.dart';
 import 'layer_batch_fields.dart';
 import '../../element_exit/element_exit_dialog.dart';
+import '../../../../design_system/presentation/buttons/app_button.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 class LayerInspector extends StatelessWidget {
   const LayerInspector({
@@ -38,7 +40,7 @@ class LayerInspector extends StatelessWidget {
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(12),
-          child: Text(
+          child: AppText(
             context.l10n.selectElementInspect,
             textAlign: TextAlign.center,
           ),
@@ -60,7 +62,7 @@ class LayerInspector extends StatelessWidget {
             textDirection: TextDirection.ltr,
             children: [
               Expanded(
-                child: Text(
+                child: AppText(
                   '${(graphic == null ? context.l10n.batchEdit : context.l10n.elementProperties)}${graphic == null ? ' (${selected.length})' : ''}',
                   textAlign: TextAlign.left,
                   style: Theme.of(context).textTheme.titleSmall,
@@ -74,16 +76,16 @@ class LayerInspector extends StatelessWidget {
                   itemBuilder: (_) => [
                     PopupMenuItem(
                       value: '',
-                      child: Text(context.l10n.entireSelection),
+                      child: AppText(context.l10n.entireSelection),
                     ),
                     for (final g in selected)
-                      PopupMenuItem(value: g.id, child: Text(g.name)),
+                      PopupMenuItem(value: g.id, child: AppText(g.name)),
                   ],
                 ),
             ],
           ),
           if (graphic != null) ...[
-            Text(
+            AppText(
               graphic.name,
               textAlign: TextAlign.left,
               maxLines: 1,
@@ -115,7 +117,7 @@ class LayerInspector extends StatelessWidget {
                       : LayerInspectorTab.values)
                 ButtonSegment(
                   value: tab,
-                  label: Text(switch (tab) {
+                  label: AppText(switch (tab) {
                     LayerInspectorTab.timing => context.l10n.timing,
                     LayerInspectorTab.position => context.l10n.position,
                     LayerInspectorTab.appearance => context.l10n.appearance,
@@ -138,10 +140,10 @@ class LayerInspector extends StatelessWidget {
           Material(
             color: Colors.transparent,
             child: ExpansionTile(
-              title: Text(context.l10n.advanced),
+              title: AppText(context.l10n.advanced),
               children: [
                 ListTile(
-                  title: Text(context.l10n.afterDrawing),
+                  title: AppText(context.l10n.afterDrawing),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: state.busy
                       ? null
@@ -154,14 +156,14 @@ class LayerInspector extends StatelessWidget {
               ],
             ),
           ),
-          OutlinedButton.icon(
+          AppButton.secondaryIcon(
             onPressed: state.busy
                 ? null
                 : () => onPreview(
                     graphic == null ? state.selection : {graphic.id},
                   ),
             icon: const Icon(Icons.play_arrow, size: 18),
-            label: Text(
+            label: AppText(
               context.l10n.previewElementDrawing,
               style: Theme.of(context).textTheme.labelSmall,
             ),
@@ -178,15 +180,15 @@ class LayerInspector extends StatelessWidget {
       spacing: 6,
       children: [
         if (ImageElement.of(g) != null)
-          OutlinedButton.icon(
+          AppButton.secondaryIcon(
             onPressed: g.locked ? null : () => onImage(g),
             icon: const Icon(Icons.crop, size: 16),
-            label: Text(context.l10n.imageSettings),
+            label: AppText(context.l10n.imageSettings),
           ),
         if (g.text != null)
-          TextButton(
+          AppButton.text(
             onPressed: () => onText(g),
-            child: Text(context.l10n.editText),
+            child: AppText(context.l10n.editText),
           ),
       ],
     );
@@ -227,7 +229,7 @@ class LayerInspector extends StatelessWidget {
           children: [
             editButtons(),
             if (DrawingGeometry.styleOf(g) case final style?) ...[
-              Text(context.l10n.strokeColor),
+              AppText(context.l10n.strokeColor),
               ProjectInkPalette(
                 selected: style.color,
                 onChanged: (v) => panel.color(g, v),
@@ -238,7 +240,7 @@ class LayerInspector extends StatelessWidget {
                 onChanged: (v) => panel.stroke(g, v),
               ),
             ] else if (g.text == null && ImageElement.of(g) == null)
-              Text(context.l10n.artworkKeepsOriginalAppearance),
+              AppText(context.l10n.artworkKeepsOriginalAppearance),
           ],
         ),
       },
@@ -263,13 +265,13 @@ class LayerInspector extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
+          AppText(
             context.l10n.startsAt(text),
             textAlign: TextAlign.left,
             style: Theme.of(context).textTheme.labelSmall,
           ),
           if (cue.exit case final exit?)
-            Text(
+            AppText(
               context.l10n.exitSS(
                 (segment.contentStart + exit.start).toStringAsFixed(2),
                 (segment.contentStart + exit.end).toStringAsFixed(2),

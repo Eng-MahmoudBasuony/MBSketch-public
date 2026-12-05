@@ -8,6 +8,11 @@ import '../../../../../l10n/app_strings.dart';
 import '../../../../design_system/presentation/feedback/app_feedback.dart';
 import '../../../../design_system/presentation/menus/app_menu.dart';
 import '../../../application/project_preview_service.dart';
+import '../../../../design_system/presentation/buttons/app_button.dart';
+import '../../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../../design_system/presentation/fields/app_text_field.dart';
+import '../../../../design_system/presentation/images/app_image.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 class RecentProjects extends StatefulWidget {
   const RecentProjects({
@@ -219,18 +224,15 @@ class _RecentProjectsState extends State<RecentProjects> {
         Row(
           children: [
             Expanded(
-              child: Text(
+              child: AppText(
                 context.l10n.recentProjects,
                 style: Theme.of(context).textTheme.titleMedium
                     ?.copyWith(fontWeight: FontWeight.bold),
               ),
             ),
-            Text(
-              '${state.projects.length}',
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
+            AppText.caption('${state.projects.length}'),
             const SizedBox(width: 12),
-            IconButton(
+            AppIconButton(
               tooltip: context.l10n.clearRecentProjects,
               icon: const Icon(Icons.playlist_remove),
               onPressed: state.busy || state.projects.isEmpty
@@ -246,7 +248,7 @@ class _RecentProjectsState extends State<RecentProjects> {
               alignment: AlignmentDirectional.centerEnd,
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 340),
-                child: TextField(
+                child: AppTextField(
                   onChanged: (value) =>
                       setState(() => query = value.trim().toLowerCase()),
                   decoration: InputDecoration(
@@ -260,20 +262,20 @@ class _RecentProjectsState extends State<RecentProjects> {
         if (widget.visualCards &&
             query.isNotEmpty &&
             !state.projects.any((p) => p.title.toLowerCase().contains(query)))
-          const Padding(
+          Padding(
             padding: EdgeInsets.all(24),
-            child: LText(AppString.noMatchingProjects),
+            child: AppText(context.l10n.noMatchingProjects),
           ),
         if (state.error.isNotEmpty)
-          TextButton.icon(
+          AppButton.textIcon(
             onPressed: state.busy ? null : cubit.load,
             icon: const Icon(Icons.refresh),
-            label: Text(context.localizeMessage(state.error)),
+            label: AppText(context.localizeMessage(state.error)),
           ),
         if (state.projects.isEmpty && state.error.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 24),
-            child: Text(
+            child: AppText(
               context.l10n.noRecentProjectsOpenProjectAddItHere,
               textAlign: TextAlign.center,
             ),
@@ -308,14 +310,14 @@ class _RecentProjectsState extends State<RecentProjects> {
                 children: [
                   Icon(icon, size: 19),
                   const SizedBox(width: 12),
-                  Expanded(child: Text(context.localizeMessage(text))),
+                  Expanded(child: AppText(context.localizeMessage(text))),
                 ],
               ),
             );
             final tile = ListTile(
               contentPadding: const EdgeInsetsDirectional.fromSTEB(16, 6, 8, 6),
               leading: const Icon(Icons.description_outlined),
-              title: Text(
+              title: AppText(
                 project.title,
                 textDirection: TextDirection.ltr,
                 maxLines: 1,
@@ -326,11 +328,11 @@ class _RecentProjectsState extends State<RecentProjects> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    AppText(
                       context.l10n.sceneCount(project.scenes.length),
                       maxLines: 1,
                     ),
-                    Text(
+                    AppText(
                       path ?? context.l10n.localProjectSnapshot,
                       textDirection: path == null ? null : TextDirection.ltr,
                       maxLines: 1,
@@ -509,7 +511,7 @@ class _ProjectPreviewState extends State<ProjectPreview> {
           builder: (context, snapshot) =>
               snapshot.connectionState == ConnectionState.done &&
                   snapshot.hasData
-              ? Image.memory(
+              ? AppImage.memory(
                   snapshot.data!,
                   fit: BoxFit.contain,
                   gaplessPlayback: false,

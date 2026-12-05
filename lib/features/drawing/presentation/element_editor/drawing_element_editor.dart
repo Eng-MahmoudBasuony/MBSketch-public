@@ -10,6 +10,9 @@ import '../drawing_palette/widgets/drawing_color_control.dart';
 import 'drawing_shape_editor.dart';
 import '../../domain/drawing_stroke.dart';
 import '../../domain/editable_drawing.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 /// Drafts stay local until Apply; a cancellation never enters document history.
 Future<Graphic?> showDrawingElementEditor(
@@ -64,8 +67,8 @@ class _StrokeEditorState extends State<_StrokeEditor> {
     RegExp(r'<path d="([^"]*)"').firstMatch(widget.graphic.svg!)!.group(1)!,
   );
   @override
-  Widget build(BuildContext context) => AlertDialog(
-    title: Text(context.l10n.editShape),
+  Widget build(BuildContext context) => AppDialog.alert(
+    title: AppText(context.l10n.editShape),
     content: SizedBox(
       width: 460,
       child: SingleChildScrollView(
@@ -73,7 +76,7 @@ class _StrokeEditorState extends State<_StrokeEditor> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
+            AppText(
               widget.graphic.name,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
@@ -98,7 +101,7 @@ class _StrokeEditorState extends State<_StrokeEditor> {
               onChanged: (v) => setState(() => color = v),
             ),
             const SizedBox(height: 12),
-            Text(
+            AppText(
               '${context.l10n.drawingThickness} · ${width.toStringAsFixed(1)}',
             ),
             Slider(
@@ -110,13 +113,13 @@ class _StrokeEditorState extends State<_StrokeEditor> {
             ),
             Align(
               alignment: AlignmentDirectional.centerStart,
-              child: TextButton.icon(
+              child: AppButton.textIcon(
                 onPressed: () => setState(() {
                   width = widget.style.width;
                   color = widget.style.color;
                 }),
                 icon: const Icon(Icons.restart_alt),
-                label: Text(context.l10n.resetShape),
+                label: AppText(context.l10n.resetShape),
               ),
             ),
           ],
@@ -124,14 +127,14 @@ class _StrokeEditorState extends State<_StrokeEditor> {
       ),
     ),
     actions: [
-      TextButton(
+      AppButton.text(
         onPressed: () => Navigator.pop(context),
-        child: Text(context.l10n.cancel),
+        child: AppText(context.l10n.cancel),
       ),
-      FilledButton(
+      AppButton.primary(
         onPressed: () =>
             Navigator.pop(context, DrawingStyle(color: color, width: width)),
-        child: Text(context.l10n.apply),
+        child: AppText(context.l10n.apply),
       ),
     ],
   );

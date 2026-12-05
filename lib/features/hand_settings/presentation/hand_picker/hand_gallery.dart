@@ -8,6 +8,9 @@ import 'package:flutter/material.dart';
 import '../../../../l10n/app_strings.dart';
 import '../../../design_system/presentation/settings/settings_widgets.dart';
 import 'custom_hand_preview_bytes.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/images/app_image.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 /// Uses the original hand images without cropping or changing drawing settings.
 class HandGallery extends StatefulWidget {
@@ -90,7 +93,7 @@ class _HandGalleryState extends State<HandGallery> {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return SettingsDialog(
-      title: const LText(AppString.chooseDrawingHand),
+      title: AppText(context.l10n.chooseDrawingHand),
       content: SizedBox(
         width: 560,
         child: SingleChildScrollView(
@@ -112,7 +115,7 @@ class _HandGalleryState extends State<HandGallery> {
                       hand: additionalHands[index - 6],
                     );
                   } else if (index < 4) {
-                    preview = Image.asset(
+                    preview = AppImage.asset(
                       'assets/hands/${HandGallery.assets[index]}.png',
                       fit: BoxFit.contain,
                     );
@@ -129,7 +132,7 @@ class _HandGalleryState extends State<HandGallery> {
                         final bytes = snapshot.data;
                         return bytes == null
                             ? const Icon(Icons.broken_image_outlined)
-                            : Image.memory(
+                            : AppImage.memory(
                                 bytes,
                                 fit: BoxFit.contain,
                                 errorBuilder: (_, _, _) =>
@@ -183,7 +186,7 @@ class _HandGalleryState extends State<HandGallery> {
                                 Row(
                                   children: [
                                     Expanded(
-                                      child: Text(
+                                      child: AppText(
                                         context.localizeMessage(
                                           HandGallery.labels[index],
                                         ),
@@ -201,12 +204,9 @@ class _HandGalleryState extends State<HandGallery> {
                                 if (!enabled)
                                   Padding(
                                     padding: const EdgeInsets.only(top: 4),
-                                    child: Text(
+                                    child: AppText.caption(
                                       context.l10n.importPngProjectSettings,
                                       textAlign: TextAlign.center,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodySmall,
                                     ),
                                   ),
                               ],
@@ -223,9 +223,9 @@ class _HandGalleryState extends State<HandGallery> {
         ),
       ),
       actions: [
-        TextButton(
+        AppButton.text(
           onPressed: () => Navigator.of(context).pop(),
-          child: const LText(AppString.cancel),
+          child: AppText(context.l10n.cancel),
         ),
       ],
     );

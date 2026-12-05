@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../../l10n/app_strings.dart';
 import '../../../../design_system/presentation/menus/app_menu.dart';
 import '../../../../design_system/presentation/theme/header_menu_tokens.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 /// File presentation; current owner flags are read when the popup opens.
 class ProjectFileMenu extends StatelessWidget {
@@ -27,33 +28,33 @@ class ProjectFileMenu extends StatelessWidget {
     icon: compact ? const Icon(Icons.folder_outlined) : null,
     onSelected: onSelected,
     itemBuilder: (_) => [
-      AppMenuItem(value: 'new', child: LText(AppString.newProject)),
-      AppMenuItem(value: 'open', child: LText(AppString.openProject)),
+      AppMenuItem(value: 'new', child: AppText(context.l10n.newProject)),
+      AppMenuItem(value: 'open', child: AppText(context.l10n.openProject)),
       if (isLaunched()) ...[
         AppMenuItem(
           value: 'save',
           enabled: !isSaving(),
-          child: LText(
+          child: AppText(
             isSaving()
-                ? AppString.savingProjectStatus
+                ? context.l10n.savingProjectStatus
                 : canUpdate()
-                ? AppString.updateProject
-                : AppString.saveProject,
+                ? context.l10n.updateProject
+                : context.l10n.saveProject,
           ),
         ),
         AppMenuItem(
           value: 'saveCopy',
           enabled: !isSaving(),
-          child: LText(AppString.saveNewCopy),
+          child: AppText(context.l10n.saveNewCopy),
         ),
-        AppMenuItem(value: 'close', child: LText(AppString.closeProject)),
+        AppMenuItem(value: 'close', child: AppText(context.l10n.closeProject)),
       ],
     ],
     child: compact
         ? null
-        : const Padding(
+        : Padding(
             padding: HeaderMenuTokens.labelPadding,
-            child: LText(AppString.file),
+            child: AppText(context.l10n.file),
           ),
   );
 }

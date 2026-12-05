@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../core/document/domain/drawing_hands.dart';
+import '../../../../design_system/presentation/images/app_image.dart';
 
 /// Fits the rotated source bounds without cropping or resampling the asset.
 class DrawingHandPreview extends StatelessWidget {
@@ -9,7 +10,7 @@ class DrawingHandPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final image = Image.asset(
+    final image = AppImage.asset(
       'assets/hands/${hand.asset}.png',
       fit: BoxFit.contain,
     );

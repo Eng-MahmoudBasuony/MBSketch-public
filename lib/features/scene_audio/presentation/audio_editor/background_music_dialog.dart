@@ -12,6 +12,8 @@ import '../../../../l10n/app_strings.dart';
 import '../preset_picker/audio_preset_dialog.dart';
 import 'widgets/audio_settings_content.dart';
 import '../../../design_system/presentation/settings/settings_widgets.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 Future<void> showBackgroundMusicDialog(
   BuildContext context, {
@@ -53,7 +55,7 @@ Future<void> showBackgroundMusicDialog(
     context: context,
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, refresh) => SettingsDialog(
-        title: const LText(AppString.backgroundMusicHeading),
+        title: AppText(ctx.l10n.backgroundMusicHeading),
         content: AudioSettingsContent(
           drawingOnly: drawingOnly,
           onDrawingOnly: (value) => refresh(() => drawingOnly = value),
@@ -67,15 +69,15 @@ Future<void> showBackgroundMusicDialog(
           onRemove: () => Navigator.pop(ctx, 'remove'),
         ),
         actions: [
-          TextButton(
+          AppButton.text(
             onPressed: () => Navigator.pop(ctx, 'cancel'),
-            child: const LText(AppString.cancel),
+            child: AppText(ctx.l10n.cancel),
           ),
-          FilledButton(
+          AppButton.primary(
             onPressed: start >= 0 && (end == 0 || end > start)
                 ? () => Navigator.pop(ctx, 'apply')
                 : null,
-            child: const LText(AppString.apply),
+            child: AppText(ctx.l10n.apply),
           ),
         ],
       ),

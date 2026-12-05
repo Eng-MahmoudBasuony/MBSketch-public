@@ -13,6 +13,13 @@ import '../../domain/design_profile.dart';
 import '../../data/design_profiles_store.dart';
 import '../../data/default_design_profile.dart';
 import 'design_profile_label.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
+import '../../../design_system/presentation/fields/app_text_field.dart';
+import '../../../design_system/presentation/images/app_image.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 Future<DesignProfile?> showDesignProfiles(
   BuildContext context,
@@ -66,8 +73,8 @@ class DesignProfilesDialog extends StatelessWidget {
     BuildContext context,
   ) => BlocBuilder<DesignProfilesCubit, DesignProfilesState>(
     bloc: catalog,
-    builder: (context, state) => AlertDialog(
-      title: Text(context.l10n.designProfiles),
+    builder: (context, state) => AppDialog.alert(
+      title: AppText(context.l10n.designProfiles),
       content: SizedBox(
         width: 560,
         child: SingleChildScrollView(
@@ -75,29 +82,29 @@ class DesignProfilesDialog extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
+              AppText(
                 context
                     .l10n
                     .profilesIncludeFontsDrawingStyleAiReferenceImagesUsingProfileAffectsNext,
               ),
               if (state.loading || state.saving)
-                const LinearProgressIndicator(),
+                const AppLinearProgressIndicator(),
               if (state.failed)
-                Text(context.l10n.couldNotLoadSaveProfilesSavedCatalogKept),
+                AppText(context.l10n.couldNotLoadSaveProfilesSavedCatalogKept),
               if (!state.loaded && !state.loading)
-                TextButton(
+                AppButton.text(
                   onPressed: catalog.load,
-                  child: Text(context.l10n.retry),
+                  child: AppText(context.l10n.retry),
                 ),
               for (final profile in state.profiles)
                 ListTile(
-                  title: Text(designProfileLabel(context, profile)),
-                  subtitle: Text(
+                  title: AppText(designProfileLabel(context, profile)),
+                  subtitle: AppText(
                     '${profile.references.length} / $designReferenceLimit',
                   ),
                   leading: profile.references.isEmpty
                       ? const Icon(Icons.palette_outlined)
-                      : Image.memory(
+                      : AppImage.memory(
                           profile.references.first.png,
                           width: 48,
                           height: 48,
@@ -110,14 +117,14 @@ class DesignProfilesDialog extends StatelessWidget {
                       : () => Navigator.pop(context, profile),
                   trailing: Wrap(
                     children: [
-                      IconButton(
+                      AppIconButton(
                         tooltip: context.l10n.edit,
                         icon: const Icon(Icons.edit_outlined),
                         onPressed: state.saving
                             ? null
                             : () => _edit(context, profile),
                       ),
-                      IconButton(
+                      AppIconButton(
                         tooltip: context.l10n.delete,
                         icon: const Icon(Icons.delete_outline),
                         onPressed: state.saving
@@ -142,7 +149,7 @@ class DesignProfilesDialog extends StatelessWidget {
         ),
       ),
       actions: [
-        TextButton(
+        AppButton.text(
           onPressed:
               state.loaded &&
                   !state.saving &&
@@ -156,11 +163,11 @@ class DesignProfilesDialog extends StatelessWidget {
                   ),
                 )
               : null,
-          child: Text(context.l10n.saveCurrentDesignAsProfile),
+          child: AppText(context.l10n.saveCurrentDesignAsProfile),
         ),
-        TextButton(
+        AppButton.text(
           onPressed: () => Navigator.pop(context),
-          child: Text(context.l10n.close),
+          child: AppText(context.l10n.close),
         ),
       ],
     ),
@@ -187,24 +194,24 @@ class _DefaultStyleChoice extends StatelessWidget {
       final preset = snapshot.data;
       if (preset == null) {
         return snapshot.hasError
-            ? Text(
+            ? AppText(
                 context.l10n.couldNotLoadBuiltStyleSavedProfilesStillAvailable,
               )
-            : Text(context.l10n.loadingDefaultStyle);
+            : AppText(context.l10n.loadingDefaultStyle);
       }
       return ListTile(
-        title: Text(designProfileLabel(context, preset)),
-        subtitle: Text(
+        title: AppText(designProfileLabel(context, preset)),
+        subtitle: AppText(
           context.l10n.builtStyleReferences('${preset.references.length}'),
         ),
-        leading: Image.memory(
+        leading: AppImage.memory(
           preset.references.first.png,
           width: 48,
           height: 48,
           fit: BoxFit.contain,
         ),
         onTap: saving ? null : () => Navigator.pop(context, preset),
-        trailing: IconButton(
+        trailing: AppIconButton(
           tooltip: context.l10n.customizeCopy,
           icon: const Icon(Icons.copy_outlined),
           onPressed: !canCustomize
@@ -265,8 +272,8 @@ class _ProfileEditorState extends State<_ProfileEditor> {
     bloc: draft,
     builder: (context, state) => PopScope(
       canPop: !state.saving,
-      child: AlertDialog(
-        title: Text(context.l10n.editDesignProfile),
+      child: AppDialog.alert(
+        title: AppText(context.l10n.editDesignProfile),
         content: SizedBox(
           width: 560,
           child: SingleChildScrollView(
@@ -274,7 +281,7 @@ class _ProfileEditorState extends State<_ProfileEditor> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                TextField(
+                AppTextField(
                   controller: name,
                   enabled: !state.busy,
                   maxLength: designProfileNameLimit,
@@ -287,11 +294,11 @@ class _ProfileEditorState extends State<_ProfileEditor> {
                   items: [
                     DropdownMenuItem(
                       value: classicStudioStyle,
-                      child: Text(context.l10n.classicLineArt),
+                      child: AppText(context.l10n.classicLineArt),
                     ),
                     DropdownMenuItem(
                       value: sketchStudioStyle,
-                      child: Text(context.l10n.coloredSketchnote),
+                      child: AppText(context.l10n.coloredSketchnote),
                     ),
                   ],
                   onChanged: state.busy
@@ -300,7 +307,7 @@ class _ProfileEditorState extends State<_ProfileEditor> {
                           if (value != null) draft.update(style: value);
                         },
                 ),
-                TextField(
+                AppTextField(
                   controller: direction,
                   enabled: !state.busy,
                   maxLength: designDirectionLimit,
@@ -310,12 +317,12 @@ class _ProfileEditorState extends State<_ProfileEditor> {
                     labelText: context.l10n.aiDrawingDirection,
                   ),
                 ),
-                Text(
+                AppText(
                   context
                       .l10n
                       .referenceImagesGuideIllustrationStyleNotSubjectsWordingVectorDrawingPreservesEditable,
                 ),
-                if (state.busy) const LinearProgressIndicator(),
+                if (state.busy) const AppLinearProgressIndicator(),
                 for (final (index, ref) in state.profile.references.indexed)
                   Card(
                     child: Padding(
@@ -324,7 +331,7 @@ class _ProfileEditorState extends State<_ProfileEditor> {
                         children: [
                           Row(
                             children: [
-                              Image.memory(
+                              AppImage.memory(
                                 ref.png,
                                 width: 72,
                                 height: 72,
@@ -333,15 +340,15 @@ class _ProfileEditorState extends State<_ProfileEditor> {
                                     const Icon(Icons.broken_image_outlined),
                               ),
                               const SizedBox(width: 8),
-                              Expanded(child: Text(ref.name)),
-                              IconButton(
+                              Expanded(child: AppText(ref.name)),
+                              AppIconButton(
                                 tooltip: context.l10n.moveUp,
                                 onPressed: state.busy || index == 0
                                     ? null
                                     : () => draft.move(index, -1),
                                 icon: const Icon(Icons.arrow_upward),
                               ),
-                              IconButton(
+                              AppIconButton(
                                 tooltip: context.l10n.moveDown,
                                 onPressed:
                                     state.busy ||
@@ -351,7 +358,7 @@ class _ProfileEditorState extends State<_ProfileEditor> {
                                     : () => draft.move(index, 1),
                                 icon: const Icon(Icons.arrow_downward),
                               ),
-                              IconButton(
+                              AppIconButton(
                                 tooltip: context.l10n.delete,
                                 onPressed: state.busy
                                     ? null
@@ -360,7 +367,7 @@ class _ProfileEditorState extends State<_ProfileEditor> {
                               ),
                             ],
                           ),
-                          TextFormField(
+                          AppTextField.form(
                             key: ValueKey(ref.digest),
                             initialValue: ref.note,
                             maxLength: designReferenceNoteLimit,
@@ -374,7 +381,7 @@ class _ProfileEditorState extends State<_ProfileEditor> {
                       ),
                     ),
                   ),
-                TextButton.icon(
+                AppButton.textIcon(
                   onPressed:
                       state.busy ||
                           state.profile.references.length >=
@@ -382,13 +389,13 @@ class _ProfileEditorState extends State<_ProfileEditor> {
                       ? null
                       : _add,
                   icon: const Icon(Icons.add_photo_alternate_outlined),
-                  label: Text(context.l10n.addAiReferenceImage),
+                  label: AppText(context.l10n.addAiReferenceImage),
                 ),
-                Text(
+                AppText(
                   '${state.profile.references.length} / $designReferenceLimit',
                 ),
                 if (state.failed)
-                  Text(
+                  AppText(
                     context
                         .l10n
                         .couldNotSaveValidateProfileEditsKeptCheckNameImagesStorageThen,
@@ -398,11 +405,11 @@ class _ProfileEditorState extends State<_ProfileEditor> {
           ),
         ),
         actions: [
-          TextButton(
+          AppButton.text(
             onPressed: state.saving ? null : () => Navigator.pop(context),
-            child: Text(context.l10n.cancel),
+            child: AppText(context.l10n.cancel),
           ),
-          FilledButton(
+          AppButton.primary(
             onPressed: state.busy
                 ? null
                 : () async {
@@ -416,7 +423,7 @@ class _ProfileEditorState extends State<_ProfileEditor> {
                       }
                     }
                   },
-            child: Text(context.l10n.save),
+            child: AppText(context.l10n.save),
           ),
         ],
       ),

@@ -146,7 +146,12 @@ void main() {
           expect(editor.canUndo, false);
           expect(
             tester
-                .widget<TextField>(find.byKey(const ValueKey('director-input')))
+                .widget<TextField>(
+                  find.descendant(
+                    of: find.byKey(const ValueKey('director-input')),
+                    matching: find.byType(TextField),
+                  ),
+                )
                 .controller!
                 .text,
             'ناقش الفكرة فقط Hello',

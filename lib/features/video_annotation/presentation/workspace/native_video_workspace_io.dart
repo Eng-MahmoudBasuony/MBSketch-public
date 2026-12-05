@@ -25,6 +25,7 @@ import '../../data/native_video_mp4_encoder.dart';
 import '../../data/native_video_export_publisher.dart';
 import 'video_workspace_page.dart';
 import '../library/video_library_dialog.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 bool get nativeVideoWorkspaceSupported => NativeVideoTools.supported;
 
@@ -45,7 +46,7 @@ Future<void> openNativeVideoWorkspace(
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
+          content: AppText(
             context.l10n.videoToolsMissingBuildUseCompleteMacOsApplication,
           ),
         ),

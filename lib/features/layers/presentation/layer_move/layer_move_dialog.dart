@@ -8,6 +8,11 @@ import 'layer_move_cubit.dart';
 import '../../domain/layer_operations.dart';
 import '../layer_panel/widgets/layer_artwork_preview.dart';
 import '../layer_panel/widgets/layer_controls_theme.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/fields/app_text_field.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 Future<void> showLayerMoveDialog(
   BuildContext context,
@@ -67,7 +72,7 @@ class _LayerMoveDialogState extends State<LayerMoveDialog> {
           state.placement == LayerPlacement.before ||
           state.placement == LayerPlacement.after;
       return LayerControlsTheme(
-        child: Dialog(
+        child: AppDialog.surface(
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
             side: BorderSide(color: theme.colorScheme.outlineVariant),
@@ -84,19 +89,19 @@ class _LayerMoveDialogState extends State<LayerMoveDialog> {
                   Row(
                     children: [
                       Expanded(
-                        child: Text(
+                        child: AppText(
                           context.l10n.moveElements(draft.selected.length),
                           style: theme.textTheme.titleLarge,
                         ),
                       ),
-                      IconButton(
+                      AppIconButton(
                         tooltip: context.l10n.close,
                         onPressed: () => Navigator.pop(context),
                         icon: const Icon(Icons.close),
                       ),
                     ],
                   ),
-                  Text(
+                  AppText(
                     context.l10n.chooseDestinationInternalOrderPreserved,
                     style: theme.textTheme.bodySmall,
                   ),
@@ -111,11 +116,11 @@ class _LayerMoveDialogState extends State<LayerMoveDialog> {
                             segments: [
                               ButtonSegment(
                                 value: true,
-                                label: Text(context.l10n.relativeElement),
+                                label: AppText(context.l10n.relativeElement),
                               ),
                               ButtonSegment(
                                 value: false,
-                                label: Text(context.l10n.positionOrder),
+                                label: AppText(context.l10n.positionOrder),
                               ),
                             ],
                             selected: {relative},
@@ -127,12 +132,12 @@ class _LayerMoveDialogState extends State<LayerMoveDialog> {
                           ),
                           const SizedBox(height: 16),
                           if (relative) ...[
-                            Text(
+                            AppText(
                               context.l10n.referenceElement,
                               style: theme.textTheme.titleSmall,
                             ),
                             if (picking || reference == null) ...[
-                              TextField(
+                              AppTextField(
                                 controller: search,
                                 onChanged: (_) => setState(() {}),
                                 decoration: InputDecoration(
@@ -159,7 +164,7 @@ class _LayerMoveDialogState extends State<LayerMoveDialog> {
                                           height: 40,
                                         ),
                                       ),
-                                      title: Text(
+                                      title: AppText(
                                         g.name,
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
@@ -191,12 +196,12 @@ class _LayerMoveDialogState extends State<LayerMoveDialog> {
                                     height: 48,
                                   ),
                                 ),
-                                title: Text(reference.name),
+                                title: AppText(reference.name),
                                 trailing: const Icon(Icons.search),
                                 onTap: () => setState(() => picking = true),
                               ),
                             const SizedBox(height: 16),
-                            Text(
+                            AppText(
                               context.l10n.newPosition,
                               style: theme.textTheme.titleSmall,
                             ),
@@ -206,11 +211,13 @@ class _LayerMoveDialogState extends State<LayerMoveDialog> {
                               segments: [
                                 ButtonSegment(
                                   value: LayerPlacement.before,
-                                  label: Text(context.l10n.drawBeforeElement),
+                                  label: AppText(
+                                    context.l10n.drawBeforeElement,
+                                  ),
                                 ),
                                 ButtonSegment(
                                   value: LayerPlacement.after,
-                                  label: Text(context.l10n.drawAfterElement),
+                                  label: AppText(context.l10n.drawAfterElement),
                                 ),
                               ],
                               selected: {state.placement},
@@ -242,20 +249,20 @@ class _LayerMoveDialogState extends State<LayerMoveDialog> {
                           Wrap(
                             spacing: 8,
                             children: [
-                              TextButton(
+                              AppButton.text(
                                 onPressed: () =>
                                     draft.choose(LayerPlacement.first),
-                                child: Text(context.l10n.drawFirst),
+                                child: AppText(context.l10n.drawFirst),
                               ),
-                              TextButton(
+                              AppButton.text(
                                 onPressed: () =>
                                     draft.choose(LayerPlacement.last),
-                                child: Text(context.l10n.drawLast),
+                                child: AppText(context.l10n.drawLast),
                               ),
                             ],
                           ),
                           const Divider(),
-                          Text(
+                          AppText(
                             context.l10n.drawingOrderPreview,
                             style: theme.textTheme.titleSmall,
                           ),
@@ -284,7 +291,7 @@ class _LayerMoveDialogState extends State<LayerMoveDialog> {
                                     ),
                                     child: Column(
                                       children: [
-                                        Text(
+                                        AppText(
                                           '${entry.position}',
                                           textDirection: TextDirection.ltr,
                                           style: theme.textTheme.labelSmall,
@@ -296,7 +303,7 @@ class _LayerMoveDialogState extends State<LayerMoveDialog> {
                                             height: 60,
                                           ),
                                         ),
-                                        Text(
+                                        AppText(
                                           g.name,
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
@@ -310,7 +317,7 @@ class _LayerMoveDialogState extends State<LayerMoveDialog> {
                             ),
                           ),
                           const SizedBox(height: 8),
-                          Text(
+                          AppText(
                             context.l10n.reorderingChangesDrawingTimingOverlap,
                             style: theme.textTheme.bodySmall,
                           ),
@@ -323,7 +330,7 @@ class _LayerMoveDialogState extends State<LayerMoveDialog> {
                       padding: const EdgeInsets.symmetric(vertical: 8),
                       child: Semantics(
                         liveRegion: true,
-                        child: Text(
+                        child: AppText(
                           context.localizeMessage(state.error!),
                           style: TextStyle(color: theme.colorScheme.error),
                         ),
@@ -333,12 +340,12 @@ class _LayerMoveDialogState extends State<LayerMoveDialog> {
                   Row(
                     textDirection: TextDirection.ltr,
                     children: [
-                      TextButton(
+                      AppButton.text(
                         onPressed: () => Navigator.pop(context),
-                        child: Text(context.l10n.cancel),
+                        child: AppText(context.l10n.cancel),
                       ),
                       const Spacer(),
-                      FilledButton(
+                      AppButton.primary(
                         onPressed:
                             order == null ||
                                 (state.placement == LayerPlacement.position &&
@@ -347,7 +354,7 @@ class _LayerMoveDialogState extends State<LayerMoveDialog> {
                             : () {
                                 if (draft.apply()) Navigator.pop(context);
                               },
-                        child: Text(context.l10n.applyMove),
+                        child: AppText(context.l10n.applyMove),
                       ),
                     ],
                   ),

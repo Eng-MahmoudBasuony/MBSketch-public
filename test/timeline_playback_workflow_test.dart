@@ -252,7 +252,12 @@ void main() {
         expect(strip().previewRange, isNull);
         expect(
           tester
-              .widget<FilledButton>(find.byKey(const ValueKey('timeline-play')))
+              .widget<FilledButton>(
+                find.descendant(
+                  of: find.byKey(const ValueKey('timeline-play')),
+                  matching: find.byType(FilledButton),
+                ),
+              )
               .onPressed,
           isNull,
         );

@@ -17,6 +17,9 @@ import '../widgets/video_transport.dart';
 import '../timing_editor/video_timing_dialog.dart';
 import '../geometry_editor/video_geometry_dialog.dart';
 import 'widgets/video_tracking_target_menu.dart';
+import '../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 /// Borrowed workspace body. The route owns the session, file grants and async
 /// commands; the inspector callback opens an independently owned edit draft.
@@ -60,7 +63,7 @@ class VideoWorkspaceView extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: Text(
+              child: AppText(
                 state.document.title,
                 style: Theme.of(context).textTheme.titleLarge,
                 overflow: TextOverflow.ellipsis,
@@ -70,7 +73,7 @@ class VideoWorkspaceView extends StatelessWidget {
               BlocSelector<VideoPlaybackCubit, VideoPlaybackState, bool>(
                 bloc: session.media.playback,
                 selector: (state) => state.phase == VideoPlaybackPhase.paused,
-                builder: (context, paused) => IconButton(
+                builder: (context, paused) => AppIconButton(
                   tooltip: context.l10n.selectTrackingTarget,
                   onPressed: paused ? onTrackTarget : null,
                   icon: const Icon(Icons.track_changes),
@@ -87,7 +90,7 @@ class VideoWorkspaceView extends StatelessWidget {
                 ),
               ),
             if (onAudio != null)
-              IconButton(
+              AppIconButton(
                 tooltip: context.l10n.videoAudio,
                 onPressed: onAudio,
                 icon: const Icon(Icons.audio_file_outlined),
@@ -96,18 +99,18 @@ class VideoWorkspaceView extends StatelessWidget {
               BlocSelector<VideoPlaybackCubit, VideoPlaybackState, bool>(
                 bloc: session.media.playback,
                 selector: (state) => state.phase == VideoPlaybackPhase.paused,
-                builder: (context, paused) => IconButton(
+                builder: (context, paused) => AppIconButton(
                   tooltip: context.l10n.addLibraryAnnotation,
                   onPressed: paused ? onLibrary : null,
                   icon: const Icon(Icons.collections_outlined),
                 ),
               ),
-            IconButton(
+            AppIconButton(
               tooltip: context.l10n.undo,
               onPressed: state.canUndo ? session.document.undo : null,
               icon: const Icon(Icons.undo),
             ),
-            IconButton(
+            AppIconButton(
               tooltip: context.l10n.redo,
               onPressed: state.canRedo ? session.document.redo : null,
               icon: const Icon(Icons.redo),
@@ -125,12 +128,14 @@ class VideoWorkspaceView extends StatelessWidget {
           builder: (context, state) => switch (state.phase) {
             VideoMediaPhase.idle ||
             VideoMediaPhase.ready => const SizedBox.shrink(),
-            VideoMediaPhase.preparing => const LinearProgressIndicator(),
-            VideoMediaPhase.failed => Text(context.l10n.videoCouldNotPrepared),
+            VideoMediaPhase.preparing => const AppLinearProgressIndicator(),
+            VideoMediaPhase.failed => AppText(
+              context.l10n.videoCouldNotPrepared,
+            ),
           },
         ),
         if (state.document.annotationConflicts.isNotEmpty)
-          Text(context.l10n.reviewAnnotationTimingConflictsBeforeExporting),
+          AppText(context.l10n.reviewAnnotationTimingConflictsBeforeExporting),
         Expanded(
           child: LayoutBuilder(
             builder: (context, constraints) {
@@ -227,7 +232,7 @@ class _Annotations extends StatelessWidget {
       return ListTile(
         key: ValueKey(annotation.id),
         selected: selected == annotation.id,
-        title: Text(
+        title: AppText(
           annotation.graphic.name,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
@@ -248,15 +253,15 @@ class _Annotations extends StatelessWidget {
           itemBuilder: (context) => [
             PopupMenuItem(
               value: _AnnotationAction.timing,
-              child: Text(context.l10n.annotationTiming),
+              child: AppText(context.l10n.annotationTiming),
             ),
             PopupMenuItem(
               value: _AnnotationAction.geometry,
-              child: Text(context.l10n.annotationPositionSize),
+              child: AppText(context.l10n.annotationPositionSize),
             ),
             PopupMenuItem(
               value: _AnnotationAction.delete,
-              child: Text(context.l10n.deleteAnnotation),
+              child: AppText(context.l10n.deleteAnnotation),
             ),
           ],
         ),

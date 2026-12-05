@@ -9,6 +9,9 @@ import '../drawing_palette/widgets/drawing_color_control.dart';
 import '../../domain/drawing_stroke.dart';
 import '../../domain/drawing_tool_catalog.dart';
 import '../../domain/editable_drawing.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 /// Local path-only drafts: no artwork cache, SVG parsing or project mutations.
 class DrawingShapeEditor extends StatefulWidget {
@@ -31,8 +34,8 @@ class _DrawingShapeEditorState extends State<DrawingShapeEditor> {
   late int color = widget.drawing.stroke.style.color;
   void change(DrawingShapeOptions value) => setState(() => options = value);
   @override
-  Widget build(BuildContext context) => AlertDialog(
-    title: Text(context.l10n.editShape),
+  Widget build(BuildContext context) => AppDialog.alert(
+    title: AppText(context.l10n.editShape),
     content: SizedBox(
       width: 460,
       child: SingleChildScrollView(
@@ -40,7 +43,7 @@ class _DrawingShapeEditorState extends State<DrawingShapeEditor> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
+            AppText(
               context.localizeMessage(
                 drawingToolLabel(widget.drawing.stroke.tool),
               ),
@@ -124,10 +127,7 @@ class _DrawingShapeEditorState extends State<DrawingShapeEditor> {
               ),
             ),
             const SizedBox(height: 8),
-            Text(
-              context.l10n.dragHandlesUseControlsBelow,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
+            AppText.caption(context.l10n.dragHandlesUseControlsBelow),
             DrawingColorControl(
               color: color,
               onChanged: (v) => setState(() => color = v),
@@ -135,7 +135,7 @@ class _DrawingShapeEditorState extends State<DrawingShapeEditor> {
             if (widget.onWidthApplied != null) ...[
               Padding(
                 padding: const EdgeInsets.only(top: 12),
-                child: Text(
+                child: AppText(
                   '${context.l10n.drawingThickness} · ${width.toStringAsFixed(1)}',
                 ),
               ),
@@ -165,21 +165,21 @@ class _DrawingShapeEditorState extends State<DrawingShapeEditor> {
               ),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: Text(context.l10n.reverseArrowDirection),
+                title: AppText(context.l10n.reverseArrowDirection),
                 value: options.reverse,
                 onChanged: (v) => change(options.copyWith(reverse: v)),
               ),
             ],
             Align(
               alignment: AlignmentDirectional.centerStart,
-              child: TextButton.icon(
+              child: AppButton.textIcon(
                 onPressed: () => setState(() {
                   options = const DrawingShapeOptions();
                   width = widget.drawing.stroke.style.width;
                   color = widget.drawing.stroke.style.color;
                 }),
                 icon: const Icon(Icons.restart_alt),
-                label: Text(context.l10n.resetShape),
+                label: AppText(context.l10n.resetShape),
               ),
             ),
           ],
@@ -187,17 +187,17 @@ class _DrawingShapeEditorState extends State<DrawingShapeEditor> {
       ),
     ),
     actions: [
-      TextButton(
+      AppButton.text(
         onPressed: () => Navigator.pop(context),
-        child: Text(context.l10n.cancel),
+        child: AppText(context.l10n.cancel),
       ),
-      FilledButton(
+      AppButton.primary(
         onPressed: () {
           widget.onWidthApplied?.call(width);
           widget.onColorApplied?.call(color);
           Navigator.pop(context, options);
         },
-        child: Text(context.l10n.apply),
+        child: AppText(context.l10n.apply),
       ),
     ],
   );
@@ -213,7 +213,7 @@ class _DrawingShapeEditorState extends State<DrawingShapeEditor> {
     children: [
       Padding(
         padding: const EdgeInsets.only(top: 12),
-        child: Text(
+        child: AppText(
           '${context.localizeMessage(label)} · ${(value * 100).round()}%',
         ),
       ),

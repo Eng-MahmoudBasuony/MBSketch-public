@@ -6,6 +6,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'font_download_cubit.dart';
 import '../../data/downloadable_fonts.dart';
 import '../../../../l10n/app_strings.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 class DownloadFontsDialog extends StatelessWidget {
   const DownloadFontsDialog({super.key, this.repository});
@@ -14,24 +18,25 @@ class DownloadFontsDialog extends StatelessWidget {
   Widget build(BuildContext context) => BlocProvider(
     create: (_) => FontDownloadCubit(repository ?? DownloadableFonts())..load(),
     child: BlocBuilder<FontDownloadCubit, FontDownloadState>(
-      builder: (context, state) => AlertDialog(
-        title: const LText(AppString.downloadArabicFonts),
+      builder: (context, state) => AppDialog.alert(
+        title: AppText(context.l10n.downloadArabicFonts),
         content: SizedBox(
           width: 520,
           height: 420,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const LText(
-                AppString
+              AppText(
+                context
+                    .l10n
                     .fontsSupportArabicEnglishDownloadOnceThenUseOfflineSelectedFontEmbedded,
               ),
               const SizedBox(height: 12),
-              if (state.loading) const LinearProgressIndicator(),
+              if (state.loading) const AppLinearProgressIndicator(),
               if (state.error != null)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
-                  child: Text(
+                  child: AppText(
                     context.localizeMessage(state.error!),
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.error,
@@ -43,19 +48,17 @@ class DownloadFontsDialog extends StatelessWidget {
                   children: [
                     for (final font in state.fonts)
                       ListTile(
-                        title: Text(font.name),
-                        subtitle: LText(
+                        title: AppText(font.name),
+                        subtitle: AppText(
                           state.saved.contains(font.id)
-                              ? AppString.downloadedArabicEnglish
-                              : AppString.arabicEnglishGoogleFonts,
+                              ? context.l10n.downloadedArabicEnglish
+                              : context.l10n.arabicEnglishGoogleFonts,
                         ),
                         trailing: state.busy == font.id
                             ? const SizedBox(
                                 width: 24,
                                 height: 24,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                ),
+                                child: AppProgressIndicator(strokeWidth: 2),
                               )
                             : Icon(
                                 state.saved.contains(font.id)
@@ -79,17 +82,17 @@ class DownloadFontsDialog extends StatelessWidget {
                 ),
               ),
               if (!state.loading && state.fonts.isEmpty)
-                TextButton(
+                AppButton.text(
                   onPressed: () => context.read<FontDownloadCubit>().load(),
-                  child: const LText(AppString.retry),
+                  child: AppText(context.l10n.retry),
                 ),
             ],
           ),
         ),
         actions: [
-          TextButton(
+          AppButton.text(
             onPressed: () => Navigator.pop(context),
-            child: const LText(AppString.cancel),
+            child: AppText(context.l10n.cancel),
           ),
         ],
       ),

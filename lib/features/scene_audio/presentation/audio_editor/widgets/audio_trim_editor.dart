@@ -9,6 +9,9 @@ import '../../../../../core/media/audio_playback.dart';
 import '../../../../../l10n/app_strings.dart';
 import 'audio_waveform.dart';
 import '../../../../design_system/presentation/fields/numeric_field.dart';
+import '../../../../design_system/presentation/buttons/app_button.dart';
+import '../../../../design_system/presentation/feedback/app_progress_indicator.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 class AudioTrimEditor extends StatefulWidget {
   const AudioTrimEditor({
@@ -55,13 +58,11 @@ class _AudioTrimEditorState extends State<AudioTrimEditor> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(
-                    widget.source.clip.name,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
+                  AppText.title(widget.source.clip.name),
                   const SizedBox(height: 12),
-                  const LText(
-                    AppString
+                  AppText(
+                    context
+                        .l10n
                         .dragTrimHandlesKeepRangeMovePlayheadAuditionAnyPoint,
                   ),
                   const SizedBox(height: 16),
@@ -221,10 +222,10 @@ class _AudioTrimEditorState extends State<AudioTrimEditor> {
                       ],
                     ),
                   ),
-                  Text(
+                  AppText(
                     context.l10n.playheadS(state.position.toStringAsFixed(2)),
                   ),
-                  Text(
+                  AppText(
                     context.l10n.keptDurationS(
                       (state.end - state.start).toStringAsFixed(2),
                     ),
@@ -242,15 +243,16 @@ class _AudioTrimEditorState extends State<AudioTrimEditor> {
                     onChanged: (v) => cubit.bounds(state.start, v),
                   ),
                   if (!cubit.valid)
-                    const LText(AppString.audioTrimEndMustFollowStart),
-                  if (state.error != null) LText.message(state.error!),
-                  if (state.busy) const LinearProgressIndicator(),
+                    AppText(context.l10n.audioTrimEndMustFollowStart),
+                  if (state.error != null)
+                    AppText(context.localizeMessage(state.error!)),
+                  if (state.busy) const AppLinearProgressIndicator(),
                   const SizedBox(height: 12),
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
                     children: [
-                      FilledButton.tonalIcon(
+                      AppButton.tonalIcon(
                         onPressed: state.busy || !cubit.valid
                             ? null
                             : () =>
@@ -258,24 +260,24 @@ class _AudioTrimEditorState extends State<AudioTrimEditor> {
                         icon: Icon(
                           state.playing ? Icons.pause : Icons.play_arrow,
                         ),
-                        label: LText(
+                        label: AppText(
                           state.playing
-                              ? AppString.pause
-                              : AppString.previewSelection,
+                              ? context.l10n.pause
+                              : context.l10n.previewSelection,
                         ),
                       ),
-                      TextButton.icon(
+                      AppButton.textIcon(
                         onPressed: state.busy
                             ? null
                             : () => cubit.play(original: true),
                         icon: const Icon(Icons.hearing),
-                        label: const LText(AppString.previewOriginalAudio),
+                        label: AppText(context.l10n.previewOriginalAudio),
                       ),
-                      TextButton(
+                      AppButton.text(
                         onPressed: state.busy
                             ? null
                             : () => cubit.bounds(0, duration),
-                        child: const LText(AppString.resetTrim),
+                        child: AppText(context.l10n.resetTrim),
                       ),
                     ],
                   ),
@@ -288,15 +290,15 @@ class _AudioTrimEditorState extends State<AudioTrimEditor> {
             alignment: MainAxisAlignment.end,
             spacing: 8,
             children: [
-              TextButton(
+              AppButton.text(
                 onPressed: widget.onCancel,
-                child: const LText(AppString.cancel),
+                child: AppText(context.l10n.cancel),
               ),
-              FilledButton(
+              AppButton.primary(
                 onPressed: state.busy || !cubit.valid
                     ? null
                     : () => widget.onSave(cubit.trimmed),
-                child: const LText(AppString.saveTrim),
+                child: AppText(context.l10n.saveTrim),
               ),
             ],
           ),

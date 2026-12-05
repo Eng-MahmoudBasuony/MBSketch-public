@@ -2,6 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'app_feedback_cubit.dart';
+import '../buttons/app_button.dart';
+import '../buttons/app_icon_button.dart';
+import '../typography/app_text.dart';
+import 'app_progress_indicator.dart';
+
 export 'app_feedback_cubit.dart' show FeedbackKind;
 
 /// Shared feedback for any route, including dialogs. Messages are localized by
@@ -166,13 +171,13 @@ class _FeedbackCardState extends State<_FeedbackCard> {
                     Expanded(
                       child: Semantics(
                         liveRegion: true,
-                        child: Text(
+                        child: AppText(
                           n.message,
                           style: TextStyle(color: colors.onSurface),
                         ),
                       ),
                     ),
-                    IconButton(
+                    AppIconButton(
                       tooltip: MaterialLocalizations.of(context)
                           .closeButtonTooltip,
                       icon: const Icon(Icons.close, size: 18),
@@ -183,7 +188,7 @@ class _FeedbackCardState extends State<_FeedbackCard> {
                 if (n.kind == FeedbackKind.progress)
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 6),
-                    child: LinearProgressIndicator(
+                    child: AppLinearProgressIndicator(
                       value:
                           MediaQuery.disableAnimationsOf(context) &&
                               n.progress == null
@@ -196,12 +201,12 @@ class _FeedbackCardState extends State<_FeedbackCard> {
                 if (n.actionLabel != null && n.onAction != null)
                   Align(
                     alignment: AlignmentDirectional.centerEnd,
-                    child: TextButton(
+                    child: AppButton.text(
                       onPressed: () {
                         widget.cubit.dismiss(n.id);
                         n.onAction!();
                       },
-                      child: Text(n.actionLabel!),
+                      child: AppText(n.actionLabel!),
                     ),
                   ),
               ],

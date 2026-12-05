@@ -1,6 +1,6 @@
 [
   {
-    "sink": "Text",
+    "sink": "AppText",
     "value": "${measured(row.before)} → ${measured(row.after)} LUFS",
     "reason": "Measured numeric before/after loudness with the LUFS technical unit; keep measurement formatting unchanged.",
     "path": "lib/features/audio_leveling/presentation/audio_leveling/audio_leveling_dialog.dart"
@@ -18,13 +18,13 @@
     "path": "lib/features/drawing/presentation/drawing_palette/widgets/drawing_color_picker.dart"
   },
   {
-    "sink": "Text",
+    "sink": "AppText",
     "value": "English",
     "reason": "Language picker endonym: retain its own script in both interface locales.",
     "path": "lib/features/editor/presentation/editor_window/editor_app.dart"
   },
   {
-    "sink": "Text",
+    "sink": "AppText",
     "value": "العربية",
     "reason": "Language picker endonym: retain its own script in both interface locales.",
     "path": "lib/features/editor/presentation/editor_window/editor_app.dart"
@@ -42,25 +42,25 @@
     "path": "lib/features/image_elements/presentation/image_editor/image_element_dialog.dart"
   },
   {
-    "sink": "Text",
+    "sink": "AppText",
     "value": "${d.width} × ${d.height} · ${d.rate(project.settings).label} fps\\nMP4 · H.264 · ${d.encoding(project.settings).videoKbps ~/ 1000} Mbps\\nAAC · 48 kHz · 2 ch · ${d.audioKbps} kbps",
     "reason": "Technical delivery dimensions/frame-rate summary; preserve numeric format and codec-unit presentation.",
     "path": "lib/features/platform_export/presentation/platform_destination/platform_destination_dialog.dart"
   },
   {
-    "sink": "Text",
+    "sink": "AppText",
     "value": "44.1 kHz",
     "reason": "Fixed supported sample-rate and container identifiers; retain exact technical values.",
     "path": "lib/features/project_settings/presentation/project_settings/widgets/project_detail_forms.dart"
   },
   {
-    "sink": "Text",
+    "sink": "AppText",
     "value": "48 kHz",
     "reason": "Fixed supported sample-rate and container identifiers; retain exact technical values.",
     "path": "lib/features/project_settings/presentation/project_settings/widgets/project_detail_forms.dart"
   },
   {
-    "sink": "Text",
+    "sink": "AppText",
     "value": "96 kHz · MOV",
     "reason": "Fixed supported sample-rate and container identifiers; retain exact technical values.",
     "path": "lib/features/project_settings/presentation/project_settings/widgets/project_detail_forms.dart"
@@ -72,7 +72,7 @@
     "path": "lib/features/project_settings/presentation/project_settings/widgets/project_video_form.dart"
   },
   {
-    "sink": "Text",
+    "sink": "AppText",
     "value": "${rate.label} fps",
     "reason": "Selected frame-rate value with technical fps unit; preserve existing numeric rate label.",
     "path": "lib/features/project_settings/presentation/project_settings/widgets/project_video_form.dart"
@@ -84,19 +84,19 @@
     "path": "lib/features/project_settings/presentation/project_settings/widgets/video_settings_panel.dart"
   },
   {
-    "sink": "Text",
+    "sink": "AppText",
     "value": "${settings.outputSize.width.round()} × ${settings.outputSize.height.round()} · ${settings.videoRate.label}p",
     "reason": "Technical dimensions and progressive frame-rate summary; preserve canvas values and LTR formatting.",
     "path": "lib/features/project_settings/presentation/project_settings/widgets/video_settings_panel.dart"
   },
   {
-    "sink": "Text",
+    "sink": "AppText",
     "value": "${settings.movCodec.label} · ${settings.audioSampleRate / 1000} kHz",
     "reason": "Actual codec label and audio sample-rate value; preserve technical identifiers and kHz unit.",
     "path": "lib/features/project_settings/presentation/project_settings/widgets/video_settings_panel.dart"
   },
   {
-    "sink": "Text",
+    "sink": "AppText",
     "value": "${w.start.toStringAsFixed(2)}–${w.end.toStringAsFixed(2)} s · ${(w.confidence * 100).round()}%",
     "reason": "Transcript timing interval and confidence measurements; words are source content and s/% are existing numeric units.",
     "path": "lib/features/scene_sync/presentation/scene_sync/scene_sync_dialog.dart"
@@ -108,19 +108,19 @@
     "path": "lib/features/startup/presentation/startup/startup_view.dart"
   },
   {
-    "sink": "Text",
+    "sink": "AppText",
     "value": "Noto Sans",
     "reason": "Actual selectable font-family identifier; translating it would misidentify the selected font.",
     "path": "lib/features/text_editing/presentation/text_editor/text_editor_dialog.dart"
   },
   {
-    "sink": "Text",
+    "sink": "AppText",
     "value": "Noto Sans Arabic",
     "reason": "Actual selectable font-family identifier; translating it would misidentify the selected font.",
     "path": "lib/features/text_editing/presentation/text_editor/text_editor_dialog.dart"
   },
   {
-    "sink": "Text",
+    "sink": "AppText",
     "value": "${item.duration.toStringAsFixed(1)}s ",
     "reason": "Existing timeline duration numeric value and s unit, optionally preceded by the user-authored scene name.",
     "path": "lib/features/timeline_view/presentation/timeline/widgets/timeline_strip.dart"

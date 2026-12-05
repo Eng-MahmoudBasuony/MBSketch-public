@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 
 import '../../../../../core/document/domain/project.dart';
 import '../../../../design_system/presentation/menus/app_menu.dart';
+import '../../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../../design_system/presentation/fields/app_text_field.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 class VideoSettingsPanel extends StatelessWidget {
   const VideoSettingsPanel({
@@ -33,7 +36,7 @@ class VideoSettingsPanel extends StatelessWidget {
           for (final item in items)
             DropdownMenuItem(
               value: item.$1,
-              child: Text(
+              child: AppText(
                 item.$2,
                 textDirection: RegExp(r'[\u0600-\u06FF]').hasMatch(item.$2)
                     ? TextDirection.rtl
@@ -55,7 +58,7 @@ class VideoSettingsPanel extends StatelessWidget {
     }
 
     Widget dimension(String label, TextEditingController controller) =>
-        TextFormField(
+        AppTextField.form(
           controller: controller,
           textDirection: TextDirection.ltr,
           keyboardType: TextInputType.number,
@@ -101,11 +104,11 @@ class VideoSettingsPanel extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    AppText(
                       context.l10n.videoFormat,
                       style: Theme.of(context).textTheme.titleSmall,
                     ),
-                    Text(
+                    AppText(
                       '${settings.outputSize.width.round()} × ${settings.outputSize.height.round()} · ${settings.videoRate.label}p',
                       textDirection: TextDirection.ltr,
                     ),
@@ -137,7 +140,7 @@ class VideoSettingsPanel extends StatelessWidget {
         Row(
           children: [
             Expanded(child: dimension(context.l10n.width, width)),
-            IconButton(
+            AppIconButton(
               tooltip: context.l10n.swapDimensions,
               onPressed: () {
                 final w = width.text;
@@ -153,11 +156,10 @@ class VideoSettingsPanel extends StatelessWidget {
         menu<VideoRate>(context.l10n.frameRateProgressive, settings.videoRate, [
           for (final rate in VideoRate.values) (rate, '${rate.label} fps'),
         ], (rate) => onChanged(settings.copyWith(videoRate: rate))),
-        Text(
+        AppText.caption(
           context
               .l10n
               .resolutionChangesKeepDrawingCoordinatesDifferentAspectRatioChangesVisibleCanvas,
-          style: Theme.of(context).textTheme.bodySmall,
         ),
         const SizedBox(height: 8),
         FormField<bool>(
@@ -168,7 +170,7 @@ class VideoSettingsPanel extends StatelessWidget {
           builder: (field) => field.hasError
               ? Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Text(
+                  child: AppText(
                     field.errorText!,
                     style: TextStyle(color: colors.error),
                   ),
@@ -178,8 +180,8 @@ class VideoSettingsPanel extends StatelessWidget {
         ExpansionTile(
           maintainState: true,
           tilePadding: EdgeInsets.zero,
-          title: Text(context.l10n.editingAudio),
-          subtitle: Text(
+          title: AppText(context.l10n.editingAudio),
+          subtitle: AppText(
             '${settings.movCodec.label} · ${settings.audioSampleRate / 1000} kHz',
           ),
           children: [
@@ -187,14 +189,11 @@ class VideoSettingsPanel extends StatelessWidget {
               for (final c in MovCodec.values) (c, c.label),
             ], (c) => onChanged(settings.copyWith(movCodec: c))),
             if (settings.isTransparent && !settings.movCodec.supportsAlpha)
-              Text(
+              AppText(
                 context.l10n.transparencyProResCodecRequirement,
                 style: TextStyle(color: colors.error),
               ),
-            Text(
-              context.l10n.movRec709SdrMp4H264ProResDoesNotAdd,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
+            AppText.caption(context.l10n.movRec709SdrMp4H264ProResDoesNotAdd),
             menu<int>(context.l10n.audioChannels, settings.audioChannels, [
               (1, context.l10n.mono),
               (2, context.l10n.stereo),
@@ -204,7 +203,7 @@ class VideoSettingsPanel extends StatelessWidget {
               (48000, '48 kHz'),
               (96000, '96 kHz · MOV'),
             ], (v) => onChanged(settings.copyWith(audioSampleRate: v))),
-            TextFormField(
+            AppTextField.form(
               controller: timecode,
               textDirection: TextDirection.ltr,
               decoration: InputDecoration(
@@ -221,11 +220,10 @@ class VideoSettingsPanel extends StatelessWidget {
               },
             ),
             const SizedBox(height: 12),
-            Text(
+            AppText.caption(
               context
                   .l10n
                   .progressiveSquarePixelsInterlacedAnamorphicHdr360StereoscopicProjectsNotSupported,
-              style: Theme.of(context).textTheme.bodySmall,
             ),
           ],
         ),

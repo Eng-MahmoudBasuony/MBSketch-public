@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import '../../../../../core/rendering/svg_paint.dart';
+import '../../../../design_system/presentation/feedback/app_progress_indicator.dart';
 
 /// Uses the shared SVG painter, including lossless batching for detailed traces.
 class ReferenceSvgPreview extends StatefulWidget {
@@ -59,7 +60,7 @@ class _ReferenceSvgPreviewState extends State<ReferenceSvgPreview> {
             return const Center(child: Icon(Icons.error_outline));
           }
           if (!snapshot.hasData || picture == null) {
-            return const Center(child: CircularProgressIndicator());
+            return const Center(child: AppProgressIndicator());
           }
           return CustomPaint(
             painter: _SvgPreviewPainter(

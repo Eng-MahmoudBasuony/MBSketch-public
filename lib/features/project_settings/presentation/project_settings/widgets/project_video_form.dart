@@ -7,6 +7,10 @@ import '../../../../design_system/presentation/menus/app_menu.dart';
 import '../../../../design_system/presentation/layout/settings_workspace.dart';
 import '../project_settings_cubit.dart';
 import '../../../domain/project_settings_draft.dart';
+import '../../../../design_system/presentation/buttons/app_button.dart';
+import '../../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../../design_system/presentation/fields/app_text_field.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 class ProjectVideoForm extends StatelessWidget {
   const ProjectVideoForm({
@@ -49,7 +53,7 @@ class ProjectVideoForm extends StatelessWidget {
       label: label,
       child: Directionality(
         textDirection: TextDirection.ltr,
-        child: TextField(
+        child: AppTextField(
           controller: controller,
           textDirection: TextDirection.ltr,
           keyboardType: TextInputType.number,
@@ -63,7 +67,7 @@ class ProjectVideoForm extends StatelessWidget {
       children: [
         SettingsLabeledField(
           label: context.l10n.projectName,
-          child: TextField(
+          child: AppTextField(
             key: const ValueKey('project-settings-title'),
             controller: title,
             onChanged: cubit.title,
@@ -73,7 +77,7 @@ class ProjectVideoForm extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 22),
-        Text(
+        AppText(
           context.l10n.videoFormat,
           style: theme.textTheme.titleSmall?.copyWith(
             fontWeight: FontWeight.w600,
@@ -100,11 +104,14 @@ class ProjectVideoForm extends StatelessWidget {
           labelWidth: 64,
           value: matching,
           items: [
-            DropdownMenuItem(value: -1, child: Text(context.l10n.customSize)),
+            DropdownMenuItem(
+              value: -1,
+              child: AppText(context.l10n.customSize),
+            ),
             for (final (i, p) in VideoPreset.all.indexed)
               DropdownMenuItem(
                 value: i,
-                child: Text(
+                child: AppText(
                   i == 0
                       ? '${context.l10n.fullHd} · ${p.width} × ${p.height}'
                       : '${context.localizeMessage(p.name)} · ${p.width} × ${p.height}',
@@ -128,7 +135,7 @@ class ProjectVideoForm extends StatelessWidget {
                 (v) => cubit.dimensions(width: v),
               ),
             ),
-            IconButton(
+            AppIconButton(
               tooltip: context.l10n.swapDimensions,
               onPressed: cubit.swapDimensions,
               icon: const Icon(Icons.swap_horiz),
@@ -150,7 +157,7 @@ class ProjectVideoForm extends StatelessWidget {
             for (final rate in VideoRate.values)
               DropdownMenuItem(
                 value: rate,
-                child: Text(
+                child: AppText(
                   '${rate.label} fps',
                   textDirection: TextDirection.ltr,
                 ),
@@ -160,7 +167,7 @@ class ProjectVideoForm extends StatelessWidget {
               cubit.settings(draft.settings.copyWith(videoRate: v)),
         ),
         const SizedBox(height: 10),
-        Text(
+        AppText(
           context.l10n.resolutionChangesKeepDrawingCoordinates,
           style: theme.textTheme.bodySmall?.copyWith(
             color: colors.onSurfaceVariant,
@@ -172,19 +179,19 @@ class ProjectVideoForm extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: Text(
+              child: AppText(
                 context.l10n.boardBackground,
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w600,
                 ),
               ),
             ),
-            TextButton(
+            AppButton.text(
               onPressed: showBackgrounds,
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const LText(AppString.viewAll),
+                  AppText(context.l10n.viewAll),
                   const SizedBox(width: 4),
                   const Icon(Icons.chevron_right, size: 16),
                 ],
@@ -284,11 +291,11 @@ class _FormatCard extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 8),
-                      Text(
+                      AppText(
                         context.localizeMessage(format.label),
                         style: theme.textTheme.bodyMedium,
                       ),
-                      Text(
+                      AppText(
                         format.ratio,
                         textDirection: TextDirection.ltr,
                         style: theme.textTheme.bodySmall,
@@ -326,7 +333,7 @@ class SettingsInlineMenu<T> extends StatelessWidget {
     children: [
       SizedBox(
         width: labelWidth,
-        child: Text(
+        child: AppText(
           context.localizeMessage(label),
           style: Theme.of(context).textTheme.labelMedium,
         ),

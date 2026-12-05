@@ -6,6 +6,9 @@ import '../../domain/startup_artwork.dart';
 import '../../../../l10n/app_strings.dart';
 import '../../../design_system/presentation/theme/mbsketch_themes.dart';
 import 'widgets/startup_illustration.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/images/app_image.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 const _readyFadeDuration = Duration(milliseconds: 160);
 
@@ -61,10 +64,10 @@ class StartupView extends StatelessWidget {
             artwork.caption != null;
         final status = Semantics(
           liveRegion: true,
-          child: LText(
+          child: AppText(
             error == null
-                ? AppString.preparingDrawingSpace
-                : AppString.unablePrepareDrawingSpace,
+                ? context.l10n.preparingDrawingSpace
+                : context.l10n.unablePrepareDrawingSpace,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.titleMedium!.copyWith(
               fontFamily: 'Tajawal',
@@ -103,7 +106,7 @@ class StartupView extends StatelessWidget {
                   liveRegion: true,
                   label: context.l10n.preparingDrawingSpace,
                   child: ExcludeSemantics(
-                    child: RawImage(
+                    child: AppImage.raw(
                       image: artwork.caption,
                       fit: BoxFit.fill,
                       filterQuality: FilterQuality.high,
@@ -135,7 +138,7 @@ class StartupView extends StatelessWidget {
                     children: [
                       status,
                       const SizedBox(height: 12),
-                      Text(
+                      AppText(
                         error!,
                         textAlign: TextAlign.center,
                         style: Theme.of(context).textTheme.bodyMedium!
@@ -143,10 +146,10 @@ class StartupView extends StatelessWidget {
                       ),
                       if (onRetry != null) ...[
                         const SizedBox(height: 20),
-                        FilledButton.icon(
+                        AppButton.primaryIcon(
                           onPressed: onRetry,
                           icon: const Icon(Icons.refresh),
-                          label: const LText(AppString.retry),
+                          label: AppText(context.l10n.retry),
                         ),
                       ],
                     ],

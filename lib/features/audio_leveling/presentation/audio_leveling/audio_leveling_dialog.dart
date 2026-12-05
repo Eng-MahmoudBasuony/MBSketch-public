@@ -15,6 +15,11 @@ import '../../application/narration_leveling_document.dart';
 import '../../application/editor_narration_leveling_document.dart';
 import '../../domain/audio_leveling.dart';
 import '../../data/loudness_engine.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 Future<void> showAudioLeveling(
   BuildContext context, {
@@ -147,18 +152,18 @@ class _AudioLevelingDialogState extends State<AudioLevelingDialog> {
               : state.selected.length == entries.length
               ? true
               : null,
-          title: const LText(AppString.selectAllNarrationClips),
+          title: AppText(context.l10n.selectAllNarrationClips),
           onChanged: entries.isEmpty || state.busy || widget.cubit.stale
               ? null
               : (_) => widget.cubit.selectAll(
                   state.selected.length != entries.length,
                 ),
         ),
-        if (entries.isEmpty) const LText(AppString.projectHasNoNarrationClips),
+        if (entries.isEmpty) AppText(context.l10n.projectHasNoNarrationClips),
         for (final group in groups.values) ...[
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Text(
+            child: AppText(
               group.first.sceneName,
               style: Theme.of(context).textTheme.titleSmall,
             ),
@@ -190,14 +195,14 @@ class _AudioLevelingDialogState extends State<AudioLevelingDialog> {
             labelText: context.l10n.matchNarration,
           ),
           items: [
-            const DropdownMenuItem(
+            DropdownMenuItem(
               value: null,
-              child: LText(AppString.setTargetLevel),
+              child: AppText(context.l10n.setTargetLevel),
             ),
             for (final entry in entries)
               DropdownMenuItem(
                 value: entry.key,
-                child: Text(
+                child: AppText(
                   '${entry.sceneName} · ${entry.audio.clip.name}',
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -220,13 +225,14 @@ class _AudioLevelingDialogState extends State<AudioLevelingDialog> {
                 ? null
                 : context.l10n.chooseTargetBetween3010Lufs,
           ),
-          const LText(
-            AppString
+          AppText(
+            context
+                .l10n
                 .lufsMeasuresListeningLoudnessMoreNegativeValuesQuieter16StartingTarget,
           ),
         ] else
-          const LText(
-            AppString.referenceRecordingSetsLevelItOnlyChangedIfSelected,
+          AppText(
+            context.l10n.referenceRecordingSetsLevelItOnlyChangedIfSelected,
           ),
         const SizedBox(height: 20),
         _StepHeading(
@@ -236,7 +242,7 @@ class _AudioLevelingDialogState extends State<AudioLevelingDialog> {
         ),
         if (state.results.isNotEmpty) ...[
           const SizedBox(height: 8),
-          Text(
+          AppText(
             context.l10n.preparedChangesKeptUnchanged(
               state.results.where((r) => r.changed).length,
               state.results.where((r) => !r.changed).length,
@@ -250,24 +256,26 @@ class _AudioLevelingDialogState extends State<AudioLevelingDialog> {
             controlAffinity: ListTileControlAffinity.leading,
             value: reviewed,
             onChanged: (v) => setState(() => reviewed = v ?? false),
-            title: const LText(AppString.iReviewedSelectedAudioLevels),
+            title: AppText(context.l10n.iReviewedSelectedAudioLevels),
           ),
         ExpansionTile(
           tilePadding: EdgeInsets.zero,
-          title: const LText(AppString.whatChangesWhatStays),
-          children: const [
+          title: AppText(context.l10n.whatChangesWhatStays),
+          children: [
             Padding(
               padding: EdgeInsets.only(bottom: 12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  LText(
-                    AppString
+                  AppText(
+                    context
+                        .l10n
                         .onlySelectedNarrationLeveledMusicPencilAudioTimingTrimsPreserved,
                   ),
                   SizedBox(height: 8),
-                  LText(
-                    AppString
+                  AppText(
+                    context
+                        .l10n
                         .originalRecordingsPreservedLosslessPreparedAudioIncreasesProjectSizeClipsWithin0,
                   ),
                 ],
@@ -282,25 +290,25 @@ class _AudioLevelingDialogState extends State<AudioLevelingDialog> {
         children: settingsWidgets,
       );
       final headerWidgets = <Widget>[
-        Text(
+        AppText(
           context.l10n.unifyNarrationLoudness,
           style: Theme.of(context).textTheme.headlineSmall,
         ),
         const SizedBox(height: 8),
-        LText.message(widget.description),
+        AppText(context.localizeMessage(widget.description)),
         const SizedBox(height: 16),
       ];
       final footerWidgets = <Widget>[
         const Divider(height: 24),
         if (state.busy) ...[
-          LinearProgressIndicator(
+          AppLinearProgressIndicator(
             value: state.progress == 0 ? null : state.progress,
           ),
           const SizedBox(height: 8),
         ],
         Semantics(
           liveRegion: true,
-          child: Text(
+          child: AppText(
             nextStep,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
               color: state.error != null
@@ -315,17 +323,17 @@ class _AudioLevelingDialogState extends State<AudioLevelingDialog> {
           spacing: 8,
           runSpacing: 8,
           children: [
-            TextButton(
+            AppButton.text(
               onPressed: () => Navigator.pop(context),
-              child: const LText(AppString.cancel),
+              child: AppText(context.l10n.cancel),
             ),
             if (state.busy)
-              OutlinedButton(
+              AppButton.secondary(
                 onPressed: widget.cubit.cancel,
-                child: const LText(AppString.cancelAnalysis),
+                child: AppText(context.l10n.cancelAnalysis),
               )
             else
-              FilledButton.icon(
+              AppButton.primaryIcon(
                 style: state.canApply
                     ? FilledButton.styleFrom(
                         backgroundColor: colors.secondaryContainer,
@@ -339,20 +347,20 @@ class _AudioLevelingDialogState extends State<AudioLevelingDialog> {
                     ? null
                     : widget.cubit.analyze,
                 icon: const Icon(Icons.equalizer),
-                label: const LText(AppString.measurePrepareLoudness),
+                label: AppText(context.l10n.measurePrepareLoudness),
               ),
-            FilledButton(
+            AppButton.primary(
               onPressed: reviewed && state.canApply
                   ? () {
                       if (widget.cubit.apply()) Navigator.pop(context);
                     }
                   : null,
-              child: const LText(AppString.apply),
+              child: AppText(context.l10n.apply),
             ),
           ],
         ),
       ];
-      return Dialog(
+      return AppDialog.surface(
         insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 960, maxHeight: 720),
@@ -485,16 +493,16 @@ class _StepHeading extends StatelessWidget {
         radius: 14,
         backgroundColor: Theme.of(context).colorScheme.primaryContainer,
         foregroundColor: Theme.of(context).colorScheme.onPrimaryContainer,
-        child: Text('$number', style: Theme.of(context).textTheme.labelLarge),
+        child: AppText.label('$number'),
       ),
       const SizedBox(width: 12),
       Expanded(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(title, style: Theme.of(context).textTheme.titleMedium),
+            AppText.title(title),
             const SizedBox(height: 4),
-            Text(
+            AppText(
               detail,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -547,7 +555,7 @@ class _LoudnessRow extends StatelessWidget {
                 contentPadding: EdgeInsets.zero,
                 controlAffinity: ListTileControlAffinity.leading,
                 value: selected,
-                title: Text(entry.audio.clip.name),
+                title: AppText(entry.audio.clip.name),
                 onChanged: onSelected == null
                     ? null
                     : (v) => onSelected!(v ?? false),
@@ -567,14 +575,14 @@ class _LoudnessRow extends StatelessWidget {
                     ),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: LText(
+                      child: AppText(
                         !row.before.audible
-                            ? AppString.noMeasurableLoudnessRecordingRetained
+                            ? context.l10n.noMeasurableLoudnessRecordingRetained
                             : !row.atTarget
-                            ? AppString.targetNotReachedSafely
+                            ? context.l10n.targetNotReachedSafely
                             : row.changed
-                            ? AppString.leveledAudioPrepared
-                            : AppString.alreadyAtTargetUnchanged,
+                            ? context.l10n.leveledAudioPrepared
+                            : context.l10n.alreadyAtTargetUnchanged,
                       ),
                     ),
                   ],
@@ -582,28 +590,27 @@ class _LoudnessRow extends StatelessWidget {
                 const SizedBox(height: 4),
                 Directionality(
                   textDirection: TextDirection.ltr,
-                  child: Text(
+                  child: AppText.caption(
                     '${measured(row.before)} → ${measured(row.after)} LUFS',
-                    style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ),
                 Wrap(
                   spacing: 8,
                   children: [
-                    TextButton.icon(
+                    AppButton.textIcon(
                       onPressed: () => onAudition(
                         row.entry,
                         row.entry.audio.clip,
                         'Listen before',
                       ),
                       icon: const Icon(Icons.play_arrow),
-                      label: const LText(AppString.listenBefore),
+                      label: AppText(context.l10n.listenBefore),
                     ),
-                    TextButton.icon(
+                    AppButton.textIcon(
                       onPressed: () =>
                           onAudition(row.entry, row.output, 'Listen after'),
                       icon: const Icon(Icons.play_arrow),
-                      label: const LText(AppString.listenAfter),
+                      label: AppText(context.l10n.listenAfter),
                     ),
                   ],
                 ),
@@ -638,16 +645,13 @@ class _NarrationAuditionState extends State<_NarrationAudition> {
   Widget build(BuildContext context) =>
       BlocBuilder<AudioTrimCubit, AudioTrimState>(
         bloc: cubit,
-        builder: (context, state) => AlertDialog(
+        builder: (context, state) => AppDialog.alert(
           title: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              LText.message(widget.label),
-              Text(
-                widget.source.clip.name,
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
+              AppText(context.localizeMessage(widget.label)),
+              AppText.body(widget.source.clip.name),
             ],
           ),
           content: SizedBox(
@@ -664,7 +668,7 @@ class _NarrationAuditionState extends State<_NarrationAudition> {
                     onChanged: state.busy ? null : cubit.seek,
                   ),
                 ),
-                IconButton(
+                AppIconButton(
                   tooltip: (state.playing
                       ? context.l10n.pause
                       : context.l10n.play),
@@ -676,14 +680,14 @@ class _NarrationAuditionState extends State<_NarrationAudition> {
                   icon: Icon(state.playing ? Icons.pause : Icons.play_arrow),
                 ),
                 if (state.error != null)
-                  Text(context.localizeMessage(state.error!)),
+                  AppText(context.localizeMessage(state.error!)),
               ],
             ),
           ),
           actions: [
-            TextButton(
+            AppButton.text(
               onPressed: () => Navigator.pop(context),
-              child: const LText(AppString.close),
+              child: AppText(context.l10n.close),
             ),
           ],
         ),

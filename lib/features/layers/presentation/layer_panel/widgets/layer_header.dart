@@ -6,6 +6,9 @@ import '../../../../../core/document/domain/project.dart';
 import '../../../../../core/rendering/artwork.dart';
 import '../../../../../core/rendering/board_background_painter.dart';
 import '../../../../../l10n/app_strings.dart';
+import '../../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../../design_system/presentation/feedback/app_progress_indicator.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 /// The thumbnail shares cached export artwork; visibility only dims its display.
 class LayerHeader extends StatelessWidget {
@@ -56,7 +59,7 @@ class LayerHeader extends StatelessWidget {
               children: [
                 Tooltip(
                   message: graphic.name,
-                  child: Text(
+                  child: AppText(
                     graphic.name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -64,7 +67,7 @@ class LayerHeader extends StatelessWidget {
                         ?.copyWith(fontWeight: FontWeight.w600),
                   ),
                 ),
-                Text(
+                AppText(
                   context.l10n.drawSWaitS(
                     graphic.duration.toStringAsFixed(1),
                     graphic.delay.toStringAsFixed(1),
@@ -168,7 +171,7 @@ class LayerHeader extends StatelessWidget {
                         child: SizedBox(
                           width: 16,
                           height: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2),
+                          child: AppProgressIndicator(strokeWidth: 2),
                         ),
                       );
                     }
@@ -193,7 +196,7 @@ class LayerHeader extends StatelessWidget {
             children: [
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
-                child: Text(
+                child: AppText(
                   graphic.name,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
@@ -301,7 +304,7 @@ class LayerAction extends StatelessWidget {
       ),
       borderRadius: BorderRadius.circular(8),
     );
-    final button = IconButton(
+    final button = AppIconButton(
       tooltip: label,
       onPressed: onPressed,
       padding: EdgeInsets.zero,

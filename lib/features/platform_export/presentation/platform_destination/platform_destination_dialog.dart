@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/document/domain/export_destination.dart';
@@ -10,6 +9,11 @@ import '../../data/export_delivery.dart';
 import 'platform_export_cubit.dart';
 import '../../../../l10n/app_strings.dart';
 import '../../../export_session/presentation/export/widgets/export_summary.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/images/app_image.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 class ExportModeSwitch extends StatelessWidget {
   const ExportModeSwitch({super.key});
@@ -18,8 +22,8 @@ class ExportModeSwitch extends StatelessWidget {
     padding: const EdgeInsets.symmetric(vertical: 12),
     child: SegmentedButton<bool>(
       segments: [
-        ButtonSegment(value: true, label: LText(AppString.platforms)),
-        ButtonSegment(value: false, label: LText(AppString.editingFiles)),
+        ButtonSegment(value: true, label: AppText(context.l10n.platforms)),
+        ButtonSegment(value: false, label: AppText(context.l10n.editingFiles)),
       ],
       selected: {context.watch<PlatformExportCubit>().state.platforms},
       onSelectionChanged: (v) =>
@@ -70,22 +74,19 @@ class PlatformDestinationDialog extends StatelessWidget {
     }
     final missing = sizes.values.where((b) => !b.ready).toList();
     final colors = Theme.of(context).colorScheme;
-    return AlertDialog(
-      title: const LText(AppString.exportProject),
+    return AppDialog.alert(
+      title: AppText(context.l10n.exportProject),
       content: SizedBox(
         width: 760,
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                project.title,
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
+              AppText.title(project.title),
               ExportSummary(settings: project.settings, duration: duration),
               const ExportModeSwitch(),
-              const LText(AppString.whereWillYouPublish),
-              const LText(AppString.chooseOneMoreDestinations),
+              AppText(context.l10n.whereWillYouPublish),
+              AppText(context.l10n.chooseOneMoreDestinations),
               const SizedBox(height: 12),
               LayoutBuilder(
                 builder: (context, constraints) {
@@ -110,8 +111,9 @@ class PlatformDestinationDialog extends StatelessWidget {
                 },
               ),
               const SizedBox(height: 16),
-              const LText(
-                AppString
+              AppText(
+                context
+                    .l10n
                     .recommendedDeliverySettingsOriginalProjectStaysUnchanged,
               ),
               for (final b in sizes.values) ...[
@@ -135,26 +137,26 @@ class PlatformDestinationDialog extends StatelessWidget {
               if (error != null && selected.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(top: 12),
-                  child: Text(
+                  child: AppText(
                     context.localizeMessage(error),
                     style: TextStyle(color: colors.error),
                   ),
                 ),
-              if (!mp4) const LText(AppString.unavailableOnPlatform),
+              if (!mp4) AppText(context.l10n.unavailableOnPlatform),
               for (final advice
                   in selected.map((d) => d.advice).whereType<String>().toSet())
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
-                  child: LText.message(advice),
+                  child: AppText(context.localizeMessage(advice)),
                 ),
               ExpansionTile(
                 tilePadding: EdgeInsets.zero,
-                title: const LText(AppString.deliveryDetails),
+                title: AppText(context.l10n.deliveryDetails),
                 children: [
                   for (final d in selected)
                     ListTile(
-                      title: LText.message(d.title),
-                      trailing: IconButton(
+                      title: AppText(context.localizeMessage(d.title)),
+                      trailing: AppIconButton(
                         tooltip: context.l10n.guidelines,
                         onPressed: () => launchUrl(
                           Uri.parse(d.sourceUrl),
@@ -162,7 +164,7 @@ class PlatformDestinationDialog extends StatelessWidget {
                         ),
                         icon: const Icon(Icons.open_in_new),
                       ),
-                      subtitle: Text(
+                      subtitle: AppText(
                         '${d.width} × ${d.height} · ${d.rate(project.settings).label} fps\n'
                         'MP4 · H.264 · ${d.encoding(project.settings).videoKbps ~/ 1000} Mbps\n'
                         'AAC · 48 kHz · 2 ch · ${d.audioKbps} kbps',
@@ -171,26 +173,27 @@ class PlatformDestinationDialog extends StatelessWidget {
                     ),
                 ],
               ),
-              const LText(
-                AppString
+              AppText(
+                context
+                    .l10n
                     .matchingCompositionsPreparedOnceIdenticalDeliverySettingsShareOneFile,
               ),
               const SizedBox(height: 8),
-              const LText(AppString.filesSavedLocallyNothingUploadedPlatform),
+              AppText(context.l10n.filesSavedLocallyNothingUploadedPlatform),
             ],
           ),
         ),
       ),
       actions: [
-        TextButton(
+        AppButton.text(
           onPressed: () => Navigator.pop(context),
-          child: const LText(AppString.cancel),
+          child: AppText(context.l10n.cancel),
         ),
         if (missing.isNotEmpty &&
             !project.settings.isTransparent &&
             mp4 &&
             error == 'Prepare and approve the required compositions first.')
-          FilledButton.icon(
+          AppButton.primaryIcon(
             onPressed: state.preparing
                 ? null
                 : () => cubit.prepare(
@@ -198,15 +201,15 @@ class PlatformDestinationDialog extends StatelessWidget {
                     (b) => onPrepare(b.destination, b),
                   ),
             icon: const Icon(Icons.auto_awesome),
-            label: const LText(AppString.prepareRequiredCompositions),
+            label: AppText(context.l10n.prepareRequiredCompositions),
           )
         else
-          FilledButton.icon(
+          AppButton.primaryIcon(
             onPressed: error == null && mp4 && !state.preparing
                 ? () => Navigator.pop(context, 'platform')
                 : null,
             icon: const Icon(Icons.file_download_outlined),
-            label: Text(context.l10n.exportFiles('${deliveries.length}')),
+            label: AppText(context.l10n.exportFiles('${deliveries.length}')),
           ),
       ],
     );
@@ -246,7 +249,7 @@ class _DestinationCard extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             child: Row(
               children: [
-                SvgPicture.asset(
+                AppImage.svgAsset(
                   'assets/platforms/${destination.brand}.svg',
                   width: 30,
                   height: 30,
@@ -261,17 +264,16 @@ class _DestinationCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      LText.message(destination.title),
+                      AppText(context.localizeMessage(destination.title)),
                       if (destination.maxSeconds != null)
-                        Text(
+                        AppText(
                           context.l10n.upMinutes(
                             (destination.maxSeconds! / 60).round(),
                           ),
                         ),
-                      Text(
+                      AppText.caption(
                         '${destination.width} × ${destination.height}',
                         textDirection: TextDirection.ltr,
-                        style: Theme.of(context).textTheme.bodySmall,
                       ),
                     ],
                   ),
@@ -313,41 +315,46 @@ class _CompositionRow extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('${d.width} × ${d.height}', textDirection: TextDirection.ltr),
+            AppText(
+              '${d.width} × ${d.height}',
+              textDirection: TextDirection.ltr,
+            ),
             if (!hasChoice && binding.original)
-              const LText(AppString.originalComposition)
+              AppText(context.l10n.originalComposition)
             else if (!hasChoice && binding.variant != null)
-              Text(binding.variant!.name),
-            LText(binding.ready ? AppString.ready : AppString.needsUpdating),
+              AppText(binding.variant!.name),
+            AppText(
+              binding.ready ? context.l10n.ready : context.l10n.needsUpdating,
+            ),
             if (hasChoice)
               DropdownButton<String>(
                 isExpanded: true,
                 value: binding.original ? '' : binding.variant?.id,
                 items: [
                   if (sameAspect)
-                    const DropdownMenuItem(
+                    DropdownMenuItem(
                       value: '',
-                      child: LText(AppString.originalComposition),
+                      child: AppText(context.l10n.originalComposition),
                     ),
                   for (final v in versions)
                     DropdownMenuItem(
                       value: v.id,
-                      child: Text(v.name, overflow: TextOverflow.ellipsis),
+                      child: AppText(v.name, overflow: TextOverflow.ellipsis),
                     ),
                 ],
                 onChanged: (id) {
                   if (id != null) onChoose(id);
                 },
               ),
-            TextButton.icon(
+            AppButton.textIcon(
               onPressed: onPrepare,
               icon: Icon(
                 binding.ready ? Icons.preview_outlined : Icons.auto_awesome,
               ),
-              label: LText(
+              label: AppText(
                 binding.ready
-                    ? AppString.reviewUpdateOutput
-                    : AppString.prepareApproveComposition,
+                    ? context.l10n.reviewUpdateOutput
+                    : context.l10n.prepareApproveComposition,
               ),
             ),
           ],

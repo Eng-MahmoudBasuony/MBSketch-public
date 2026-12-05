@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../../core/document/domain/project.dart';
 import '../../../../../l10n/app_strings.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 /// Shared source/delivery facts; changing the export tab retains this context.
 class ExportSummary extends StatelessWidget {
@@ -19,13 +20,13 @@ class ExportSummary extends StatelessWidget {
     children: [
       Chip(
         avatar: const Icon(Icons.aspect_ratio, size: 16),
-        label: Text(
+        label: AppText(
           '${settings.outputSize.width.round()} × ${settings.outputSize.height.round()}',
           textDirection: TextDirection.ltr,
         ),
       ),
-      Chip(label: Text(context.l10n.fps(settings.videoRate.label))),
-      Chip(label: Text(context.l10n.seconds(duration.toStringAsFixed(1)))),
+      Chip(label: AppText(context.l10n.fps(settings.videoRate.label))),
+      Chip(label: AppText(context.l10n.seconds(duration.toStringAsFixed(1)))),
     ],
   );
 }

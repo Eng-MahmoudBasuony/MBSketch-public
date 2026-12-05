@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../../../../l10n/app_strings.dart';
 import 'drawing_color_picker.dart';
 import 'drawing_color_swatch.dart';
+import '../../../../design_system/presentation/buttons/app_button.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 /// A local draft control shared by template and freehand editors.
 class DrawingColorControl extends StatelessWidget {
@@ -26,7 +28,7 @@ class DrawingColorControl extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(context.l10n.drawingColor),
+        AppText(context.l10n.drawingColor),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
@@ -44,10 +46,10 @@ class DrawingColorControl extends StatelessWidget {
                 selected: true,
                 onPressed: () => _pickColor(context),
               ),
-            OutlinedButton.icon(
+            AppButton.secondaryIcon(
               onPressed: () => _pickColor(context),
               icon: const Icon(Icons.palette_outlined),
-              label: Text(context.l10n.customColor),
+              label: AppText(context.l10n.customColor),
             ),
           ],
         ),
