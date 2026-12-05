@@ -837,7 +837,10 @@ void main({bool nativeHost = false}) {
         expect(
           tester
               .widget<OutlinedButton>(
-                find.byKey(const ValueKey('director-automatic')),
+                find.descendant(
+                  of: find.byKey(const ValueKey('director-automatic')),
+                  matching: find.byType(OutlinedButton),
+                ),
               )
               .onPressed,
           isNotNull,

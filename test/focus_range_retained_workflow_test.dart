@@ -312,7 +312,10 @@ void main() {
         );
         await focusOpen(f);
         final refresh = tester.widget<OutlinedButton>(
-          find.byKey(const ValueKey('focus-refresh-framing')),
+          find.descendant(
+            of: find.byKey(const ValueKey('focus-refresh-framing')),
+            matching: find.byType(OutlinedButton),
+          ),
         );
         expect(refresh.onPressed, isNull);
         await cameraAction(f, 'Cancel');

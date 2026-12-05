@@ -119,7 +119,10 @@ void main() {
             findsOneWidget,
           );
           final send = tester.widget<FilledButton>(
-            find.byKey(const ValueKey('director-send')),
+            find.descendant(
+              of: find.byKey(const ValueKey('director-send')),
+              matching: find.byType(FilledButton),
+            ),
           );
           expect(
             send.onPressed,
