@@ -1407,7 +1407,8 @@
         "tool/localization/check_localization.py",
         "tool/localization/generate_message_adapter.py",
         "tool/localization/test_check_localization.py",
-        "tool/localization/ui_literal_exceptions.json"
+        "tool/localization/ui_literal_exceptions.json",
+        "lib/l10n/README.md"
       ],
       "nativeTests": [],
       "manualChecks": [
