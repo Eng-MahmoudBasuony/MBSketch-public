@@ -10,6 +10,11 @@ import '../../domain/focus_effect.dart';
 import 'focus_draft_cubit.dart';
 import 'widgets/focus_canvas.dart';
 import '../../domain/focus_targets.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/fields/app_text_field.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 class FocusDialog extends StatefulWidget {
   const FocusDialog({
@@ -124,23 +129,24 @@ class _FocusDialogState extends State<FocusDialog>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
+              AppText.title(
                 targets.present.isEmpty
                     ? context.l10n.missingFocusTargets
                     : targets.present.map((g) => g.name).join(' · '),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.titleMedium,
               ),
               const SizedBox(height: 8),
-              Text(
+              AppText(
                 context.l10n.savedCameraEffect,
                 style: TextStyle(color: colors.primary),
               ),
               if (targets.missingCount > 0)
-                Text(context.l10n.someFocusTargetsMissingSavedFramingPreserved),
+                AppText(
+                  context.l10n.someFocusTargetsMissingSavedFramingPreserved,
+                ),
               if (targets.hiddenCount > 0)
-                Text(context.l10n.hiddenTargetsExcludedWhenUpdatingFraming),
+                AppText(context.l10n.hiddenTargetsExcludedWhenUpdatingFraming),
               const SizedBox(height: 8),
               Tooltip(
                 message: (targets.canRefresh
@@ -148,7 +154,7 @@ class _FocusDialogState extends State<FocusDialog>
                     : context
                           .l10n
                           .noVisibleFocusTargetsRemainSavedMotionCanStillPlayRemoved),
-                child: OutlinedButton.icon(
+                child: AppButton.secondaryIcon(
                   key: const ValueKey('focus-refresh-framing'),
                   onPressed: targets.canRefresh
                       ? () {
@@ -161,11 +167,11 @@ class _FocusDialogState extends State<FocusDialog>
                         }
                       : null,
                   icon: const Icon(Icons.refresh),
-                  label: Text(context.l10n.updateFramingElements),
+                  label: AppText(context.l10n.updateFramingElements),
                 ),
               ),
               const SizedBox(height: 20),
-              Text(
+              AppText(
                 context.l10n.spaceAroundSelection,
                 style: Theme.of(context).textTheme.titleSmall,
               ),
@@ -183,7 +189,7 @@ class _FocusDialogState extends State<FocusDialog>
                   ),
                   SizedBox(
                     width: 76,
-                    child: TextFormField(
+                    child: AppTextField.form(
                       controller: paddingInput,
                       focusNode: paddingFocus,
                       textDirection: TextDirection.ltr,
@@ -226,7 +232,7 @@ class _FocusDialogState extends State<FocusDialog>
               ),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: Text(context.l10n.returnStartingCamera),
+                title: AppText(context.l10n.returnStartingCamera),
                 value: e.returnToStart,
                 onChanged: (v) => change(e.copyWith(returnToStart: v)),
               ),
@@ -247,12 +253,11 @@ class _FocusDialogState extends State<FocusDialog>
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(context.l10n.effectEndsAt),
+                    AppText(context.l10n.effectEndsAt),
                     Directionality(
                       textDirection: TextDirection.ltr,
-                      child: Text(
+                      child: AppText.title(
                         '${e.end.toStringAsFixed(2)} ${context.l10n.secondsUnit}',
-                        style: Theme.of(context).textTheme.titleMedium,
                       ),
                     ),
                   ],
@@ -260,22 +265,23 @@ class _FocusDialogState extends State<FocusDialog>
               ),
               const SizedBox(height: 12),
               if (!e.returnToStart)
-                Text(
+                AppText(
                   context
                       .l10n
                       .cameraStaysFocusedUntilSceneEndsLaterCameraEffectsNotAllowed,
                 ),
-              Text(
+              AppText.caption(
                 context
                     .l10n
                     .framingCapturedWhenAppliedMovingElementsChangingTimingUngroupingDoesNotChange,
-                style: Theme.of(context).textTheme.bodySmall,
               ),
               if (widget.original != null)
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: Text(context.l10n.enableFocusEffect),
-                  subtitle: Text(context.l10n.disableWithoutRemovingSettings),
+                  title: AppText(context.l10n.enableFocusEffect),
+                  subtitle: AppText(
+                    context.l10n.disableWithoutRemovingSettings,
+                  ),
                   value: e.enabled,
                   onChanged: (v) => change(e.copyWith(enabled: v)),
                 ),
@@ -296,7 +302,7 @@ class _FocusDialogState extends State<FocusDialog>
                       const Icon(Icons.crop_free, size: 18),
                       const SizedBox(width: 8),
                       Expanded(
-                        child: Text(
+                        child: AppText(
                           (moving
                               ? context.l10n.motionPreviewNotSaved
                               : context.l10n.videoFramingEditorGuide),
@@ -324,7 +330,7 @@ class _FocusDialogState extends State<FocusDialog>
                                 ),
                               )
                             : Center(
-                                child: Text(
+                                child: AppText(
                                   context.l10n.adjustTimingSeeFraming,
                                 ),
                               ),
@@ -347,12 +353,12 @@ class _FocusDialogState extends State<FocusDialog>
                         Tooltip(
                           message: context.l10n.previewMotion,
                           child: roomy
-                              ? FilledButton.icon(
+                              ? AppButton.primaryIcon(
                                   onPressed: state.error == null ? play : null,
                                   icon: const Icon(Icons.play_arrow),
-                                  label: Text(context.l10n.previewMotion),
+                                  label: AppText(context.l10n.previewMotion),
                                 )
-                              : IconButton.filledTonal(
+                              : AppIconButton.filledTonal(
                                   onPressed: state.error == null ? play : null,
                                   icon: const Icon(Icons.play_arrow),
                                 ),
@@ -361,12 +367,12 @@ class _FocusDialogState extends State<FocusDialog>
                         Tooltip(
                           message: context.l10n.showFraming,
                           child: roomy
-                              ? OutlinedButton.icon(
+                              ? AppButton.secondaryIcon(
                                   onPressed: showFrame,
                                   icon: const Icon(Icons.crop_free),
-                                  label: Text(context.l10n.showFraming),
+                                  label: AppText(context.l10n.showFraming),
                                 )
-                              : IconButton(
+                              : AppIconButton(
                                   onPressed: showFrame,
                                   icon: const Icon(Icons.crop_free),
                                 ),
@@ -375,7 +381,7 @@ class _FocusDialogState extends State<FocusDialog>
                         Flexible(
                           child: ValueListenableBuilder<double>(
                             valueListenable: clock,
-                            builder: (_, t, _) => Text(
+                            builder: (_, t, _) => AppText(
                               '${(moving ? t : e.end).toStringAsFixed(2)} ${context.l10n.secondsUnit}',
                               textDirection: TextDirection.ltr,
                             ),
@@ -390,7 +396,7 @@ class _FocusDialogState extends State<FocusDialog>
           ),
         ),
       );
-      return Dialog(
+      return AppDialog.surface(
         insetPadding: const EdgeInsets.all(16),
         clipBehavior: Clip.antiAlias,
         child: SizedBox(
@@ -405,12 +411,12 @@ class _FocusDialogState extends State<FocusDialog>
                     const Icon(Icons.center_focus_strong),
                     const SizedBox(width: 12),
                     Expanded(
-                      child: Text(
+                      child: AppText(
                         context.l10n.focusOnSelection,
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                     ),
-                    IconButton(
+                    AppIconButton(
                       tooltip: context.l10n.cancel,
                       onPressed: () => Navigator.pop(context),
                       icon: const Icon(Icons.close),
@@ -451,7 +457,7 @@ class _FocusDialogState extends State<FocusDialog>
                     if (state.error != null || formError != null)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 8),
-                        child: Text(
+                        child: AppText(
                           context.localizeMessage(state.error ?? formError!),
                           style: TextStyle(color: colors.error),
                         ),
@@ -462,19 +468,19 @@ class _FocusDialogState extends State<FocusDialog>
                           Tooltip(
                             message: context.l10n.removeFocusEffect,
                             child: MediaQuery.sizeOf(context).width >= 800
-                                ? TextButton.icon(
+                                ? AppButton.textIcon(
                                     onPressed: () =>
                                         Navigator.pop(context, <CameraMove>[]),
                                     icon: Icon(
                                       Icons.delete_outline,
                                       color: colors.error,
                                     ),
-                                    label: Text(
+                                    label: AppText(
                                       context.l10n.removeFocusEffect,
                                       style: TextStyle(color: colors.error),
                                     ),
                                   )
-                                : IconButton(
+                                : AppIconButton(
                                     icon: Icon(
                                       Icons.delete_outline,
                                       color: colors.error,
@@ -484,12 +490,12 @@ class _FocusDialogState extends State<FocusDialog>
                                   ),
                           ),
                         const Spacer(),
-                        TextButton(
+                        AppButton.text(
                           onPressed: () => Navigator.pop(context),
-                          child: Text(context.l10n.cancel),
+                          child: AppText(context.l10n.cancel),
                         ),
                         const SizedBox(width: 8),
-                        FilledButton(
+                        AppButton.primary(
                           onPressed: () {
                             if (!form.currentState!.validate()) {
                               setState(
@@ -503,7 +509,7 @@ class _FocusDialogState extends State<FocusDialog>
                             }
                             Navigator.pop(context, draft.state.moves);
                           },
-                          child: Text(context.l10n.apply),
+                          child: AppText(context.l10n.apply),
                         ),
                       ],
                     ),

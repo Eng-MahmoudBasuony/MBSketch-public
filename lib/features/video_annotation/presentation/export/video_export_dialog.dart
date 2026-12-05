@@ -6,6 +6,11 @@ import '../../../export_session/presentation/export/export_dialog.dart'
     show ExportProgressContent;
 import '../../application/video_export_cubit.dart';
 import '../../domain/video_annotation_document.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
+import '../../../design_system/presentation/typography/app_selectable_text.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 Future<void> showVideoExportDialog(
   BuildContext context, {
@@ -34,8 +39,8 @@ class VideoExportDialog extends StatelessWidget {
     bloc: owner,
     builder: (context, state) => PopScope<void>(
       canPop: !state.busy,
-      child: AlertDialog(
-        title: Text(context.l10n.exportMp4),
+      child: AppDialog.alert(
+        title: AppText(context.l10n.exportMp4),
         content: switch (state.phase) {
           VideoExportPhase.rendering ||
           VideoExportPhase.saving => ExportProgressContent(
@@ -48,9 +53,9 @@ class VideoExportDialog extends StatelessWidget {
           VideoExportPhase.cancelling => Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const LinearProgressIndicator(),
+              const AppLinearProgressIndicator(),
               const SizedBox(height: 12),
-              Text(context.l10n.cancellingExport),
+              AppText(context.l10n.cancellingExport),
             ],
           ),
           _ => SizedBox(
@@ -59,7 +64,7 @@ class VideoExportDialog extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(switch (state.phase) {
+                AppText(switch (state.phase) {
                   VideoExportPhase.succeeded => context.l10n.videoSaved,
                   VideoExportPhase.cancelled => context.l10n.exportCancelled,
                   _ =>
@@ -71,20 +76,23 @@ class VideoExportDialog extends StatelessWidget {
                 }),
                 if (state.path != null) ...[
                   const SizedBox(height: 12),
-                  SelectableText(state.path!, textDirection: TextDirection.ltr),
+                  AppSelectableText(
+                    state.path!,
+                    textDirection: TextDirection.ltr,
+                  ),
                 ],
               ],
             ),
           ),
         },
         actions: [
-          TextButton(
+          AppButton.text(
             onPressed: state.phase == VideoExportPhase.cancelling
                 ? null
                 : state.busy
                 ? owner.cancel
                 : () => Navigator.of(context).pop(),
-            child: Text(
+            child: AppText(
               (state.busy ? context.l10n.cancel : context.l10n.close),
             ),
           ),

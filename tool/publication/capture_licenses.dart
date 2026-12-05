@@ -9,7 +9,9 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:mbsketch/features/appearance/application/appearance_cubit.dart';
 import 'package:mbsketch/l10n/app_strings.dart';
 import 'package:mbsketch/features/app_info/presentation/app_info/app_info_page.dart';
-import 'package:mbsketch/features/app_info/data/app_info_repository.dart';
+import 'package:mbsketch/features/app_info/data/app_info_repository_impl.dart';
+import 'package:mbsketch/features/app_info/domain/app_info_snapshot.dart';
+import 'package:mbsketch/features/design_system/presentation/typography/app_text.dart';
 import 'package:mbsketch/features/design_system/presentation/theme/mbsketch_themes.dart';
 
 void visit(Element node, void Function(Element) action) {
@@ -34,7 +36,7 @@ Future<void> capture(GlobalKey key, String path) async {
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final repository = AppInfoRepository();
+  final repository = AppInfoRepositoryImpl();
   final installed = await repository.readInstalledVersion();
   if (installed == null) {
     throw StateError('Installed package metadata unavailable');
@@ -71,9 +73,10 @@ Future<void> main() async {
               AppearancePalette.reference,
             ),
             home: AppInfoPage(
-              releases: releases,
-              installedVersion: installed,
-              history: false,
+              info: AppInfoSnapshot(
+                releases: releases,
+                installedVersion: installed,
+              ),
             ),
           ),
         ),
@@ -96,7 +99,7 @@ Future<void> main() async {
       ListTile? licenses;
       void findTile() => visit(WidgetsBinding.instance.rootElement!, (element) {
         if (element.widget case ListTile(:final title)) {
-          if (title is Text &&
+          if (title is AppText &&
               title.data ==
                   (locale == 'en'
                       ? 'Open-source licenses'

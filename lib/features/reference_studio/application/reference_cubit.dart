@@ -1,3 +1,4 @@
+import 'reference_svg_archive.dart';
 import 'ports/reference_animation_preparer.dart';
 import 'reviews/illustration_separation_review.dart';
 import '../domain/animation/reference_animation_checkpoint.dart';
@@ -120,7 +121,9 @@ class ReferenceCubit extends Cubit<ReferenceState> {
     this.generationSessions,
     this.generationScope,
     this.animationProduction,
+    this.writeArchive,
   }) : super(ReferenceState());
+  final ReferenceArchiveWriter? writeArchive;
   final ReferenceAnimationPreparer? animationProduction;
   final String projectId, model;
   final ProfileGenerationSessionRepository? generationSessions;
@@ -382,6 +385,17 @@ class ReferenceCubit extends Cubit<ReferenceState> {
       await _loadGenerationSessions(doc);
     }
   });
+  Future<void> exportSvgElements(String boardId) => run(() async {
+    final destination = writeArchive;
+    if (destination == null) {
+      throw StateError('No archive destination configured');
+    }
+    final board = state.document.boards.firstWhere(
+      (board) => board.id == boardId,
+    );
+    await destination(ReferenceSvgArchive.fromBoard(board));
+  });
+
   Future<void> setProfile(DesignProfile profile) => run(() async {
     final snapshot = DesignProfile.fromJson(profile.toJson());
     if (snapshot.references.isEmpty) {

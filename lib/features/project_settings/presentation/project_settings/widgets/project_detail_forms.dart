@@ -7,7 +7,10 @@ import '../../../../hand_settings/presentation/hand_picker/widgets/hand_selectio
 import 'brand_controls.dart';
 import '../../../../design_system/presentation/fields/numeric_field.dart';
 import '../project_settings_cubit.dart';
-import 'project_video_form.dart';
+import '../../../../design_system/presentation/settings/settings_inline_menu.dart';
+import '../../../../design_system/presentation/buttons/app_button.dart';
+import '../../../../design_system/presentation/fields/app_text_field.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 class ProjectDrawingForm extends StatelessWidget {
   const ProjectDrawingForm({
@@ -37,7 +40,7 @@ class ProjectDrawingForm extends StatelessWidget {
             ].indexed)
               DropdownMenuItem(
                 value: Entrance.values[i],
-                child: LText.message(label),
+                child: AppText(context.localizeMessage(label)),
               ),
           ],
           onChanged: (v) => cubit.settings(settings.copyWith(entrance: v)),
@@ -45,9 +48,9 @@ class ProjectDrawingForm extends StatelessWidget {
         const SizedBox(height: 16),
         SwitchListTile.adaptive(
           contentPadding: EdgeInsets.zero,
-          title: const LText(AppString.animateReferenceImages),
-          subtitle: const LText(
-            AppString.offShowEachImageImmediatelyOnUseSelectedEntranceStyle,
+          title: AppText(context.l10n.animateReferenceImages),
+          subtitle: AppText(
+            context.l10n.offShowEachImageImmediatelyOnUseSelectedEntranceStyle,
           ),
           value: settings.revealRasterImages,
           onChanged: (v) =>
@@ -59,12 +62,12 @@ class ProjectDrawingForm extends StatelessWidget {
           onTap: onPickHand,
         ),
         if (settings.hand == 5)
-          TextButton(
+          AppButton.text(
             onPressed: onPickCustomHand,
-            child: LText(
+            child: AppText(
               settings.customHand == null
-                  ? AppString.choosePngHand
-                  : AppString.changePngHand,
+                  ? context.l10n.choosePngHand
+                  : context.l10n.changePngHand,
             ),
           ),
         const SizedBox(height: 16),
@@ -94,10 +97,7 @@ class ProjectEditingForm extends StatelessWidget {
     final settings = cubit.state.settings;
     Widget note(String text) => Padding(
       padding: const EdgeInsets.symmetric(vertical: 10),
-      child: Text(
-        context.localizeMessage(text),
-        style: Theme.of(context).textTheme.bodySmall,
-      ),
+      child: AppText.caption(context.localizeMessage(text)),
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -109,7 +109,7 @@ class ProjectEditingForm extends StatelessWidget {
             for (final value in MovCodec.values)
               DropdownMenuItem(
                 value: value,
-                child: Text(value.label, overflow: TextOverflow.ellipsis),
+                child: AppText(value.label, overflow: TextOverflow.ellipsis),
               ),
           ],
           onChanged: (v) => cubit.settings(settings.copyWith(movCodec: v)),
@@ -118,7 +118,7 @@ class ProjectEditingForm extends StatelessWidget {
           'MOV: Rec.709 SDR · MP4: H.264. ProRes does not add HDR or source bit depth.',
         ),
         if (settings.isTransparent && !settings.movCodec.supportsAlpha)
-          Text(
+          AppText(
             context.l10n.chooseProRes44444444XqTransparency,
             style: TextStyle(color: Theme.of(context).colorScheme.error),
           ),
@@ -126,9 +126,9 @@ class ProjectEditingForm extends StatelessWidget {
         SettingsInlineMenu<int>(
           label: context.l10n.audioChannels,
           value: settings.audioChannels,
-          items: const [
-            DropdownMenuItem(value: 1, child: LText(AppString.mono)),
-            DropdownMenuItem(value: 2, child: LText(AppString.stereo)),
+          items: [
+            DropdownMenuItem(value: 1, child: AppText(context.l10n.mono)),
+            DropdownMenuItem(value: 2, child: AppText(context.l10n.stereo)),
           ],
           onChanged: (v) => cubit.settings(settings.copyWith(audioChannels: v)),
         ),
@@ -137,15 +137,15 @@ class ProjectEditingForm extends StatelessWidget {
           label: context.l10n.audioSampleRate,
           value: settings.audioSampleRate,
           items: const [
-            DropdownMenuItem(value: 44100, child: Text('44.1 kHz')),
-            DropdownMenuItem(value: 48000, child: Text('48 kHz')),
-            DropdownMenuItem(value: 96000, child: Text('96 kHz · MOV')),
+            DropdownMenuItem(value: 44100, child: AppText('44.1 kHz')),
+            DropdownMenuItem(value: 48000, child: AppText('48 kHz')),
+            DropdownMenuItem(value: 96000, child: AppText('96 kHz · MOV')),
           ],
           onChanged: (v) =>
               cubit.settings(settings.copyWith(audioSampleRate: v)),
         ),
         const SizedBox(height: 16),
-        TextField(
+        AppTextField(
           controller: timecode,
           textDirection: TextDirection.ltr,
           decoration: InputDecoration(
@@ -165,7 +165,7 @@ class ProjectEditingForm extends StatelessWidget {
             for (final (i, label) in ['None', 'Crossfade', 'Wipe'].indexed)
               DropdownMenuItem(
                 value: Transition.values[i],
-                child: LText.message(label),
+                child: AppText(context.localizeMessage(label)),
               ),
           ],
           onChanged: (v) => cubit.settings(settings.copyWith(transition: v)),
@@ -181,10 +181,10 @@ class ProjectEditingForm extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 20),
-        OutlinedButton.icon(
+        AppButton.secondaryIcon(
           onPressed: onMusic,
           icon: const Icon(Icons.music_note_outlined),
-          label: Text(
+          label: AppText(
             cubit.state.music?.name ?? context.l10n.backgroundMusicHeading,
             overflow: TextOverflow.ellipsis,
           ),

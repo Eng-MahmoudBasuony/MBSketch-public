@@ -10,8 +10,11 @@ After changing ARB resources, run:
     python3 tool/localization/generate_message_adapter.py
     python3 tool/localization/generate_message_adapter.py --check
 
-Use `context.l10n.save` or parameterized generated methods for ordinary UI, and
-`const LText(AppString.save)` for const-friendly static widgets. sceneCount is an
+Resolve ordinary UI strings with `context.l10n.save` or generated parameterized
+methods, then display them with `AppText(context.l10n.save)`. Use the title/body/
+label/caption constructors for existing TextTheme roles. AppText has no translation
+lookup; user content remains `AppText(project.title)`. See
+[shared UI components](../../docs/architecture/shared-ui.md). sceneCount is an
 intentional ICU plural with a numeric count; its English/Arabic singular, dual
 and plural wording differs from the old blanket template. Reasoning effort
 properties preserve the existing English fallback values (none/minimal/low/
@@ -28,8 +31,8 @@ errors, stages, asset names and presentation label wrappers. Those existing
 messages are marked `x-legacyBridge: true`; it maps exact source wording to a
 typed key, never to a handwritten Arabic dictionary. This preserves existing
 Arabic behavior while static callsites move to typed APIs. New static UI uses
-typed keys and must not use localizeMessage or LText.message as an escape hatch.
-User-authored names/content go directly to Text. Unknown boundary content passes
+typed keys and must not use localizeMessage as an escape hatch.
+User-authored names/content go directly to AppText. Unknown boundary content passes
 through exactly, including literal braces, without translation/interpolation.
 
 `x-legacyKey` records exact original English identity. `x-legacyDictionary`

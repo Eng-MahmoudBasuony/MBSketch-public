@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../assets/brand_assets.dart';
+import '../images/app_image.dart';
 
 abstract final class BrandPalette {
   static const textColors = [
@@ -72,7 +73,7 @@ class _BrandImage extends StatelessWidget {
           : null,
       borderRadius: BorderRadius.circular(8),
     ),
-    child: Image.asset(
+    child: AppImage.asset(
       asset,
       width: width,
       height: height,

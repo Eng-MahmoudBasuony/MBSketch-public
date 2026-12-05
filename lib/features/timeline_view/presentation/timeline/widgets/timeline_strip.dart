@@ -21,6 +21,9 @@ import '../../../../../core/document/domain/project.dart';
 import '../../../../../core/rendering/timeline.dart';
 import '../../../../../core/rendering/timeline_layout.dart';
 import '../../../../../core/rendering/renderer.dart';
+import '../../../../design_system/presentation/buttons/app_button.dart';
+import '../../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 /// Both timeline layouts use identical scene-local placement geometry.
 Widget sceneAudioLane(
@@ -378,7 +381,7 @@ class _TimelineStripState extends State<TimelineStrip> {
                   Icon(icon, size: _accurate ? 14 : 13),
                   const SizedBox(width: 4),
                   Expanded(
-                    child: Text(
+                    child: AppText(
                       label,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -412,7 +415,7 @@ class _TimelineStripState extends State<TimelineStrip> {
           width: 180,
           height: 48,
           child: Center(
-            child: Text(
+            child: AppText(
               scene.name,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -468,7 +471,7 @@ class _TimelineStripState extends State<TimelineStrip> {
                           child: Row(
                             children: [
                               Expanded(
-                                child: Text(
+                                child: AppText(
                                   scene.name,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
@@ -476,7 +479,7 @@ class _TimelineStripState extends State<TimelineStrip> {
                                 ),
                               ),
                               if (item.width >= 280)
-                                Text(
+                                AppText(
                                   '${item.duration.toStringAsFixed(1)} ${context.l10n.secondsUnit}',
                                   style: Theme.of(context).textTheme.labelSmall,
                                 ),
@@ -506,7 +509,7 @@ class _TimelineStripState extends State<TimelineStrip> {
                         grip,
                         if (item.width >= 48)
                           Expanded(
-                            child: Text(
+                            child: AppText(
                               ' ${scene.name}',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -514,7 +517,7 @@ class _TimelineStripState extends State<TimelineStrip> {
                             ),
                           ),
                         if (item.width >= 64)
-                          Text(
+                          AppText(
                             '${item.duration.toStringAsFixed(1)}s ',
                             style: const TextStyle(fontSize: 10),
                           ),
@@ -595,7 +598,7 @@ class _TimelineStripState extends State<TimelineStrip> {
                     child: Material(
                       color: colors.surface.withValues(alpha: .92),
                       shape: const CircleBorder(),
-                      child: IconButton(
+                      child: AppIconButton(
                         key: ValueKey('scene-preview-${scene.id}'),
                         tooltip: context.l10n.previewScene,
                         style: IconButton.styleFrom(
@@ -785,7 +788,7 @@ class _TimelineStripState extends State<TimelineStrip> {
                 top: 74,
                 width: layout.addWidth,
                 height: 70,
-                child: OutlinedButton(
+                child: AppButton.secondary(
                   onPressed: onAdd,
                   child: const Icon(Icons.add),
                 ),
@@ -855,14 +858,14 @@ class _TimelineStripState extends State<TimelineStrip> {
             if (title == 'Camera' &&
                 widget.onAddCamera != null &&
                 viewportWidth < 300)
-              IconButton(
+              AppIconButton(
                 visualDensity: VisualDensity.compact,
                 tooltip: context.l10n.addCameraMovement,
                 onPressed: widget.onAddCamera,
                 icon: const Icon(Icons.add, size: 16),
               ),
             Expanded(
-              child: Text(
+              child: AppText(
                 context.localizeMessage(title),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -1029,10 +1032,10 @@ class _TimelineStripState extends State<TimelineStrip> {
               top: 82,
               width: 200,
               height: 36,
-              child: OutlinedButton.icon(
+              child: AppButton.secondaryIcon(
                 onPressed: widget.onAddCamera,
                 icon: const Icon(Icons.add, size: 16),
-                label: Text(
+                label: AppText(
                   context.l10n.addCameraMovement,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -1134,7 +1137,7 @@ class _TimelineStripState extends State<TimelineStrip> {
                               CheckedPopupMenuItem(
                                 value: index,
                                 checked: index == widget.selected,
-                                child: Text(scene.name),
+                                child: AppText(scene.name),
                               ),
                           ],
                           child: label('Scenes', Icons.layers_outlined, 78),

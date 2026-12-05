@@ -17,6 +17,10 @@ import '../widgets/video_transport.dart';
 import '../timing_editor/video_timing_dialog.dart';
 import '../geometry_editor/video_geometry_dialog.dart';
 import 'widgets/video_tracking_target_menu.dart';
+import '../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
+import 'widgets/video_annotation_list.dart';
 
 /// Borrowed workspace body. The route owns the session, file grants and async
 /// commands; the inspector callback opens an independently owned edit draft.
@@ -60,7 +64,7 @@ class VideoWorkspaceView extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: Text(
+              child: AppText(
                 state.document.title,
                 style: Theme.of(context).textTheme.titleLarge,
                 overflow: TextOverflow.ellipsis,
@@ -70,7 +74,7 @@ class VideoWorkspaceView extends StatelessWidget {
               BlocSelector<VideoPlaybackCubit, VideoPlaybackState, bool>(
                 bloc: session.media.playback,
                 selector: (state) => state.phase == VideoPlaybackPhase.paused,
-                builder: (context, paused) => IconButton(
+                builder: (context, paused) => AppIconButton(
                   tooltip: context.l10n.selectTrackingTarget,
                   onPressed: paused ? onTrackTarget : null,
                   icon: const Icon(Icons.track_changes),
@@ -87,7 +91,7 @@ class VideoWorkspaceView extends StatelessWidget {
                 ),
               ),
             if (onAudio != null)
-              IconButton(
+              AppIconButton(
                 tooltip: context.l10n.videoAudio,
                 onPressed: onAudio,
                 icon: const Icon(Icons.audio_file_outlined),
@@ -96,18 +100,18 @@ class VideoWorkspaceView extends StatelessWidget {
               BlocSelector<VideoPlaybackCubit, VideoPlaybackState, bool>(
                 bloc: session.media.playback,
                 selector: (state) => state.phase == VideoPlaybackPhase.paused,
-                builder: (context, paused) => IconButton(
+                builder: (context, paused) => AppIconButton(
                   tooltip: context.l10n.addLibraryAnnotation,
                   onPressed: paused ? onLibrary : null,
                   icon: const Icon(Icons.collections_outlined),
                 ),
               ),
-            IconButton(
+            AppIconButton(
               tooltip: context.l10n.undo,
               onPressed: state.canUndo ? session.document.undo : null,
               icon: const Icon(Icons.undo),
             ),
-            IconButton(
+            AppIconButton(
               tooltip: context.l10n.redo,
               onPressed: state.canRedo ? session.document.redo : null,
               icon: const Icon(Icons.redo),
@@ -125,18 +129,20 @@ class VideoWorkspaceView extends StatelessWidget {
           builder: (context, state) => switch (state.phase) {
             VideoMediaPhase.idle ||
             VideoMediaPhase.ready => const SizedBox.shrink(),
-            VideoMediaPhase.preparing => const LinearProgressIndicator(),
-            VideoMediaPhase.failed => Text(context.l10n.videoCouldNotPrepared),
+            VideoMediaPhase.preparing => const AppLinearProgressIndicator(),
+            VideoMediaPhase.failed => AppText(
+              context.l10n.videoCouldNotPrepared,
+            ),
           },
         ),
         if (state.document.annotationConflicts.isNotEmpty)
-          Text(context.l10n.reviewAnnotationTimingConflictsBeforeExporting),
+          AppText(context.l10n.reviewAnnotationTimingConflictsBeforeExporting),
         Expanded(
           child: LayoutBuilder(
             builder: (context, constraints) {
               final list = BlocBuilder<VideoSelectionCubit, String?>(
                 bloc: session.selection,
-                builder: (context, selected) => _Annotations(
+                builder: (context, selected) => VideoAnnotationList(
                   selected: selected,
                   onSelect: session.selection.select,
                   document: state.document,
@@ -201,70 +207,5 @@ class VideoWorkspaceView extends StatelessWidget {
         VideoTransport(playback: session.media.playback),
       ],
     ),
-  );
-}
-
-enum _AnnotationAction { timing, geometry, delete }
-
-class _Annotations extends StatelessWidget {
-  const _Annotations({
-    required this.document,
-    required this.selected,
-    required this.onSelect,
-    required this.onInspect,
-    required this.onGeometry,
-    required this.onDelete,
-  });
-  final VideoAnnotationDocument document;
-  final String? selected;
-  final ValueChanged<String> onSelect;
-  final ValueChanged<VideoAnnotation> onInspect, onGeometry, onDelete;
-  @override
-  Widget build(BuildContext context) => ListView.builder(
-    itemCount: document.annotations.length,
-    itemBuilder: (context, index) {
-      final annotation = document.annotations[index];
-      return ListTile(
-        key: ValueKey(annotation.id),
-        selected: selected == annotation.id,
-        title: Text(
-          annotation.graphic.name,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-        ),
-        trailing: PopupMenuButton<_AnnotationAction>(
-          tooltip: context.l10n.annotationProperties,
-          enabled: !annotation.graphic.locked,
-          onSelected: (action) {
-            switch (action) {
-              case _AnnotationAction.timing:
-                onInspect(annotation);
-              case _AnnotationAction.geometry:
-                onGeometry(annotation);
-              case _AnnotationAction.delete:
-                onDelete(annotation);
-            }
-          },
-          itemBuilder: (context) => [
-            PopupMenuItem(
-              value: _AnnotationAction.timing,
-              child: Text(context.l10n.annotationTiming),
-            ),
-            PopupMenuItem(
-              value: _AnnotationAction.geometry,
-              child: Text(context.l10n.annotationPositionSize),
-            ),
-            PopupMenuItem(
-              value: _AnnotationAction.delete,
-              child: Text(context.l10n.deleteAnnotation),
-            ),
-          ],
-        ),
-        onTap: () {
-          onSelect(annotation.id);
-          onInspect(annotation);
-        },
-      );
-    },
   );
 }

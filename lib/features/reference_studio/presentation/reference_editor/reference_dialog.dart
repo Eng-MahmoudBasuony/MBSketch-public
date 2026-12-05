@@ -1,94 +1,30 @@
-import '../../application/animation/reference_animation_production.dart';
-import '../../domain/reference_region_policy.dart';
+import 'widgets/reference_board_canvas.dart';
+import 'widgets/reference_encoded_image.dart';
 import '../../domain/reference_scene_repair.dart';
-
-import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'widgets/reference_svg_preview.dart';
 
-import 'package:file_picker/file_picker.dart';
-import 'package:archive/archive.dart';
-
 import '../../../../core/document/domain/project.dart';
-import '../../../../core/rendering/artwork.dart';
-import '../../../technical_studio/application/technical_board_composer.dart';
-import '../../../technical_studio/application/technical_board_production.dart';
 import '../../../project_files/data/project_store.dart';
 import '../../../../l10n/app_strings.dart';
-import '../../../../core/generation/contracts/studio_ai.dart';
 import '../../application/reference_cubit.dart';
 import '../../../design_profiles/presentation/profiles/widgets/profile_generation_session_panel.dart';
 import '../../domain/reference_document.dart';
-import '../../application/processing/reference_cutout.dart';
 import '../cutout_editor/reference_cutout_dialog.dart';
-import '../../data/reference_services.dart';
-import '../../../design_profiles/domain/design_profile.dart';
 import '../../../design_profiles/presentation/profiles/widgets/design_profile_picker.dart';
 import '../../../../core/generation/domain/studio_design.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
+import '../../../design_system/presentation/fields/app_text_field.dart';
+import '../../../design_system/presentation/typography/app_selectable_text.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
-Future<List<Scene>?> openReferenceStudio(
-  BuildContext context, {
-  required String projectId,
-  required StudioAi planner,
-  required String model,
-  required Size canvas,
-  required ArtworkStore artworks,
-  String? initialReference,
-  DesignProfile? initialProfile,
-  String Function()? modelProvider,
-  Future<List<Scene>?> Function()? onOpenScriptStudio,
-}) async {
-  final services = await createReferenceServices(
-    regionPurpose: ReferenceRegionPurpose.completeTeachingUnits,
-  );
-  final (repository, images) = services;
-  final vectorizer = createReferenceVectorizer();
-  final cubit = ReferenceCubit(
-    projectId: projectId,
-    repository: repository,
-    images: images,
-    planner: planner,
-    model: model,
-    initialReference: initialReference,
-    initialProfile: initialProfile,
-    modelProvider: modelProvider,
-    vectorizer: vectorizer,
-    animationProduction: ReferenceAnimationProduction(
-      repository: repository,
-      images: images,
-      planner: planner,
-      vectorizer: vectorizer,
-      artworks: artworks,
-    ),
-    technical: TechnicalBoardProduction(
-      planner,
-      TechnicalBoardComposer(artworks),
-    ),
-    canvas: canvas,
-    initialTechnicalStyle: true,
-  );
-  if (!context.mounted) {
-    await cubit.close();
-    return null;
-  }
-  try {
-    return await showDialog<List<Scene>>(
-      context: context,
-      barrierDismissible: false,
-      builder: (_) => ReferenceDialog(
-        cubit: cubit,
-        canvas: canvas,
-        onOpenScriptStudio: onOpenScriptStudio,
-      ),
-    );
-  } finally {
-    await cubit.close();
-  }
-}
+export '../../reference_studio_feature.dart' show openReferenceStudio;
 
 class ReferenceDialog extends StatefulWidget {
   const ReferenceDialog({
@@ -128,22 +64,22 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
     var text = '';
     return showDialog<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(context.localizeMessage(title)),
-        content: TextField(
+      builder: (ctx) => AppDialog.alert(
+        title: AppText(context.localizeMessage(title)),
+        content: AppTextField(
           onChanged: (value) => text = value,
           autofocus: true,
           maxLines: 3,
           maxLength: 1000,
         ),
         actions: [
-          TextButton(
+          AppButton.text(
             onPressed: () => Navigator.pop(ctx),
-            child: Text(context.l10n.cancel),
+            child: AppText(context.l10n.cancel),
           ),
-          FilledButton(
+          AppButton.primary(
             onPressed: () => Navigator.pop(ctx, text.trim()),
-            child: Text(context.l10n.continueLabel),
+            child: AppText(context.l10n.continueLabel),
           ),
         ],
       ),
@@ -170,194 +106,90 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
   Widget preview(ReferenceBoard board) {
     final data = board.candidate ?? board.image;
     if (data == null) return const SizedBox.shrink();
-    final bytes = base64Decode(data);
-    final header = ByteData.sublistView(bytes);
-    final aspect = header.getUint32(16) / header.getUint32(20);
     return Column(
       children: [
         if (board.candidate != null)
-          Text(context.l10n.candidatePreviewApprovedArtworkUnchanged),
+          AppText(context.l10n.candidatePreviewApprovedArtworkUnchanged),
         if (board.independentCandidate || board.independentAnimation)
-          const LText(
-            AppString
+          AppText(
+            context
+                .l10n
                 .connectionsAddedAsSeparateEditableElementsWhenPreparingScene,
           ),
-        LayoutBuilder(
-          builder: (context, box) => AspectRatio(
-            aspectRatio: aspect,
-            child: GestureDetector(
-              onPanStart:
-                  selecting &&
-                      board.editableScene == null &&
-                      board.editableCandidate == null
-                  ? (d) {
-                      setState(() {
-                        start = Offset(
-                          (d.localPosition.dx / box.maxWidth).clamp(0, 1),
-                          (d.localPosition.dy / (box.maxWidth / aspect)).clamp(
-                            0,
-                            1,
-                          ),
-                        );
-                        end = start;
-                      });
-                    }
-                  : null,
-              onPanUpdate:
-                  selecting &&
-                      board.editableScene == null &&
-                      board.editableCandidate == null
-                  ? (d) {
-                      setState(
-                        () => end = Offset(
-                          (d.localPosition.dx / box.maxWidth).clamp(0, 1),
-                          (d.localPosition.dy / (box.maxWidth / aspect)).clamp(
-                            0,
-                            1,
-                          ),
-                        ),
-                      );
-                    }
-                  : null,
-              onPanEnd:
-                  selecting &&
-                      board.editableScene == null &&
-                      board.editableCandidate == null
-                  ? (_) => addRegion(board)
-                  : null,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  Image.memory(bytes, fit: BoxFit.fill, gaplessPlayback: true),
-                  if (board.candidate == null)
-                    for (final part in board.parts.where(
-                      (p) => p.image != null || p.svg != null,
-                    ))
-                      Positioned(
-                        left: part.crop.left * box.maxWidth,
-                        top: part.crop.top * box.maxWidth / aspect,
-                        width: part.crop.width * box.maxWidth,
-                        height: part.crop.height * box.maxWidth / aspect,
-                        child: part.svg != null
-                            ? ReferenceSvgPreview(svg: part.svg!)
-                            : Image.memory(
-                                base64Decode(part.image!),
-                                alignment: Alignment.topLeft,
-                                fit: BoxFit.contain,
-                              ),
-                      ),
-                  if (selecting)
-                    CustomPaint(painter: _RegionPainter(start, end)),
-                  if (advanced && !selecting && board.parts.isNotEmpty)
-                    CustomPaint(
-                      painter: _RegionPainter(null, null, parts: board.parts),
-                    ),
-                ],
-              ),
-            ),
-          ),
+        ReferenceBoardCanvas(
+          board: board,
+          selecting: selecting,
+          advanced: advanced,
+          start: start,
+          end: end,
+          onSelectionStart: (point) => setState(() {
+            start = point;
+            end = point;
+          }),
+          onSelectionUpdate: (point) => setState(() => end = point),
+          onSelectionEnd: () => addRegion(board),
         ),
         if (board.candidate != null)
-          FilledButton.icon(
+          AppButton.primaryIcon(
             onPressed: cubit.state.busy ? null : () => cubit.approve(board.id),
             icon: const Icon(Icons.check),
-            label: Text(
+            label: AppText(
               (board.editableCandidate != null
                   ? context.l10n.approveTechnicalScene
                   : context.l10n.approveImage),
             ),
           ),
         if (board.editableCandidate != null || board.editableScene != null)
-          Text(context.l10n.technicalSceneCodeElementsRemainEditable),
+          AppText(context.l10n.technicalSceneCodeElementsRemainEditable),
         if (advanced &&
             board.approved &&
             board.candidate == null &&
             board.editableScene == null) ...[
-          Text(
+          AppText(
             context
                 .l10n
                 .approvedImagesConvertAutomaticallySvgWhenAddedReadyPenDrawingRegionsEach,
           ),
           if (board.parts.any((p) => p.svg != null))
-            OutlinedButton.icon(
+            AppButton.secondaryIcon(
               onPressed: cubit.state.busy
                   ? null
-                  : () => cubit.run(() async {
-                      final archive = Archive();
-                      final manifest = <Map<String, dynamic>>[];
-                      for (var i = 0; i < board.parts.length; i++) {
-                        final p = board.parts[i];
-                        if (p.svg == null) continue;
-                        final name =
-                            '${(i + 1).toString().padLeft(2, '0')}_element.svg';
-                        final bytes = utf8.encode(p.svg!);
-                        archive.addFile(ArchiveFile(name, bytes.length, bytes));
-                        manifest.add({
-                          'file': name,
-                          'name': p.name,
-                          'crop': [
-                            p.crop.left,
-                            p.crop.top,
-                            p.crop.width,
-                            p.crop.height,
-                          ],
-                        });
-                      }
-                      final metadata = utf8.encode(
-                        jsonEncode({
-                          'board': board.title,
-                          'coordinates': 'normalized, top-left',
-                          'elements': manifest,
-                        }),
-                      );
-                      archive.addFile(
-                        ArchiveFile(
-                          'placement.json',
-                          metadata.length,
-                          metadata,
-                        ),
-                      );
-                      await FilePicker.saveFile(
-                        fileName: 'scene-svg-elements.zip',
-                        bytes: Uint8List.fromList(ZipEncoder().encode(archive)),
-                        mimeType: 'application/zip',
-                      );
-                    }),
+                  : () => cubit.exportSvgElements(board.id),
               icon: const Icon(Icons.folder_zip_outlined),
-              label: Text(context.l10n.exportApprovedSvgElements),
+              label: AppText(context.l10n.exportApprovedSvgElements),
             ),
           Wrap(
             spacing: 12,
             children: [
               if (board.parts.isEmpty)
-                OutlinedButton.icon(
+                AppButton.secondaryIcon(
                   onPressed: cubit.state.busy
                       ? null
                       : () => cubit.suggestRegions(board.id),
                   icon: const Icon(Icons.auto_awesome_mosaic),
-                  label: Text(context.l10n.suggestDetailedElementRegions),
+                  label: AppText(context.l10n.suggestDetailedElementRegions),
                 ),
               if (board.parts.isNotEmpty)
-                OutlinedButton.icon(
+                AppButton.secondaryIcon(
                   onPressed: cubit.state.busy
                       ? null
                       : () => cubit.traceRegions(board.id),
                   icon: const Icon(Icons.polyline),
-                  label: Text(context.l10n.convertRegionsDetailedSvgLocally),
+                  label: AppText(context.l10n.convertRegionsDetailedSvgLocally),
                 ),
             ],
           ),
-          Text(
+          AppText(
             context
                 .l10n
                 .addingConvertsApprovedImagesSvgLocallyNewConversionsRemoveNearWhiteExterior,
           ),
-          OutlinedButton.icon(
+          AppButton.secondaryIcon(
             onPressed: cubit.state.busy
                 ? null
                 : () => setState(() => selecting = !selecting),
             icon: const Icon(Icons.crop),
-            label: Text(
+            label: AppText(
               (selecting
                   ? context.l10n.dragOverRegionImage
                   : context.l10n.selectAnimationRegions),
@@ -388,14 +220,14 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
           doc.boards.firstOrNull;
       return PopScope(
         canPop: !s.busy,
-        child: Dialog.fullscreen(
+        child: AppDialog.fullscreen(
           child: Scaffold(
             appBar: AppBar(
-              title: Text(context.l10n.visualReferenceStudio),
+              title: AppText(context.l10n.visualReferenceStudio),
               automaticallyImplyLeading: false,
               actions: [
                 if (widget.onOpenScriptStudio != null)
-                  TextButton.icon(
+                  AppButton.textIcon(
                     onPressed: s.busy
                         ? null
                         : () async {
@@ -405,9 +237,9 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                             }
                           },
                     icon: const Icon(Icons.article_outlined),
-                    label: Text(context.l10n.scriptStudio),
+                    label: AppText(context.l10n.scriptStudio),
                   ),
-                IconButton(
+                AppIconButton(
                   onPressed: s.busy ? null : () => Navigator.pop(context),
                   icon: const Icon(Icons.close),
                 ),
@@ -415,7 +247,7 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
             ),
             body: Column(
               children: [
-                if (s.busy) const LinearProgressIndicator(),
+                if (s.busy) const AppLinearProgressIndicator(),
                 Expanded(
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.all(20),
@@ -425,7 +257,7 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            Text(
+                            AppText(
                               context
                                   .l10n
                                   .useChatGptConnectionChooseVisualReferenceOnceThenReviewEachGenerated,
@@ -438,12 +270,12 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                   SizedBox(
                                     width: 220,
                                     height: 130,
-                                    child: Image.memory(
-                                      base64Decode(doc.reference!),
+                                    child: ReferenceEncodedImage(
+                                      data: doc.reference!,
                                       fit: BoxFit.contain,
                                     ),
                                   ),
-                                OutlinedButton.icon(
+                                AppButton.secondaryIcon(
                                   onPressed: s.busy
                                       ? null
                                       : () async {
@@ -463,7 +295,7 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                   icon: const Icon(
                                     Icons.add_photo_alternate_outlined,
                                   ),
-                                  label: Text(
+                                  label: AppText(
                                     context.l10n.chooseVisualReference,
                                   ),
                                 ),
@@ -485,11 +317,11 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                   },
                                 ),
                                 if (doc.profile == null)
-                                  Text(doc.referenceName),
+                                  AppText(doc.referenceName),
                               ],
                             ),
                             const SizedBox(height: 12),
-                            TextField(
+                            AppTextField(
                               controller: script,
                               minLines: 3,
                               maxLines: 7,
@@ -509,12 +341,12 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                     : (enabled) => cubit.setTechnicalStyle(
                                         enabled == true,
                                       ),
-                                title: Text(
+                                title: AppText(
                                   context
                                       .l10n
                                       .useTechnicalTeachingStylesNewScenes,
                                 ),
-                                subtitle: Text(
+                                subtitle: AppText(
                                   (doc.profile != null
                                       ? context
                                             .l10n
@@ -527,7 +359,7 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                             Wrap(
                               spacing: 8,
                               children: [
-                                TextButton.icon(
+                                AppButton.textIcon(
                                   onPressed: !s.loaded
                                       ? null
                                       : () async {
@@ -550,10 +382,10 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                           }
                                         },
                                   icon: const Icon(Icons.clear_all),
-                                  label: Text(context.l10n.clearPrompt),
+                                  label: AppText(context.l10n.clearPrompt),
                                 ),
                                 if (cubit.canUndoClear)
-                                  TextButton.icon(
+                                  AppButton.textIcon(
                                     onPressed: () async {
                                       final restored = await cubit.undoClear();
                                       if (restored && mounted) {
@@ -567,11 +399,11 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                       }
                                     },
                                     icon: const Icon(Icons.undo),
-                                    label: Text(context.l10n.undoClear),
+                                    label: AppText(context.l10n.undoClear),
                                   ),
                               ],
                             ),
-                            Text(
+                            AppText(
                               context
                                   .l10n
                                   .clearsPromptUnapprovedScenesKeepsReferenceApprovedArtwork,
@@ -595,12 +427,12 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                     items: [
                                       DropdownMenuItem(
                                         value: 0,
-                                        child: Text(context.l10n.fromScript),
+                                        child: AppText(context.l10n.fromScript),
                                       ),
                                       for (var i = 1; i <= 6; i++)
                                         DropdownMenuItem(
                                           value: i,
-                                          child: Text('$i'),
+                                          child: AppText('$i'),
                                         ),
                                     ],
                                     onChanged: s.busy
@@ -630,7 +462,7 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                       }.entries)
                                         DropdownMenuItem(
                                           value: item.key,
-                                          child: Text(
+                                          child: AppText(
                                             context.localizeMessage(item.value),
                                           ),
                                         ),
@@ -658,19 +490,19 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                               ],
                             ),
                             const SizedBox(height: 8),
-                            Text(
+                            AppText(
                               context
                                   .l10n
                                   .eachSceneComposedApprovedIndependentlyThenAddedOrder,
                             ),
                             if (doc.boards.any((b) => b.approved))
-                              Text(
+                              AppText(
                                 context
                                     .l10n
                                     .planningAgainKeepsApprovedScenesAddsNewPlanUseAddSceneContinue,
                               ),
                             const SizedBox(height: 8),
-                            FilledButton(
+                            AppButton.primary(
                               onPressed:
                                   s.busy || doc.reference == null || !s.loaded
                                   ? null
@@ -689,17 +521,21 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                         });
                                       }
                                     },
-                              child: Text(context.l10n.planReferenceScenes),
+                              child: AppText(context.l10n.planReferenceScenes),
                             ),
                             if (s.message.isNotEmpty)
                               Padding(
                                 padding: const EdgeInsets.all(12),
-                                child: Text(context.localizeMessage(s.message)),
+                                child: AppText(
+                                  context.localizeMessage(s.message),
+                                ),
                               ),
                             if (s.busy)
-                              TextButton(
+                              AppButton.text(
                                 onPressed: cubit.cancelGeneration,
-                                child: Text(context.l10n.stopImageGeneration),
+                                child: AppText(
+                                  context.l10n.stopImageGeneration,
+                                ),
                               ),
                             const SizedBox(height: 16),
                             Wrap(
@@ -715,7 +551,7 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                           : Icons.image_outlined,
                                       size: 18,
                                     ),
-                                    label: Text(
+                                    label: AppText(
                                       '${doc.boards.indexOf(b) + 1}. ${b.title}',
                                     ),
                                     selected: board?.id == b.id,
@@ -731,7 +567,7 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                   ),
                               ],
                             ),
-                            OutlinedButton.icon(
+                            AppButton.secondaryIcon(
                               onPressed:
                                   s.busy || !s.loaded || doc.reference == null
                                   ? null
@@ -768,19 +604,19 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                       }
                                     },
                               icon: const Icon(Icons.add),
-                              label: Text(context.l10n.addScene),
+                              label: AppText(context.l10n.addScene),
                             ),
                             if (doc.boards.isNotEmpty)
-                              Text(
+                              AppText(
                                 '${context.l10n.approvedScenes}: ${doc.boards.where((b) => b.approved).length} / ${doc.boards.length}. ${context.l10n.onlyApprovedScenesAdded}',
                               ),
                             if (board != null) ...[
                               const SizedBox(height: 14),
-                              Text(board.prompt),
+                              AppText(board.prompt),
                               const SizedBox(height: 12),
                               preview(board),
                               if (board.parts.isEmpty) ...[
-                                TextField(
+                                AppTextField(
                                   controller: revision,
                                   enabled: !s.busy,
                                   maxLength: 1000,
@@ -812,7 +648,7 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                           ),
                                   )
                                 else
-                                  FilledButton.icon(
+                                  AppButton.primaryIcon(
                                     onPressed: s.busy
                                         ? null
                                         : () => cubit.generate(
@@ -820,7 +656,7 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                             revision.text,
                                           ),
                                     icon: const Icon(Icons.auto_awesome),
-                                    label: Text(
+                                    label: AppText(
                                       (doc.technicalStyle &&
                                               (board.editableScene != null ||
                                                   board.image == null)
@@ -849,10 +685,10 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                     child: Column(
                                       children: [
                                         ListTile(
-                                          title: Text(part.name),
+                                          title: AppText(part.name),
                                           trailing: Wrap(
                                             children: [
-                                              IconButton(
+                                              AppIconButton(
                                                 tooltip:
                                                     context.l10n.isolateElement,
                                                 icon: const Icon(
@@ -897,7 +733,7 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                                         }
                                                       },
                                               ),
-                                              IconButton(
+                                              AppIconButton(
                                                 tooltip: context
                                                     .l10n
                                                     .reviseSelectedElement,
@@ -926,7 +762,7 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                                   Icons.edit_outlined,
                                                 ),
                                               ),
-                                              IconButton(
+                                              AppIconButton(
                                                 tooltip:
                                                     context.l10n.removeRegion,
                                                 onPressed: s.busy
@@ -941,14 +777,14 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                           ),
                                         ),
                                         if (part.svg == null)
-                                          Text(
+                                          AppText(
                                             context
                                                 .l10n
                                                 .convertsAutomaticallySvgWhenAdded,
                                           ),
                                         if (part.svgCandidate != null ||
                                             part.svg != null) ...[
-                                          TextButton.icon(
+                                          AppButton.textIcon(
                                             onPressed: () => setState(
                                               () => vectorPreview =
                                                   vectorPreview == part.id
@@ -956,7 +792,7 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                                   : part.id,
                                             ),
                                             icon: const Icon(Icons.preview),
-                                            label: Text(
+                                            label: AppText(
                                               context.l10n.reviewSvgDetail,
                                             ),
                                           ),
@@ -969,7 +805,7 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                                     part.svg)!,
                                               ),
                                             ),
-                                          Text(
+                                          AppText(
                                             (part.svgCandidate != null
                                                 ? context
                                                       .l10n
@@ -979,14 +815,14 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                                       .approvedSvgElement),
                                           ),
                                           if (part.svgCandidate != null)
-                                            FilledButton(
+                                            AppButton.primary(
                                               onPressed: s.busy
                                                   ? null
                                                   : () => cubit.acceptSvg(
                                                       board.id,
                                                       part.id,
                                                     ),
-                                              child: Text(
+                                              child: AppText(
                                                 context.l10n.approveSvgElement,
                                               ),
                                             ),
@@ -1037,18 +873,18 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                         if (part.candidate != null) ...[
                                           SizedBox(
                                             height: 180,
-                                            child: Image.memory(
-                                              base64Decode(part.candidate!),
+                                            child: ReferenceEncodedImage(
+                                              data: part.candidate!,
                                             ),
                                           ),
-                                          FilledButton(
+                                          AppButton.primary(
                                             onPressed: s.busy
                                                 ? null
                                                 : () => cubit.acceptPart(
                                                     board.id,
                                                     part.id,
                                                   ),
-                                            child: Text(
+                                            child: AppText(
                                               context
                                                   .l10n
                                                   .approveElementRevision,
@@ -1076,33 +912,33 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Text(
+                            AppText(
                               context.localizeMessage(s.message),
                               textAlign: TextAlign.center,
                             ),
                             if (s.generationFailure != null) ...[
-                              Text(
+                              AppText(
                                 context.l10n.generationStageValue(
                                   context.localizeMessage(
                                     s.generationFailure!.stageLabel,
                                   ),
                                 ),
                               ),
-                              SelectableText(
+                              AppSelectableText(
                                 context.l10n.diagnosticCode(
                                   s.generationFailure!.code,
                                 ),
                               ),
                             ],
                             if (s.details?.isNotEmpty ?? false)
-                              Text(s.details!, textAlign: TextAlign.center),
+                              AppText(s.details!, textAlign: TextAlign.center),
                           ],
                         ),
                       ),
                     ),
                   ),
                 if (doc.boards.any((b) => b.approved))
-                  TextButton.icon(
+                  AppButton.textIcon(
                     onPressed: s.busy
                         ? null
                         : () => setState(() {
@@ -1110,13 +946,13 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                             selecting = false;
                           }),
                     icon: Icon(advanced ? Icons.expand_less : Icons.tune),
-                    label: Text(context.l10n.advancedAdjustments),
+                    label: AppText(context.l10n.advancedAdjustments),
                   ),
                 if (advanced &&
                     doc.boards.any(
                       (b) => b.approved && b.editableScene == null,
                     ))
-                  TextButton.icon(
+                  AppButton.textIcon(
                     onPressed: s.busy
                         ? null
                         : () async {
@@ -1139,20 +975,20 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                             }
                           },
                     icon: const Icon(Icons.auto_fix_high),
-                    label: Text(context.l10n.repairUpdateApprovedArtwork),
+                    label: AppText(context.l10n.repairUpdateApprovedArtwork),
                   ),
                 if (s.preparation case final progress?) ...[
-                  Text(
+                  AppText(
                     '${context.l10n.scene} ${progress.scene} / ${progress.total} — '
                     '${(progress.stage == ReferencePreparationStage.separating ? context.l10n.separatingElements : context.l10n.convertingElementsSvg)}'
                     '${progress.elements > 0 ? ' (${progress.element}/${progress.elements})' : ''}',
                   ),
-                  TextButton(
+                  AppButton.text(
                     onPressed: cubit.cancelPreparation,
-                    child: Text(context.l10n.stopPreparation),
+                    child: AppText(context.l10n.stopPreparation),
                   ),
                 ] else
-                  Text(
+                  AppText(
                     context
                         .l10n
                         .technicalScenesAlreadyContainEditableElementsImageBoardsSeparatedConvertedAsNeeded,
@@ -1160,7 +996,7 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                 SafeArea(
                   child: Padding(
                     padding: const EdgeInsets.all(12),
-                    child: FilledButton.icon(
+                    child: AppButton.primaryIcon(
                       onPressed: s.busy || !doc.boards.any((b) => b.approved)
                           ? null
                           : () async {
@@ -1176,10 +1012,10 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                           ? const SizedBox(
                               width: 18,
                               height: 18,
-                              child: CircularProgressIndicator(strokeWidth: 2),
+                              child: AppProgressIndicator(strokeWidth: 2),
                             )
                           : const Icon(Icons.playlist_add_check),
-                      label: Text(
+                      label: AppText(
                         (s.busy
                             ? context.l10n.processing
                             : context.l10n.prepareAddApprovedScenes),
@@ -1194,53 +1030,4 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
       );
     },
   );
-}
-
-class _RegionPainter extends CustomPainter {
-  _RegionPainter(this.start, this.end, {this.parts = const []});
-  final Offset? start, end;
-  final List<ReferencePart> parts;
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = Colors.blue
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2;
-    for (final p in parts) {
-      if (p.contours.isNotEmpty) {
-        canvas.save();
-        canvas.translate(p.crop.left * size.width, p.crop.top * size.height);
-        canvas.drawPath(
-          cutoutPath(
-            p.contours,
-            Size(p.crop.width * size.width, p.crop.height * size.height),
-          ),
-          paint,
-        );
-        canvas.restore();
-      } else {
-        canvas.drawRect(
-          Rect.fromLTWH(
-            p.crop.left * size.width,
-            p.crop.top * size.height,
-            p.crop.width * size.width,
-            p.crop.height * size.height,
-          ),
-          paint,
-        );
-      }
-    }
-    if (start != null && end != null) {
-      canvas.drawRect(
-        Rect.fromPoints(
-          Offset(start!.dx * size.width, start!.dy * size.height),
-          Offset(end!.dx * size.width, end!.dy * size.height),
-        ),
-        paint,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _RegionPainter old) => true;
 }

@@ -1,34 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/document/domain/export_destination.dart';
 import '../../../../core/document/domain/project.dart';
-import '../../../output_variants/domain/output_composition.dart';
-import '../../data/export_delivery.dart';
+import '../../domain/export_delivery.dart';
 import 'platform_export_cubit.dart';
-import '../../../../l10n/app_strings.dart';
-import '../../../export_session/presentation/export/widgets/export_summary.dart';
+import 'widgets/platform_destination_content.dart';
 
-class ExportModeSwitch extends StatelessWidget {
-  const ExportModeSwitch({super.key});
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 12),
-    child: SegmentedButton<bool>(
-      segments: [
-        ButtonSegment(value: true, label: LText(AppString.platforms)),
-        ButtonSegment(value: false, label: LText(AppString.editingFiles)),
-      ],
-      selected: {context.watch<PlatformExportCubit>().state.platforms},
-      onSelectionChanged: (v) =>
-          context.read<PlatformExportCubit>().mode(v.single),
-    ),
-  );
-}
+export 'widgets/export_mode_switch.dart' show ExportModeSwitch;
 
-class PlatformDestinationDialog extends StatelessWidget {
+/// Attaches immutable document inputs to the borrowed export-session owner.
+/// Rendering consumes prepared state; this view owns no delivery policy.
+class PlatformDestinationDialog extends StatefulWidget {
   const PlatformDestinationDialog({
     super.key,
     required this.project,
@@ -40,319 +23,59 @@ class PlatformDestinationDialog extends StatelessWidget {
   final double duration;
   final bool mp4;
   final Future<bool> Function(ExportDestination, OutputBinding) onPrepare;
+  @override
+  State<PlatformDestinationDialog> createState() =>
+      _PlatformDestinationDialogState();
+}
+
+class _PlatformDestinationDialogState extends State<PlatformDestinationDialog> {
+  late PlatformExportCubit cubit;
+  bool configured = false;
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final next = context.watch<PlatformExportCubit>();
+    if (configured && !identical(next, cubit)) cubit.releaseProjection(this);
+    cubit = next;
+    configured = true;
+    configure();
+  }
 
   @override
-  Widget build(BuildContext context) {
-    final cubit = context.watch<PlatformExportCubit>();
-    final state = cubit.state;
-    final selected = ExportDestination.all
-        .where((d) => state.selected.contains(d.id))
-        .toList();
-    final bindings = [
-      for (final d in selected)
-        bindOutput(project, d, preferredId: state.preferred[d.sizeKey]),
-    ];
-    final sizes = <String, OutputBinding>{};
-    for (final b in bindings) {
-      sizes.putIfAbsent(b.destination.sizeKey, () => b);
-    }
-    String? error;
-    List<ExportDelivery> deliveries = const [];
-    try {
-      deliveries = resolveDeliveries(
-        project,
-        selected,
-        duration,
-        preferred: state.preferred,
+  void didUpdateWidget(PlatformDestinationDialog oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    configure();
+  }
+
+  void configure() =>
+      cubit.configure(this, widget.project, widget.duration, widget.mp4);
+
+  @override
+  void dispose() {
+    if (configured) cubit.releaseProjection(this);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      BlocBuilder<PlatformExportCubit, PlatformExportState>(
+        bloc: cubit,
+        builder: (context, state) {
+          final projection = state.projection;
+          if (projection == null) return const SizedBox.shrink();
+          return PlatformDestinationContent(
+            projectTitle: widget.project.title,
+            settings: widget.project.settings,
+            duration: widget.duration,
+            state: state,
+            projection: projection,
+            onToggle: cubit.toggle,
+            onChoose: cubit.choose,
+            onPrepare: (bindings) => cubit.prepare(
+              bindings,
+              (binding) => widget.onPrepare(binding.destination, binding),
+            ),
+          );
+        },
       );
-    } on OutputValidationFailure catch (e) {
-      error = e.message;
-    }
-    final missing = sizes.values.where((b) => !b.ready).toList();
-    final colors = Theme.of(context).colorScheme;
-    return AlertDialog(
-      title: const LText(AppString.exportProject),
-      content: SizedBox(
-        width: 760,
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                project.title,
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-              ExportSummary(settings: project.settings, duration: duration),
-              const ExportModeSwitch(),
-              const LText(AppString.whereWillYouPublish),
-              const LText(AppString.chooseOneMoreDestinations),
-              const SizedBox(height: 12),
-              LayoutBuilder(
-                builder: (context, constraints) {
-                  final columns = constraints.maxWidth >= 520 ? 2 : 1;
-                  final width =
-                      (constraints.maxWidth - (columns - 1) * 12) / columns;
-                  return Wrap(
-                    spacing: 12,
-                    runSpacing: 12,
-                    children: [
-                      for (final d in ExportDestination.all)
-                        SizedBox(
-                          width: width,
-                          child: _DestinationCard(
-                            destination: d,
-                            selected: state.selected.contains(d.id),
-                            onTap: () => cubit.toggle(d.id),
-                          ),
-                        ),
-                    ],
-                  );
-                },
-              ),
-              const SizedBox(height: 16),
-              const LText(
-                AppString
-                    .recommendedDeliverySettingsOriginalProjectStaysUnchanged,
-              ),
-              for (final b in sizes.values) ...[
-                const SizedBox(height: 12),
-                _CompositionRow(
-                  project: project,
-                  binding: b,
-                  onChoose: (id) => cubit.choose(b.destination.sizeKey, id),
-                  onPrepare:
-                      state.preparing ||
-                          !mp4 ||
-                          project.settings.isTransparent ||
-                          (b.destination.maxSeconds != null &&
-                              duration > b.destination.maxSeconds!)
-                      ? null
-                      : () => cubit.prepare([
-                          b,
-                        ], (b) => onPrepare(b.destination, b)),
-                ),
-              ],
-              if (error != null && selected.isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.only(top: 12),
-                  child: Text(
-                    context.localizeMessage(error),
-                    style: TextStyle(color: colors.error),
-                  ),
-                ),
-              if (!mp4) const LText(AppString.unavailableOnPlatform),
-              for (final advice
-                  in selected.map((d) => d.advice).whereType<String>().toSet())
-                Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: LText.message(advice),
-                ),
-              ExpansionTile(
-                tilePadding: EdgeInsets.zero,
-                title: const LText(AppString.deliveryDetails),
-                children: [
-                  for (final d in selected)
-                    ListTile(
-                      title: LText.message(d.title),
-                      trailing: IconButton(
-                        tooltip: context.l10n.guidelines,
-                        onPressed: () => launchUrl(
-                          Uri.parse(d.sourceUrl),
-                          mode: LaunchMode.externalApplication,
-                        ),
-                        icon: const Icon(Icons.open_in_new),
-                      ),
-                      subtitle: Text(
-                        '${d.width} × ${d.height} · ${d.rate(project.settings).label} fps\n'
-                        'MP4 · H.264 · ${d.encoding(project.settings).videoKbps ~/ 1000} Mbps\n'
-                        'AAC · 48 kHz · 2 ch · ${d.audioKbps} kbps',
-                        textDirection: TextDirection.ltr,
-                      ),
-                    ),
-                ],
-              ),
-              const LText(
-                AppString
-                    .matchingCompositionsPreparedOnceIdenticalDeliverySettingsShareOneFile,
-              ),
-              const SizedBox(height: 8),
-              const LText(AppString.filesSavedLocallyNothingUploadedPlatform),
-            ],
-          ),
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: const LText(AppString.cancel),
-        ),
-        if (missing.isNotEmpty &&
-            !project.settings.isTransparent &&
-            mp4 &&
-            error == 'Prepare and approve the required compositions first.')
-          FilledButton.icon(
-            onPressed: state.preparing
-                ? null
-                : () => cubit.prepare(
-                    missing,
-                    (b) => onPrepare(b.destination, b),
-                  ),
-            icon: const Icon(Icons.auto_awesome),
-            label: const LText(AppString.prepareRequiredCompositions),
-          )
-        else
-          FilledButton.icon(
-            onPressed: error == null && mp4 && !state.preparing
-                ? () => Navigator.pop(context, 'platform')
-                : null,
-            icon: const Icon(Icons.file_download_outlined),
-            label: Text(context.l10n.exportFiles('${deliveries.length}')),
-          ),
-      ],
-    );
-  }
-}
-
-class _DestinationCard extends StatelessWidget {
-  const _DestinationCard({
-    required this.destination,
-    required this.selected,
-    required this.onTap,
-  });
-  final ExportDestination destination;
-  final bool selected;
-  final VoidCallback onTap;
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return Semantics(
-      selected: selected,
-      button: true,
-      child: Material(
-        color: selected
-            ? colors.primaryContainer.withValues(alpha: .35)
-            : colors.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: BorderSide(
-            color: selected ? colors.primary : colors.outlineVariant,
-            width: selected ? 2 : 1,
-          ),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              children: [
-                SvgPicture.asset(
-                  'assets/platforms/${destination.brand}.svg',
-                  width: 30,
-                  height: 30,
-                  excludeFromSemantics: true,
-                  colorFilter: ColorFilter.mode(
-                    colors.onSurface,
-                    BlendMode.srcIn,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      LText.message(destination.title),
-                      if (destination.maxSeconds != null)
-                        Text(
-                          context.l10n.upMinutes(
-                            (destination.maxSeconds! / 60).round(),
-                          ),
-                        ),
-                      Text(
-                        '${destination.width} × ${destination.height}',
-                        textDirection: TextDirection.ltr,
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                    ],
-                  ),
-                ),
-                Icon(
-                  selected ? Icons.check_box : Icons.check_box_outline_blank,
-                  color: selected ? colors.primary : colors.outline,
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _CompositionRow extends StatelessWidget {
-  const _CompositionRow({
-    required this.project,
-    required this.binding,
-    required this.onChoose,
-    required this.onPrepare,
-  });
-  final DoodleProject project;
-  final OutputBinding binding;
-  final ValueChanged<String> onChoose;
-  final VoidCallback? onPrepare;
-  @override
-  Widget build(BuildContext context) {
-    final d = binding.destination;
-    final versions = availableOutputs(project, d);
-    final sameAspect = canUseOriginal(project, d);
-    final hasChoice =
-        versions.length > 1 || (sameAspect && versions.isNotEmpty);
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text('${d.width} × ${d.height}', textDirection: TextDirection.ltr),
-            if (!hasChoice && binding.original)
-              const LText(AppString.originalComposition)
-            else if (!hasChoice && binding.variant != null)
-              Text(binding.variant!.name),
-            LText(binding.ready ? AppString.ready : AppString.needsUpdating),
-            if (hasChoice)
-              DropdownButton<String>(
-                isExpanded: true,
-                value: binding.original ? '' : binding.variant?.id,
-                items: [
-                  if (sameAspect)
-                    const DropdownMenuItem(
-                      value: '',
-                      child: LText(AppString.originalComposition),
-                    ),
-                  for (final v in versions)
-                    DropdownMenuItem(
-                      value: v.id,
-                      child: Text(v.name, overflow: TextOverflow.ellipsis),
-                    ),
-                ],
-                onChanged: (id) {
-                  if (id != null) onChoose(id);
-                },
-              ),
-            TextButton.icon(
-              onPressed: onPrepare,
-              icon: Icon(
-                binding.ready ? Icons.preview_outlined : Icons.auto_awesome,
-              ),
-              label: LText(
-                binding.ready
-                    ? AppString.reviewUpdateOutput
-                    : AppString.prepareApproveComposition,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }

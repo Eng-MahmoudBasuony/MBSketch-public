@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../l10n/app_strings.dart';
+import '../../../../design_system/presentation/buttons/app_button.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 /// Displays the draft contract; the session/document owners handle every intent.
 class DrawingOrderControls extends StatelessWidget {
@@ -46,72 +48,73 @@ class DrawingOrderControls extends StatelessWidget {
         runSpacing: _controlGap,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          const LText(AppString.drawingOrder),
+          AppText(context.l10n.drawingOrder),
           if (!active) ...[
-            OutlinedButton.icon(
+            AppButton.secondaryIcon(
               onPressed: previewBusy ? null : onStartScene,
               icon: const Icon(Icons.format_list_numbered),
-              label: const LText(AppString.orderWholeScene),
+              label: AppText(context.l10n.orderWholeScene),
             ),
-            OutlinedButton.icon(
+            AppButton.secondaryIcon(
               onPressed: canStartSelection && !previewBusy
                   ? onStartSelection
                   : null,
               icon: const Icon(Icons.select_all),
-              label: const LText(AppString.orderSelection),
+              label: AppText(context.l10n.orderSelection),
             ),
           ] else ...[
-            Text(context.l10n.remainingElements(remainingCount)),
-            OutlinedButton.icon(
+            AppText(context.l10n.remainingElements(remainingCount)),
+            AppButton.secondaryIcon(
               onPressed: canUndo && !previewBusy ? onUndo : null,
               icon: const Icon(Icons.undo),
-              label: const LText(AppString.undoLastChoice),
+              label: AppText(context.l10n.undoLastChoice),
             ),
-            OutlinedButton.icon(
+            AppButton.secondaryIcon(
               onPressed: previewBusy ? null : onReset,
               icon: const Icon(Icons.restart_alt),
-              label: const LText(AppString.restartOrder),
+              label: AppText(context.l10n.restartOrder),
             ),
-            OutlinedButton.icon(
+            AppButton.secondaryIcon(
               onPressed: previewBusy ? null : onPreview,
               icon: Icon(previewing ? Icons.stop : Icons.play_arrow),
-              label: LText(
-                previewing ? AppString.stopPreview : AppString.preview,
+              label: AppText(
+                previewing ? context.l10n.stopPreview : context.l10n.preview,
               ),
             ),
-            TextButton(
+            AppButton.text(
               onPressed: onCancel,
-              child: const LText(AppString.cancel),
+              child: AppText(context.l10n.cancel),
             ),
-            FilledButton(
+            AppButton.primary(
               onPressed: previewBusy ? null : onApply,
-              child: const LText(AppString.apply),
+              child: AppText(context.l10n.apply),
             ),
           ],
         ],
       ),
       if (active) ...[
         const SizedBox(height: _controlGap),
-        LText(
+        AppText.caption(
           selectionOnly
-              ? AppString
+              ? context
+                    .l10n
                     .selectedElementsKeepTheirSlotsClicksChangeTheirOrderWithinSlots
-              : AppString
+              : context
+                    .l10n
                     .clickedElementsDrawFirstRemainingElementsKeepTheirRelativeOrder,
-          style: Theme.of(context).textTheme.bodySmall,
         ),
-        LText(
-          AppString
+        AppText.caption(
+          context
+              .l10n
               .visibleGroupMembersKeepTheirRelativeOrderHiddenElementsKeepTheirPositions,
-          style: Theme.of(context).textTheme.bodySmall,
         ),
       ],
       if (errorKey case final error?) ...[
         const SizedBox(height: _controlGap),
         Semantics(
           liveRegion: true,
-          child: LText.message(
-            error,
+          child: AppText(
+            context.localizeMessage(error),
             style: TextStyle(color: Theme.of(context).colorScheme.error),
           ),
         ),

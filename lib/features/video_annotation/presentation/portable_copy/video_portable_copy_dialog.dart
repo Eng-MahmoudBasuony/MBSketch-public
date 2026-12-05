@@ -6,6 +6,11 @@ import '../../../export_session/presentation/export/export_dialog.dart'
     show ExportProgressContent;
 import '../../application/video_portable_copy_cubit.dart';
 import '../../domain/video_package_name.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/fields/app_text_field.dart';
+import '../../../design_system/presentation/typography/app_selectable_text.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 /// Borrows a copy owner. The route composition closes it after this modal ends,
 /// before releasing document/source directory grants.
@@ -51,8 +56,8 @@ class _VideoPortableCopyDialogState extends State<VideoPortableCopyDialog> {
     bloc: widget.owner,
     builder: (context, state) => PopScope<void>(
       canPop: !state.busy,
-      child: AlertDialog(
-        title: Text(context.l10n.savePortableCopy),
+      child: AppDialog.alert(
+        title: AppText(context.l10n.savePortableCopy),
         content: SizedBox(
           width: 420,
           child: SingleChildScrollView(
@@ -62,13 +67,13 @@ class _VideoPortableCopyDialogState extends State<VideoPortableCopyDialog> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  AppText(
                     context
                         .l10n
                         .copiesVideoDrawingsAudioIntoOneMovableFolderOriginalSaveLocationStays,
                   ),
                   const SizedBox(height: 16),
-                  TextFormField(
+                  AppTextField.form(
                     controller: _name,
                     enabled:
                         !state.busy &&
@@ -91,9 +96,9 @@ class _VideoPortableCopyDialogState extends State<VideoPortableCopyDialog> {
                           : state.copied / state.total,
                     ),
                   if (state.phase == VideoPortableCopyPhase.cancelling)
-                    Text(context.l10n.cancellingCopy),
+                    AppText(context.l10n.cancellingCopy),
                   if (state.phase == VideoPortableCopyPhase.failed)
-                    Text(
+                    AppText(
                       context
                           .l10n
                           .copyCouldNotSavedChooseAnotherFolderNameExistingFilesUnchanged,
@@ -102,15 +107,15 @@ class _VideoPortableCopyDialogState extends State<VideoPortableCopyDialog> {
                       ),
                     ),
                   if (state.phase == VideoPortableCopyPhase.cancelled)
-                    Text(context.l10n.copyCancelled),
+                    AppText(context.l10n.copyCancelled),
                   if (state.phase == VideoPortableCopyPhase.succeeded) ...[
-                    Text(
+                    AppText(
                       context
                           .l10n
                           .portableCopySavedOpenFolderResumeOnAnotherLocation,
                     ),
                     const SizedBox(height: 12),
-                    SelectableText(
+                    AppSelectableText(
                       state.path!,
                       textDirection: TextDirection.ltr,
                     ),
@@ -121,20 +126,20 @@ class _VideoPortableCopyDialogState extends State<VideoPortableCopyDialog> {
           ),
         ),
         actions: [
-          TextButton(
+          AppButton.text(
             onPressed: state.phase == VideoPortableCopyPhase.cancelling
                 ? null
                 : state.busy
                 ? widget.owner.cancel
                 : () => Navigator.of(context).pop(),
-            child: Text(
+            child: AppText(
               (state.busy ? context.l10n.cancel : context.l10n.close),
             ),
           ),
           if (!state.busy && state.phase != VideoPortableCopyPhase.succeeded)
-            FilledButton(
+            AppButton.primary(
               onPressed: _start,
-              child: Text(context.l10n.chooseFolderSaveCopy),
+              child: AppText(context.l10n.chooseFolderSaveCopy),
             ),
         ],
       ),

@@ -5,6 +5,8 @@ import '../../../../../l10n/app_strings.dart';
 import '../../../../design_system/presentation/fields/numeric_field.dart';
 import '../layer_panel_cubit.dart';
 import '../../../domain/layer_operations.dart';
+import '../../../../design_system/presentation/buttons/app_button.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 class LayerBatchFields extends StatefulWidget {
   const LayerBatchFields({
@@ -45,7 +47,7 @@ class _LayerBatchFieldsState extends State<LayerBatchFields> {
   @override
   Widget build(BuildContext context) {
     if (widget.tab == LayerInspectorTab.appearance) {
-      return Text(context.l10n.inspectOneElementEditAppearance);
+      return AppText(context.l10n.inspectOneElementEditAppearance);
     }
     final properties = widget.tab == LayerInspectorTab.timing
         ? [LayerProperty.delay, LayerProperty.duration]
@@ -72,7 +74,7 @@ class _LayerBatchFieldsState extends State<LayerBatchFields> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
+        AppText(
           values.length > 1
               ? context.l10n.mixedValues
               : values.firstOrNull?.toStringAsFixed(2) ?? '',
@@ -85,7 +87,7 @@ class _LayerBatchFieldsState extends State<LayerBatchFields> {
             for (final p in properties)
               DropdownMenuItem(
                 value: p,
-                child: Text(context.localizeMessage(label(p))),
+                child: AppText(context.localizeMessage(label(p))),
               ),
           ],
           onChanged: (v) => setState(() => property = v!),
@@ -97,7 +99,7 @@ class _LayerBatchFieldsState extends State<LayerBatchFields> {
             for (final m in LayerAdjustment.values)
               DropdownMenuItem(
                 value: m,
-                child: Text(
+                child: AppText(
                   (m == LayerAdjustment.add
                       ? context.l10n.addOffset
                       : context.l10n.setValue),
@@ -117,7 +119,7 @@ class _LayerBatchFieldsState extends State<LayerBatchFields> {
             if (valid != v) setState(() => valid = v);
           },
         ),
-        FilledButton(
+        AppButton.primary(
           onPressed: !valid
               ? null
               : () => widget.editor.adjustLayers(
@@ -126,9 +128,9 @@ class _LayerBatchFieldsState extends State<LayerBatchFields> {
                   value,
                   adjustment: mode,
                 ),
-          child: Text(context.l10n.applySelection),
+          child: AppText(context.l10n.applySelection),
         ),
-        Text(
+        AppText(
           context.l10n.onlySelectedElementsChange,
           style: Theme.of(context).textTheme.labelSmall,
         ),

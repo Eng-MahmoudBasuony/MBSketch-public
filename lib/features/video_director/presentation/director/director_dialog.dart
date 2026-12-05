@@ -1,125 +1,37 @@
+import 'widgets/director_project_audio_dialog.dart';
+import 'widgets/director_preview.dart';
+import '../../data/director_media_picker.dart';
 import 'widgets/director_spend_panel.dart';
 import '../../../design_profiles/presentation/profiles/widgets/design_profile_picker.dart';
-import '../../data/director_generation_services.dart';
 
 import 'dart:async';
-
-import '../../../technical_studio/application/technical_board_composer.dart';
-import '../../../technical_studio/application/technical_board_production.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/media/application/audio_file_reader.dart';
 import '../../../editor/application/editor_cubit.dart';
-import '../../../../core/media/application/waveform_cubit.dart';
 import '../../../../core/media/audio_playback.dart';
 import '../../../../core/platform/file_picker_memory.dart';
 import '../../../../l10n/app_strings.dart';
-import '../../../../core/rendering/timeline.dart';
-import '../../../segment_preview/presentation/preview_range/widgets/project_plan_preview.dart';
-import '../../../scene_sync/data/speech_engine.dart';
 import '../../../script_studio/application/studio_cubit.dart';
-import '../../../script_studio/data/studio_preferences.dart';
-import '../../../script_studio/data/studio_repository.dart';
-import '../../../reference_studio/data/reference_services.dart';
-import '../../../reference_studio/application/reference_production.dart';
-import '../../application/director_artwork_revision.dart';
 import '../../domain/director_reference.dart';
 import 'director_cubit.dart';
 import '../../domain/director_protocol.dart';
-import '../../application/project_director_tools.dart';
-import '../../data/director_repository.dart';
-import '../../data/director_backup.dart';
-import '../../data/director_preparation.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
+import '../../../design_system/presentation/fields/app_text_field.dart';
+import '../../../design_system/presentation/images/app_image.dart';
+import '../../../design_system/presentation/typography/app_selectable_text.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 /// Composition owns the dedicated conversation resources. The editor, artwork
 /// store and native action callbacks remain borrowed and are never disposed here.
-Future<void> openVideoDirector(
-  BuildContext context, {
-  required EditorCubit editor,
-  required FilePickerMemory picker,
-  required Future<bool> Function() save,
-  required Future<void> Function() export,
-}) async {
-  final projectId = editor.state.project.id;
-  final repository = await createStudioRepository();
-  final sessions = await createDirectorRepository();
-  final backups = await createDirectorBackupStore();
-  final preparations = await createDirectorPreparationRepository();
-  final services = await createDirectorGenerationServices(projectId);
-  final ai = services.planner, imageAi = services.images;
-  final speech = createSpeechTimingEngine();
-  final previewAudio = AudioPlayback();
-  final studio = StudioCubit(
-    repository: repository,
-    ai: ai,
-    preferences: PreferencesStudioStore(),
-    projectId: '$projectId:video-director',
-    size: editor.state.project.settings.size,
-    artworks: editor.artworks,
-  );
-  final tools = ProjectDirectorTools(
-    editor: editor,
-    studio: studio,
-    speech: speech,
-    waveforms: WaveformRepository(),
-    save: save,
-    export: export,
-    backups: backups,
-    preparations: preparations,
-    spending: services.spending,
-    visualProduction: ReferenceProduction(
-      generationSessions: services.generationSessions,
-      generationDrafts: services.generationDrafts,
-      generationScope: 'director:$projectId:production',
-      planner: ai,
-      images: imageAi,
-      vectorizer: createReferenceVectorizer(),
-      technical: TechnicalBoardProduction(
-        ai,
-        TechnicalBoardComposer(editor.artworks),
-      ),
-    ),
-    artworkRevision: DirectorArtworkRevision(
-      ai,
-      editor.artworks,
-      images: imageAi,
-      generationSessions: services.generationSessions,
-      generationScope: 'director:$projectId:artwork',
-    ),
-  );
-  final director = DirectorCubit(
-    projectId: projectId,
-    ai: ai,
-    tools: tools,
-    repository: sessions,
-    model: () => studio.state.model,
-    effort: () => studio.state.effort,
-    spending: services.spending,
-  );
-  try {
-    if (!context.mounted || editor.state.project.id != projectId) return;
-    await showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      builder: (_) => VideoDirectorDialog(
-        director: director,
-        studio: studio,
-        editor: editor,
-        picker: picker,
-        audio: previewAudio,
-      ),
-    );
-  } finally {
-    await director.close();
-    await imageAi.close();
-    await previewAudio.dispose();
-    await speech.close();
-    await studio.close();
-    await services.spending.close();
-  }
-}
+export 'widgets/director_project_audio_dialog.dart'
+    show directorAudioPickerWidth;
+
+export '../../video_director_feature.dart' show openVideoDirector;
 
 class VideoDirectorDialog extends StatefulWidget {
   const VideoDirectorDialog({
@@ -141,7 +53,6 @@ class VideoDirectorDialog extends StatefulWidget {
 
 class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
   final input = TextEditingController();
-  String? importError;
   @override
   void initState() {
     super.initState();
@@ -155,93 +66,17 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
     super.dispose();
   }
 
-  Future<void> _attach() async {
-    try {
-      final files = await widget.picker.pickFiles(
-        PickerLocation.audio,
-        extensions: ['mp3', 'wav', 'm4a', 'aac', 'ogg', 'flac'],
-      );
-      if (!mounted || files.isEmpty) return;
-      final f = files.first;
-      final length = await f.length();
-      if (!mounted) return;
-      setState(() => importError = null);
-      await widget.director.attachRecording(
-        SceneAudioFile(f.name, f.readAsBytes, size: length),
-      );
-    } catch (_) {
-      if (mounted) setState(() => importError = 'Unable to import audio.');
-    }
-  }
+  Future<void> _attach() => widget.director.importRecording(
+    () => pickDirectorRecording(widget.picker),
+    isOpen: () => mounted,
+  );
 
   Future<void> _projectAudio() async {
     await widget.director.loadProjectAudio();
     if (!mounted || widget.director.state.error.isNotEmpty) return;
     final use = await showDialog<bool>(
       context: context,
-      builder: (context) => BlocBuilder<DirectorCubit, DirectorState>(
-        bloc: widget.director,
-        builder: (context, state) => AlertDialog(
-          title: const LText(AppString.useProjectAudio),
-          content: SizedBox(
-            width: directorAudioPickerWidth,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const LText(
-                  AppString
-                      .chooseNarrationScenesTimelineOrderRegularCreationKeepsExistingTimingDirectAudio,
-                ),
-                const SizedBox(height: 12),
-                if (state.audioChoices.isEmpty)
-                  const LText(
-                    AppString.noAudibleNarrationFoundProjectAddAudioSceneFirst,
-                  ),
-                Flexible(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        for (final source in state.audioChoices)
-                          CheckboxListTile(
-                            key: ValueKey(
-                              'director-audio-scene-${source.scene.id}',
-                            ),
-                            value: state.selectedAudioSceneIds.contains(
-                              source.scene.id,
-                            ),
-                            title: Text(source.scene.name),
-                            subtitle: Text(
-                              '${context.l10n.seconds('${source.start.toStringAsFixed(1)}–${(source.start + source.duration).toStringAsFixed(1)}')}\n${source.clips.map((c) => c.clip.name).join(' • ')}',
-                            ),
-                            onChanged: (value) =>
-                                widget.director.selectProjectAudio(
-                                  source.scene.id,
-                                  value == true,
-                                ),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(false),
-              child: const LText(AppString.cancel),
-            ),
-            FilledButton(
-              key: const ValueKey('director-use-selected-audio'),
-              onPressed: state.selectedAudioSceneIds.isEmpty
-                  ? null
-                  : () => Navigator.of(context).pop(true),
-              child: const LText(AppString.useSelectedAudio),
-            ),
-          ],
-        ),
-      ),
+      builder: (_) => DirectorProjectAudioDialog(director: widget.director),
     );
     if (use == true && mounted) await widget.director.attachProjectAudio();
   }
@@ -264,29 +99,12 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
     await widget.director.directFromAudio('$request\n$brief', brief);
   }
 
-  Future<void> _attachImage(DirectorImageRole role) async {
-    try {
-      final files = await widget.picker.pickFiles(
-        PickerLocation.image,
-        extensions: ['png', 'jpg', 'jpeg'],
+  Future<void> _attachImage(DirectorImageRole role) =>
+      widget.director.importImage(
+        role,
+        () => pickDirectorImage(widget.picker),
+        isOpen: () => mounted,
       );
-      if (!mounted || files.isEmpty) return;
-      final file = files.first;
-      if (await file.length() > directorImageByteLimit) {
-        throw const FormatException('Image too large');
-      }
-      final bytes = await file.readAsBytes();
-      if (!mounted) return;
-      setState(() => importError = null);
-      await widget.director.attachImage(role, file.name, bytes);
-    } catch (_) {
-      if (mounted) {
-        setState(
-          () => importError = 'Could not attach the image. Use a PNG or JPEG up to 10 MB with a visual model.',
-        );
-      }
-    }
-  }
 
   @override
   Widget build(BuildContext context) =>
@@ -294,7 +112,7 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
         bloc: widget.director,
         builder: (_, state) => PopScope(
           canPop: !state.busy,
-          child: Dialog.fullscreen(
+          child: AppDialog.fullscreen(
             child: SafeArea(
               child: Column(
                 children: [
@@ -303,18 +121,18 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
                     child: Row(
                       children: [
                         Expanded(
-                          child: Text(
+                          child: AppText(
                             context.l10n.videoDirector,
                             style: Theme.of(context).textTheme.titleLarge,
                           ),
                         ),
                         if (state.busy)
-                          TextButton.icon(
+                          AppButton.textIcon(
                             onPressed: widget.director.stop,
                             icon: const Icon(Icons.stop),
-                            label: const LText(AppString.stop),
+                            label: AppText(context.l10n.stop),
                           ),
-                        IconButton(
+                        AppIconButton(
                           key: const ValueKey('director-close'),
                           tooltip: context.l10n.close,
                           onPressed: state.busy
@@ -361,17 +179,17 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
         runSpacing: 8,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          Text(
+          AppText(
             studio.connection.signedIn
                 ? studio.connection.email
                 : context.l10n.signChatGpt,
           ),
           if (!studio.connection.signedIn)
-            OutlinedButton(
+            AppButton.secondary(
               onPressed: director.busy || studio.loginPending
                   ? null
                   : widget.studio.login,
-              child: const LText(AppString.signChatGpt),
+              child: AppText(context.l10n.signChatGpt),
             ),
           if (studio.connection.signedIn)
             DropdownButton<String>(
@@ -379,7 +197,7 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
               value: studio.model.isEmpty ? null : studio.model,
               items: [
                 for (final model in studio.connection.models)
-                  DropdownMenuItem(value: model, child: Text(model)),
+                  DropdownMenuItem(value: model, child: AppText(model)),
               ],
               onChanged: director.busy
                   ? null
@@ -395,7 +213,7 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
                 for (final effort in studio.connection.efforts[studio.model]!)
                   DropdownMenuItem(
                     value: effort,
-                    child: Text(context.localizeMessage(effort)),
+                    child: AppText(context.localizeMessage(effort)),
                   ),
               ],
               onChanged: director.busy
@@ -404,7 +222,7 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
                       if (value != null) widget.studio.selectEffort(value);
                     },
             ),
-          IconButton(
+          AppIconButton(
             tooltip: context.l10n.reconnect,
             onPressed: director.busy || studio.connecting
                 ? null
@@ -414,7 +232,7 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
           if (widget.director.spending != null)
             DirectorSpendPanel(director: widget.director, state: director),
           if (director.busy || studio.message.isNotEmpty)
-            Text(
+            AppText(
               (director.busy
                   ? context.localizeMessage(director.stage)
                   : context.localizeMessage(studio.message)),
@@ -425,7 +243,7 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
   );
 
   Widget _preview() =>
-      _DirectorPreview(editor: widget.editor, audio: widget.audio);
+      DirectorPreview(editor: widget.editor, audio: widget.audio);
 
   Widget _chat(DirectorState state, {bool inlinePreview = false}) => Padding(
     padding: const EdgeInsets.all(16),
@@ -436,11 +254,11 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
           segments: [
             ButtonSegment(
               value: DirectorIntent.discuss,
-              label: Text(context.l10n.discuss),
+              label: AppText(context.l10n.discuss),
             ),
             ButtonSegment(
               value: DirectorIntent.produce,
-              label: Text(context.l10n.createEdit),
+              label: AppText(context.l10n.createEdit),
             ),
           ],
           selected: {state.intent},
@@ -457,7 +275,7 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
           items: [
             DropdownMenuItem(
               value: DirectorEditScope.request,
-              child: Text(
+              child: AppText(
                 context.l10n.elementsNamedShownRequest,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -465,11 +283,11 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
             ),
             DropdownMenuItem(
               value: DirectorEditScope.selection,
-              child: Text(context.l10n.selectedElementsOnly),
+              child: AppText(context.l10n.selectedElementsOnly),
             ),
             DropdownMenuItem(
               value: DirectorEditScope.scene,
-              child: Text(context.l10n.currentScene),
+              child: AppText(context.l10n.currentScene),
             ),
           ],
           onChanged: state.busy
@@ -480,7 +298,7 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
         ),
         if (inlinePreview)
           ExpansionTile(
-            title: const LText(AppString.videoPreview),
+            title: AppText(context.l10n.videoPreview),
             children: [
               SizedBox(height: directorCompactPreviewHeight, child: _preview()),
             ],
@@ -498,8 +316,9 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
                         : state.session.messages.length,
                     itemBuilder: (_, index) {
                       if (state.session.messages.isEmpty) {
-                        return const LText(
-                          AppString
+                        return AppText(
+                          context
+                              .l10n
                               .describeVideoPasteScriptAttachRecordingDiscussDirectionAskDirectorCreateIt,
                         );
                       }
@@ -513,14 +332,13 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
+                              AppText.label(
                                 (m.role == 'user'
                                     ? context.l10n.you
                                     : context.l10n.videoDirector),
-                                style: Theme.of(context).textTheme.labelLarge,
                               ),
                               const SizedBox(height: 6),
-                              SelectableText(m.text),
+                              AppSelectableText(m.text),
                             ],
                           ),
                         ),
@@ -544,17 +362,19 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
                       children: [
                         if (state.recordingName.isNotEmpty)
                           ExpansionTile(
-                            title: Text(
+                            title: AppText(
                               context.localizeMessage(state.recordingName),
                             ),
-                            subtitle: LText(
+                            subtitle: AppText(
                               state.projectAudio
-                                  ? AppString
+                                  ? context
+                                        .l10n
                                         .projectAudioSelectedDirectAudioBacksUpOriginalRebuildsRangeBetweenChosen
-                                  : AppString
+                                  : context
+                                        .l10n
                                         .reviewTranscriptBeforeCreatingScenes,
                             ),
-                            trailing: IconButton(
+                            trailing: AppIconButton(
                               tooltip: context.l10n.removeRecording,
                               onPressed: state.busy
                                   ? null
@@ -567,7 +387,7 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
                                   maxHeight: 120,
                                 ),
                                 child: SingleChildScrollView(
-                                  child: SelectableText(state.transcript),
+                                  child: AppSelectableText(state.transcript),
                                 ),
                               ),
                             ],
@@ -598,13 +418,13 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
                             children: [
                               for (final image in state.references)
                                 InputChip(
-                                  avatar: Image.memory(
+                                  avatar: AppImage.memory(
                                     image.png,
                                     width: directorReferenceThumbnail,
                                     height: directorReferenceThumbnail,
                                     fit: BoxFit.contain,
                                   ),
-                                  label: Text(
+                                  label: AppText(
                                     '${(image.role == DirectorImageRole.target ? context.l10n.targetScreenshot : context.l10n.styleReference)}: ${image.name}',
                                     overflow: TextOverflow.ellipsis,
                                   ),
@@ -619,23 +439,29 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
                         if (state.references.any(
                           (r) => r.role == DirectorImageRole.style,
                         ))
-                          const LText(
-                            AppString
+                          AppText(
+                            context
+                                .l10n
                                 .newVideosReuseVisualReferenceStudioTechnicalScenesKeepCodeLabelsEditable,
                           ),
                         if (state.busy) ...[
-                          const LinearProgressIndicator(),
-                          Text(context.localizeMessage(state.stage)),
+                          const AppLinearProgressIndicator(),
+                          AppText(context.localizeMessage(state.stage)),
                         ],
-                        if (state.error.isNotEmpty || importError != null)
-                          Text(
-                            context.localizeMessage(importError ?? state.error),
+                        if (state.error.isNotEmpty ||
+                            state.mediaImportError.isNotEmpty)
+                          AppText(
+                            context.localizeMessage(
+                              state.mediaImportError.isNotEmpty
+                                  ? state.mediaImportError
+                                  : state.error,
+                            ),
                             style: TextStyle(
                               color: Theme.of(context).colorScheme.error,
                             ),
                           ),
                         const SizedBox(height: 8),
-                        TextField(
+                        AppTextField(
                           key: const ValueKey('director-input'),
                           controller: input,
                           enabled: state.loaded && !state.busy,
@@ -659,10 +485,10 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
                                 for (final role in DirectorImageRole.values)
                                   PopupMenuItem(
                                     value: role,
-                                    child: LText(
+                                    child: AppText(
                                       role == DirectorImageRole.target
-                                          ? AppString.attachTargetScreenshot
-                                          : AppString.attachStyleReference,
+                                          ? context.l10n.attachTargetScreenshot
+                                          : context.l10n.attachStyleReference,
                                     ),
                                   ),
                               ],
@@ -676,12 +502,12 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
                                   children: [
                                     const Icon(Icons.image_outlined),
                                     const SizedBox(width: 8),
-                                    const LText(AppString.attachImage),
+                                    AppText(context.l10n.attachImage),
                                   ],
                                 ),
                               ),
                             ),
-                            OutlinedButton.icon(
+                            AppButton.secondaryIcon(
                               key: const ValueKey('director-audio'),
                               onPressed:
                                   state.busy ||
@@ -690,10 +516,10 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
                                   ? null
                                   : _attach,
                               icon: const Icon(Icons.attach_file),
-                              label: const LText(AppString.attachRecording),
+                              label: AppText(context.l10n.attachRecording),
                             ),
                             if (widget.director.supportsProjectAudio)
-                              OutlinedButton.icon(
+                              AppButton.secondaryIcon(
                                 key: const ValueKey('director-project-audio'),
                                 onPressed:
                                     state.busy ||
@@ -702,15 +528,15 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
                                     ? null
                                     : _projectAudio,
                                 icon: const Icon(Icons.audio_file_outlined),
-                                label: const LText(AppString.useProjectAudio),
+                                label: AppText(context.l10n.useProjectAudio),
                               ),
                             if (!state.speechReady)
-                              OutlinedButton(
+                              AppButton.secondary(
                                 onPressed: state.busy
                                     ? null
                                     : widget.director.prepareSpeech,
-                                child: const LText(
-                                  AppString.downloadSpeechModel574Mb,
+                                child: AppText(
+                                  context.l10n.downloadSpeechModel574Mb,
                                 ),
                               ),
                             BlocBuilder<StudioCubit, StudioState>(
@@ -719,7 +545,7 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
                                 message: context
                                     .l10n
                                     .saveOriginalBackupThenRebuildNarrationTimingReplaceOldDrawingsCamerasBetween,
-                                child: OutlinedButton.icon(
+                                child: AppButton.secondaryIcon(
                                   key: const ValueKey('director-automatic'),
                                   onPressed:
                                       state.busy ||
@@ -741,13 +567,13 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
                                       ? null
                                       : _automatic,
                                   icon: const Icon(Icons.auto_awesome),
-                                  label: const LText(AppString.directAudio),
+                                  label: AppText(context.l10n.directAudio),
                                 ),
                               ),
                             ),
                             BlocBuilder<StudioCubit, StudioState>(
                               bloc: widget.studio,
-                              builder: (_, studio) => FilledButton.icon(
+                              builder: (_, studio) => AppButton.primaryIcon(
                                 key: const ValueKey('director-send'),
                                 onPressed:
                                     state.busy ||
@@ -757,7 +583,7 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
                                     ? null
                                     : _send,
                                 icon: const Icon(Icons.send),
-                                label: const LText(AppString.send),
+                                label: AppText(context.l10n.send),
                               ),
                             ),
                           ],
@@ -781,56 +607,8 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
 const directorComposerHeightFraction = 3 / 5;
 const directorWideLayout = 900.0;
 // Fits source names and a scene time range; narrow dialogs use Flutter's constraints.
-const directorAudioPickerWidth = 520.0;
 const directorCompactPreviewHeight = 280.0;
 const directorReferenceThumbnail = 32.0;
 
 /// Keeps the prepared Future stable across chat/account updates. Playback and
 /// rendering change only when the editor publishes a different prepared plan.
-class _DirectorPreview extends StatefulWidget {
-  const _DirectorPreview({required this.editor, required this.audio});
-  final EditorCubit editor;
-  final AudioPlayback audio;
-  @override
-  State<_DirectorPreview> createState() => _DirectorPreviewState();
-}
-
-class _DirectorPreviewState extends State<_DirectorPreview> {
-  late final StreamSubscription<EditorState> subscription;
-  ProjectPlan? plan;
-  Future<ProjectPlan>? prepared;
-  @override
-  void initState() {
-    super.initState();
-    _accept(widget.editor.state);
-    subscription = widget.editor.stream.listen((state) {
-      if (!mounted || identical(plan, state.plan)) return;
-      setState(() => _accept(state));
-    });
-  }
-
-  void _accept(EditorState state) {
-    plan = state.plan;
-    prepared = plan == null ? null : Future.value(plan);
-  }
-
-  @override
-  void dispose() {
-    unawaited(subscription.cancel());
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.all(16),
-    child: prepared == null
-        ? const Center(child: CircularProgressIndicator())
-        : SingleChildScrollView(
-            child: ProjectPlanPreview(
-              plan: prepared!,
-              artworks: widget.editor.artworks,
-              audio: widget.audio,
-            ),
-          ),
-  );
-}

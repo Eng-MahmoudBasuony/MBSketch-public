@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -6,6 +7,11 @@ import '../../../../core/rendering/timeline.dart';
 import '../../../../l10n/app_strings.dart';
 import '../../../design_system/presentation/widgets/timing_field.dart';
 import '../../domain/preview_range.dart';
+import 'preview_range_cubit.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/fields/app_text_field.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 class PreviewRangeDialog extends StatefulWidget {
   const PreviewRangeDialog({
@@ -28,15 +34,23 @@ class PreviewRangeDialog extends StatefulWidget {
 }
 
 class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
-  late PreviewRange range = widget.initial;
+  late final draft = PreviewRangeCubit(
+    plan: widget.plan,
+    sceneIndex: widget.sceneIndex,
+    selection: widget.selection,
+    initial: widget.initial,
+    resolveMargins: widget.resolveMargins,
+  );
+  PreviewRange get range => draft.state.range;
+  double get before => draft.state.before;
+  double get after => draft.state.after;
+  String? get error => draft.state.error;
   late final start = TextEditingController(
     text: range.start.toStringAsFixed(2),
   );
   late final end = TextEditingController(text: range.end.toStringAsFixed(2));
   final form = GlobalKey<FormState>();
-  late double before = range.before, after = range.after;
   late RangeValues window = zoomed(range);
-  String? error;
   RangeValues zoomed(PreviewRange r) {
     final span = math.max(1.0, r.duration * 3);
     final center = (r.start + r.end) / 2;
@@ -46,54 +60,28 @@ class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
     );
   }
 
-  void setRange(PreviewRange next, {bool fit = false}) => setState(() {
-    range = next;
-    error = null;
+  void synchronizeFields({bool fit = false}) {
     start.text = range.start.toStringAsFixed(2);
     end.text = range.end.toStringAsFixed(2);
-    if (fit || next.start < window.start || next.end > window.end) {
-      window = zoomed(next);
-    }
-  });
-  void typed() {
-    final a = double.tryParse(start.text), b = double.tryParse(end.text);
-    if (a == null ||
-        b == null ||
-        !a.isFinite ||
-        !b.isFinite ||
-        a < 0 ||
-        b > widget.plan.duration + .005 + 1e-9 ||
-        b - a < .1 - 1e-9) {
-      return;
-    }
-    setState(() {
-      range = range.copyWith(start: a, end: b).bounded(widget.plan.duration);
-      error = null;
+    if (fit || range.start < window.start || range.end > window.end) {
       window = zoomed(range);
-    });
+    }
   }
 
-  void margins() {
-    try {
-      setRange(
-        widget.resolveMargins?.call(before, after) ??
-            PreviewRange.selected(
-              widget.plan,
-              widget.sceneIndex,
-              widget.selection,
-              before: before,
-              after: after,
-              loop: range.loop,
-            ),
-        fit: true,
-      );
-    } on FormatException catch (e) {
-      setState(() => error = context.localizeMessage(e.message));
+  void typed() {
+    if (draft.typed(start.text, end.text)) {
+      setState(() => window = zoomed(range));
     }
   }
+
+  void margins({double? before, double? after}) => setState(() {
+    draft.margins(before: before, after: after);
+    if (error == null) synchronizeFields(fit: true);
+  });
 
   @override
   void dispose() {
+    unawaited(draft.close());
     start.dispose();
     end.dispose();
     super.dispose();
@@ -103,7 +91,7 @@ class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
     String label,
     TextEditingController controller,
     bool isStart,
-  ) => TextFormField(
+  ) => AppTextField.form(
     controller: controller,
     textDirection: TextDirection.ltr,
     decoration: InputDecoration(
@@ -112,33 +100,24 @@ class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
     ),
     keyboardType: const TextInputType.numberWithOptions(decimal: true),
     onChanged: (_) => typed(),
-    validator: (text) {
-      final v = double.tryParse(text ?? '');
-      if (v == null ||
-          !v.isFinite ||
-          v < 0 ||
-          v > widget.plan.duration + .005 + 1e-9) {
-        return context.l10n.enterValidTime;
-      }
-      final a = double.tryParse(start.text), b = double.tryParse(end.text);
-      if (!isStart &&
-          a != null &&
-          a.isFinite &&
-          a >= 0 &&
-          b != null &&
-          b - a < .1 - 1e-9) {
-        return context.l10n.previewEndMustFollowStart;
-      }
-      return null;
+    validator: (text) => switch (draft.validateEndpoint(
+      text,
+      isStart: isStart,
+      startText: start.text,
+    )) {
+      PreviewEndpointError.invalidTime => context.l10n.enterValidTime,
+      PreviewEndpointError.endBeforeStart =>
+        context.l10n.previewEndMustFollowStart,
+      null => null,
     },
   );
   @override
-  Widget build(BuildContext context) => AlertDialog(
+  Widget build(BuildContext context) => AppDialog.alert(
     title: Row(
       children: [
         const Icon(Icons.play_circle_outline),
         const SizedBox(width: 12),
-        Expanded(child: Text(context.l10n.previewSelectedSegment)),
+        Expanded(child: AppText(context.l10n.previewSelectedSegment)),
       ],
     ),
     content: SizedBox(
@@ -150,14 +129,13 @@ class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
+              AppText(
                 context.l10n.temporaryPlaybackAudio,
                 style: TextStyle(color: Theme.of(context).colorScheme.primary),
               ),
               const SizedBox(height: 8),
-              Text(
+              AppText.caption(
                 context.l10n.temporaryPlaybackRangeProjectExportStayUnchanged,
-                style: Theme.of(context).textTheme.bodySmall,
               ),
               const SizedBox(height: 24),
               Row(
@@ -181,8 +159,8 @@ class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
                   semanticFormatterCallback: (v) =>
                       '${v.toStringAsFixed(2)} ${context.l10n.secondsUnit}',
                   onChanged: (v) {
-                    if (v.end - v.start >= .1 - 1e-9) {
-                      setRange(range.copyWith(start: v.start, end: v.end));
+                    if (draft.slide(v.start, v.end)) {
+                      setState(synchronizeFields);
                     }
                   },
                 ),
@@ -190,16 +168,16 @@ class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
               Wrap(
                 spacing: 8,
                 children: [
-                  TextButton.icon(
+                  AppButton.textIcon(
                     onPressed: () => setState(() => window = zoomed(range)),
                     icon: const Icon(Icons.zoom_in),
-                    label: Text(context.l10n.fitRange),
+                    label: AppText(context.l10n.fitRange),
                   ),
-                  TextButton(
+                  AppButton.text(
                     onPressed: () => setState(
                       () => window = RangeValues(0, widget.plan.duration),
                     ),
-                    child: Text(context.l10n.fullTimeline),
+                    child: AppText(context.l10n.fullTimeline),
                   ),
                 ],
               ),
@@ -208,41 +186,34 @@ class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
                 ExpansionTile(
                   maintainState: true,
                   tilePadding: EdgeInsets.zero,
-                  title: Text(context.l10n.timeAroundSelection),
+                  title: AppText(context.l10n.timeAroundSelection),
                   children: [
                     TimingField(
                       label: context.l10n.beforeSelectionS,
                       value: before,
                       max: 30,
-                      onChanged: (v) {
-                        before = v;
-                        margins();
-                      },
+                      onChanged: (v) => margins(before: v),
                     ),
                     TimingField(
                       label: context.l10n.afterSelectionS,
                       value: after,
                       max: 30,
-                      onChanged: (v) {
-                        after = v;
-                        margins();
-                      },
+                      onChanged: (v) => margins(after: v),
                     ),
                   ],
                 ),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: Text(context.l10n.loopSegment),
-                subtitle: Text(
+                title: AppText(context.l10n.loopSegment),
+                subtitle: AppText(
                   (range.loop ? context.l10n.loopOn : context.l10n.loopOff),
                 ),
                 value: range.loop,
-                onChanged: (v) =>
-                    setState(() => range = range.copyWith(loop: v)),
+                onChanged: (v) => setState(() => draft.loop(v)),
               ),
               if (error != null)
-                Text(
-                  error!,
+                AppText(
+                  context.localizeMessage(error!),
                   style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
             ],
@@ -251,18 +222,18 @@ class _PreviewRangeDialogState extends State<PreviewRangeDialog> {
       ),
     ),
     actions: [
-      TextButton(
+      AppButton.text(
         onPressed: () => Navigator.pop(context),
-        child: Text(context.l10n.cancel),
+        child: AppText(context.l10n.cancel),
       ),
-      FilledButton.icon(
+      AppButton.primaryIcon(
         onPressed: () {
           if (form.currentState!.validate() && error == null) {
-            Navigator.pop(context, range.bounded(widget.plan.duration));
+            Navigator.pop(context, draft.finish());
           }
         },
         icon: const Icon(Icons.play_arrow),
-        label: Text(context.l10n.preview),
+        label: AppText(context.l10n.preview),
       ),
     ],
   );

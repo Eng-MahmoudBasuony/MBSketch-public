@@ -5,6 +5,8 @@ import '../../../../../core/generation/domain/studio_design.dart';
 import '../../../domain/design_profile.dart';
 import '../design_profiles_dialog.dart';
 import '../design_profile_label.dart';
+import '../../../../design_system/presentation/buttons/app_button.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 /// Shared catalog entry point. Each host owns its draft and validates whether
 /// the returned selection still belongs to that draft before accepting it.
@@ -29,21 +31,21 @@ class DesignProfilePicker extends StatelessWidget {
     runSpacing: 4,
     crossAxisAlignment: WrapCrossAlignment.center,
     children: [
-      OutlinedButton.icon(
+      AppButton.secondaryIcon(
         icon: const Icon(Icons.palette_outlined),
-        label: Text(context.l10n.designProfiles),
+        label: AppText(context.l10n.designProfiles),
         onPressed: !enabled
             ? null
             : () => onSelect(() => showDesignProfiles(context, design)),
       ),
       if (profile != null) ...[
-        Text(designProfileLabel(context, profile!)),
+        AppText(designProfileLabel(context, profile!)),
         if (onClear != null)
-          TextButton(
+          AppButton.text(
             onPressed: enabled ? onClear : null,
-            child: Text(context.l10n.clearNextPlanProfile),
+            child: AppText(context.l10n.clearNextPlanProfile),
           ),
-        Text(
+        AppText(
           context
               .l10n
               .profileSelectedNextPlanExistingArtworkManualEditsUnchanged,

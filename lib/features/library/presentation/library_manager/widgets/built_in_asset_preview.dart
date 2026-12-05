@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../../core/rendering/svg_paint.dart';
+import '../../../../design_system/presentation/images/app_image.dart';
 
 /// Source-faithful thumbnails for SVGs whose styles need the same normalization
 /// as final artwork. Each mounted owner prepares once per asset and bundle.
@@ -67,7 +67,7 @@ class _BuiltInAssetPreviewState extends State<BuiltInAssetPreview> {
               child: SizedBox(
                 width: artwork.size.width,
                 height: artwork.size.height,
-                child: SvgPicture.string(
+                child: AppImage.svgString(
                   artwork.svg,
                   width: artwork.size.width,
                   height: artwork.size.height,

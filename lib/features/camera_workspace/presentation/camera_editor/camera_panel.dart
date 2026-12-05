@@ -6,6 +6,9 @@ import '../../../../l10n/app_strings.dart';
 import '../../../design_system/presentation/widgets/timing_field.dart';
 import 'camera_draft_cubit.dart';
 import '../../../focus/domain/focus_targets.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 class CameraPanel extends StatefulWidget {
   const CameraPanel({
@@ -56,12 +59,12 @@ class _CameraPanelState extends State<CameraPanel> {
               padding: const EdgeInsets.all(12),
               child: Row(
                 children: [
-                  Text(
+                  AppText(
                     context.l10n.camera,
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const Spacer(),
-                  IconButton(
+                  AppIconButton(
                     tooltip: context.l10n.backLibrary,
                     onPressed: widget.onCancel,
                     icon: const Icon(Icons.arrow_back),
@@ -81,13 +84,13 @@ class _CameraPanelState extends State<CameraPanel> {
                         segments: [
                           ButtonSegment(
                             value: CameraCreationMode.focus,
-                            label: Text(context.l10n.focusOnElements),
+                            label: AppText(context.l10n.focusOnElements),
                             enabled:
                                 widget.draft.targets.isNotEmpty || f != null,
                           ),
                           ButtonSegment(
                             value: CameraCreationMode.free,
-                            label: Text(context.l10n.freeMovement),
+                            label: AppText(context.l10n.freeMovement),
                           ),
                         ],
                         selected: {state.mode},
@@ -98,7 +101,7 @@ class _CameraPanelState extends State<CameraPanel> {
                       ),
                       const SizedBox(height: 16),
                       if (f != null) ...[
-                        Text(
+                        AppText(
                           widget.draft.scene.graphics
                               .where((g) => f.targetIds.contains(g.id))
                               .map((g) => g.name)
@@ -106,7 +109,7 @@ class _CameraPanelState extends State<CameraPanel> {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
-                        OutlinedButton.icon(
+                        AppButton.secondaryIcon(
                           key: const ValueKey('focus-refresh-framing'),
                           onPressed:
                               widget.previewing ||
@@ -117,7 +120,7 @@ class _CameraPanelState extends State<CameraPanel> {
                               ? null
                               : widget.draft.refreshFraming,
                           icon: const Icon(Icons.refresh),
-                          label: Text(context.l10n.updateFramingElements),
+                          label: AppText(context.l10n.updateFramingElements),
                         ),
                       ],
                       const SizedBox(height: 12),
@@ -125,11 +128,11 @@ class _CameraPanelState extends State<CameraPanel> {
                         segments: [
                           ButtonSegment(
                             value: false,
-                            label: Text(context.l10n.startFrame),
+                            label: AppText(context.l10n.startFrame),
                           ),
                           ButtonSegment(
                             value: true,
-                            label: Text(context.l10n.endFrame),
+                            label: AppText(context.l10n.endFrame),
                           ),
                         ],
                         selected: {state.endFrame},
@@ -139,25 +142,23 @@ class _CameraPanelState extends State<CameraPanel> {
                         showSelectedIcon: false,
                       ),
                       const SizedBox(height: 12),
-                      OutlinedButton.icon(
+                      AppButton.secondaryIcon(
                         onPressed:
                             widget.previewing || (f != null && !state.endFrame)
                             ? null
                             : widget.onCurrentView,
                         icon: const Icon(Icons.fit_screen),
-                        label: Text(context.l10n.useCurrentView),
+                        label: AppText(context.l10n.useCurrentView),
                       ),
                       const SizedBox(height: 12),
-                      Text(
+                      AppText.caption(
                         context.l10n.cameraTimesRelativeCurrentScene,
-                        style: Theme.of(context).textTheme.bodySmall,
                       ),
                       const SizedBox(height: 8),
-                      Text(
+                      AppText.caption(
                         context
                             .l10n
                             .framingPreviewShowsCompletedArtworkScenePlaybackKeepsDrawingTiming,
-                        style: Theme.of(context).textTheme.bodySmall,
                       ),
                       const SizedBox(height: 8),
                       number(
@@ -184,7 +185,7 @@ class _CameraPanelState extends State<CameraPanel> {
                         ),
                         SwitchListTile(
                           contentPadding: EdgeInsets.zero,
-                          title: Text(context.l10n.returnPreviousView),
+                          title: AppText(context.l10n.returnPreviousView),
                           value: f.returnToStart,
                           onChanged: widget.previewing
                               ? null
@@ -205,7 +206,7 @@ class _CameraPanelState extends State<CameraPanel> {
                         ),
                         SwitchListTile(
                           contentPadding: EdgeInsets.zero,
-                          title: Text(context.l10n.enabled),
+                          title: AppText(context.l10n.enabled),
                           value: f.enabled,
                           onChanged: widget.previewing
                               ? null
@@ -221,7 +222,7 @@ class _CameraPanelState extends State<CameraPanel> {
                             for (final ease in CameraEase.values)
                               DropdownMenuItem(
                                 value: ease,
-                                child: Text(switch (ease) {
+                                child: AppText(switch (ease) {
                                   CameraEase.linear => context.l10n.linear,
                                   CameraEase.easeIn => context.l10n.easeIn,
                                   CameraEase.easeOut => context.l10n.easeOut,
@@ -238,7 +239,7 @@ class _CameraPanelState extends State<CameraPanel> {
                         ),
                         const SizedBox(height: 12),
                         ExpansionTile(
-                          title: Text(context.l10n.advanced),
+                          title: AppText(context.l10n.advanced),
                           children: [
                             number(
                               'Start focus X',
@@ -280,7 +281,7 @@ class _CameraPanelState extends State<CameraPanel> {
                         ),
                       ],
                       if (state.error != null)
-                        Text(
+                        AppText(
                           context.localizeMessage(state.error!),
                           style: TextStyle(
                             color: Theme.of(context).colorScheme.error,
@@ -297,7 +298,7 @@ class _CameraPanelState extends State<CameraPanel> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  OutlinedButton.icon(
+                  AppButton.secondaryIcon(
                     onPressed: state.error == null
                         ? () {
                             if (form.currentState!.validate()) {
@@ -308,7 +309,7 @@ class _CameraPanelState extends State<CameraPanel> {
                     icon: Icon(
                       widget.previewing ? Icons.stop : Icons.play_arrow,
                     ),
-                    label: Text(
+                    label: AppText(
                       (widget.previewing
                           ? context.l10n.stopPreviewMenuAction
                           : context.l10n.previewMovement),
@@ -318,7 +319,7 @@ class _CameraPanelState extends State<CameraPanel> {
                   Row(
                     children: [
                       Expanded(
-                        child: FilledButton(
+                        child: AppButton.primary(
                           onPressed: state.error == null && !widget.previewing
                               ? () {
                                   if (form.currentState!.validate()) {
@@ -326,22 +327,22 @@ class _CameraPanelState extends State<CameraPanel> {
                                   }
                                 }
                               : null,
-                          child: Text(context.l10n.saveMovement),
+                          child: AppText(context.l10n.saveMovement),
                         ),
                       ),
                       const SizedBox(width: 8),
-                      TextButton(
+                      AppButton.text(
                         onPressed: widget.onCancel,
-                        child: Text(context.l10n.cancel),
+                        child: AppText(context.l10n.cancel),
                       ),
                     ],
                   ),
                   if (widget.draft.originalId != null ||
                       widget.draft.originalFocusId != null)
-                    TextButton.icon(
+                    AppButton.textIcon(
                       onPressed: widget.onDelete,
                       icon: const Icon(Icons.delete_outline),
-                      label: Text(context.l10n.deleteMovement),
+                      label: AppText(context.l10n.deleteMovement),
                       style: TextButton.styleFrom(
                         foregroundColor: Theme.of(context).colorScheme.error,
                       ),

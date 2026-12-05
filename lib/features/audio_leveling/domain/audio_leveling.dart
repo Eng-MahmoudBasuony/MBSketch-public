@@ -16,6 +16,26 @@ class NarrationEntry {
   AudioLevelKey get key => (sceneId, audio.id);
 }
 
+/// Stable scene grouping for a captured narration draft. This projection never
+/// mutates the source entries or reorders clips within their original scene.
+class NarrationGroup {
+  NarrationGroup(this.sceneId, Iterable<NarrationEntry> entries)
+    : entries = List.unmodifiable(entries);
+  final String sceneId;
+  final List<NarrationEntry> entries;
+  String get sceneName => entries.first.sceneName;
+}
+
+List<NarrationGroup> groupNarrationEntries(Iterable<NarrationEntry> entries) {
+  final groups = <String, List<NarrationEntry>>{};
+  for (final entry in entries) {
+    (groups[entry.sceneId] ??= []).add(entry);
+  }
+  return List.unmodifiable([
+    for (final entry in groups.entries) NarrationGroup(entry.key, entry.value),
+  ]);
+}
+
 List<NarrationEntry> projectNarration(DoodleProject project) =>
     List.unmodifiable([
       for (final scene in project.scenes)

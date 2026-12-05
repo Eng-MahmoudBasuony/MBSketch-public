@@ -97,7 +97,10 @@ void main() {
       expect(
         tester
             .widget<TextButton>(
-              find.byKey(const ValueKey('director-new-operation')),
+              find.descendant(
+                of: find.byKey(const ValueKey('director-new-operation')),
+                matching: find.byType(TextButton),
+              ),
             )
             .onPressed,
         isNull,
@@ -105,7 +108,10 @@ void main() {
       expect(
         tester
             .widget<TextButton>(
-              find.byKey(const ValueKey('director-spend-limits')),
+              find.descendant(
+                of: find.byKey(const ValueKey('director-spend-limits')),
+                matching: find.byType(TextButton),
+              ),
             )
             .onPressed,
         isNull,

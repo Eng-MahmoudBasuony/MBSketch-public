@@ -2,9 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/app_info/data/app_info_repository.dart';
+import 'package:mbsketch/features/app_info/data/app_info_repository_impl.dart';
 import 'package:mbsketch/features/app_info/presentation/app_info/app_info_page.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:mbsketch/features/app_info/domain/app_info_snapshot.dart';
+import 'package:mbsketch/features/app_info/domain/app_version.dart';
+import 'package:mbsketch/features/app_info/domain/release_entry.dart';
+import 'package:mbsketch/features/app_info/presentation/release_history/release_history_page.dart';
 
 class _HistoryBundle extends CachingAssetBundle {
   _HistoryBundle(this.content);
@@ -12,7 +16,7 @@ class _HistoryBundle extends CachingAssetBundle {
 
   @override
   Future<String> loadString(String key, {bool cache = true}) async {
-    expect(key, AppInfoRepository.releaseHistoryAsset);
+    expect(key, AppInfoRepositoryImpl.releaseHistoryAsset);
     return content;
   }
 
@@ -47,11 +51,19 @@ Widget _app({
   locale: Locale(language),
   supportedLocales: const [Locale('en'), Locale('ar')],
   localizationsDelegates: GlobalMaterialLocalizations.delegates,
-  home: AppInfoPage(
-    releases: releases,
-    installedVersion: installed,
-    history: history,
-  ),
+  home: history
+      ? ReleaseHistoryPage(
+          info: AppInfoSnapshot(
+            releases: releases,
+            installedVersion: installed,
+          ),
+        )
+      : AppInfoPage(
+          info: AppInfoSnapshot(
+            releases: releases,
+            installedVersion: installed,
+          ),
+        ),
 );
 
 void main() {
@@ -60,7 +72,7 @@ void main() {
   test(
     'installed identity comes from package metadata independently of catalog',
     () async {
-      final repository = AppInfoRepository(
+      final repository = AppInfoRepositoryImpl(
         bundle: _HistoryBundle(
           '[{"version":"2.0.0","build":20,"en":["New"],"ar":["جديد"]}]',
         ),
@@ -87,7 +99,7 @@ void main() {
         _HistoryBundle('{"unexpected":true}'),
         _HistoryBundle('[{"version":"2.0.0","en":[3],"ar":["جديد"]}]'),
       ]) {
-        final repository = AppInfoRepository(
+        final repository = AppInfoRepositoryImpl(
           bundle: bundle,
           readPackageInfo: () async => PackageInfo(
             appName: 'MBSketch',
@@ -108,7 +120,7 @@ void main() {
   test(
     'unavailable package info never falls back to the newest catalog entry',
     () async {
-      final repository = AppInfoRepository(
+      final repository = AppInfoRepositoryImpl(
         bundle: _HistoryBundle('[]'),
         readPackageInfo: () =>
             Future.error(MissingPluginException('Unavailable metadata')),

@@ -5,6 +5,9 @@ import 'package:flutter/material.dart';
 import '../../../../l10n/app_strings.dart';
 import '../../../../app/lifecycle/application_exit_review.dart';
 import '../../application/video_workspace_files.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 enum _ExitChoice { save, discard }
 
@@ -85,25 +88,27 @@ class _VideoWorkspaceExitGuardState extends State<VideoWorkspaceExitGuard> {
       final busy = widget.files.state.choosing || owner.state.saving;
       final choice = await showDialog<_ExitChoice>(
         context: context,
-        builder: (context) => AlertDialog(
-          title: Text(context.l10n.unsavedChanges),
-          content: Text(context.l10n.saveVideoAnnotationDocumentBeforeLeaving),
+        builder: (context) => AppDialog.alert(
+          title: AppText(context.l10n.unsavedChanges),
+          content: AppText(
+            context.l10n.saveVideoAnnotationDocumentBeforeLeaving,
+          ),
           actions: [
-            TextButton(
+            AppButton.text(
               onPressed: () => Navigator.of(context).pop(),
-              child: Text(context.l10n.cancel),
+              child: AppText(context.l10n.cancel),
             ),
-            TextButton(
+            AppButton.text(
               onPressed: busy
                   ? null
                   : () => Navigator.of(context).pop(_ExitChoice.discard),
-              child: Text(context.l10n.discard),
+              child: AppText(context.l10n.discard),
             ),
-            FilledButton(
+            AppButton.primary(
               onPressed: busy
                   ? null
                   : () => Navigator.of(context).pop(_ExitChoice.save),
-              child: Text(context.l10n.save),
+              child: AppText(context.l10n.save),
             ),
           ],
         ),
@@ -128,7 +133,7 @@ class _VideoWorkspaceExitGuardState extends State<VideoWorkspaceExitGuard> {
               owner.state.error != null) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text(
+                content: AppText(
                   (success
                       ? context.l10n.newEditsStillUnsaved
                       : context

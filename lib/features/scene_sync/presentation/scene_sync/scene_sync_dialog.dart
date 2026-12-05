@@ -1,60 +1,25 @@
-import '../../../script_studio/data/studio_ai.dart';
-
-import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../editor/application/editor_cubit.dart';
-import '../../../scene_audio/presentation/audio_editor/scene_audio_cubit.dart';
-import '../../../../core/media/application/waveform_cubit.dart';
 import '../../../../core/document/domain/project.dart';
 import '../../../../core/media/audio_playback.dart';
-import '../../../../core/platform/file_picker_memory.dart';
+import '../../domain/sync_input_selection.dart';
 import '../../../../l10n/app_strings.dart';
 import '../../../scene_audio/presentation/audio_editor/widgets/audio_trim_editor.dart';
 import '../../../segment_preview/presentation/preview_range/widgets/project_plan_preview.dart';
-import '../../../output_variants/application/output_scene_snapshot.dart';
 import '../../application/scene_sync_cubit.dart';
 import '../../domain/sync_document.dart';
 import 'widgets/scene_sync_cue_card.dart';
-import '../../data/scene_linker.dart';
-import '../../data/speech_engine.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
+import '../../../design_system/presentation/fields/app_text_field.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
-Future<void> showSceneSynchronization(
-  BuildContext context, {
-  required EditorCubit editor,
-  required WaveformRepository waveforms,
-  required FilePickerMemory picker,
-}) async {
-  final source = editor.state.project;
-  final index = editor.state.sceneIndex;
-  final ai = await createStudioAi();
-  final speech = createSpeechTimingEngine();
-  final audio = AudioPlayback();
-  final draft = SceneSyncCubit(
-    editor: editor,
-    speech: speech,
-    linker: CodexSceneSpeechLinker(ai),
-    waveforms: waveforms,
-    snapshot: () => OutputSceneSnapshot(editor.artworks).capture(source, index),
-  );
-  try {
-    if (!context.mounted) return;
-    await showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      builder: (_) =>
-          SceneSyncDialog(cubit: draft, audio: audio, picker: picker),
-    );
-  } finally {
-    await draft.close();
-    await audio.dispose();
-    await speech.close();
-    await ai.close();
-  }
-}
+export '../../scene_sync_feature.dart' show showSceneSynchronization;
 
 /// Public view accepts borrowed dependencies for native and widget QA.
 class SceneSyncDialog extends StatefulWidget {
@@ -62,20 +27,17 @@ class SceneSyncDialog extends StatefulWidget {
     super.key,
     required this.cubit,
     required this.audio,
-    required this.picker,
+    required this.inputs,
   });
   final SceneSyncCubit cubit;
   final AudioPlayback audio;
-  final FilePickerMemory picker;
+  final SyncInputSelection inputs;
   @override
   State<SceneSyncDialog> createState() => _SceneSyncDialogState();
 }
 
 class _SceneSyncDialogState extends State<SceneSyncDialog> {
   late final script = TextEditingController(text: widget.cubit.state.script);
-  bool reviewed = false;
-  SyncSchedule? lastSchedule;
-  String? inputError;
   @override
   void initState() {
     super.initState();
@@ -88,47 +50,18 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
     super.dispose();
   }
 
-  Future<void> addAudio() async {
-    try {
-      final files = await widget.picker.pickFiles(
-        PickerLocation.audio,
-        extensions: ['mp3', 'wav', 'm4a', 'aac', 'ogg', 'flac'],
-      );
-      for (final f in files) {
-        if (!mounted) return;
-        await widget.cubit.addAudio(
-          SceneAudioFile(f.name, f.readAsBytes, size: await f.length()),
-        );
-      }
-    } catch (_) {
-      if (mounted) setState(() => inputError = 'Unable to import audio.');
-    }
-  }
+  Future<void> addAudio() => widget.cubit.importAudio(widget.inputs);
 
   Future<void> readScript() async {
-    try {
-      final file = await widget.picker.pickFile(
-        PickerLocation.script,
-        extensions: ['txt'],
-      );
-      if (file == null || !mounted) return;
-      if (await file.length() > 64000) {
-        throw const FormatException('Script is too large.');
-      }
-      final text = utf8.decode(await file.readAsBytes());
-      if (!mounted) return;
-      script.text = text;
-      widget.cubit.setInput(script: text);
-    } catch (_) {
-      if (mounted) setState(() => inputError = 'Could not read the script.');
-    }
+    final text = await widget.cubit.importScript(widget.inputs);
+    if (mounted && text != null) script.text = text;
   }
 
   Future<void> editAudio(SceneAudioClip clip) async {
     await showDialog<void>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const LText(AppString.editAudio),
+      builder: (ctx) => AppDialog.alert(
+        title: AppText(ctx.l10n.editAudio),
         content: SizedBox(
           width: 600,
           height: MediaQuery.sizeOf(ctx).height * .65,
@@ -136,10 +69,7 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
             source: clip,
             waveforms: widget.cubit.waveforms,
             onSave: (value) {
-              widget.cubit.setClips([
-                for (final c in widget.cubit.state.clips)
-                  c.id == clip.id ? c.copyWith(clip: value) : c,
-              ]);
+              widget.cubit.editAudio(clip.id, value);
               Navigator.pop(ctx);
             },
             onCancel: () => Navigator.pop(ctx),
@@ -155,14 +85,8 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
   ) => BlocBuilder<SceneSyncCubit, SceneSyncState>(
     bloc: widget.cubit,
     builder: (context, state) {
-      if (!identical(lastSchedule, state.schedule)) {
-        lastSchedule = state.schedule;
-        reviewed = false;
-      }
       final colors = Theme.of(context).colorScheme;
-      final error = !state.inputValid
-          ? 'Invalid synchronization input.'
-          : state.error ?? inputError;
+      final error = state.displayError;
       final transcript = state.transcript;
       final cues = state.schedule?.cues ?? const <SyncCue>[];
       Widget preview() => state.busy || state.preview == null
@@ -170,10 +94,10 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (state.busy) const CircularProgressIndicator(),
+                  if (state.busy) const AppProgressIndicator(),
                   Padding(
                     padding: const EdgeInsets.all(16),
-                    child: Text(
+                    child: AppText(
                       (state.busy
                           ? context.localizeMessage(state.stage)
                           : context
@@ -183,7 +107,7 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
                   ),
                   if (state.busy &&
                       state.stage == 'Downloading the local speech model')
-                    LinearProgressIndicator(value: state.progress),
+                    AppLinearProgressIndicator(value: state.progress),
                 ],
               ),
             )
@@ -212,28 +136,26 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
             );
       Widget controls() => ListView(
         children: [
-          Text(
-            widget.cubit.sourceScene.name,
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
+          AppText.title(widget.cubit.sourceScene.name),
           const SizedBox(height: 8),
-          const LText(
-            AppString
+          AppText(
+            context
+                .l10n
                 .narrationAnalyzedLocallySceneArtworkTextSentExistingScriptStudioConnectionSemantic,
           ),
           const SizedBox(height: 8),
           Row(
             children: [
               Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: state.busy ? null : addAudio,
+                child: AppButton.secondaryIcon(
+                  onPressed: state.interactionsBlocked ? null : addAudio,
                   icon: const Icon(Icons.audio_file_outlined),
-                  label: const LText(AppString.addNarration),
+                  label: AppText(context.l10n.addNarration),
                 ),
               ),
               const SizedBox(width: 8),
-              IconButton(
-                onPressed: state.busy ? null : readScript,
+              AppIconButton(
+                onPressed: state.interactionsBlocked ? null : readScript,
                 tooltip: context.l10n.importScript,
                 icon: const Icon(Icons.description_outlined),
               ),
@@ -242,24 +164,22 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
           for (final clip in state.clips)
             ListTile(
               dense: true,
-              title: Text(clip.clip.name),
-              subtitle: Text(
+              title: AppText(clip.clip.name),
+              subtitle: AppText(
                 context.l10n.secondsAbbreviationValue(
                   clip.duration.toStringAsFixed(2),
                 ),
               ),
-              onTap: state.busy ? null : () => editAudio(clip),
-              trailing: IconButton(
+              onTap: state.interactionsBlocked ? null : () => editAudio(clip),
+              trailing: AppIconButton(
                 tooltip: context.l10n.remove,
-                onPressed: state.busy
+                onPressed: state.interactionsBlocked
                     ? null
-                    : () => widget.cubit.setClips(
-                        state.clips.where((c) => c.id != clip.id).toList(),
-                      ),
+                    : () => widget.cubit.removeAudio(clip.id),
                 icon: const Icon(Icons.remove_circle_outline),
               ),
             ),
-          TextField(
+          AppTextField(
             controller: script,
             minLines: 3,
             maxLines: 6,
@@ -268,10 +188,7 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
               labelText: context.l10n.narrationScriptOptional,
               helperText: context.l10n.recordingTimingAuthority,
             ),
-            onChanged: (v) {
-              reviewed = false;
-              widget.cubit.setInput(script: v);
-            },
+            onChanged: (value) => widget.cubit.setInput(script: value),
           ),
           DropdownButtonFormField<String>(
             initialValue: state.language,
@@ -280,10 +197,10 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
               for (final value in ['auto', 'ar', 'en'])
                 DropdownMenuItem(
                   value: value,
-                  child: LText(switch (value) {
-                    'ar' => AppString.arabicLanguage,
-                    'en' => AppString.englishLanguage,
-                    _ => AppString.detectAutomatically,
+                  child: AppText(switch (value) {
+                    'ar' => context.l10n.arabicLanguage,
+                    'en' => context.l10n.englishLanguage,
+                    _ => context.l10n.detectAutomatically,
                   }),
                 ),
             ],
@@ -294,43 +211,46 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
           CheckboxListTile(
             contentPadding: EdgeInsets.zero,
             value: state.semanticOrder,
-            onChanged: state.busy
+            onChanged: state.interactionsBlocked
                 ? null
                 : (v) => widget.cubit.setPolicy(semanticOrder: v),
-            title: const LText(AppString.allowReviewedSemanticDrawingOrder),
-            subtitle: const LText(
-              AppString
+            title: AppText(context.l10n.allowReviewedSemanticDrawingOrder),
+            subtitle: AppText(
+              context
+                  .l10n
                   .drawingOrderAlsoChangesLayerCompositingReviewOverlappingArtwork,
             ),
           ),
           CheckboxListTile(
             contentPadding: EdgeInsets.zero,
             value: state.preserveExisting,
-            onChanged: state.busy
+            onChanged: state.interactionsBlocked
                 ? null
                 : (v) => widget.cubit.setPolicy(preserveExisting: v),
-            title: const LText(AppString.pinAllExistingElementTimings),
+            title: AppText(context.l10n.pinAllExistingElementTimings),
           ),
           if (!state.modelReady)
-            OutlinedButton.icon(
-              onPressed: state.busy ? null : widget.cubit.downloadModel,
+            AppButton.secondaryIcon(
+              onPressed: state.interactionsBlocked
+                  ? null
+                  : widget.cubit.downloadModel,
               icon: const Icon(Icons.download),
-              label: const LText(AppString.downloadLocalSpeechModel547Mb),
+              label: AppText(context.l10n.downloadLocalSpeechModel547Mb),
             ),
-          FilledButton.icon(
-            onPressed: state.busy || !state.modelReady
+          AppButton.primaryIcon(
+            onPressed: state.interactionsBlocked || !state.modelReady
                 ? null
                 : widget.cubit.analyze,
             icon: const Icon(Icons.auto_awesome),
-            label: const LText(AppString.analyzeSynchronize),
+            label: AppText(context.l10n.analyzeSynchronize),
           ),
           if (state.busy)
-            TextButton(
+            AppButton.text(
               onPressed: widget.cubit.cancel,
-              child: const LText(AppString.cancelAnalysis),
+              child: AppText(context.l10n.cancelAnalysis),
             ),
           if (transcript != null)
-            Text(
+            AppText(
               context.l10n
                   .newPenAccentsExistingMarksRetainedHandAppearsDuringDrawingUsingProject(
                     '${state.schedule?.cues.where((c) => c.isEmphasis && c.emphasis != SyncEmphasis.none).length ?? 0}',
@@ -338,7 +258,7 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
             ),
           if (transcript != null)
             ExpansionTile(
-              title: const LText(AppString.recognizedSpeechTiming),
+              title: AppText(context.l10n.recognizedSpeechTiming),
               children: [
                 SizedBox(
                   height: 180,
@@ -348,8 +268,8 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
                       final w = transcript.words[i];
                       return ListTile(
                         dense: true,
-                        title: Text('$i · ${w.text}'),
-                        subtitle: Text(
+                        title: AppText('$i · ${w.text}'),
+                        subtitle: AppText(
                           '${w.start.toStringAsFixed(2)}–${w.end.toStringAsFixed(2)} s · ${(w.confidence * 100).round()}%',
                         ),
                       );
@@ -360,27 +280,29 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
             ),
           if (cues.isNotEmpty) ...[
             const Divider(),
-            const LText(
-              AppString
+            AppText(
+              context
+                  .l10n
                   .selectElementsResynchronizeOnlyPartEditedValuesPinnedAutomatically,
             ),
             Row(
               children: [
                 Expanded(
-                  child: OutlinedButton(
-                    onPressed: state.busy
+                  child: AppButton.secondary(
+                    onPressed: state.interactionsBlocked
                         ? null
                         : () => widget.cubit.resynchronize(),
-                    child: const LText(AppString.resynchronizeScene),
+                    child: AppText(context.l10n.resynchronizeScene),
                   ),
                 ),
                 const SizedBox(width: 6),
                 Expanded(
-                  child: OutlinedButton(
-                    onPressed: state.busy || state.selected.isEmpty
+                  child: AppButton.secondary(
+                    onPressed:
+                        state.interactionsBlocked || state.selected.isEmpty
                         ? null
                         : () => widget.cubit.resynchronize(selectedOnly: true),
-                    child: const LText(AppString.resynchronizeSelection),
+                    child: AppText(context.l10n.resynchronizeSelection),
                   ),
                 ),
               ],
@@ -397,7 +319,7 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
                     '',
                 transcript: transcript!,
                 selected: state.selected.contains(cue.graphicId),
-                busy: state.busy,
+                busy: state.interactionsBlocked,
                 onSelect: (v) => widget.cubit.select(cue.graphicId, v),
                 onEdit: widget.cubit.editCue,
                 onFieldValidity: widget.cubit.setFieldValidity,
@@ -410,8 +332,8 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
           ],
         ],
       );
-      return AlertDialog(
-        title: const LText(AppString.synchronizeSceneNarration),
+      return AppDialog.alert(
+        title: AppText(context.l10n.synchronizeSceneNarration),
         content: SizedBox(
           width: 1260,
           height: MediaQuery.sizeOf(context).height * .78,
@@ -420,7 +342,7 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
               if (error != null)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
-                  child: Text(
+                  child: AppText(
                     context.localizeMessage(error),
                     style: TextStyle(color: colors.error),
                   ),
@@ -440,10 +362,10 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
                           length: 2,
                           child: Column(
                             children: [
-                              const TabBar(
+                              TabBar(
                                 tabs: [
-                                  Tab(child: LText(AppString.preview)),
-                                  Tab(child: LText(AppString.timing)),
+                                  Tab(child: AppText(context.l10n.preview)),
+                                  Tab(child: AppText(context.l10n.timing)),
                                 ],
                               ),
                               Expanded(
@@ -462,7 +384,7 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
                   child: ListView(
                     children: [
                       for (final issue in state.schedule!.issues)
-                        Text(
+                        AppText(
                           '${issue.blocking ? '⚠' : '•'} ${context.localizeMessage(issue.message)}${issue.cueId == null ? '' : ' · ${widget.cubit.sourceScene.graphics.where((g) => g.id == issue.cueId).firstOrNull?.name ?? issue.cueId}'}',
                           style: TextStyle(
                             color: issue.blocking
@@ -475,35 +397,31 @@ class _SceneSyncDialogState extends State<SceneSyncDialog> {
                 ),
               CheckboxListTile(
                 contentPadding: EdgeInsets.zero,
-                value: reviewed,
+                value: state.reviewed,
                 onChanged: state.canApply
-                    ? (v) => setState(() => reviewed = v ?? false)
+                    ? (value) => widget.cubit.setReviewed(value ?? false)
                     : null,
-                title: const LText(
-                  AppString.iReviewedNarrationTimingEmphasisPreview,
+                title: AppText(
+                  context.l10n.iReviewedNarrationTimingEmphasisPreview,
                 ),
               ),
             ],
           ),
         ),
         actions: [
-          TextButton(
+          AppButton.text(
             onPressed: () => Navigator.pop(context),
-            child: const LText(AppString.cancel),
+            child: AppText(context.l10n.cancel),
           ),
-          FilledButton(
-            onPressed: reviewed && state.canApply
+          AppButton.primary(
+            onPressed: state.canApplyReviewed
                 ? () {
-                    if (widget.cubit.apply()) {
+                    if (widget.cubit.applyReviewed()) {
                       Navigator.pop(context);
-                    } else {
-                      setState(
-                        () => inputError = 'The scene changed. Reopen synchronization to review the current scene.',
-                      );
                     }
                   }
                 : null,
-            child: const LText(AppString.apply),
+            child: AppText(context.l10n.apply),
           ),
         ],
       );

@@ -7,6 +7,9 @@ import '../../../../core/rendering/renderer.dart';
 import '../../../../l10n/app_strings.dart';
 import 'widgets/camera_frame_editor.dart';
 import '../../../design_system/presentation/settings/settings_form_fields.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 Future<CameraMove?> showCameraEffectDialog(
   BuildContext context, {
@@ -28,8 +31,8 @@ Future<CameraMove?> showCameraEffectDialog(
   final ok = await showDialog<bool>(
     context: context,
     builder: (ctx) => StatefulBuilder(
-      builder: (ctx, refresh) => AlertDialog(
-        title: const LText(AppString.cameraEffect),
+      builder: (ctx, refresh) => AppDialog.alert(
+        title: AppText(ctx.l10n.cameraEffect),
         content: SizedBox(
           width: 400,
           child: SingleChildScrollView(
@@ -42,7 +45,7 @@ Future<CameraMove?> showCameraEffectDialog(
                     ('End', 'End frame · drag to set focus'),
                   ]) ...[
                     if (prefix == 'End') const SizedBox(height: 12),
-                    LText.message(label),
+                    AppText(ctx.localizeMessage(label)),
                     CameraFrameEditor(
                       plan: plan,
                       renderer: renderer,
@@ -88,13 +91,13 @@ Future<CameraMove?> showCameraEffectDialog(
           ),
         ),
         actions: [
-          TextButton(
+          AppButton.text(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const LText(AppString.cancel),
+            child: AppText(ctx.l10n.cancel),
           ),
-          ElevatedButton(
+          AppButton.elevated(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const LText(AppString.apply),
+            child: AppText(ctx.l10n.apply),
           ),
         ],
       ),

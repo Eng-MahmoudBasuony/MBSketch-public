@@ -8,6 +8,10 @@ import '../drawing_palettes_panel.dart';
 import 'drawing_color_swatch.dart';
 
 import '../../../../../l10n/app_strings.dart';
+import '../../../../design_system/presentation/buttons/app_button.dart';
+import '../../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../../design_system/presentation/fields/app_text_field.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 /// Dialog edits a local draft; only Apply changes the drawing Cubit.
 class DrawingColorPicker extends StatefulWidget {
@@ -63,8 +67,8 @@ class _DrawingColorPickerState extends State<DrawingColorPicker> {
   }
 
   @override
-  Widget build(BuildContext context) => AlertDialog(
-    title: Text(context.l10n.customColor),
+  Widget build(BuildContext context) => AppDialog.alert(
+    title: AppText(context.l10n.customColor),
     content: SizedBox(
       width: 280,
       child: SingleChildScrollView(
@@ -84,7 +88,7 @@ class _DrawingColorPickerState extends State<DrawingColorPicker> {
                             Row(
                               children: [
                                 Expanded(
-                                  child: Text(context.l10n.recentColors),
+                                  child: AppText(context.l10n.recentColors),
                                 ),
                                 if (state.saveFailed)
                                   Tooltip(
@@ -197,7 +201,7 @@ class _DrawingColorPickerState extends State<DrawingColorPicker> {
               ),
             ),
             const SizedBox(height: 12),
-            Text(context.l10n.hue),
+            AppText(context.l10n.hue),
             Slider(
               key: const ValueKey('drawing-color-hue'),
               value: hsv.hue,
@@ -219,7 +223,7 @@ class _DrawingColorPickerState extends State<DrawingColorPicker> {
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: TextField(
+                  child: AppTextField(
                     controller: hex,
                     textDirection: TextDirection.ltr,
                     maxLength: 7,
@@ -250,15 +254,15 @@ class _DrawingColorPickerState extends State<DrawingColorPicker> {
       ),
     ),
     actions: [
-      TextButton(
+      AppButton.text(
         onPressed: () => Navigator.pop(context),
-        child: Text(context.l10n.cancel),
+        child: AppText(context.l10n.cancel),
       ),
-      FilledButton(
+      AppButton.primary(
         onPressed: () {
           if (readHex()) Navigator.pop(context, hsv.toColor().toARGB32());
         },
-        child: Text(context.l10n.apply),
+        child: AppText(context.l10n.apply),
       ),
     ],
   );

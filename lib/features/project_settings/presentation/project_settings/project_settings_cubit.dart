@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../editor/application/editor_cubit.dart';
@@ -20,6 +23,34 @@ class ProjectSettingsCubit extends Cubit<ProjectSettingsDraft> {
   final EditorCubit editor;
   final DoodleProject source;
   final int epoch;
+  bool _selectingCustomHand = false;
+
+  /// Selection is lazy so duplicate actions cannot start a second file picker.
+  /// The file remains a draft until the existing settings commit is accepted.
+  Future<void> importCustomHand(Future<Uint8List?> Function() select) async {
+    if (_selectingCustomHand ||
+        isClosed ||
+        editor.isClosed ||
+        epoch != editor.documentEpoch) {
+      return;
+    }
+    _selectingCustomHand = true;
+    final originalHand = state.settings.customHand;
+    try {
+      final bytes = await select();
+      if (bytes == null ||
+          isClosed ||
+          editor.isClosed ||
+          epoch != editor.documentEpoch ||
+          state.settings.customHand != originalHand) {
+        return;
+      }
+      settings(state.settings.copyWith(customHand: base64Encode(bytes)));
+    } finally {
+      _selectingCustomHand = false;
+    }
+  }
+
   void select(ProjectSettingsSection section) =>
       emit(state.copyWith(section: section));
   void title(String value) => emit(state.copyWith(title: value));

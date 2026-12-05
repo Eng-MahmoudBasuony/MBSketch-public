@@ -5,6 +5,8 @@ import '../../../../l10n/app_strings.dart';
 import '../../../timeline_view/presentation/timeline/timeline_time_label.dart';
 import '../../application/video_playback_cubit.dart';
 import 'video_playback_repaint.dart';
+import '../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 /// Painted progress follows every media tick; only readable text is throttled.
 /// A scrub is local UI state and issues one exact seek when the gesture ends.
@@ -90,12 +92,12 @@ class _VideoTransportState extends State<VideoTransport> {
           time.inMicroseconds / Duration.microsecondsPerSecond;
       return Row(
         children: [
-          IconButton(
+          AppIconButton(
             tooltip: context.l10n.previousVideoFrame,
             onPressed: ready ? () => step(-1) : null,
             icon: const Icon(Icons.skip_previous),
           ),
-          IconButton(
+          AppIconButton(
             tooltip: (state.phase == VideoPlaybackPhase.playing
                 ? context.l10n.pause
                 : context.l10n.play),
@@ -110,12 +112,12 @@ class _VideoTransportState extends State<VideoTransport> {
                   : Icons.play_arrow,
             ),
           ),
-          IconButton(
+          AppIconButton(
             tooltip: context.l10n.nextVideoFrame,
             onPressed: ready ? () => step(1) : null,
             icon: const Icon(Icons.skip_next),
           ),
-          Text(
+          AppText(
             '${timelineTimeLabel(seconds(position))} / ${timelineTimeLabel(seconds(state.source?.duration ?? Duration.zero))}',
           ),
           const SizedBox(width: 16),

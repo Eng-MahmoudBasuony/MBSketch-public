@@ -3,6 +3,7 @@ import 'support/arb_catalog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/library/data/built_in_templates.dart';
+import 'package:mbsketch/features/design_system/presentation/typography/app_text.dart';
 import 'package:mbsketch/features/library/presentation/library_manager/widgets/library_item_menu.dart';
 
 import 'library_sidebar_workflow_test.dart' show LibrarySidebarFixture;
@@ -30,7 +31,7 @@ void main() {
             final delegate = list.childrenDelegate as SliverChildListDelegate;
             return delegate.children
                 .whereType<ListTile>()
-                .map((tile) => (tile.title! as Text).data!)
+                .map((tile) => (tile.title! as AppText).data!)
                 .toList();
           }
 

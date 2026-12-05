@@ -4,13 +4,18 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../application/library_cubit.dart';
 import '../../../../core/rendering/library_graphic_validator.dart';
 import '../../../../l10n/app_strings.dart';
 import 'widgets/library_item_menu.dart';
 import '../../../image_elements/presentation/svg_guide/svg_guide_dialog.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/fields/app_text_field.dart';
+import '../../../design_system/presentation/images/app_image.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 class LibrarySearchState {
   const LibrarySearchState({this.query = '', this.limit = 20});
@@ -67,24 +72,24 @@ class LibraryManager extends StatelessWidget {
       if (!context.mounted) return;
       await showDialog<void>(
         context: context,
-        builder: (dialogContext) => AlertDialog(
-          title: Text(context.l10n.libraryCleanup),
+        builder: (dialogContext) => AppDialog.alert(
+          title: AppText(context.l10n.libraryCleanup),
           content: result.removed.isEmpty
-              ? Text(context.l10n.noInvalidGraphicsFound)
+              ? AppText(context.l10n.noInvalidGraphicsFound)
               : SizedBox(
                   width: 420,
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      AppText(
                         context.l10n.removedInvalidGraphics(
                           result.removed.length,
                         ),
                       ),
                       const SizedBox(height: 12),
                       for (final graphic in result.removed)
-                        Text(
+                        AppText(
                           graphic.name,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -93,9 +98,9 @@ class LibraryManager extends StatelessWidget {
                   ),
                 ),
           actions: [
-            TextButton(
+            AppButton.text(
               onPressed: () => Navigator.pop(dialogContext),
-              child: Text(context.l10n.close),
+              child: AppText(context.l10n.close),
             ),
           ],
         ),
@@ -106,7 +111,7 @@ class LibraryManager extends StatelessWidget {
   @override
   Widget build(BuildContext context) => BlocProvider(
     create: (_) => LibrarySearchCubit(),
-    child: Dialog(
+    child: AppDialog.surface(
       child: SizedBox(
         width: 840,
         height: 620,
@@ -118,12 +123,12 @@ class LibraryManager extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                    child: Text(
+                    child: AppText(
                       context.l10n.manageLibrary,
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                   ),
-                  IconButton(
+                  AppIconButton(
                     tooltip: context.l10n.close,
                     onPressed: () => Navigator.pop(context),
                     icon: const Icon(Icons.close),
@@ -131,14 +136,14 @@ class LibraryManager extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 8),
-              Text(
+              AppText(
                 context
                     .l10n
                     .libraryChangesDoNotRemoveGraphicsAlreadyPlacedScenes,
               ),
               const SizedBox(height: 16),
               Builder(
-                builder: (context) => TextField(
+                builder: (context) => AppTextField(
                   onChanged: (value) {
                     context.read<LibrarySearchCubit>().search(value);
                     if (library.supportsPaging) {
@@ -158,18 +163,18 @@ class LibraryManager extends StatelessWidget {
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    OutlinedButton.icon(
+                    AppButton.secondaryIcon(
                       onPressed: state.busy
                           ? null
                           : () => _run(context, onImport),
                       icon: const Icon(Icons.add_photo_alternate_outlined),
-                      label: Text(context.l10n.importSvg),
+                      label: AppText(context.l10n.importSvg),
                     ),
                     const SvgGuideButton(),
-                    OutlinedButton.icon(
+                    AppButton.secondaryIcon(
                       onPressed: state.busy ? null : () => _cleanup(context),
                       icon: const Icon(Icons.cleaning_services_outlined),
-                      label: Text(context.l10n.scanClean),
+                      label: AppText(context.l10n.scanClean),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: Theme.of(context).colorScheme.error,
                       ),
@@ -195,7 +200,7 @@ class LibraryManager extends StatelessWidget {
                               : matches.take(search.limit).toList();
                           if (graphics.isEmpty) {
                             return Center(
-                              child: Text(context.l10n.noSavedGraphicsFound),
+                              child: AppText(context.l10n.noSavedGraphicsFound),
                             );
                           }
                           return Column(
@@ -222,8 +227,10 @@ class LibraryManager extends StatelessWidget {
                                             Expanded(
                                               child: Center(
                                                 child: graphic.svg == null
-                                                    ? Text(graphic.text ?? '')
-                                                    : SvgPicture.string(
+                                                    ? AppText(
+                                                        graphic.text ?? '',
+                                                      )
+                                                    : AppImage.svgString(
                                                         graphic.svg!,
                                                         fit: BoxFit.contain,
                                                         errorBuilder:
@@ -241,7 +248,7 @@ class LibraryManager extends StatelessWidget {
                                             Row(
                                               children: [
                                                 Expanded(
-                                                  child: Text(
+                                                  child: AppText(
                                                     graphic.name,
                                                     maxLines: 2,
                                                     overflow:
@@ -280,7 +287,7 @@ class LibraryManager extends StatelessWidget {
                                   state.hasMoreGraphics)
                                 Padding(
                                   padding: const EdgeInsets.only(top: 8),
-                                  child: OutlinedButton.icon(
+                                  child: AppButton.secondaryIcon(
                                     onPressed: () {
                                       if (library.supportsPaging) {
                                         unawaited(library.loadMoreGraphics());
@@ -292,7 +299,9 @@ class LibraryManager extends StatelessWidget {
                                       }
                                     },
                                     icon: const Icon(Icons.expand_more),
-                                    label: Text(context.l10n.loadMoreGraphics),
+                                    label: AppText(
+                                      context.l10n.loadMoreGraphics,
+                                    ),
                                   ),
                                 ),
                             ],

@@ -10,6 +10,7 @@ import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/features/scene_sync/application/scene_sync_cubit.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_document.dart';
+import 'package:mbsketch/features/scene_sync/data/sync_input_picker.dart';
 import 'package:mbsketch/features/scene_sync/data/speech_engine_io.dart';
 import 'package:mbsketch/features/scene_sync/data/scene_linker.dart';
 import 'package:mbsketch/features/scene_sync/presentation/scene_sync/scene_sync_dialog.dart';
@@ -72,7 +73,7 @@ void main() {
               body: SceneSyncDialog(
                 cubit: draft,
                 audio: audio,
-                picker: FilePickerMemory(),
+                inputs: SyncInputPicker(FilePickerMemory()),
               ),
             ),
           ),

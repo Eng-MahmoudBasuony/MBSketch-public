@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../../core/document/domain/project.dart';
 import '../../../../../l10n/app_strings.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 class BrandControls extends StatelessWidget {
   const BrandControls({
@@ -17,9 +18,9 @@ class BrandControls extends StatelessWidget {
     children: [
       SwitchListTile.adaptive(
         contentPadding: EdgeInsets.zero,
-        title: const LText(AppString.showMyLogoSnapshots),
-        subtitle: const LText(
-          AppString.appliesSavedSnapshotsOnlyVideosDoNotIncludePersonalLogo,
+        title: AppText(context.l10n.showMyLogoSnapshots),
+        subtitle: AppText(
+          context.l10n.appliesSavedSnapshotsOnlyVideosDoNotIncludePersonalLogo,
         ),
         value: settings.showBrand,
         onChanged: (value) => onChanged(settings.copyWith(showBrand: value)),
@@ -36,7 +37,7 @@ class BrandControls extends StatelessWidget {
             }.entries)
               DropdownMenuItem(
                 value: entry.key,
-                child: LText.message(entry.value),
+                child: AppText(context.localizeMessage(entry.value)),
               ),
           ],
           onChanged: (value) {

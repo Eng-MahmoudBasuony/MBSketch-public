@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../../../l10n/app_strings.dart';
 import '../fields/numeric_field.dart';
+import '../buttons/app_icon_button.dart';
+import '../dialogs/app_dialog.dart';
+import '../typography/app_text.dart';
 
 class SettingsSection extends StatelessWidget {
   const SettingsSection(this.label, {super.key});
@@ -11,7 +14,7 @@ class SettingsSection extends StatelessWidget {
     padding: const EdgeInsets.only(top: 20, bottom: 12),
     child: Row(
       children: [
-        Text(
+        AppText(
           context.localizeMessage(label),
           style: Theme.of(context).textTheme.titleSmall
               ?.copyWith(fontWeight: FontWeight.w600),
@@ -44,7 +47,7 @@ class StrokeWidthField extends StatelessWidget {
         ),
       ),
       const SizedBox(width: 8),
-      IconButton.outlined(
+      AppIconButton.outlined(
         tooltip: context.l10n.decreaseStrokeWidth,
         onPressed: value > .1
             ? () => onChanged((value - .1).clamp(.1, double.infinity))
@@ -52,7 +55,7 @@ class StrokeWidthField extends StatelessWidget {
         icon: const Icon(Icons.remove_rounded),
       ),
       const SizedBox(width: 4),
-      IconButton.outlined(
+      AppIconButton.outlined(
         tooltip: context.l10n.increaseStrokeWidth,
         onPressed: () => onChanged(value + .1),
         icon: const Icon(Icons.add_rounded),
@@ -89,7 +92,7 @@ class SettingsDialog extends StatelessWidget {
           ),
         ),
       ),
-      child: AlertDialog(
+      child: AppDialog.alert(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
         titlePadding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
@@ -131,7 +134,7 @@ class SettingsAction extends StatelessWidget {
             vertical: 4,
           ),
           leading: Icon(icon, color: colors.primary),
-          title: Text(
+          title: AppText(
             label,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,

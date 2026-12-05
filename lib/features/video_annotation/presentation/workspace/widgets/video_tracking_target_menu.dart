@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../../l10n/app_strings.dart';
 import '../../../domain/video_annotation_document.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 /// Existing targets keep their document identity; choosing one only opens a
 /// temporary review. Analysis and document history belong to the review owner.
@@ -27,7 +28,7 @@ class VideoTrackingTargetMenu extends StatelessWidget {
       for (var index = 0; index < document.targets.length; index++)
         PopupMenuItem(
           value: document.targets[index].id,
-          child: Text('${context.l10n.trackingTarget} ${index + 1}'),
+          child: AppText('${context.l10n.trackingTarget} ${index + 1}'),
         ),
     ],
   );

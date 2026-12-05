@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../../../../l10n/app_strings.dart';
 import '../../../../design_system/presentation/fields/numeric_field.dart';
 import '../../../domain/sync_document.dart';
+import '../../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 class SceneSyncCueCard extends StatelessWidget {
   const SceneSyncCueCard({
@@ -57,13 +59,12 @@ class SceneSyncCueCard extends StatelessWidget {
               contentPadding: EdgeInsets.zero,
               value: selected,
               onChanged: busy ? null : (v) => onSelect(v ?? false),
-              title: Text(name),
-              subtitle: Text(
+              title: AppText(name),
+              subtitle: AppText(
                 cue.isEmphasis ? context.l10n.penEmphasis : phrase,
               ),
             ),
-            if (cue.reason.isNotEmpty)
-              Text(cue.reason, style: Theme.of(context).textTheme.bodySmall),
+            if (cue.reason.isNotEmpty) AppText.caption(cue.reason),
             Row(
               children: [
                 Expanded(
@@ -78,7 +79,7 @@ class SceneSyncCueCard extends StatelessWidget {
                         onEdit(cue.copyWith(start: v, pinStart: true)),
                   ),
                 ),
-                IconButton(
+                AppIconButton(
                   tooltip: context.l10n.pinStart,
                   onPressed: busy
                       ? null
@@ -97,7 +98,7 @@ class SceneSyncCueCard extends StatelessWidget {
                         onEdit(cue.copyWith(duration: v, pinDuration: true)),
                   ),
                 ),
-                IconButton(
+                AppIconButton(
                   tooltip: context.l10n.pinDuration,
                   onPressed: busy
                       ? null
@@ -121,12 +122,12 @@ class SceneSyncCueCard extends StatelessWidget {
                         for (final type in SyncEmphasis.values)
                           DropdownMenuItem(
                             value: type,
-                            child: LText(switch (type) {
-                              SyncEmphasis.none => AppString.noneLabel,
-                              SyncEmphasis.underline => AppString.underline,
-                              SyncEmphasis.ring => AppString.circle,
-                              SyncEmphasis.corners => AppString.cardCorners,
-                              SyncEmphasis.pointer => AppString.shortPointer,
+                            child: AppText(switch (type) {
+                              SyncEmphasis.none => context.l10n.noneLabel,
+                              SyncEmphasis.underline => context.l10n.underline,
+                              SyncEmphasis.ring => context.l10n.circle,
+                              SyncEmphasis.corners => context.l10n.cardCorners,
+                              SyncEmphasis.pointer => context.l10n.shortPointer,
                             }),
                           ),
                       ],
@@ -141,7 +142,7 @@ class SceneSyncCueCard extends StatelessWidget {
                             },
                     ),
                   ),
-                  IconButton(
+                  AppIconButton(
                     tooltip: context.l10n.pinEmphasis,
                     onPressed: busy
                         ? null

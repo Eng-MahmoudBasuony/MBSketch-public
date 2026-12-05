@@ -27,6 +27,10 @@ import 'video_workspace_view.dart';
 import '../audio_editor/video_audio_dialog.dart';
 import '../export/video_export_dialog.dart';
 import '../portable_copy/video_portable_copy_dialog.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 /// Route ownership transfers to this composition function. The page borrows the
 /// importer/session and backend factory; unmount happens before native teardown.
@@ -275,7 +279,9 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
       if (position == null) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(context.l10n.pauseVideoSuccessfullyBeforeExporting),
+            content: AppText(
+              context.l10n.pauseVideoSuccessfullyBeforeExporting,
+            ),
           ),
         );
         return;
@@ -302,7 +308,7 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
       if (insertionTime == null) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(
+            content: AppText(
               context.l10n.pauseVideoSuccessfullyBeforeEditingAudio,
             ),
           ),
@@ -349,7 +355,9 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(context.l10n.targetVideoChangedReopenTrackingReview),
+            content: AppText(
+              context.l10n.targetVideoChangedReopenTrackingReview,
+            ),
           ),
         );
       }
@@ -381,7 +389,7 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
 
   Widget _page(BuildContext context) => Scaffold(
     appBar: AppBar(
-      title: Text(context.l10n.videoAnnotation),
+      title: AppText(context.l10n.videoAnnotation),
       actions: [
         BlocSelector<
           VideoWorkspaceImportCubit,
@@ -392,7 +400,7 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
           selector: (state) => state.phase == VideoWorkspaceImportPhase.ready
               ? state.workspace
               : null,
-          builder: (context, session) => IconButton(
+          builder: (context, session) => AppIconButton(
             tooltip: context.l10n.drawingHand,
             onPressed:
                 session == null ||
@@ -411,7 +419,7 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
         if (widget.files?.access is VideoPortableCopyAccess)
           BlocBuilder<VideoWorkspaceFiles, VideoWorkspaceFilesState>(
             bloc: widget.files!,
-            builder: (context, state) => IconButton(
+            builder: (context, state) => AppIconButton(
               tooltip: context.l10n.savePortableCopy,
               onPressed:
                   state.save == null || state.choosing || copying || exporting
@@ -430,7 +438,7 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
             selector: (state) => state.phase == VideoWorkspaceImportPhase.ready
                 ? state.workspace
                 : null,
-            builder: (context, session) => IconButton(
+            builder: (context, session) => AppIconButton(
               tooltip: context.l10n.exportMp4,
               onPressed: session == null || exporting
                   ? null
@@ -474,14 +482,14 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
+                AppText(
                   context.l10n.importVideoPauseOnTargetThenDrawReviewTracking,
                 ),
                 const SizedBox(height: 16),
                 if (!idle) ...[
-                  const CircularProgressIndicator(),
+                  const AppProgressIndicator(),
                   const SizedBox(height: 12),
-                  Text(switch (state.phase) {
+                  AppText(switch (state.phase) {
                     VideoWorkspaceImportPhase.choosing =>
                       context.l10n.chooseVideoFile,
                     VideoWorkspaceImportPhase.inspecting =>
@@ -490,7 +498,7 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
                   }),
                 ],
                 if (state.phase == VideoWorkspaceImportPhase.failed)
-                  Text(
+                  AppText(
                     (state.cleanupError == null
                         ? context.l10n.videoCouldNotPrepared
                         : context.l10n.closeWorkspaceRetryImportingVideo),
@@ -499,12 +507,12 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
                     ),
                   ),
                 if (idle)
-                  FilledButton.icon(
+                  AppButton.primaryIcon(
                     onPressed: state.cleanupError == null
                         ? widget.files?.importVideo ?? widget.importer.choose
                         : null,
                     icon: const Icon(Icons.video_file_outlined),
-                    label: Text(context.l10n.importVideo),
+                    label: AppText(context.l10n.importVideo),
                   ),
                 if (idle && widget.files != null) ...[
                   const SizedBox(height: 12),
@@ -513,9 +521,9 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
                     builder: (context, files) => Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        if (files.choosing) const CircularProgressIndicator(),
+                        if (files.choosing) const AppProgressIndicator(),
                         if (files.error != null)
-                          Text(
+                          AppText(
                             (files.needsSource
                                 ? context
                                       .l10n
@@ -523,17 +531,17 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
                                 : context.l10n.videoDocumentCouldNotOpened),
                           ),
                         if (files.needsSource)
-                          FilledButton.icon(
+                          AppButton.primaryIcon(
                             onPressed: files.choosing
                                 ? null
                                 : widget.files!.relinkMissingSource,
                             icon: const Icon(Icons.link),
-                            label: Text(context.l10n.locateOriginalVideo),
+                            label: AppText(context.l10n.locateOriginalVideo),
                           ),
-                        OutlinedButton.icon(
+                        AppButton.secondaryIcon(
                           onPressed: files.choosing ? null : widget.files!.open,
                           icon: const Icon(Icons.folder_open),
-                          label: Text(
+                          label: AppText(
                             context.l10n.openVideoDocumentPortableFolder,
                           ),
                         ),

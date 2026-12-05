@@ -4,6 +4,7 @@ import '../../../../../core/document/domain/project.dart';
 import '../../../data/built_in_templates.dart';
 import '../../../../../l10n/app_strings.dart';
 import 'library_item_menu.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 /// Template-list presentation; application, persistence and history stay owned
 /// by the caller. Existing shared menus retain their local dialog ownership.
@@ -35,7 +36,7 @@ class LibraryTemplatesList extends StatelessWidget {
       ))
         ListTile(
           leading: const Icon(Icons.dashboard),
-          title: Text(context.localizeMessage(name)),
+          title: AppText(context.localizeMessage(name)),
           onTap: () => onAddBuiltIn(name),
         ),
       for (final template in templates.where(
@@ -43,7 +44,7 @@ class LibraryTemplatesList extends StatelessWidget {
       ))
         ListTile(
           leading: const Icon(Icons.bookmark),
-          title: Text(template.name),
+          title: AppText(template.name),
           onTap: () => onAddSaved(template),
           trailing: LibraryItemMenu(
             name: template.name,

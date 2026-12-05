@@ -10,6 +10,11 @@ import '../../../../l10n/app_strings.dart';
 import '../../../design_system/presentation/fields/numeric_field.dart';
 import 'widgets/audio_settings_content.dart';
 import 'widgets/audio_trim_editor.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 Future<void> showSceneAudioDialog(
   BuildContext context, {
@@ -140,8 +145,8 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
       final error = state.error ?? applyError;
       final trim = state.clips.where((c) => c.id == editing).firstOrNull;
       if (trim != null) {
-        return AlertDialog(
-          title: const LText(AppString.editAudio),
+        return AppDialog.alert(
+          title: AppText(context.l10n.editAudio),
           content: SizedBox(
             width: 640,
             height: MediaQuery.sizeOf(context).height * .65,
@@ -158,8 +163,8 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
           ),
         );
       }
-      return AlertDialog(
-        title: const LText(AppString.sceneAudioClips),
+      return AppDialog.alert(
+        title: AppText(context.l10n.sceneAudioClips),
         content: SizedBox(
           width: 640,
           child: Scrollbar(
@@ -170,30 +175,30 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const LText(
-                    AppString
+                  AppText(
+                    context
+                        .l10n
                         .addRecordingsReviewTheirOrderThenApplyOnceChangesRemainDraftUntil,
                   ),
-                  Text(
+                  AppText.caption(
                     context.l10n.upClipsMbPerScene(
                       maxSceneAudioClips,
                       maxSceneAudioBytes ~/ (1024 * 1024),
                     ),
-                    style: Theme.of(context).textTheme.bodySmall,
                   ),
                   SwitchListTile.adaptive(
-                    title: const LText(AppString.arrangeClipsConsecutively),
+                    title: AppText(context.l10n.arrangeClipsConsecutively),
                     value: state.sequential,
                     onChanged: state.busy ? null : widget.cubit.setSequential,
                   ),
-                  TextButton.icon(
+                  AppButton.textIcon(
                     onPressed: state.busy ? null : add,
                     icon: const Icon(Icons.add),
-                    label: const LText(AppString.addAudioClips),
+                    label: AppText(context.l10n.addAudioClips),
                   ),
                   if (state.clips.isEmpty && !state.busy)
-                    const LText(AppString.chooseOneMoreRecordingsAddScene),
-                  if (state.busy) const LinearProgressIndicator(),
+                    AppText(context.l10n.chooseOneMoreRecordingsAddScene),
+                  if (state.busy) const AppLinearProgressIndicator(),
                   ReorderableListView.builder(
                     buildDefaultDragHandles: false,
                     shrinkWrap: true,
@@ -213,11 +218,11 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
                             semanticLabel: context.l10n.reorderAudioClips,
                           ),
                         ),
-                        title: Text(c.clip.name),
+                        title: AppText(c.clip.name),
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            IconButton(
+                            AppIconButton(
                               tooltip: context.l10n.editAudio,
                               icon: const Icon(Icons.content_cut),
                               onPressed: state.busy || c.sourceDuration <= 0
@@ -227,12 +232,12 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
                                       editing = c.id;
                                     }),
                             ),
-                            IconButton(
+                            AppIconButton(
                               tooltip: context.l10n.replaceAudio,
                               icon: const Icon(Icons.swap_horiz),
                               onPressed: state.busy ? null : () => replace(c),
                             ),
-                            IconButton(
+                            AppIconButton(
                               tooltip: context.l10n.removeAudio,
                               icon: Icon(
                                 Icons.delete_outline,
@@ -242,7 +247,7 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
                             ),
                           ],
                         ),
-                        subtitle: Text(
+                        subtitle: AppText(
                           context.l10n.startsAtSDurationS(
                             c.start.toStringAsFixed(2),
                             c.duration.toStringAsFixed(2),
@@ -279,7 +284,7 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
                     ),
                   ],
                   if (state.failed.isNotEmpty)
-                    Text(
+                    AppText(
                       context.l10n.audioImportFailed(state.failed.join(', ')),
                     ),
                 ],
@@ -296,7 +301,7 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
               children: [
                 if (exceedsScene || extendHold)
                   CheckboxListTile(
-                    title: const LText(AppString.extendSceneHoldFitAudio),
+                    title: AppText(context.l10n.extendSceneHoldFitAudio),
                     value: extendHold,
                     onChanged: state.busy
                         ? null
@@ -308,7 +313,7 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
                 if (error != null || (exceedsScene && !extendHold))
                   SizedBox(
                     width: 640,
-                    child: Text(
+                    child: AppText(
                       error == null
                           ? context
                                 .l10n
@@ -323,11 +328,11 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
                   alignment: MainAxisAlignment.end,
                   spacing: 8,
                   children: [
-                    TextButton(
+                    AppButton.text(
                       onPressed: () => Navigator.pop(context),
-                      child: const LText(AppString.cancel),
+                      child: AppText(context.l10n.cancel),
                     ),
-                    FilledButton(
+                    AppButton.primary(
                       onPressed: state.busy || state.error != null
                           ? null
                           : () {
@@ -341,7 +346,7 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
                                 setState(() => applyError = error);
                               }
                             },
-                      child: const LText(AppString.apply),
+                      child: AppText(context.l10n.apply),
                     ),
                   ],
                 ),

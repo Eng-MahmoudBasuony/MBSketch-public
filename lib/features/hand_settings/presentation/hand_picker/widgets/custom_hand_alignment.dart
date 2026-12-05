@@ -7,6 +7,9 @@ import 'package:flutter/foundation.dart' show compute;
 import '../../../../../core/document/domain/custom_hand_placement.dart';
 import '../../../../../l10n/app_strings.dart';
 import '../../../../design_system/presentation/fields/numeric_field.dart';
+import '../../../../design_system/presentation/buttons/app_button.dart';
+import '../../../../design_system/presentation/images/app_image.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 /// Keeps the image bytes stable while calibration controls update the draft.
 /// This widget owns presentation resources only; the caller owns settings.
@@ -63,7 +66,7 @@ class _CustomHandAlignmentState extends State<CustomHandAlignment> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const LText(AppString.clickPenTipImageAlignItDrawing),
+        AppText(context.l10n.clickPenTipImageAlignItDrawing),
         const SizedBox(height: 8),
         if (bytes != null && aspect != null)
           SizedBox(
@@ -89,7 +92,7 @@ class _CustomHandAlignmentState extends State<CustomHandAlignment> {
                         child: Stack(
                           children: [
                             Positioned.fill(
-                              child: Image.memory(
+                              child: AppImage.memory(
                                 bytes!,
                                 fit: BoxFit.fill,
                                 errorBuilder: (_, _, _) =>
@@ -139,8 +142,8 @@ class _CustomHandAlignmentState extends State<CustomHandAlignment> {
         ),
         Row(
           children: [
-            const Expanded(child: LText(AppString.importedHandSize)),
-            Text('${(value.scale * 100).round()}%'),
+            Expanded(child: AppText(context.l10n.importedHandSize)),
+            AppText('${(value.scale * 100).round()}%'),
           ],
         ),
         Slider(
@@ -158,9 +161,9 @@ class _CustomHandAlignmentState extends State<CustomHandAlignment> {
         ),
         Align(
           alignment: AlignmentDirectional.centerEnd,
-          child: TextButton(
+          child: AppButton.text(
             onPressed: () => widget.onChanged(CustomHandPlacement.legacy),
-            child: const LText(AppString.resetHandAlignment),
+            child: AppText(context.l10n.resetHandAlignment),
           ),
         ),
       ],

@@ -4,6 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../l10n/app_strings.dart';
 import '../../../application/video_save_cubit.dart';
 import '../../../application/video_workspace_files.dart';
+import '../../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../../design_system/presentation/feedback/app_progress_indicator.dart';
 
 /// File controls subscribe only to file state, never to the media frame clock.
 class VideoFileActions extends StatelessWidget {
@@ -38,17 +40,17 @@ class VideoFileActions extends StatelessWidget {
                       padding: EdgeInsets.all(12),
                       child: SizedBox.square(
                         dimension: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
+                        child: AppProgressIndicator(strokeWidth: 2),
                       ),
                     ),
-                  IconButton(
+                  AppIconButton(
                     tooltip: (saved.dirty
                         ? context.l10n.saveUnsavedChanges
                         : context.l10n.save),
                     onPressed: busy ? null : files.save,
                     icon: Icon(saved.dirty ? Icons.save_outlined : Icons.save),
                   ),
-                  IconButton(
+                  AppIconButton(
                     tooltip: context.l10n.saveVideoDocumentAs,
                     onPressed: busy
                         ? null

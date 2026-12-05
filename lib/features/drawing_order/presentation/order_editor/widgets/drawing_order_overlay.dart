@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../../../l10n/app_strings.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 /// Presentation coordinates already projected by the editor's canvas transform.
 @immutable
@@ -56,7 +57,7 @@ class DrawingOrderOverlay extends StatelessWidget {
                       ),
                       child: Padding(
                         padding: _badgePadding,
-                        child: Text(
+                        child: AppText(
                           badge.order.toString(),
                           style: Theme.of(context).textTheme.labelLarge
                               ?.copyWith(

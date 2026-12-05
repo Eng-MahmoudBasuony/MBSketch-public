@@ -4,6 +4,8 @@ import '../../../../../l10n/app_strings.dart';
 import '../../../../design_system/presentation/fields/numeric_field.dart';
 import '../../../../design_system/presentation/settings/settings_widgets.dart';
 import 'audio_volume_control.dart';
+import '../../../../design_system/presentation/buttons/app_button.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 class AudioSettingsContent extends StatelessWidget {
   const AudioSettingsContent({
@@ -41,7 +43,7 @@ class AudioSettingsContent extends StatelessWidget {
         children: [
           if (onDrawingOnly != null)
             SwitchListTile.adaptive(
-              title: const LText(AppString.onlyWhileDrawing),
+              title: AppText(context.l10n.onlyWhileDrawing),
               value: drawingOnly,
               onChanged: onDrawingOnly,
             ),
@@ -56,7 +58,7 @@ class AudioSettingsContent extends StatelessWidget {
                 Icon(Icons.audio_file_outlined, color: colors.primary),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: Text(
+                  child: AppText(
                     name,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -80,7 +82,7 @@ class AudioSettingsContent extends StatelessWidget {
             onChanged: onEnd,
           ),
           const SizedBox(height: 8),
-          Text(
+          AppText(
             (valid
                 ? context.l10n.use0PlayEndAudio
                 : context.l10n.audioTrimEndMustFollowStart),
@@ -91,17 +93,17 @@ class AudioSettingsContent extends StatelessWidget {
           const SettingsSection('Audio volume'),
           AudioVolumeControl(volume: volume, onChanged: onVolume),
           if (onManageClips != null)
-            TextButton.icon(
+            AppButton.textIcon(
               onPressed: onManageClips,
               icon: const Icon(Icons.queue_music),
-              label: const LText(AppString.manageSceneAudioClips),
+              label: AppText(context.l10n.manageSceneAudioClips),
             ),
           const SizedBox(height: 12),
-          TextButton.icon(
+          AppButton.textIcon(
             onPressed: onRemove,
             style: TextButton.styleFrom(foregroundColor: colors.error),
             icon: const Icon(Icons.delete_outline_rounded, size: 20),
-            label: Text(context.l10n.removeAudio),
+            label: AppText(context.l10n.removeAudio),
           ),
         ],
       ),

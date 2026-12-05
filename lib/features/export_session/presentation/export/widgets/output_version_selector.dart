@@ -4,6 +4,8 @@ import '../../../../../core/document/domain/project.dart';
 import '../../../../../core/document/domain/output_variant.dart';
 import '../../../../output_variants/domain/output_composition.dart';
 import '../../../../../l10n/app_strings.dart';
+import '../../../../design_system/presentation/buttons/app_button.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 /// Displays output choices; document history and preparation remain with callers.
 class OutputVersionSelector extends StatelessWidget {
@@ -39,12 +41,12 @@ class OutputVersionSelector extends StatelessWidget {
         items: [
           DropdownMenuItem(
             value: '',
-            child: Text(ctx.l10n.originalComposition),
+            child: AppText(ctx.l10n.originalComposition),
           ),
           for (final v in project.outputVariants)
             DropdownMenuItem(
               value: v.id,
-              child: Text(
+              child: AppText(
                 '${v.name} · ${(v.sourceRevision == outputRevision(project) ? ctx.l10n.ready : ctx.l10n.needsUpdating)}',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -54,14 +56,14 @@ class OutputVersionSelector extends StatelessWidget {
         onChanged: onSelect,
       ),
       if (output != null)
-        TextButton.icon(
+        AppButton.textIcon(
           icon: const Icon(Icons.delete_outline),
-          label: const LText(AppString.removeOutputVersion),
+          label: AppText(ctx.l10n.removeOutputVersion),
           onPressed: onRemove,
         ),
       CheckboxListTile(
         contentPadding: EdgeInsets.zero,
-        title: const LText(AppString.exportMultipleVersions),
+        title: AppText(ctx.l10n.exportMultipleVersions),
         value: batch,
         onChanged: (v) => onBatch(v ?? false),
       ),
@@ -71,7 +73,7 @@ class OutputVersionSelector extends StatelessWidget {
           runSpacing: 6,
           children: [
             FilterChip(
-              label: const LText(AppString.original),
+              label: AppText(ctx.l10n.original),
               selected: batchIds.contains(''),
               onSelected: (v) => onBatchItem('', v),
             ),
@@ -79,7 +81,7 @@ class OutputVersionSelector extends StatelessWidget {
               (v) => v.sourceRevision == outputRevision(project),
             ))
               FilterChip(
-                label: Text(v.name),
+                label: AppText(v.name),
                 selected: batchIds.contains(v.id),
                 onSelected: (selected) => onBatchItem(v.id, selected),
               ),
@@ -87,12 +89,12 @@ class OutputVersionSelector extends StatelessWidget {
         ),
       Align(
         alignment: AlignmentDirectional.centerEnd,
-        child: TextButton.icon(
+        child: AppButton.textIcon(
           icon: const Icon(Icons.auto_awesome),
-          label: LText(
+          label: AppText(
             output == null
-                ? AppString.prepareAnotherSize
-                : AppString.reviewUpdateOutput,
+                ? ctx.l10n.prepareAnotherSize
+                : ctx.l10n.reviewUpdateOutput,
           ),
           onPressed: onPrepare,
         ),

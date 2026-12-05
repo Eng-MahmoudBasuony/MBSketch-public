@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../l10n/app_strings.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 const svgGuideSections = <(String, String)>[
   (
@@ -62,13 +65,13 @@ class SvgGuideButton extends StatelessWidget {
   const SvgGuideButton({super.key});
 
   @override
-  Widget build(BuildContext context) => TextButton.icon(
+  Widget build(BuildContext context) => AppButton.textIcon(
     onPressed: () => showDialog<void>(
       context: context,
       builder: (_) => const SvgGuideDialog(),
     ),
     icon: const Icon(Icons.help_outline, size: 18),
-    label: Text(context.l10n.svgDrawingGuide),
+    label: AppText(context.l10n.svgDrawingGuide),
   );
 }
 
@@ -99,8 +102,8 @@ class SvgGuideDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return AlertDialog(
-      title: Text(context.l10n.svgDrawingGuide),
+    return AppDialog.alert(
+      title: AppText(context.l10n.svgDrawingGuide),
       content: SizedBox(
         width: 640,
         child: SingleChildScrollView(
@@ -108,7 +111,7 @@ class SvgGuideDialog extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                AppText(
                   context.l10n.cleanPathsMakeBetterPenAnimation,
                   style: theme.textTheme.titleMedium,
                 ),
@@ -122,14 +125,14 @@ class SvgGuideDialog extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      AppText(
                         context.l10n.howColorsAppear,
                         style: theme.textTheme.titleSmall?.copyWith(
                           color: theme.colorScheme.onSecondaryContainer,
                         ),
                       ),
                       const SizedBox(height: 8),
-                      Text(
+                      AppText(
                         context.localizeMessage(svgGuideColorNote),
                         style: TextStyle(
                           color: theme.colorScheme.onSecondaryContainer,
@@ -140,12 +143,12 @@ class SvgGuideDialog extends StatelessWidget {
                 ),
                 for (final (title, body) in svgGuideSections) ...[
                   const SizedBox(height: 20),
-                  Text(
+                  AppText(
                     context.localizeMessage(title),
                     style: theme.textTheme.titleSmall,
                   ),
                   const SizedBox(height: 6),
-                  Text(context.localizeMessage(body)),
+                  AppText(context.localizeMessage(body)),
                 ],
               ],
             ),
@@ -153,19 +156,19 @@ class SvgGuideDialog extends StatelessWidget {
         ),
       ),
       actions: [
-        TextButton(
+        AppButton.text(
           onPressed: () => Navigator.pop(context),
-          child: Text(context.l10n.close),
+          child: AppText(context.l10n.close),
         ),
-        OutlinedButton.icon(
+        AppButton.secondaryIcon(
           onPressed: () => _copy(context),
           icon: const Icon(Icons.copy_outlined),
-          label: Text(context.l10n.copyGuide),
+          label: AppText(context.l10n.copyGuide),
         ),
-        FilledButton.icon(
+        AppButton.primaryIcon(
           onPressed: () => _copy(context, forAi: true),
           icon: const Icon(Icons.copy),
-          label: Text(context.l10n.copyAiPrompt),
+          label: AppText(context.l10n.copyAiPrompt),
         ),
       ],
     );

@@ -16,6 +16,10 @@ class SceneSyncState {
     this.stage = '',
     this.error,
     this.inputValid = true,
+    this.inputError,
+    this.selectingScript = false,
+    this.selectingAudio = false,
+    this.reviewed = false,
     this.semanticOrder = false,
     this.preserveExisting = false,
     this.modelReady = false,
@@ -33,11 +37,17 @@ class SceneSyncState {
   final Future<ProjectPlan>? preview;
   final bool busy, semanticOrder, preserveExisting, modelReady;
   final String? error;
-  final bool inputValid;
+  final bool inputValid, selectingScript, selectingAudio, reviewed;
+  final String? inputError;
+  bool get inputPending => selectingScript || selectingAudio;
+  bool get interactionsBlocked => busy || inputPending;
+  bool get canApplyReviewed => reviewed && canApply;
+  String? get displayError =>
+      !inputValid ? 'Invalid synchronization input.' : error ?? inputError;
   final double progress;
   final Set<String> selected;
   bool get canApply =>
-      !busy &&
+      !interactionsBlocked &&
       inputValid &&
       error == null &&
       scene != null &&
@@ -56,6 +66,11 @@ class SceneSyncState {
     String? stage,
     String? error,
     bool? inputValid,
+    String? inputError,
+    bool clearInputError = false,
+    bool? selectingScript,
+    bool? selectingAudio,
+    bool? reviewed,
     bool? semanticOrder,
     bool? preserveExisting,
     bool? modelReady,
@@ -76,6 +91,13 @@ class SceneSyncState {
     stage: stage ?? this.stage,
     error: error,
     inputValid: inputValid ?? this.inputValid,
+    inputError: clearInputError ? null : inputError ?? this.inputError,
+    selectingScript: selectingScript ?? this.selectingScript,
+    selectingAudio: selectingAudio ?? this.selectingAudio,
+    reviewed:
+        invalidate || (schedule != null && !identical(schedule, this.schedule))
+        ? false
+        : reviewed ?? this.reviewed,
     semanticOrder: semanticOrder ?? this.semanticOrder,
     preserveExisting: preserveExisting ?? this.preserveExisting,
     modelReady: modelReady ?? this.modelReady,

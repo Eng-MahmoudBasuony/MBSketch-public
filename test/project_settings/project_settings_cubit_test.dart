@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:typed_data';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/editor/application/editor_cubit.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
@@ -36,6 +39,63 @@ void main() {
     await draft.close();
     await editor.close();
     await art.dispose();
+  });
+  test(
+    'custom hand selection coalesces and stays temporary until apply',
+    () async {
+      final pending = Completer<Uint8List?>();
+      var selections = 0;
+      Future<Uint8List?> select() {
+        selections++;
+        return pending.future;
+      }
+
+      final first = draft.importCustomHand(select);
+      await draft.importCustomHand(select);
+      expect(selections, 1);
+      pending.complete(Uint8List.fromList([1, 2, 3]));
+      await first;
+      expect(draft.state.settings.customHand, 'AQID');
+      expect(editor.state.project.settings.customHand, 'approved');
+      expect(editor.canUndo, isFalse);
+      expect(draft.apply(), isTrue);
+      expect(editor.state.project.settings.customHand, 'AQID');
+      editor.undo();
+      expect(editor.state.project.settings.customHand, 'approved');
+    },
+  );
+  test(
+    'custom hand ignores stale selection and supports retry after failure',
+    () async {
+      final pending = Completer<Uint8List?>();
+      final first = draft.importCustomHand(() => pending.future);
+      draft.settings(draft.state.settings.copyWith(customHand: 'newer'));
+      pending.complete(Uint8List.fromList([1]));
+      await first;
+      expect(draft.state.settings.customHand, 'newer');
+      await expectLater(
+        draft.importCustomHand(() async => throw StateError('read failed')),
+        throwsStateError,
+      );
+      await draft.importCustomHand(() async => Uint8List.fromList([2]));
+      expect(draft.state.settings.customHand, 'Ag==');
+    },
+  );
+  test('custom hand ignores closed session and replaced document', () async {
+    final pending = Completer<Uint8List?>();
+    final first = draft.importCustomHand(() => pending.future);
+    editor.load(draft.source);
+    pending.complete(Uint8List.fromList([1]));
+    await first;
+    expect(draft.state.settings.customHand, 'approved');
+    await draft.close();
+    draft = ProjectSettingsCubit(editor);
+    final late = Completer<Uint8List?>();
+    final operation = draft.importCustomHand(() => late.future);
+    await draft.close();
+    late.complete(Uint8List.fromList([2]));
+    await operation;
+    expect(draft.state.settings.customHand, 'approved');
   });
   test('cancel is a temporary draft; unrelated editor edits survive', () {
     final initial = editor.state.project;

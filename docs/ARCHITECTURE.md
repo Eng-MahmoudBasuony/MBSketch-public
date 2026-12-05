@@ -82,6 +82,22 @@ or interaction draft. Headless owners such as `EditorCubit`, `DrawingCubit`,
 under a screen would make their ownership misleading. Same-library State parts
 keep existing type identity and private-member access.
 
+Feature-root entry points (`*_feature.dart`) explicitly compose platform/data
+adapters and their owning sessions. Existing presentation import paths may export
+these entries for compatibility. Presentation navigation retains routes, dialog
+results and context checks; business owners never receive `BuildContext`.
+Construction and cleanup use one lifetime boundary, including partial acquisition
+and route-construction failure. Borrowed editor/artwork services are not disposed.
+
+Views render prepared immutable data and send named intentions. AppInfo uses
+separate About and release-history pages over one installed-metadata snapshot;
+the archive stays lazy. Preview owners cache one plan per immutable draft and
+invalidate review on replacement. File selection is lazy so the owning Cubit can
+reject duplicate/stale requests before invoking a platform chooser. Controllers,
+focus, localization, theme, crop geometry and viewport-dependent layout stay in
+presentation. A bounded locale-dependent filter is also presentation, rather
+than a reason to create a new business layer.
+
 Shared preview and export still use the same `ProjectPlan`, `ArtworkStore` and
 `DoodleRenderer`. This reorganization does not introduce another renderer,
 persistence format, drawing sequence or Undo stack.
@@ -115,6 +131,12 @@ lib/
 │   │       ├── drawing_order_state.dart
 │   │       └── widgets/              # Only if screen-specific widgets need it
 │   ├── design_system/presentation/
+│   │   ├── typography/               # AppText roles, selectable text
+│   │   ├── buttons/                  # Material variants, loading, icon actions
+│   │   ├── fields/                   # Text/form fields and stable NumericField
+│   │   ├── images/                   # Explicit raster/SVG sources, borrowed raw images
+│   │   ├── dialogs/                  # Native dialog surfaces
+│   │   ├── feedback/                 # Progress and existing feedback
 │   │   ├── layout/                   # Responsive workspace policies
 │   │   ├── panels/                   # Reusable split interaction
 │   │   ├── settings/                 # Shared settings controls
@@ -151,6 +173,11 @@ policies. The split interaction owns focus, pointer and keyboard resizing; its
 editor adapter owns the existing timeline-height preference, limits and ordered
 persistence. Canvas/time coordinates remain LTR inside RTL application chrome.
 There is no additional Cubit or settings system for breakpoints.
+
+Common controls are custom Widgets composed over native Flutter Widgets;
+[shared UI components](architecture/shared-ui.md) documents their APIs and ownership.
+Resolve translation before rendering (`AppText(context.l10n.save)`); theme,
+localization, operation state and document rendering retain separate owners.
 
 ### Use cases
 
@@ -354,7 +381,7 @@ PNG archives and browser staging enforce a 256MB memory guard. Long projects are
 
 ## Localization and RTL
 
-English keys pass through `context.tr`; Arabic values live in `lib/l10n/app_strings.dart`. The UI uses Inter for Latin text and Tajawal for Arabic. Layout supports RTL/LTR, while canvas coordinates and timeline direction remain document/time coordinates and are not mirrored as text layout.
+English/Arabic wording lives in `lib/l10n/arb` and is generated with Flutter gen_l10n. Presentation uses `context.l10n`; existing dynamic application messages retain the generated compatibility boundary in `app_strings.dart`. The UI uses Inter for Latin text and Tajawal for Arabic. Layout supports RTL/LTR, while canvas coordinates and timeline direction remain document/time coordinates and are not mirrored as text layout.
 
 Every new widget should be tested with Arabic, English, narrow width and long labels.
 

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../l10n/app_strings.dart';
 import '../menus/app_menu.dart';
 import '../fields/numeric_field.dart';
+import '../typography/app_text.dart';
 
 Widget settingsNumberField(
   String label,
@@ -39,7 +40,7 @@ class SettingsIndexedChoice extends StatelessWidget {
         for (final (index, value) in values.indexed)
           DropdownMenuItem(
             value: index,
-            child: Text(
+            child: AppText(
               context.localizeMessage(value),
               overflow: TextOverflow.ellipsis,
             ),

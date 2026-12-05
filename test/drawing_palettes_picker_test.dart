@@ -89,7 +89,10 @@ void main() {
       expect(
         tester
             .widget<TextButton>(
-              find.byKey(const ValueKey('save-drawing-palette')),
+              find.descendant(
+                of: find.byKey(const ValueKey('save-drawing-palette')),
+                matching: find.byType(TextButton),
+              ),
             )
             .onPressed,
         isNull,
@@ -106,7 +109,10 @@ void main() {
       expect(
         tester
             .widget<TextButton>(
-              find.byKey(const ValueKey('save-drawing-palette')),
+              find.descendant(
+                of: find.byKey(const ValueKey('save-drawing-palette')),
+                matching: find.byType(TextButton),
+              ),
             )
             .onPressed,
         isNotNull,

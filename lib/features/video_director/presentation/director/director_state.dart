@@ -7,6 +7,7 @@ class DirectorState {
     this.loaded = false,
     this.stage = '',
     this.error = '',
+    this.mediaImportError = '',
     this.recordingName = '',
     this.transcript = '',
     this.speechReady = false,
@@ -21,7 +22,7 @@ class DirectorState {
   final DirectorSpendSnapshot spending;
   final DirectorSession session;
   final bool busy, loaded;
-  final String stage, error, recordingName, transcript;
+  final String stage, error, mediaImportError, recordingName, transcript;
   final bool speechReady;
   final DirectorIntent intent;
   final List<DirectorReference> references;
@@ -35,6 +36,7 @@ class DirectorState {
     bool? loaded,
     String? stage,
     String? error,
+    String? mediaImportError,
     String? recordingName,
     String? transcript,
     bool? speechReady,
@@ -51,6 +53,7 @@ class DirectorState {
     loaded: loaded ?? this.loaded,
     stage: stage ?? this.stage,
     error: error ?? this.error,
+    mediaImportError: mediaImportError ?? this.mediaImportError,
     recordingName: recordingName ?? this.recordingName,
     transcript: transcript ?? this.transcript,
     speechReady: speechReady ?? this.speechReady,

@@ -119,7 +119,10 @@ void main() {
             findsOneWidget,
           );
           final send = tester.widget<FilledButton>(
-            find.byKey(const ValueKey('director-send')),
+            find.descendant(
+              of: find.byKey(const ValueKey('director-send')),
+              matching: find.byType(FilledButton),
+            ),
           );
           expect(
             send.onPressed,
@@ -146,7 +149,12 @@ void main() {
           expect(editor.canUndo, false);
           expect(
             tester
-                .widget<TextField>(find.byKey(const ValueKey('director-input')))
+                .widget<TextField>(
+                  find.descendant(
+                    of: find.byKey(const ValueKey('director-input')),
+                    matching: find.byType(TextField),
+                  ),
+                )
                 .controller!
                 .text,
             'ناقش الفكرة فقط Hello',

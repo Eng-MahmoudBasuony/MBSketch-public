@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../l10n/app_strings.dart';
+import '../../../../design_system/presentation/buttons/app_button.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 /// The same commands adapt to the space above the layers without hiding them.
 class EditorToolsActions extends StatelessWidget {
@@ -23,30 +25,30 @@ class EditorToolsActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controls = [
-      ElevatedButton.icon(
+      AppButton.elevatedIcon(
         onPressed: onSave,
         icon: const Icon(Icons.save_outlined),
-        label: Text(context.l10n.save),
+        label: AppText(context.l10n.save),
       ),
-      OutlinedButton.icon(
+      AppButton.secondaryIcon(
         onPressed: onPreview,
         icon: const Icon(Icons.play_arrow),
-        label: Text(context.l10n.preview),
+        label: AppText(context.l10n.preview),
       ),
-      OutlinedButton.icon(
+      AppButton.secondaryIcon(
         onPressed: onExport,
         icon: const Icon(Icons.file_upload_outlined),
-        label: Text(context.l10n.exportLabel),
+        label: AppText(context.l10n.exportLabel),
       ),
-      OutlinedButton.icon(
+      AppButton.secondaryIcon(
         onPressed: onSceneSettings,
         icon: const Icon(Icons.settings_outlined),
-        label: Text(context.l10n.sceneSettings),
+        label: AppText(context.l10n.sceneSettings),
       ),
-      OutlinedButton.icon(
+      AppButton.secondaryIcon(
         onPressed: onProjectSettings,
         icon: const Icon(Icons.settings_outlined),
-        label: Text(context.l10n.projectSettings),
+        label: AppText(context.l10n.projectSettings),
       ),
     ];
     return Padding(

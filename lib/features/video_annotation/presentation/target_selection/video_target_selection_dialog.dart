@@ -14,6 +14,9 @@ import '../../domain/tracking_region.dart';
 import '../../domain/video_annotation_document.dart';
 import '../widgets/video_ink_viewport.dart';
 import '../widgets/video_dialog_viewport.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 /// Selects geometry on the exact paused image. Returning a draft does not commit
 /// a target: analysis/review still belongs to an independently owned session.
@@ -130,15 +133,15 @@ class _TargetSelectionDialogState extends State<_TargetSelectionDialog> {
     builder: (context, valid) =>
         BlocBuilder<VideoTargetSelectionCubit, VideoTargetSelectionState>(
           bloc: selection,
-          builder: (context, state) => AlertDialog(
-            title: Text(context.l10n.selectTrackingTarget),
+          builder: (context, state) => AppDialog.alert(
+            title: AppText(context.l10n.selectTrackingTarget),
             content: SizedBox(
               width: 800,
               child: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
+                    AppText(
                       context
                           .l10n
                           .drawBoxAroundTargetSetContentAreaExcludeFixedToolbars,
@@ -147,11 +150,11 @@ class _TargetSelectionDialogState extends State<_TargetSelectionDialog> {
                       segments: [
                         ButtonSegment(
                           value: VideoSelectionArea.target,
-                          label: Text(context.l10n.trackingTarget),
+                          label: AppText(context.l10n.trackingTarget),
                         ),
                         ButtonSegment(
                           value: VideoSelectionArea.viewport,
-                          label: Text(context.l10n.contentArea),
+                          label: AppText(context.l10n.contentArea),
                         ),
                       ],
                       selected: {state.area},
@@ -209,10 +212,13 @@ class _TargetSelectionDialogState extends State<_TargetSelectionDialog> {
                       ),
                     ),
                     if (stale)
-                      Text(context.l10n.annotationVideoChangedReopenProperties),
-                    if (!valid) Text(context.l10n.pauseOnSelectedFrameContinue),
+                      AppText(
+                        context.l10n.annotationVideoChangedReopenProperties,
+                      ),
+                    if (!valid)
+                      AppText(context.l10n.pauseOnSelectedFrameContinue),
                     if (state.error != null)
-                      Text(
+                      AppText(
                         switch (state.error!) {
                           VideoSelectionError.tooSmall =>
                             context.l10n.selectLargerTargetArea,
@@ -228,11 +234,11 @@ class _TargetSelectionDialogState extends State<_TargetSelectionDialog> {
               ),
             ),
             actions: [
-              TextButton(
+              AppButton.text(
                 onPressed: () => Navigator.of(context).pop(),
-                child: Text(context.l10n.cancel),
+                child: AppText(context.l10n.cancel),
               ),
-              FilledButton(
+              AppButton.primary(
                 onPressed:
                     valid &&
                         !stale &&
@@ -240,7 +246,7 @@ class _TargetSelectionDialogState extends State<_TargetSelectionDialog> {
                         state.error == null
                     ? confirm
                     : null,
-                child: Text(context.l10n.reviewTracking),
+                child: AppText(context.l10n.reviewTracking),
               ),
             ],
           ),

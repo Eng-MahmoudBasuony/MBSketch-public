@@ -4,6 +4,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/rendering/timeline.dart';
 import '../../../../l10n/app_strings.dart';
 import 'timeline_view_cubit.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 /// Controls only the temporal viewport. Playback controls remain editor-owned.
 class TimelinePanel extends StatefulWidget {
@@ -170,7 +173,7 @@ class _TimelinePanelState extends State<TimelinePanel> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         for (final (mode, title) in entries)
-                          TextButton(
+                          AppButton.text(
                             key: ValueKey('timeline-fit-${mode.name}'),
                             style: TextButton.styleFrom(
                               minimumSize: const Size(118, 36),
@@ -187,7 +190,7 @@ class _TimelinePanelState extends State<TimelinePanel> {
                             onPressed: enabled(mode)
                                 ? () => _choose(mode)
                                 : null,
-                            child: Text(title),
+                            child: AppText(title),
                           ),
                       ],
                     ),
@@ -201,7 +204,7 @@ class _TimelinePanelState extends State<TimelinePanel> {
                           value: mode,
                           checked: active == mode,
                           enabled: enabled(mode),
-                          child: Text(title),
+                          child: AppText(title),
                         ),
                     ],
                     child: Padding(
@@ -209,7 +212,7 @@ class _TimelinePanelState extends State<TimelinePanel> {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text(
+                          AppText(
                             entries
                                     .where((e) => e.$1 == active)
                                     .firstOrNull
@@ -225,7 +228,7 @@ class _TimelinePanelState extends State<TimelinePanel> {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     spacing: 8,
                     children: [
-                      OutlinedButton.icon(
+                      AppButton.secondaryIcon(
                         onPressed: () {
                           final time = widget.currentTime();
                           if (time < state.start || time > state.end) {
@@ -233,24 +236,24 @@ class _TimelinePanelState extends State<TimelinePanel> {
                           }
                         },
                         icon: const Icon(Icons.my_location, size: 18),
-                        label: Text(context.l10n.showPlayhead),
+                        label: AppText(context.l10n.showPlayhead),
                       ),
                       Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          IconButton(
+                          AppIconButton(
                             tooltip: context.l10n.timelineZoomOut,
                             onPressed: () => _zoom(1.25),
                             icon: const Icon(Icons.remove),
                           ),
                           Tooltip(
                             message: context.l10n.visibleTime,
-                            child: Text(
+                            child: AppText(
                               '${context.l10n.displayedPeriod}: \u2066${state.span.toStringAsFixed(1)}\u2069 ${context.l10n.secondsUnit}',
                               style: Theme.of(context).textTheme.labelMedium,
                             ),
                           ),
-                          IconButton(
+                          AppIconButton(
                             tooltip: context.l10n.timelineZoom,
                             onPressed: () => _zoom(.8),
                             icon: const Icon(Icons.add),
@@ -273,16 +276,13 @@ class _TimelinePanelState extends State<TimelinePanel> {
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: 12,
                                     ),
-                                    child: Text(
+                                    child: AppText.label(
                                       context.l10n.displayPlaybackRange,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .labelLarge,
                                     ),
                                   ),
                                   fits,
                                 ],
-                                IconButton(
+                                AppIconButton(
                                   tooltip: context.l10n.addSceneMenuAction,
                                   onPressed: widget.onAdd,
                                   icon: const Icon(Icons.add_box_outlined),
@@ -293,7 +293,7 @@ class _TimelinePanelState extends State<TimelinePanel> {
                               Row(
                                 children: [
                                   Expanded(
-                                    child: Text(
+                                    child: AppText(
                                       context.l10n.displayPlaybackRange,
                                       style: Theme.of(context)
                                           .textTheme

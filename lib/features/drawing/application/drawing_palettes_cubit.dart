@@ -27,6 +27,15 @@ class DrawingPalettesState {
 
 enum PaletteSaveResult { saved, unavailable, invalid, duplicate, full }
 
+enum PaletteNameIssue { invalid, duplicate, unavailable, full }
+
+class PaletteNameValidation {
+  const PaletteNameValidation(this.name, [this.issue]);
+  final String name;
+  final PaletteNameIssue? issue;
+  bool get valid => issue == null;
+}
+
 /// Editing waits for loading, so unread stored palettes cannot be overwritten.
 /// Writes are serialized with only one latest bounded snapshot pending.
 class DrawingPalettesCubit extends Cubit<DrawingPalettesState> {
@@ -75,6 +84,28 @@ class DrawingPalettesCubit extends Cubit<DrawingPalettesState> {
     } else if (state.saveFailed) {
       _save();
     }
+  }
+
+  /// Checks an uncommitted dialog name without adding a palette or writing.
+  /// Name/duplicate errors retain their precedence over a temporarily disabled
+  /// catalog, matching the existing editor's validation behavior.
+  PaletteNameValidation validateName(String input) {
+    final name = input.trim();
+    if (!DrawingPalette.validName(name)) {
+      return PaletteNameValidation(name, PaletteNameIssue.invalid);
+    }
+    if (state.palettes.any(
+      (palette) => palette.name.toLowerCase() == name.toLowerCase(),
+    )) {
+      return PaletteNameValidation(name, PaletteNameIssue.duplicate);
+    }
+    if (!editable) {
+      return PaletteNameValidation(name, PaletteNameIssue.unavailable);
+    }
+    if (state.palettes.length >= limit) {
+      return PaletteNameValidation(name, PaletteNameIssue.full);
+    }
+    return PaletteNameValidation(name);
   }
 
   PaletteSaveResult save(String name, Iterable<int> colors) {

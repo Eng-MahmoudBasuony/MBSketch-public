@@ -7,6 +7,9 @@ import '../../../domain/drawing_stroke.dart';
 import '../../../domain/drawing_tool_catalog.dart';
 import 'drawing_preset_picker.dart';
 import '../../drawing_palette/widgets/drawing_color_picker.dart';
+import '../../../../design_system/presentation/buttons/app_button.dart';
+import '../../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 export '../../../domain/drawing_tool_catalog.dart' show drawingToolLabel;
 
@@ -48,7 +51,7 @@ class DrawingToolbar extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               for (final tool in DrawingToolCatalog.basicTools)
-                IconButton(
+                AppIconButton(
                   tooltip: context.localizeMessage(drawingToolLabel(tool)),
                   isSelected: state.tool == tool && !state.moveOnly,
                   style: _toolButtonStyle(context),
@@ -69,7 +72,7 @@ class DrawingToolbar extends StatelessWidget {
                 const _ToolbarDivider(),
                 Tooltip(
                   message: context.l10n.dragSelectedElementsWithoutResizing,
-                  child: TextButton.icon(
+                  child: AppButton.textIcon(
                     key: const ValueKey('move-selection-only'),
                     style: TextButton.styleFrom(
                       backgroundColor: state.moveOnly
@@ -84,10 +87,10 @@ class DrawingToolbar extends StatelessWidget {
                       moveOnly: !cubit.state.moveOnly,
                     ),
                     icon: const Icon(Icons.open_with, size: 20),
-                    label: Text(context.l10n.moveOnly),
+                    label: AppText(context.l10n.moveOnly),
                   ),
                 ),
-                IconButton(
+                AppIconButton(
                   key: const ValueKey('delete-drawing-selection'),
                   tooltip: context.l10n.deleteSelectedElements,
                   onPressed: onDeleteSelection,
@@ -97,7 +100,7 @@ class DrawingToolbar extends StatelessWidget {
               if (onFocusElement != null || onPreviewSelection != null)
                 const _ToolbarDivider(),
               if (onFocusElement != null)
-                IconButton(
+                AppIconButton(
                   key: const ValueKey('focus-element-action'),
                   tooltip:
                       '${context.l10n.focusOnSelection} · ${context.l10n.savedCameraEffect}',
@@ -106,7 +109,7 @@ class DrawingToolbar extends StatelessWidget {
                   icon: const Icon(Icons.center_focus_strong),
                 ),
               if (onPreviewSelection != null)
-                IconButton(
+                AppIconButton(
                   key: const ValueKey('preview-selection-action'),
                   tooltip:
                       '${context.l10n.previewSelectedSegment} · ${context.l10n.temporaryPlaybackAudio}',
@@ -116,10 +119,10 @@ class DrawingToolbar extends StatelessWidget {
                 ),
               if (onEditShape != null) ...[
                 const _ToolbarDivider(),
-                TextButton.icon(
+                AppButton.textIcon(
                   onPressed: onEditShape,
                   icon: const Icon(Icons.tune),
-                  label: Text(context.l10n.editShape),
+                  label: AppText(context.l10n.editShape),
                 ),
               ],
               ...[
@@ -131,7 +134,7 @@ class DrawingToolbar extends StatelessWidget {
                   0xff2e7d32,
                   0xffef6c00,
                 ])
-                  IconButton(
+                  AppIconButton(
                     tooltip:
                         '${context.l10n.drawingColor} #${(color & 0xffffff).toRadixString(16)}',
                     isSelected: state.style.color == color,
@@ -149,7 +152,7 @@ class DrawingToolbar extends StatelessWidget {
                       size: 20,
                     ),
                   ),
-                IconButton(
+                AppIconButton(
                   tooltip: context.l10n.customColor,
                   style: _toolButtonStyle(context),
                   icon: Stack(
@@ -201,7 +204,7 @@ class DrawingToolbar extends StatelessWidget {
                       for (final width in [2.0, 4.0, 8.0, 12.0])
                         DropdownMenuItem(
                           value: width,
-                          child: Text('${width.toInt()}'),
+                          child: AppText('${width.toInt()}'),
                         ),
                     ],
                     onChanged: (v) {
@@ -213,7 +216,7 @@ class DrawingToolbar extends StatelessWidget {
                     },
                   ),
                 ),
-                IconButton(
+                AppIconButton(
                   tooltip: context.l10n.finishDrawing,
                   style: _toolButtonStyle(context),
                   icon: const Icon(Icons.check),

@@ -8,6 +8,9 @@ import '../../../../../core/rendering/artwork.dart';
 import '../../../../../core/rendering/renderer.dart';
 import '../../../../../core/rendering/timeline.dart';
 import '../../../../../l10n/app_strings.dart';
+import '../../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../../design_system/presentation/feedback/app_progress_indicator.dart';
+import '../../../../design_system/presentation/typography/app_text.dart';
 
 /// Borrows a prepared plan and artwork store; owns only the visual playback clock.
 class ProjectPlanPreview extends StatefulWidget {
@@ -98,10 +101,10 @@ class _ProjectPlanPreviewState extends State<ProjectPlanPreview>
     future: widget.plan,
     builder: (context, snapshot) {
       if (snapshot.hasError) {
-        return Text(context.l10n.couldNotPreviewSceneTryRevisingDrawings);
+        return AppText(context.l10n.couldNotPreviewSceneTryRevisingDrawings);
       }
       final plan = snapshot.data;
-      if (plan == null) return const Center(child: CircularProgressIndicator());
+      if (plan == null) return const Center(child: AppProgressIndicator());
       return AnimatedBuilder(
         animation: controller,
         builder: (context, _) => Column(
@@ -121,7 +124,7 @@ class _ProjectPlanPreviewState extends State<ProjectPlanPreview>
             ),
             Row(
               children: [
-                IconButton(
+                AppIconButton(
                   tooltip: (controller.isAnimating
                       ? context.l10n.pausePreview
                       : context.l10n.previewDrawing),
@@ -144,7 +147,7 @@ class _ProjectPlanPreviewState extends State<ProjectPlanPreview>
                     },
                   ),
                 ),
-                Text(
+                AppText(
                   context.l10n.secondsAbbreviationValue(
                     (controller.value * plan.duration).toStringAsFixed(1),
                   ),

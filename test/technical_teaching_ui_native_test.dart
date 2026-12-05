@@ -596,7 +596,10 @@ void main({bool nativeHost = false}) {
         await tester.pump();
         final button = find.byKey(const ValueKey('director-automatic'));
         final input = tester.widget<TextField>(
-          find.byKey(const ValueKey('director-input')),
+          find.descendant(
+            of: find.byKey(const ValueKey('director-input')),
+            matching: find.byType(TextField),
+          ),
         );
         final state = {
           'action': action,
@@ -817,7 +820,12 @@ void main({bool nativeHost = false}) {
         expect(picker.calls, 1);
         expect(
           tester
-              .widget<TextField>(find.byKey(const ValueKey('director-input')))
+              .widget<TextField>(
+                find.descendant(
+                  of: find.byKey(const ValueKey('director-input')),
+                  matching: find.byType(TextField),
+                ),
+              )
               .controller!
               .text,
           isEmpty,
@@ -829,7 +837,10 @@ void main({bool nativeHost = false}) {
         expect(
           tester
               .widget<OutlinedButton>(
-                find.byKey(const ValueKey('director-automatic')),
+                find.descendant(
+                  of: find.byKey(const ValueKey('director-automatic')),
+                  matching: find.byType(OutlinedButton),
+                ),
               )
               .onPressed,
           isNotNull,

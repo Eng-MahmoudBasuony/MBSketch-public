@@ -15,6 +15,10 @@ import 'widgets/layer_inspector.dart';
 import '../layer_move/layer_move_dialog.dart';
 import 'widgets/layer_controls_theme.dart';
 import 'widgets/layer_selection_row.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../design_system/presentation/fields/app_text_field.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 /// Composition boundary for borrowed editor/artwork/reveal dependencies.
 /// Owns only its input controller and layout; no project mutation or planning in
@@ -188,7 +192,7 @@ class LayersWorkspaceState extends State<LayersWorkspace> {
                         textDirection: TextDirection.ltr,
                         children: [
                           Expanded(
-                            child: Text(
+                            child: AppText(
                               '${context.l10n.layers} (${s.scene.graphics.length})',
                               textAlign: TextAlign.left,
                               style: theme.textTheme.titleSmall?.copyWith(
@@ -210,11 +214,13 @@ class LayersWorkspaceState extends State<LayersWorkspace> {
                               itemBuilder: (_) => [
                                 PopupMenuItem(
                                   value: LayerFilter.all,
-                                  child: Text(context.l10n.allLayers),
+                                  child: AppText(context.l10n.allLayers),
                                 ),
                                 PopupMenuItem(
                                   value: LayerFilter.selection,
-                                  child: Text(context.l10n.selectedLayersOnly),
+                                  child: AppText(
+                                    context.l10n.selectedLayersOnly,
+                                  ),
                                 ),
                               ],
                             ),
@@ -226,7 +232,7 @@ class LayersWorkspaceState extends State<LayersWorkspace> {
                       padding: const EdgeInsets.symmetric(horizontal: 10),
                       child: SizedBox(
                         height: 30,
-                        child: TextField(
+                        child: AppTextField(
                           controller: search,
                           onChanged: panel.search,
                           style: theme.textTheme.bodySmall,
@@ -244,7 +250,7 @@ class LayersWorkspaceState extends State<LayersWorkspace> {
                     ),
                     Padding(
                       padding: const EdgeInsets.fromLTRB(10, 4, 10, 4),
-                      child: Text(
+                      child: AppText(
                         (navigation.query.isEmpty && !navigation.selectionOnly
                             ? context.l10n.topLayersDrawLast
                             : context.l10n.clearFiltersDragLayers),
@@ -263,7 +269,7 @@ class LayersWorkspaceState extends State<LayersWorkspace> {
                         textDirection: TextDirection.ltr,
                         children: [
                           Expanded(
-                            child: OutlinedButton.icon(
+                            child: AppButton.secondaryIcon(
                               onPressed: selected
                                   ? () => showLayerMoveDialog(
                                       context,
@@ -271,7 +277,7 @@ class LayersWorkspaceState extends State<LayersWorkspace> {
                                     )
                                   : null,
                               icon: const Icon(Icons.open_with, size: 16),
-                              label: Text(
+                              label: AppText(
                                 context.l10n.moveSelection,
                                 style: theme.textTheme.labelSmall,
                               ),
@@ -314,15 +320,15 @@ class LayersWorkspaceState extends State<LayersWorkspace> {
                                 ))
                                   PopupMenuItem(
                                     value: 'ungroup',
-                                    child: Text(context.l10n.ungroup),
+                                    child: AppText(context.l10n.ungroup),
                                   ),
                                 PopupMenuItem(
                                   value: 'left',
-                                  child: Text(context.l10n.alignLeft),
+                                  child: AppText(context.l10n.alignLeft),
                                 ),
                                 PopupMenuItem(
                                   value: 'center',
-                                  child: Text(context.l10n.alignCenter),
+                                  child: AppText(context.l10n.alignCenter),
                                 ),
                               ],
                             ),
@@ -377,7 +383,7 @@ class LayersWorkspaceState extends State<LayersWorkspace> {
     String label,
     IconData icon,
     VoidCallback? action,
-  ) => IconButton(
+  ) => AppIconButton(
     tooltip: context.localizeMessage(label),
     visualDensity: VisualDensity.compact,
     constraints: const BoxConstraints(minWidth: 28, minHeight: 32),

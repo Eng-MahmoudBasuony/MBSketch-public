@@ -11,6 +11,11 @@ import 'video_audio_draft_cubit.dart';
 import 'video_narration_leveling.dart';
 import '../../../audio_leveling/presentation/audio_leveling/audio_leveling_dialog.dart';
 import '../../application/video_document_cubit.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 Future<void> showVideoAudioDialog(
   BuildContext context, {
@@ -110,8 +115,8 @@ class _VideoAudioDialogState extends State<_VideoAudioDialog> {
           .firstOrNull;
       final busy = picking || state.busy;
       if (selected != null) {
-        return AlertDialog(
-          title: const LText(AppString.editAudio),
+        return AppDialog.alert(
+          title: AppText(context.l10n.editAudio),
           content: SizedBox(
             width: 640,
             height: MediaQuery.sizeOf(context).height * .65,
@@ -136,14 +141,14 @@ class _VideoAudioDialogState extends State<_VideoAudioDialog> {
         );
       }
       final error = localError ?? state.error;
-      return AlertDialog(
-        title: const LText(AppString.videoAudio),
+      return AppDialog.alert(
+        title: AppText(context.l10n.videoAudio),
         content: SizedBox(
           width: 640,
           height: MediaQuery.sizeOf(context).height * .6,
           child: ListView(
             children: [
-              const LText(AppString.originalVideoAudio),
+              AppText(context.l10n.originalVideoAudio),
               AudioVolumeControl(
                 volume: state.originalVolume,
                 onChanged: busy || !widget.draft.original.source.hasAudio
@@ -151,20 +156,20 @@ class _VideoAudioDialogState extends State<_VideoAudioDialog> {
                     : (value) => intent(() => widget.draft.volume(value)),
               ),
               if (!widget.draft.original.source.hasAudio)
-                const LText(AppString.videoHasNoOriginalAudio),
+                AppText(context.l10n.videoHasNoOriginalAudio),
               const Divider(),
-              FilledButton.tonalIcon(
+              AppButton.tonalIcon(
                 onPressed: busy ? null : add,
                 icon: const Icon(Icons.audio_file_outlined),
-                label: const LText(AppString.addAudio),
+                label: AppText(context.l10n.addAudio),
               ),
               if (supportsLoudnessLeveling)
-                OutlinedButton.icon(
+                AppButton.secondaryIcon(
                   onPressed: busy || state.audio.isEmpty ? null : level,
                   icon: const Icon(Icons.equalizer),
-                  label: const LText(AppString.unifyNarrationLoudness),
+                  label: AppText(context.l10n.unifyNarrationLoudness),
                 ),
-              if (busy) const LinearProgressIndicator(),
+              if (busy) const AppLinearProgressIndicator(),
               for (final audio in state.audio)
                 Card(
                   key: ValueKey(audio.id),
@@ -175,15 +180,15 @@ class _VideoAudioDialogState extends State<_VideoAudioDialog> {
                       children: [
                         Row(
                           children: [
-                            Expanded(child: Text(audio.clip.name)),
-                            IconButton(
+                            Expanded(child: AppText(audio.clip.name)),
+                            AppIconButton(
                               tooltip: context.l10n.editAudio,
                               onPressed: busy
                                   ? null
                                   : () => setState(() => editing = audio.id),
                               icon: const Icon(Icons.content_cut),
                             ),
-                            IconButton(
+                            AppIconButton(
                               tooltip: context.l10n.removeAudio,
                               onPressed: busy
                                   ? null
@@ -243,9 +248,10 @@ class _VideoAudioDialogState extends State<_VideoAudioDialog> {
                         CheckboxListTile(
                           contentPadding: EdgeInsets.zero,
                           value: audio.clip.drawingOnly,
-                          title: const LText(AppString.playOnlyWhilePenDraws),
-                          subtitle: const LText(
-                            AppString
+                          title: AppText(context.l10n.playOnlyWhilePenDraws),
+                          subtitle: AppText(
+                            context
+                                .l10n
                                 .silencesClipAfterDrawingCompletesWhenTrackingLost,
                           ),
                           onChanged: busy
@@ -262,7 +268,7 @@ class _VideoAudioDialogState extends State<_VideoAudioDialog> {
                   ),
                 ),
               if (error != null)
-                Text(
+                AppText(
                   context.localizeMessage(error),
                   style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
@@ -270,18 +276,18 @@ class _VideoAudioDialogState extends State<_VideoAudioDialog> {
           ),
         ),
         actions: [
-          TextButton(
+          AppButton.text(
             onPressed: () => Navigator.of(context).pop(),
-            child: const LText(AppString.cancel),
+            child: AppText(context.l10n.cancel),
           ),
-          FilledButton(
+          AppButton.primary(
             onPressed: busy || error != null || invalid.isNotEmpty
                 ? null
                 : () => intent(() {
                     widget.draft.apply();
                     Navigator.of(context).pop();
                   }),
-            child: const LText(AppString.apply),
+            child: AppText(context.l10n.apply),
           ),
         ],
       );

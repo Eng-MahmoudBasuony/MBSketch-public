@@ -4,6 +4,10 @@ import 'package:flutter/material.dart';
 
 import '../../../../l10n/app_strings.dart';
 import '../../application/processing/reference_cutout.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/images/app_image.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 class ReferenceCutoutDialog extends StatefulWidget {
   const ReferenceCutoutDialog({
@@ -30,21 +34,21 @@ class _ReferenceCutoutDialogState extends State<ReferenceCutoutDialog> {
   Widget build(BuildContext context) {
     final header = ByteData.sublistView(widget.source);
     final aspect = header.getUint32(16) / header.getUint32(20);
-    return AlertDialog(
-      title: Text('${context.l10n.isolateElement}: ${widget.name}'),
+    return AppDialog.alert(
+      title: AppText('${context.l10n.isolateElement}: ${widget.name}'),
       content: SizedBox(
         width: 760,
         child: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
+              AppText(
                 context
                     .l10n
                     .outlineOnlyElementCloseEachOutlineThenAddSeparateOutlinesDisconnectedDetails,
               ),
               SwitchListTile(
-                title: Text(context.l10n.previewIsolatedElement),
+                title: AppText(context.l10n.previewIsolatedElement),
                 value: isolated,
                 onChanged: (v) => setState(() => isolated = v),
               ),
@@ -117,14 +121,14 @@ class _ReferenceCutoutDialogState extends State<ReferenceCutoutDialog> {
                             if (isolated && loops.isNotEmpty)
                               ClipPath(
                                 clipper: _CutoutClipper(loops),
-                                child: Image.memory(
+                                child: AppImage.memory(
                                   widget.source,
                                   fit: BoxFit.fill,
                                   gaplessPlayback: true,
                                 ),
                               )
                             else
-                              Image.memory(
+                              AppImage.memory(
                                 widget.source,
                                 fit: BoxFit.fill,
                                 gaplessPlayback: true,
@@ -144,16 +148,16 @@ class _ReferenceCutoutDialogState extends State<ReferenceCutoutDialog> {
                 Wrap(
                   spacing: 8,
                   children: [
-                    TextButton(
+                    AppButton.text(
                       onPressed: !hasCutoutArea(points) || loops.length >= 64
                           ? null
                           : () => setState(() {
                               loops.add([...points]);
                               points.clear();
                             }),
-                      child: Text(context.l10n.closeOutline),
+                      child: AppText(context.l10n.closeOutline),
                     ),
-                    TextButton(
+                    AppButton.text(
                       onPressed: points.isEmpty && loops.isEmpty
                           ? null
                           : () => setState(() {
@@ -163,14 +167,14 @@ class _ReferenceCutoutDialogState extends State<ReferenceCutoutDialog> {
                                 loops.removeLast();
                               }
                             }),
-                      child: Text(context.l10n.undoOutline),
+                      child: AppText(context.l10n.undoOutline),
                     ),
-                    TextButton(
+                    AppButton.text(
                       onPressed: () => setState(() {
                         loops.clear();
                         points.clear();
                       }),
-                      child: Text(context.l10n.redrawOutlines),
+                      child: AppText(context.l10n.redrawOutlines),
                     ),
                   ],
                 ),
@@ -179,16 +183,16 @@ class _ReferenceCutoutDialogState extends State<ReferenceCutoutDialog> {
         ),
       ),
       actions: [
-        TextButton(
+        AppButton.text(
           onPressed: () => Navigator.pop(context),
-          child: Text(context.l10n.cancel),
+          child: AppText(context.l10n.cancel),
         ),
-        FilledButton(
+        AppButton.primary(
           onPressed:
               loops.isEmpty || points.isNotEmpty || !loops.every(hasCutoutArea)
               ? null
               : () => Navigator.pop(context, loops),
-          child: Text(context.l10n.applyIsolation),
+          child: AppText(context.l10n.applyIsolation),
         ),
       ],
     );

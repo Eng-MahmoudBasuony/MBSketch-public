@@ -8,6 +8,9 @@ import '../../../design_system/presentation/fields/numeric_field.dart';
 import '../../application/video_document_cubit.dart';
 import '../../application/video_geometry_draft_cubit.dart';
 import '../../domain/video_annotation_document.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
+import '../../../design_system/presentation/dialogs/app_dialog.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 
 Future<void> showVideoGeometryDialog(
   BuildContext context, {
@@ -92,8 +95,8 @@ class _VideoGeometryDialogState extends State<_VideoGeometryDialog> {
     bloc: draft,
     builder: (context, annotation) {
       final graphic = annotation.graphic;
-      return AlertDialog(
-        title: Text(context.l10n.annotationPositionSize),
+      return AppDialog.alert(
+        title: AppText(context.l10n.annotationPositionSize),
         content: SizedBox(
           width: 460,
           child: SingleChildScrollView(
@@ -101,8 +104,8 @@ class _VideoGeometryDialogState extends State<_VideoGeometryDialog> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(graphic.name),
-                Text(
+                AppText(graphic.name),
+                AppText(
                   (annotation.targetId == null
                       ? context.l10n.positionMeasuredSourceVideoPixels
                       : context
@@ -147,7 +150,7 @@ class _VideoGeometryDialogState extends State<_VideoGeometryDialog> {
                   (v) => draft.edit(rotation: v / 180 * math.pi),
                 ),
                 if (stale)
-                  Text(
+                  AppText(
                     context.l10n.annotationVideoChangedReopenProperties,
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.error,
@@ -158,13 +161,13 @@ class _VideoGeometryDialogState extends State<_VideoGeometryDialog> {
           ),
         ),
         actions: [
-          TextButton(
+          AppButton.text(
             onPressed: () => Navigator.of(context).pop(),
-            child: Text(context.l10n.cancel),
+            child: AppText(context.l10n.cancel),
           ),
-          FilledButton(
+          AppButton.primary(
             onPressed: !stale && invalid.isEmpty ? apply : null,
-            child: Text(context.l10n.apply),
+            child: AppText(context.l10n.apply),
           ),
         ],
       );
