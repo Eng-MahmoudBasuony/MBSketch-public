@@ -7,7 +7,7 @@ import '../../../../hand_settings/presentation/hand_picker/widgets/hand_selectio
 import 'brand_controls.dart';
 import '../../../../design_system/presentation/fields/numeric_field.dart';
 import '../project_settings_cubit.dart';
-import 'project_video_form.dart';
+import '../../../../design_system/presentation/settings/settings_inline_menu.dart';
 import '../../../../design_system/presentation/buttons/app_button.dart';
 import '../../../../design_system/presentation/fields/app_text_field.dart';
 import '../../../../design_system/presentation/typography/app_text.dart';

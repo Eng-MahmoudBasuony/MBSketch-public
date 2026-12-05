@@ -1,32 +1,19 @@
-import '../../application/animation/reference_animation_production.dart';
-import '../../domain/reference_region_policy.dart';
+import 'widgets/reference_board_canvas.dart';
+import 'widgets/reference_encoded_image.dart';
 import '../../domain/reference_scene_repair.dart';
-
-import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'widgets/reference_svg_preview.dart';
 
-import 'package:file_picker/file_picker.dart';
-import 'package:archive/archive.dart';
-
 import '../../../../core/document/domain/project.dart';
-import '../../../../core/rendering/artwork.dart';
-import '../../../technical_studio/application/technical_board_composer.dart';
-import '../../../technical_studio/application/technical_board_production.dart';
 import '../../../project_files/data/project_store.dart';
 import '../../../../l10n/app_strings.dart';
-import '../../../../core/generation/contracts/studio_ai.dart';
 import '../../application/reference_cubit.dart';
 import '../../../design_profiles/presentation/profiles/widgets/profile_generation_session_panel.dart';
 import '../../domain/reference_document.dart';
-import '../../application/processing/reference_cutout.dart';
 import '../cutout_editor/reference_cutout_dialog.dart';
-import '../../data/reference_services.dart';
-import '../../../design_profiles/domain/design_profile.dart';
 import '../../../design_profiles/presentation/profiles/widgets/design_profile_picker.dart';
 import '../../../../core/generation/domain/studio_design.dart';
 import '../../../design_system/presentation/buttons/app_button.dart';
@@ -34,69 +21,10 @@ import '../../../design_system/presentation/buttons/app_icon_button.dart';
 import '../../../design_system/presentation/dialogs/app_dialog.dart';
 import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
 import '../../../design_system/presentation/fields/app_text_field.dart';
-import '../../../design_system/presentation/images/app_image.dart';
 import '../../../design_system/presentation/typography/app_selectable_text.dart';
 import '../../../design_system/presentation/typography/app_text.dart';
 
-Future<List<Scene>?> openReferenceStudio(
-  BuildContext context, {
-  required String projectId,
-  required StudioAi planner,
-  required String model,
-  required Size canvas,
-  required ArtworkStore artworks,
-  String? initialReference,
-  DesignProfile? initialProfile,
-  String Function()? modelProvider,
-  Future<List<Scene>?> Function()? onOpenScriptStudio,
-}) async {
-  final services = await createReferenceServices(
-    regionPurpose: ReferenceRegionPurpose.completeTeachingUnits,
-  );
-  final (repository, images) = services;
-  final vectorizer = createReferenceVectorizer();
-  final cubit = ReferenceCubit(
-    projectId: projectId,
-    repository: repository,
-    images: images,
-    planner: planner,
-    model: model,
-    initialReference: initialReference,
-    initialProfile: initialProfile,
-    modelProvider: modelProvider,
-    vectorizer: vectorizer,
-    animationProduction: ReferenceAnimationProduction(
-      repository: repository,
-      images: images,
-      planner: planner,
-      vectorizer: vectorizer,
-      artworks: artworks,
-    ),
-    technical: TechnicalBoardProduction(
-      planner,
-      TechnicalBoardComposer(artworks),
-    ),
-    canvas: canvas,
-    initialTechnicalStyle: true,
-  );
-  if (!context.mounted) {
-    await cubit.close();
-    return null;
-  }
-  try {
-    return await showDialog<List<Scene>>(
-      context: context,
-      barrierDismissible: false,
-      builder: (_) => ReferenceDialog(
-        cubit: cubit,
-        canvas: canvas,
-        onOpenScriptStudio: onOpenScriptStudio,
-      ),
-    );
-  } finally {
-    await cubit.close();
-  }
-}
+export '../../reference_studio_feature.dart' show openReferenceStudio;
 
 class ReferenceDialog extends StatefulWidget {
   const ReferenceDialog({
@@ -178,9 +106,6 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
   Widget preview(ReferenceBoard board) {
     final data = board.candidate ?? board.image;
     if (data == null) return const SizedBox.shrink();
-    final bytes = base64Decode(data);
-    final header = ByteData.sublistView(bytes);
-    final aspect = header.getUint32(16) / header.getUint32(20);
     return Column(
       children: [
         if (board.candidate != null)
@@ -191,84 +116,18 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                 .l10n
                 .connectionsAddedAsSeparateEditableElementsWhenPreparingScene,
           ),
-        LayoutBuilder(
-          builder: (context, box) => AspectRatio(
-            aspectRatio: aspect,
-            child: GestureDetector(
-              onPanStart:
-                  selecting &&
-                      board.editableScene == null &&
-                      board.editableCandidate == null
-                  ? (d) {
-                      setState(() {
-                        start = Offset(
-                          (d.localPosition.dx / box.maxWidth).clamp(0, 1),
-                          (d.localPosition.dy / (box.maxWidth / aspect)).clamp(
-                            0,
-                            1,
-                          ),
-                        );
-                        end = start;
-                      });
-                    }
-                  : null,
-              onPanUpdate:
-                  selecting &&
-                      board.editableScene == null &&
-                      board.editableCandidate == null
-                  ? (d) {
-                      setState(
-                        () => end = Offset(
-                          (d.localPosition.dx / box.maxWidth).clamp(0, 1),
-                          (d.localPosition.dy / (box.maxWidth / aspect)).clamp(
-                            0,
-                            1,
-                          ),
-                        ),
-                      );
-                    }
-                  : null,
-              onPanEnd:
-                  selecting &&
-                      board.editableScene == null &&
-                      board.editableCandidate == null
-                  ? (_) => addRegion(board)
-                  : null,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  AppImage.memory(
-                    bytes,
-                    fit: BoxFit.fill,
-                    gaplessPlayback: true,
-                  ),
-                  if (board.candidate == null)
-                    for (final part in board.parts.where(
-                      (p) => p.image != null || p.svg != null,
-                    ))
-                      Positioned(
-                        left: part.crop.left * box.maxWidth,
-                        top: part.crop.top * box.maxWidth / aspect,
-                        width: part.crop.width * box.maxWidth,
-                        height: part.crop.height * box.maxWidth / aspect,
-                        child: part.svg != null
-                            ? ReferenceSvgPreview(svg: part.svg!)
-                            : AppImage.memory(
-                                base64Decode(part.image!),
-                                alignment: Alignment.topLeft,
-                                fit: BoxFit.contain,
-                              ),
-                      ),
-                  if (selecting)
-                    CustomPaint(painter: _RegionPainter(start, end)),
-                  if (advanced && !selecting && board.parts.isNotEmpty)
-                    CustomPaint(
-                      painter: _RegionPainter(null, null, parts: board.parts),
-                    ),
-                ],
-              ),
-            ),
-          ),
+        ReferenceBoardCanvas(
+          board: board,
+          selecting: selecting,
+          advanced: advanced,
+          start: start,
+          end: end,
+          onSelectionStart: (point) => setState(() {
+            start = point;
+            end = point;
+          }),
+          onSelectionUpdate: (point) => setState(() => end = point),
+          onSelectionEnd: () => addRegion(board),
         ),
         if (board.candidate != null)
           AppButton.primaryIcon(
@@ -295,47 +154,7 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
             AppButton.secondaryIcon(
               onPressed: cubit.state.busy
                   ? null
-                  : () => cubit.run(() async {
-                      final archive = Archive();
-                      final manifest = <Map<String, dynamic>>[];
-                      for (var i = 0; i < board.parts.length; i++) {
-                        final p = board.parts[i];
-                        if (p.svg == null) continue;
-                        final name =
-                            '${(i + 1).toString().padLeft(2, '0')}_element.svg';
-                        final bytes = utf8.encode(p.svg!);
-                        archive.addFile(ArchiveFile(name, bytes.length, bytes));
-                        manifest.add({
-                          'file': name,
-                          'name': p.name,
-                          'crop': [
-                            p.crop.left,
-                            p.crop.top,
-                            p.crop.width,
-                            p.crop.height,
-                          ],
-                        });
-                      }
-                      final metadata = utf8.encode(
-                        jsonEncode({
-                          'board': board.title,
-                          'coordinates': 'normalized, top-left',
-                          'elements': manifest,
-                        }),
-                      );
-                      archive.addFile(
-                        ArchiveFile(
-                          'placement.json',
-                          metadata.length,
-                          metadata,
-                        ),
-                      );
-                      await FilePicker.saveFile(
-                        fileName: 'scene-svg-elements.zip',
-                        bytes: Uint8List.fromList(ZipEncoder().encode(archive)),
-                        mimeType: 'application/zip',
-                      );
-                    }),
+                  : () => cubit.exportSvgElements(board.id),
               icon: const Icon(Icons.folder_zip_outlined),
               label: AppText(context.l10n.exportApprovedSvgElements),
             ),
@@ -451,8 +270,8 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                   SizedBox(
                                     width: 220,
                                     height: 130,
-                                    child: AppImage.memory(
-                                      base64Decode(doc.reference!),
+                                    child: ReferenceEncodedImage(
+                                      data: doc.reference!,
                                       fit: BoxFit.contain,
                                     ),
                                   ),
@@ -1054,8 +873,8 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
                                         if (part.candidate != null) ...[
                                           SizedBox(
                                             height: 180,
-                                            child: AppImage.memory(
-                                              base64Decode(part.candidate!),
+                                            child: ReferenceEncodedImage(
+                                              data: part.candidate!,
                                             ),
                                           ),
                                           AppButton.primary(
@@ -1211,53 +1030,4 @@ class _ReferenceDialogState extends State<ReferenceDialog> {
       );
     },
   );
-}
-
-class _RegionPainter extends CustomPainter {
-  _RegionPainter(this.start, this.end, {this.parts = const []});
-  final Offset? start, end;
-  final List<ReferencePart> parts;
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = Colors.blue
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2;
-    for (final p in parts) {
-      if (p.contours.isNotEmpty) {
-        canvas.save();
-        canvas.translate(p.crop.left * size.width, p.crop.top * size.height);
-        canvas.drawPath(
-          cutoutPath(
-            p.contours,
-            Size(p.crop.width * size.width, p.crop.height * size.height),
-          ),
-          paint,
-        );
-        canvas.restore();
-      } else {
-        canvas.drawRect(
-          Rect.fromLTWH(
-            p.crop.left * size.width,
-            p.crop.top * size.height,
-            p.crop.width * size.width,
-            p.crop.height * size.height,
-          ),
-          paint,
-        );
-      }
-    }
-    if (start != null && end != null) {
-      canvas.drawRect(
-        Rect.fromPoints(
-          Offset(start!.dx * size.width, start!.dy * size.height),
-          Offset(end!.dx * size.width, end!.dy * size.height),
-        ),
-        paint,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _RegionPainter old) => true;
 }

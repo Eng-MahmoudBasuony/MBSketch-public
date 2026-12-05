@@ -1,12 +1,12 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../../../../app/lifecycle/application_exit_review.dart';
 import '../../../../app/lifecycle/native_command_scope_cubit.dart';
 import '../../../../core/media/application/audio_file_reader.dart';
 import '../../../library/application/library_cubit.dart';
+import '../../../library/data/built_in_artwork.dart';
 import '../../../../core/document/domain/project.dart';
 import '../../../../l10n/app_strings.dart';
 import '../../application/video_export_cubit.dart';
@@ -38,6 +38,7 @@ Future<void> openNativeVideoWorkspace(
   required AudioFileReader audioReader,
   required Future<SceneAudioFile?> Function() pickAudio,
   Future<String?> Function()? importCustomHand,
+  Future<Graphic> Function(Map<String, dynamic>)? readBuiltIn,
   required RegisterWorkspaceExitReview registerAppExit,
   required RegisterNativeCommandScope registerNativeCommands,
 }) async {
@@ -100,10 +101,7 @@ Future<void> openNativeVideoWorkspace(
         library: library,
         catalog: catalog,
         drawDuration: const Duration(seconds: 1),
-        readBuiltIn: (item) async => Graphic(
-          name: item['name'] as String,
-          svg: await rootBundle.loadString(item['asset'] as String),
-        ),
+        readBuiltIn: readBuiltIn ?? readOriginalBuiltInArtwork,
       ),
     );
   } finally {

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../../../core/document/domain/project.dart';
 import '../../../../../l10n/app_strings.dart';
 import 'background_picker.dart';
-import '../../../../design_system/presentation/menus/app_menu.dart';
 import '../../../../design_system/presentation/layout/settings_workspace.dart';
 import '../project_settings_cubit.dart';
 import '../../../domain/project_settings_draft.dart';
@@ -11,6 +10,10 @@ import '../../../../design_system/presentation/buttons/app_button.dart';
 import '../../../../design_system/presentation/buttons/app_icon_button.dart';
 import '../../../../design_system/presentation/fields/app_text_field.dart';
 import '../../../../design_system/presentation/typography/app_text.dart';
+import 'canvas_format_card.dart';
+import '../../../../design_system/presentation/settings/settings_inline_menu.dart';
+export '../../../../design_system/presentation/settings/settings_inline_menu.dart'
+    show SettingsInlineMenu;
 
 class ProjectVideoForm extends StatelessWidget {
   const ProjectVideoForm({
@@ -31,20 +34,6 @@ class ProjectVideoForm extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context), colors = theme.colorScheme;
-    final matching = VideoPreset.all.indexWhere(
-      (p) =>
-          p.width == draft.settings.outputSize.width &&
-          p.height == draft.settings.outputSize.height,
-    );
-    final quick = [
-      BoardBackground.board,
-      BoardBackground.cream,
-      BoardBackground.black,
-      BoardBackground.transparent,
-    ];
-    if (!quick.contains(draft.settings.boardBackground)) {
-      quick[1] = draft.settings.boardBackground;
-    }
     Widget dimension(
       String label,
       TextEditingController controller,
@@ -89,7 +78,7 @@ class ProjectVideoForm extends StatelessWidget {
             for (final (i, format) in CanvasFormat.values.indexed) ...[
               if (i > 0) const SizedBox(width: 10),
               Expanded(
-                child: _FormatCard(
+                child: CanvasFormatCard(
                   format: format,
                   selected: format.matches(draft.settings),
                   onTap: () => cubit.preset(format.preset),
@@ -102,7 +91,7 @@ class ProjectVideoForm extends StatelessWidget {
         SettingsInlineMenu<int>(
           label: context.l10n.size,
           labelWidth: 64,
-          value: matching,
+          value: draft.matchingPresetIndex,
           items: [
             DropdownMenuItem(
               value: -1,
@@ -203,7 +192,7 @@ class ProjectVideoForm extends StatelessWidget {
           builder: (context, box) => BackgroundPicker(
             showTitle: false,
             settings: draft.settings,
-            backgrounds: quick,
+            backgrounds: draft.quickBackgrounds,
             textDirection: TextDirection.ltr,
             labels: const {
               BoardBackground.cream: 'Paper',
@@ -211,8 +200,10 @@ class ProjectVideoForm extends StatelessWidget {
             },
             tileStyle: BackgroundTileStyle.swatch,
             tileHeight: 64,
-            tileWidth: ((box.maxWidth - 8 * (quick.length - 1)) / quick.length)
-                .clamp(64, 132),
+            tileWidth:
+                ((box.maxWidth - 8 * (draft.quickBackgrounds.length - 1)) /
+                        draft.quickBackgrounds.length)
+                    .clamp(64, 132),
             onChanged: (v) =>
                 cubit.settings(draft.settings.copyWith(boardBackground: v)),
           ),
@@ -224,131 +215,4 @@ class ProjectVideoForm extends StatelessWidget {
       ],
     );
   }
-}
-
-class _FormatCard extends StatelessWidget {
-  const _FormatCard({
-    required this.format,
-    required this.selected,
-    required this.onTap,
-  });
-  final CanvasFormat format;
-  final bool selected;
-  final VoidCallback onTap;
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context), colors = theme.colorScheme;
-    return Semantics(
-      selected: selected,
-      button: true,
-      child: Material(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(10),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(10),
-          child: Container(
-            height: 110,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color: selected ? colors.primary : colors.outlineVariant,
-                width: selected ? 1.5 : 1,
-              ),
-            ),
-            child: Stack(
-              children: [
-                if (selected)
-                  PositionedDirectional(
-                    top: 9,
-                    end: 9,
-                    child: Icon(
-                      Icons.check_circle,
-                      size: 18,
-                      color: colors.primary,
-                    ),
-                  ),
-                Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      SizedBox(
-                        height: 34,
-                        width: 52,
-                        child: Center(
-                          child: AspectRatio(
-                            aspectRatio: format.aspectRatio,
-                            child: DecoratedBox(
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: colors.onSurface,
-                                  width: 2,
-                                ),
-                                borderRadius: BorderRadius.circular(3),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      AppText(
-                        context.localizeMessage(format.label),
-                        style: theme.textTheme.bodyMedium,
-                      ),
-                      AppText(
-                        format.ratio,
-                        textDirection: TextDirection.ltr,
-                        style: theme.textTheme.bodySmall,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Shared field for video and audio settings; menu focus/accessibility stays
-/// with the existing AppMenuField rather than a custom popup implementation.
-class SettingsInlineMenu<T> extends StatelessWidget {
-  const SettingsInlineMenu({
-    super.key,
-    required this.label,
-    required this.value,
-    required this.items,
-    required this.onChanged,
-    this.labelWidth = 110,
-  });
-  final double labelWidth;
-  final String label;
-  final T value;
-  final List<DropdownMenuItem<T>> items;
-  final ValueChanged<T> onChanged;
-  @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      SizedBox(
-        width: labelWidth,
-        child: AppText(
-          context.localizeMessage(label),
-          style: Theme.of(context).textTheme.labelMedium,
-        ),
-      ),
-      const SizedBox(width: 12),
-      Expanded(
-        child: AppMenuField<T>(
-          initialValue: value,
-          items: items,
-          onChanged: (v) {
-            if (v != null) onChanged(v);
-          },
-          decoration: const InputDecoration(),
-        ),
-      ),
-    ],
-  );
 }

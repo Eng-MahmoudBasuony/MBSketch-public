@@ -15,6 +15,8 @@ import '../../../core/rendering/timeline.dart';
 import '../domain/sync_composition.dart';
 import '../domain/sync_document.dart';
 import 'sync_draft_preparation.dart';
+import '../domain/sync_input_selection.dart';
+import 'use_cases/read_sync_script.dart';
 import '../domain/sync_scheduler.dart';
 import 'scene_sync_state.dart';
 export 'scene_sync_state.dart';
@@ -48,13 +50,17 @@ class SceneSyncCubit extends Cubit<SceneSyncState> {
          ),
        ) {
     _subscription = editor.stream.listen((_) {
-      if (!current && !isClosed) {
+      if (!_closing && !current && !isClosed) {
         _generation++;
+        _scriptSelection++;
+        _audioSelection++;
         unawaited(_cancelProviders());
         emit(
           state.copyWith(
             busy: false,
             invalidate: true,
+            selectingScript: false,
+            selectingAudio: false,
             error: 'The scene changed. Reopen synchronization to review the current scene.',
           ),
         );
@@ -71,6 +77,9 @@ class SceneSyncCubit extends Cubit<SceneSyncState> {
   final int epoch, revision;
   StreamSubscription<EditorState>? _subscription;
   int _generation = 0, _draftRevision = 0;
+  int _scriptSelection = 0, _audioSelection = 0;
+  bool _closing = false;
+  Future<void>? _closeFuture;
   Timer? _editDebounce;
   Future<Uint8List>? _image;
   final Map<String, double> _costs = {};
@@ -82,6 +91,7 @@ class SceneSyncCubit extends Cubit<SceneSyncState> {
   final Set<String> _invalidFields = {};
   final Map<String, (int, int)> _pendingWordRanges = {};
   void setFieldValidity(String field, bool valid) {
+    if (!current) return;
     if (valid) {
       _invalidFields.remove(field);
     } else {
@@ -100,6 +110,7 @@ class SceneSyncCubit extends Cubit<SceneSyncState> {
   }
 
   bool get current =>
+      !_closing &&
       !isClosed &&
       !editor.isClosed &&
       identical(editor.state.project, source) &&
@@ -125,13 +136,15 @@ class SceneSyncCubit extends Cubit<SceneSyncState> {
     final ready = await speech.ready();
     if (!_valid(token)) return;
     _prior = existingSyncCues(sourceScene);
-    emit(state.copyWith(modelReady: ready));
+    emit(state.copyWith(modelReady: ready, error: state.error));
     // Saved word timing is reusable only after the engine validates the exact
     // clip fingerprints during analyze. Do not trust stale source metadata.
   }
 
-  Future<void> _cancelProviders() async =>
-      Future.wait([speech.cancel(), linker.cancel()]);
+  Future<void> _cancelProviders() async => Future.wait([
+    Future<void>.sync(speech.cancel),
+    Future<void>.sync(linker.cancel),
+  ]);
   void setInput({String? script, String? language}) {
     if (!current) return;
     if ((script == null || script == state.script) &&
@@ -152,8 +165,103 @@ class SceneSyncCubit extends Cubit<SceneSyncState> {
     );
   }
 
+  Future<String?> importScript(SyncInputSelection selection) async {
+    if (!current || state.interactionsBlocked) return null;
+    final token = ++_scriptSelection;
+    final revision = _draftRevision;
+    emit(state.copyWith(selectingScript: true, error: state.error));
+    bool accepted() =>
+        current && token == _scriptSelection && revision == _draftRevision;
+    try {
+      final file = await selection.selectScript();
+      if (!accepted() || file == null) return null;
+      final text = await const ReadSyncScript()(file, isCurrent: accepted);
+      if (!accepted() || text == null) return null;
+      setInput(script: text);
+      emit(state.copyWith(clearInputError: true, error: state.error));
+      return text;
+    } catch (_) {
+      if (accepted()) {
+        emit(
+          state.copyWith(
+            inputError: 'Could not read the script.',
+            error: state.error,
+          ),
+        );
+      }
+      return null;
+    } finally {
+      if (!isClosed && !_closing && token == _scriptSelection) {
+        emit(state.copyWith(selectingScript: false, error: state.error));
+      }
+    }
+  }
+
+  Future<void> importAudio(SyncInputSelection selection) async {
+    if (!current || state.interactionsBlocked) return;
+    final token = ++_audioSelection;
+    emit(state.copyWith(selectingAudio: true, error: state.error));
+    var draftRevision = _draftRevision;
+    bool accepted() =>
+        current && token == _audioSelection && draftRevision == _draftRevision;
+    try {
+      final files = await selection.selectAudio();
+      for (final file in files) {
+        if (!accepted()) return;
+        final size = await file.length();
+        if (!accepted()) return;
+        final appended = await _appendAudio(
+          SceneAudioFile(file.name, file.read, size: size),
+          inputSession: true,
+        );
+        if (appended) draftRevision++;
+      }
+    } catch (_) {
+      if (accepted()) {
+        emit(
+          state.copyWith(
+            inputError: 'Unable to import audio.',
+            error: state.error,
+          ),
+        );
+      }
+    } finally {
+      if (!isClosed && !_closing && token == _audioSelection) {
+        emit(state.copyWith(selectingAudio: false, error: state.error));
+      }
+    }
+  }
+
+  Future<void> editAudio(String id, AudioClip clip) => setClips([
+    for (final current in state.clips)
+      current.id == id ? current.copyWith(clip: clip) : current,
+  ]);
+
+  Future<void> removeAudio(String id) =>
+      setClips(state.clips.where((clip) => clip.id != id).toList());
+
+  void setReviewed(bool value) {
+    if (!current || (value && !state.canApply)) return;
+    emit(state.copyWith(reviewed: value, error: state.error));
+  }
+
+  bool _reviewedApplied = false;
+  bool applyReviewed() {
+    if (_reviewedApplied || !current || !state.canApplyReviewed) return false;
+    final applied = apply();
+    if (applied) _reviewedApplied = true;
+    if (!applied && !isClosed && !_closing) {
+      emit(
+        state.copyWith(
+          error: 'The scene changed. Reopen synchronization to review the current scene.',
+        ),
+      );
+    }
+    return applied;
+  }
+
   Future<void> downloadModel() async {
-    if (!current || state.busy) return;
+    if (!current || state.interactionsBlocked) return;
     final token = ++_generation;
     emit(
       state.copyWith(
@@ -197,10 +305,24 @@ class SceneSyncCubit extends Cubit<SceneSyncState> {
   }
 
   Future<void> addAudio(SceneAudioFile file) async {
-    if (!current || state.busy) return;
+    if (!current || state.interactionsBlocked) return;
+    await _appendAudio(file);
+  }
+
+  Future<bool> _appendAudio(
+    SceneAudioFile file, {
+    bool inputSession = false,
+  }) async {
+    if (!current || state.busy) return false;
     final token = ++_generation;
     _prior = state.schedule?.cues ?? _prior;
-    emit(state.copyWith(busy: true, stage: 'Preparing narration'));
+    emit(
+      state.copyWith(
+        busy: true,
+        stage: 'Preparing narration',
+        error: state.error,
+      ),
+    );
     try {
       final bytes = state.clips.fold<int>(
         0,
@@ -210,12 +332,14 @@ class SceneSyncCubit extends Cubit<SceneSyncState> {
         throw const FormatException('Audio is too large.');
       }
       final data = await file.read();
+      if (!_valid(token)) return false;
       if (bytes + data.length > maxSceneAudioBytes) {
         throw const FormatException('Audio is too large.');
       }
       final encoded = await compute(base64Encode, data);
+      if (!_valid(token)) return false;
       final duration = (await waveforms.load(encoded)).duration;
-      if (!_valid(token)) return;
+      if (!_valid(token)) return false;
       final end = state.clips.fold<double>(
         0,
         (v, c) => math.max(v, c.start + c.duration),
@@ -230,18 +354,45 @@ class SceneSyncCubit extends Cubit<SceneSyncState> {
       final error = validateSceneAudio(clips);
       if (error != null) throw FormatException(error);
       _draftRevision++;
-      emit(state.copyWith(clips: clips, busy: false, invalidate: true));
+      emit(
+        state.copyWith(
+          clips: clips,
+          busy: false,
+          invalidate: true,
+          clearInputError: true,
+        ),
+      );
+      return true;
     } on FormatException catch (e) {
-      if (_valid(token)) emit(state.copyWith(busy: false, error: e.message));
+      if (_valid(token)) {
+        emit(
+          inputSession
+              ? state.copyWith(
+                  busy: false,
+                  inputError: e.message,
+                  error: state.error,
+                )
+              : state.copyWith(busy: false, error: e.message),
+        );
+      }
     } catch (_) {
       if (_valid(token)) {
-        emit(state.copyWith(busy: false, error: 'Unable to import audio.'));
+        emit(
+          inputSession
+              ? state.copyWith(
+                  busy: false,
+                  inputError: 'Unable to import audio.',
+                  error: state.error,
+                )
+              : state.copyWith(busy: false, error: 'Unable to import audio.'),
+        );
       }
     }
+    return false;
   }
 
   void setPolicy({bool? semanticOrder, bool? preserveExisting}) {
-    if (!current || state.busy) return;
+    if (!current || state.interactionsBlocked) return;
     emit(
       state.copyWith(
         semanticOrder: semanticOrder,
@@ -252,7 +403,7 @@ class SceneSyncCubit extends Cubit<SceneSyncState> {
   }
 
   void select(String id, bool selected) {
-    if (state.busy) return;
+    if (!current || state.interactionsBlocked) return;
     emit(
       state.copyWith(
         selected: {...state.selected}
@@ -263,7 +414,7 @@ class SceneSyncCubit extends Cubit<SceneSyncState> {
   }
 
   Future<void> analyze() async {
-    if (!current || state.busy) return;
+    if (!current || state.interactionsBlocked) return;
     final token = ++_generation;
     _prior = state.schedule?.cues ?? _prior;
     _invalidFields.clear();
@@ -528,7 +679,7 @@ class SceneSyncCubit extends Cubit<SceneSyncState> {
 
   Future<void> resynchronize({bool selectedOnly = false}) async {
     if (!current ||
-        state.busy ||
+        state.interactionsBlocked ||
         state.transcript == null ||
         state.links.isEmpty) {
       return;
@@ -569,7 +720,7 @@ class SceneSyncCubit extends Cubit<SceneSyncState> {
   }
 
   void editCue(SyncCue cue) {
-    if (!current || state.busy || state.schedule == null) return;
+    if (!current || state.interactionsBlocked || state.schedule == null) return;
     if (!cue.start.isFinite ||
         !cue.duration.isFinite ||
         cue.start < 0 ||
@@ -596,7 +747,7 @@ class SceneSyncCubit extends Cubit<SceneSyncState> {
   }
 
   Future<void> editWord(String id, {int? first, int? last}) async {
-    if (!current || state.busy) return;
+    if (!current || state.interactionsBlocked) return;
     final link = state.links.where((l) => l.graphicId == id).firstOrNull;
     if (link == null || state.busy) return;
     final old = _pendingWordRanges[id] ?? (link.firstWord, link.lastWord);
@@ -606,7 +757,9 @@ class SceneSyncCubit extends Cubit<SceneSyncState> {
   }
 
   Future<void> editLink(String id, int first, int last) async {
-    if (!current || state.transcript == null || state.busy) return;
+    if (!current || state.transcript == null || state.interactionsBlocked) {
+      return;
+    }
     if (first < 0 || last < first || last >= state.transcript!.words.length) {
       setFieldValidity('$id:phrase', false);
       return;
@@ -754,18 +907,45 @@ class SceneSyncCubit extends Cubit<SceneSyncState> {
     _editDebounce?.cancel();
     _generation++;
     _draftRevision++;
+    _scriptSelection++;
+    _audioSelection++;
     await _cancelProviders();
-    if (!isClosed) emit(state.copyWith(busy: false, stage: ''));
+    if (!isClosed && !_closing) {
+      emit(
+        state.copyWith(
+          busy: false,
+          selectingAudio: false,
+          selectingScript: false,
+          stage: '',
+        ),
+      );
+    }
   }
 
   @override
-  Future<void> close() async {
+  Future<void> close() {
+    final pending = _closeFuture;
+    if (pending != null) return pending;
+    _closing = true;
+    _scriptSelection++;
+    _audioSelection++;
     _inkClearance = null;
     _editDebounce?.cancel();
     _generation++;
     _draftRevision++;
-    await _subscription?.cancel();
-    await _cancelProviders();
-    return super.close();
+    final closed = super.close();
+    return _closeFuture = _releaseProviders(closed);
+  }
+
+  Future<void> _releaseProviders(Future<void> closed) async {
+    try {
+      await _subscription?.cancel();
+    } finally {
+      try {
+        await _cancelProviders();
+      } finally {
+        await closed;
+      }
+    }
   }
 }

@@ -1,4 +1,5 @@
-import '../../data/studio_ai.dart';
+import '../../domain/studio_typography.dart';
+import 'widgets/studio_font_controls.dart';
 import '../../../design_system/presentation/feedback/app_feedback.dart';
 import '../../../reference_studio/domain/reference_scene_repair.dart';
 
@@ -18,12 +19,8 @@ import '../../../../core/rendering/artwork.dart';
 import '../../../../l10n/app_strings.dart';
 import '../../application/studio_cubit.dart';
 import '../../domain/studio_document.dart';
-import '../../data/studio_repository.dart';
-import '../../data/studio_preferences.dart';
 import 'widgets/studio_preview.dart';
 import '../../../design_profiles/presentation/profiles/widgets/design_profile_picker.dart';
-import '../../../design_profiles/domain/project_design_profiles.dart';
-import '../../../design_profiles/domain/design_profile.dart';
 import '../../../design_system/presentation/buttons/app_button.dart';
 import '../../../design_system/presentation/buttons/app_icon_button.dart';
 import '../../../design_system/presentation/dialogs/app_dialog.dart';
@@ -32,68 +29,7 @@ import '../../../design_system/presentation/fields/app_text_field.dart';
 import '../../../design_system/presentation/images/app_image.dart';
 import '../../../design_system/presentation/typography/app_text.dart';
 
-Future<List<Scene>?> openScriptStudio(
-  BuildContext context,
-  DoodleProject project,
-  ArtworkStore artworks, {
-  bool startWithReference = false,
-}) async {
-  final initialProfile = project.scenes
-      .map((s) => sceneDesignProfile(project, s))
-      .whereType<DesignProfile>()
-      .firstOrNull;
-  final repository = await createStudioRepository();
-  final ai = await createStudioAi();
-  final cubit = StudioCubit(
-    preferences: PreferencesStudioStore(),
-    repository: repository,
-    ai: ai,
-    initialProfile: initialProfile,
-    projectId: project.id,
-    size: project.settings.size,
-    artworks: artworks,
-  );
-  if (!context.mounted) {
-    await cubit.close();
-    return null;
-  }
-  Future<List<Scene>?> showScript() => showDialog<List<Scene>>(
-    context: context,
-    barrierDismissible: false,
-    builder: (_) => StudioDialog(
-      cubit: cubit,
-      settings: project.settings,
-      artworks: artworks,
-      existingSceneIds: project.scenes.map((s) => s.id).toSet(),
-      visualReference: project.scenes
-          .map((s) => s.sourceJson['FlutterVisualReference'])
-          .whereType<String>()
-          .firstOrNull,
-    ),
-  );
-  try {
-    if (!startWithReference) return await showScript();
-    await cubit.load();
-    if (!context.mounted) return null;
-    return await openReferenceStudio(
-      context,
-      projectId: project.id,
-      planner: ai,
-      model: cubit.state.model,
-      modelProvider: () => cubit.state.model,
-      canvas: project.settings.size,
-      artworks: artworks,
-      initialProfile: initialProfile,
-      initialReference: project.scenes
-          .map((s) => s.sourceJson['FlutterVisualReference'])
-          .whereType<String>()
-          .firstOrNull,
-      onOpenScriptStudio: showScript,
-    );
-  } finally {
-    await cubit.close();
-  }
-}
+export '../../script_studio_feature.dart' show openScriptStudio;
 
 class StudioDialog extends StatefulWidget {
   const StudioDialog({
@@ -147,7 +83,10 @@ class _StudioDialogState extends State<StudioDialog> {
     });
   }
 
-  Future<void> _chooseFont(bool title, {bool? arabic}) async {
+  Future<void> _chooseFont(
+    StudioTextRole role, {
+    StudioTextLanguage? language,
+  }) async {
     _saveTimer?.cancel();
     await cubit.saveInput(script.text, brief.text);
     if (!mounted) return;
@@ -158,25 +97,7 @@ class _StudioDialogState extends State<StudioDialog> {
       );
       if (selected == null || !mounted) return;
       final font = StudioTextFont(name: selected.$1, data: selected.$2);
-      final design = cubit.state.document.design;
-      if (arabic == null) {
-        await cubit.setDesign(
-          title
-              ? design.copyWith(titleFont: font)
-              : design.copyWith(bodyFont: font),
-        );
-      } else {
-        final pair = title ? design.titleLanguages : design.bodyLanguages;
-        final updated = pair.copyWith(
-          arabic: arabic ? font : null,
-          english: arabic ? null : font,
-        );
-        await cubit.setDesign(
-          title
-              ? design.copyWith(titleLanguages: updated)
-              : design.copyWith(bodyLanguages: updated),
-        );
-      }
+      await cubit.setTextFont(role, font, language: language);
     } catch (_) {
       if (mounted) {
         AppFeedback.show(
@@ -188,98 +109,10 @@ class _StudioDialogState extends State<StudioDialog> {
     }
   }
 
-  Widget _fontControls(StudioState s, bool title) {
-    final design = s.document.design;
-    final pair = title ? design.titleLanguages : design.bodyLanguages;
-    final common = title ? design.titleFont : design.bodyFont;
-    final id = title ? 'title' : 'body';
-    String name(StudioTextFont font) =>
-        font.automatic ? context.l10n.automaticByTextLanguage : font.name;
-    Widget choose(
-      StudioTextFont font, {
-      bool? arabic,
-    }) => AppButton.secondaryIcon(
-      key: ValueKey(
-        'studio-$id-${arabic == null
-            ? 'font'
-            : arabic
-            ? 'arabic-font'
-            : 'english-font'}',
-      ),
-      onPressed: s.busy ? null : () => _chooseFont(title, arabic: arabic),
-      icon: Icon(
-        arabic == null ? Icons.font_download_outlined : Icons.translate,
-      ),
-      label: AppText(
-        '${(arabic == null ? ((title ? context.l10n.titleFont : context.l10n.bodyFont)) : (arabic ? context.l10n.arabicFont : context.l10n.englishFont))}: ${name(font)}',
-      ),
-    );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Wrap(
-          spacing: 16,
-          runSpacing: 4,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            AppText(
-              (title ? context.l10n.titleFont : context.l10n.bodyFont),
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
-            DropdownButton<bool>(
-              key: ValueKey('studio-$id-language-mode'),
-              value: pair.enabled,
-              items: [
-                DropdownMenuItem(
-                  value: false,
-                  child: AppText(context.l10n.oneFontBothLanguages),
-                ),
-                DropdownMenuItem(
-                  value: true,
-                  child: AppText(context.l10n.separateArabicEnglishFonts),
-                ),
-              ],
-              onChanged: s.busy
-                  ? null
-                  : (value) async {
-                      if (value == null) return;
-                      _saveTimer?.cancel();
-                      await cubit.saveInput(script.text, brief.text);
-                      final current = cubit.state.document.design;
-                      final updated =
-                          (title
-                                  ? current.titleLanguages
-                                  : current.bodyLanguages)
-                              .copyWith(enabled: value);
-                      await cubit.setDesign(
-                        title
-                            ? current.copyWith(titleLanguages: updated)
-                            : current.copyWith(bodyLanguages: updated),
-                      );
-                    },
-            ),
-          ],
-        ),
-        Wrap(
-          spacing: 12,
-          runSpacing: 8,
-          children: [
-            if (!pair.enabled) choose(common),
-            if (pair.enabled) ...[
-              choose(pair.arabic, arabic: true),
-              choose(pair.english, arabic: false),
-            ],
-          ],
-        ),
-        if (pair.enabled)
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: AppText(
-              context.l10n.mixedTextUsesEachLanguageFontWithinSameEditableText,
-            ),
-          ),
-      ],
-    );
+  Future<void> _setLanguageMode(StudioTextRole role, bool enabled) async {
+    _saveTimer?.cancel();
+    await cubit.saveInput(script.text, brief.text);
+    await cubit.setTextLanguageMode(role, enabled);
   }
 
   Widget _designControls(StudioState s) {
@@ -291,9 +124,23 @@ class _StudioDialogState extends State<StudioDialog> {
           children: [
             AppText.title(context.l10n.textDrawingStyle),
             const SizedBox(height: 8),
-            _fontControls(s, true),
+            StudioFontControls(
+              design: s.document.design,
+              role: StudioTextRole.title,
+              busy: s.busy,
+              onChoose: _chooseFont,
+              onLanguageModeChanged: (value) =>
+                  _setLanguageMode(StudioTextRole.title, value),
+            ),
             const Divider(),
-            _fontControls(s, false),
+            StudioFontControls(
+              design: s.document.design,
+              role: StudioTextRole.body,
+              busy: s.busy,
+              onChoose: _chooseFont,
+              onLanguageModeChanged: (value) =>
+                  _setLanguageMode(StudioTextRole.body, value),
+            ),
             const SizedBox(height: 8),
             Wrap(
               spacing: 12,
@@ -319,9 +166,7 @@ class _StudioDialogState extends State<StudioDialog> {
                           if (value == null) return;
                           _saveTimer?.cancel();
                           await cubit.saveInput(script.text, brief.text);
-                          await cubit.setDesign(
-                            cubit.state.document.design.copyWith(style: value),
-                          );
+                          await cubit.setDrawingStyle(value);
                         },
                 ),
               ],

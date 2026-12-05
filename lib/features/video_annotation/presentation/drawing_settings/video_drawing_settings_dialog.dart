@@ -4,15 +4,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/document/domain/project.dart';
 import '../../../../l10n/app_strings.dart';
 import '../../../hand_settings/presentation/hand_picker/hand_gallery.dart';
-import '../../../hand_settings/presentation/hand_picker/widgets/custom_hand_alignment.dart';
 import '../../../hand_settings/presentation/hand_picker/widgets/hand_selection_card.dart';
-import '../../../project_settings/presentation/project_settings/widgets/project_video_form.dart';
+import '../../../design_system/presentation/settings/settings_inline_menu.dart';
 import '../../application/video_document_cubit.dart';
 import 'video_drawing_settings_cubit.dart';
 import '../../../design_system/presentation/buttons/app_button.dart';
 import '../../../design_system/presentation/dialogs/app_dialog.dart';
 import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
 import '../../../design_system/presentation/typography/app_text.dart';
+import 'widgets/hand_alignment_dialog.dart';
 
 Future<void> showVideoDrawingSettingsDialog(
   BuildContext context,
@@ -84,7 +84,7 @@ class _DrawingSettingsDialogState extends State<_DrawingSettingsDialog> {
     final accepted = await showDialog<bool>(
       context: context,
       barrierDismissible: false,
-      builder: (_) => _HandAlignmentDialog(draft: widget.draft),
+      builder: (_) => HandAlignmentDialog(draft: widget.draft),
     );
     if (mounted && accepted != true) {
       widget.draft.edit(customHandPlacement: previous);
@@ -193,50 +193,5 @@ class _DrawingSettingsDialogState extends State<_DrawingSettingsDialog> {
         ],
       ),
     ),
-  );
-}
-
-/// Borrows the settings draft; document history remains owned by its Apply.
-class _HandAlignmentDialog extends StatefulWidget {
-  const _HandAlignmentDialog({required this.draft});
-  final VideoDrawingSettingsCubit draft;
-  @override
-  State<_HandAlignmentDialog> createState() => _HandAlignmentDialogState();
-}
-
-class _HandAlignmentDialogState extends State<_HandAlignmentDialog> {
-  bool valid = true;
-  @override
-  Widget build(BuildContext context) => AppDialog.alert(
-    title: AppText(context.l10n.adjustImportedHand),
-    content: SizedBox(
-      width: 460,
-      height: 400,
-      child: SingleChildScrollView(
-        child: BlocBuilder<VideoDrawingSettingsCubit, ProjectSettings>(
-          bloc: widget.draft,
-          builder: (_, settings) => CustomHandAlignment(
-            encodedImage: settings.customHand!,
-            value: settings.customHandPlacement,
-            onChanged: (value) => widget.draft.edit(customHandPlacement: value),
-            onValidityChanged: (next) {
-              if (mounted && next != valid) {
-                setState(() => valid = next);
-              }
-            },
-          ),
-        ),
-      ),
-    ),
-    actions: [
-      AppButton.text(
-        onPressed: () => Navigator.of(context).pop(false),
-        child: AppText(context.l10n.cancel),
-      ),
-      AppButton.primary(
-        onPressed: valid ? () => Navigator.of(context).pop(true) : null,
-        child: AppText(context.l10n.apply),
-      ),
-    ],
   );
 }

@@ -8,6 +8,16 @@ import 'narration_leveling_document.dart';
 import '../domain/audio_leveling.dart';
 import '../data/loudness_engine.dart';
 
+enum AudioLevelingStep {
+  preparing,
+  error,
+  selectRecordings,
+  invalidTarget,
+  measure,
+  review,
+  ready,
+}
+
 class AudioLevelingState {
   AudioLevelingState({
     required Set<AudioLevelKey> selected,
@@ -17,22 +27,39 @@ class AudioLevelingState {
     this.inputValid = true,
     this.progress = 0,
     this.error,
+    this.reviewed = false,
     List<PreparedAudioLevel> results = const [],
   }) : selected = Set.unmodifiable(selected),
-       results = List.unmodifiable(results);
+       results = List.unmodifiable(results),
+       resultsByKey = Map.unmodifiable({
+         for (final result in results) result.entry.key: result,
+       }),
+       changedCount = results.where((result) => result.changed).length,
+       canApply =
+           !busy &&
+           inputValid &&
+           error == null &&
+           selected.isNotEmpty &&
+           results.length == selected.length &&
+           results.every((r) => selected.contains(r.entry.key) && r.atTarget);
   final Set<AudioLevelKey> selected;
   final double target, progress;
   final AudioLevelKey? reference;
-  final bool busy, inputValid;
+  final bool busy, inputValid, reviewed, canApply;
   final String? error;
   final List<PreparedAudioLevel> results;
-  bool get canApply =>
-      !busy &&
-      inputValid &&
-      error == null &&
-      selected.isNotEmpty &&
-      results.length == selected.length &&
-      results.every((r) => selected.contains(r.entry.key) && r.atTarget);
+  final Map<AudioLevelKey, PreparedAudioLevel> resultsByKey;
+  final int changedCount;
+  int get unchangedCount => results.length - changedCount;
+  bool get readyToApply => canApply && reviewed;
+  AudioLevelingStep get step {
+    if (busy) return AudioLevelingStep.preparing;
+    if (error != null) return AudioLevelingStep.error;
+    if (selected.isEmpty) return AudioLevelingStep.selectRecordings;
+    if (!inputValid) return AudioLevelingStep.invalidTarget;
+    if (!canApply) return AudioLevelingStep.measure;
+    return reviewed ? AudioLevelingStep.ready : AudioLevelingStep.review;
+  }
 }
 
 /// Borrows document, waveform repository and native engine. Owns the isolated
@@ -45,6 +72,7 @@ class AudioLevelingDraftCubit extends Cubit<AudioLevelingState> {
           selected: document.entries.map((e) => e.key).toSet(),
         ),
       ) {
+    groups = groupNarrationEntries(entries);
     _document = document.changes.listen((_) {
       if (!_sourceCurrent() && !isClosed) {
         _invalidate(error: 'The project changed. Reopen loudness leveling.');
@@ -55,6 +83,12 @@ class AudioLevelingDraftCubit extends Cubit<AudioLevelingState> {
   final WaveformRepository waveforms;
   final LoudnessEngine engine;
   final List<NarrationEntry> entries;
+  late final List<NarrationGroup> groups;
+  bool? get allSelected => state.selected.isEmpty
+      ? false
+      : state.selected.length == entries.length
+      ? true
+      : null;
   final _prepared = <AudioLevelKey, PreparedAudioLevel>{};
   StreamSubscription? _document;
   Future<void>? _work;
@@ -119,6 +153,23 @@ class AudioLevelingDraftCubit extends Cubit<AudioLevelingState> {
     _prepared.clear();
     _invalidate(reference: key, setReference: true, inputValid: true);
   }
+
+  void review(bool reviewed) {
+    if (isClosed || !state.canApply || reviewed == state.reviewed) return;
+    emit(
+      AudioLevelingState(
+        selected: state.selected,
+        target: state.target,
+        reference: state.reference,
+        inputValid: state.inputValid,
+        error: state.error,
+        results: state.results,
+        reviewed: reviewed,
+      ),
+    );
+  }
+
+  bool applyReviewed() => state.readyToApply && apply();
 
   Future<void> cancel() async => _invalidate();
   Future<NarrationEntry> _resolved(NarrationEntry entry) async {
@@ -267,10 +318,19 @@ class AudioLevelingDraftCubit extends Cubit<AudioLevelingState> {
     }
   }
 
+  int? _appliedGeneration;
   bool apply() {
-    if (!state.canApply || !_sourceCurrent()) return false;
+    if (isClosed ||
+        _appliedGeneration == _generation ||
+        !state.canApply ||
+        !_sourceCurrent()) {
+      return false;
+    }
     try {
-      return document.apply(state.results);
+      final generation = _generation;
+      final applied = document.apply(state.results);
+      if (applied) _appliedGeneration = generation;
+      return applied;
     } on FormatException catch (error) {
       // A document-specific validation failure must remain reviewable. It cannot
       // close the dialog or turn a rejected payload into a successful apply.

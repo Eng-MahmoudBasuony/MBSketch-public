@@ -82,6 +82,22 @@ or interaction draft. Headless owners such as `EditorCubit`, `DrawingCubit`,
 under a screen would make their ownership misleading. Same-library State parts
 keep existing type identity and private-member access.
 
+Feature-root entry points (`*_feature.dart`) explicitly compose platform/data
+adapters and their owning sessions. Existing presentation import paths may export
+these entries for compatibility. Presentation navigation retains routes, dialog
+results and context checks; business owners never receive `BuildContext`.
+Construction and cleanup use one lifetime boundary, including partial acquisition
+and route-construction failure. Borrowed editor/artwork services are not disposed.
+
+Views render prepared immutable data and send named intentions. AppInfo uses
+separate About and release-history pages over one installed-metadata snapshot;
+the archive stays lazy. Preview owners cache one plan per immutable draft and
+invalidate review on replacement. File selection is lazy so the owning Cubit can
+reject duplicate/stale requests before invoking a platform chooser. Controllers,
+focus, localization, theme, crop geometry and viewport-dependent layout stay in
+presentation. A bounded locale-dependent filter is also presentation, rather
+than a reason to create a new business layer.
+
 Shared preview and export still use the same `ProjectPlan`, `ArtworkStore` and
 `DoodleRenderer`. This reorganization does not introduce another renderer,
 persistence format, drawing sequence or Undo stack.

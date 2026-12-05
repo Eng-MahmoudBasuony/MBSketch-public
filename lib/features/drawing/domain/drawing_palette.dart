@@ -9,9 +9,14 @@ class DrawingPalette {
   final String name;
   final List<int> colors;
   static const colorLimit = 8, nameLimit = 40;
+  static bool validName(String name) {
+    final label = name.trim();
+    return label.isNotEmpty && label.runes.length <= nameLimit;
+  }
+
   static DrawingPalette? validated(String name, Iterable<int> values) {
     final label = name.trim();
-    if (label.isEmpty || label.runes.length > nameLimit) return null;
+    if (!validName(label)) return null;
     final colors = <int>[];
     for (final value in values) {
       if (value < 0 || value > 0xffffffff) continue;

@@ -1,3 +1,6 @@
+import '../../../library/data/built_in_artwork.dart';
+import '../../../library/application/use_cases/built_in_artwork_operation.dart';
+import '../../../image_elements/application/use_cases/selected_graphic_export.dart';
 import '../../../scene_audio/presentation/audio_editor/background_music_dialog.dart';
 import '../../../camera_workspace/presentation/camera_editor/camera_effect_dialog.dart';
 import '../../../export_session/presentation/export_progress/export_session_progress_dialog.dart';
@@ -5,7 +8,7 @@ import '../../../library/application/default_demo_project.dart';
 import '../../../export_session/presentation/export/export_error_text.dart';
 import '../../../reference_studio/presentation/artwork_separation/artwork_separation_dialog.dart';
 import '../../../design_profiles/domain/project_design_profiles.dart';
-import '../../../video_director/presentation/director/director_dialog.dart';
+import '../../../video_director/video_director_feature.dart';
 import '../../../video_annotation/data/video_custom_hand_import.dart';
 import 'widgets/document_shortcut_scope.dart';
 import '../../../../app/lifecycle/application_exit_review.dart';
@@ -28,7 +31,7 @@ import '../../../output_variants/domain/output_composition.dart';
 import '../../../output_variants/presentation/output_editor/output_dialog.dart';
 import 'widgets/editor_tools_actions.dart';
 import '../../../scene_audio/presentation/audio_editor/scene_audio_dialog.dart';
-import '../../../scene_sync/presentation/scene_sync/scene_sync_dialog.dart';
+import '../../../scene_sync/scene_sync_feature.dart';
 import '../../../reference_studio/presentation/artwork_completion/artwork_completion_dialog.dart';
 import '../../../home/presentation/home/widgets/home_brand.dart';
 import '../../../project_files/data/project_preview_revision.dart';
@@ -81,7 +84,7 @@ import '../../../drawing/presentation/element_editor/drawing_element_editor.dart
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 
-import '../../../script_studio/presentation/studio/studio_dialog.dart';
+import '../../../script_studio/script_studio_feature.dart';
 import '../../../library/presentation/library_manager/widgets/library_catalog_grid.dart';
 import '../../../library/presentation/library_manager/widgets/library_templates_list.dart';
 import '../../../startup/data/startup_intro_audio.dart';
@@ -103,7 +106,7 @@ import 'widgets/project_file_menu.dart';
 import '../../../../core/rendering/export_timeline.dart';
 import '../../../export_session/presentation/export/export_dialog.dart';
 import 'widgets/native_app_menu.dart';
-import '../../../app_info/presentation/app_info/app_info_page.dart';
+import '../../../app_info/app_info_feature.dart';
 import '../../../layers/presentation/layer_panel/layer_reveal_intent.dart';
 import '../../../layers/presentation/layer_panel/layers_workspace.dart';
 import '../../../layers/domain/layer_operations.dart';
@@ -115,7 +118,6 @@ import '../../../library/application/library_cubit.dart';
 import '../../../design_system/presentation/branding/brand_logo.dart';
 
 import 'dart:async';
-import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:ui' show AppExitResponse;
 
@@ -165,7 +167,11 @@ class EditorWindow extends StatefulWidget {
     this.showDemo = false,
     this.demoProjectBuilder,
     this.onWorkspaceChanged,
+    this.readCatalog = readBuiltInArtworkCatalog,
+    this.readArtwork = readBuiltInArtwork,
   });
+  final Future<List<Map<String, dynamic>>> Function() readCatalog;
+  final Future<Graphic> Function(Map<String, dynamic>) readArtwork;
   final ValueChanged<bool>? onWorkspaceChanged;
   final void Function(ThemeMode) onTheme;
   final bool showDemo;
@@ -499,12 +505,7 @@ class _EditorWindowState extends State<EditorWindow>
         }
         if (!widget.showDemo) await precacheHomeArtwork(context);
         if (!mounted) return;
-        catalog = (jsonDecode(
-          await rootBundle.loadString(
-            'assets/library/catalog.json',
-            cache: false,
-          ),
-        ) as List).cast<Map<String, dynamic>>();
+        catalog = await widget.readCatalog();
       case StartupStage.hands:
         await art.loadHands();
       case StartupStage.library:
@@ -1245,14 +1246,8 @@ class _EditorWindowState extends State<EditorWindow>
     }
   }
 
-  Future<void> addAsset(Map<String, dynamic> item) async {
-    final source = await rootBundle.loadString(item['asset']);
-    final g = Graphic(
-      name: item['name'],
-      svg: prepareBuiltInArtwork(source, item),
-    );
-    editor.add(g);
-  }
+  Future<void> addAsset(Map<String, dynamic> item) =>
+      BuiltInArtworkOperation(editor, read: widget.readArtwork).run(item);
 
   Future<void> textEditor([Graphic? existing]) async {
     final target = TextOperationTarget(editor, existing, () => mounted);
@@ -1700,9 +1695,11 @@ class _EditorWindowState extends State<EditorWindow>
     VoidCallback run(Future<void> Function() action) =>
         () => guarded(action);
     return {
-      'About MBSketch': available ? run(() => AppInfoPage.open(context)) : null,
+      'About MBSketch': available
+          ? run(() => AppInfoFeature.openAbout(context))
+          : null,
       'What’s New': available
-          ? run(() => AppInfoPage.open(context, history: true))
+          ? run(() => AppInfoFeature.openHistory(context))
           : null,
       'New Project': available ? run(newProject) : null,
       'Open Project': available ? run(openProject) : null,
@@ -2086,9 +2083,9 @@ class _EditorWindowState extends State<EditorWindow>
             case 'level':
               nativeCommands(editor.state)['Unify narration loudness']?.call();
             case 'about':
-              guarded(() => AppInfoPage.open(context));
+              guarded(() => AppInfoFeature.openAbout(context));
             case 'history':
-              guarded(() => AppInfoPage.open(context, history: true));
+              guarded(() => AppInfoFeature.openHistory(context));
           }
         },
         itemBuilder: (_) => [
@@ -2167,8 +2164,14 @@ class _EditorWindowState extends State<EditorWindow>
                 padding: HeaderMenuTokens.labelPadding,
                 child: AppText(context.l10n.help),
               ),
-        onSelected: (history) =>
-            guarded(() => AppInfoPage.open(context, history: history)),
+        onSelected: (history) => guarded(
+          () => AppInfoFeature.open(
+            context,
+            destination: history
+                ? AppInfoDestination.history
+                : AppInfoDestination.about,
+          ),
+        ),
         itemBuilder: (_) => [
           AppMenuItem(value: false, child: AppText(context.l10n.aboutMbsketch)),
           AppMenuItem(value: true, child: AppText(context.l10n.whatSNew)),
@@ -3124,7 +3127,17 @@ class _EditorWindowState extends State<EditorWindow>
       ..scaleByDouble(scale, scale, 1, 1);
   }
 
-  bool savingSelectionImage = false, completingArtwork = false;
+  bool completingArtwork = false;
+  late final selectedGraphicExport = SelectedGraphicExportOperation(
+    editor,
+    art,
+    save: (file) => pickerMemory.saveFile(
+      fileName: file.name,
+      bytes: file.bytes,
+      mimeType: file.mimeType,
+    ),
+  );
+  bool get savingSelectionImage => selectedGraphicExport.isRunning;
   Future<void> completeSelectedArtwork({bool separate = false}) async {
     if (completingArtwork ||
         preview ||
@@ -3153,30 +3166,20 @@ class _EditorWindowState extends State<EditorWindow>
   }
 
   Future<void> saveSelectionImage() async {
-    if (savingSelectionImage || preview || exporting) return;
-    final selected = editor.state.scene.graphics
-        .where((g) => editor.state.selection.contains(g.id))
-        .toList();
-    if (selected.isEmpty || selected.any((g) => !canSaveGraphicFile(g))) {
-      message('Select an image first');
-      return;
-    }
-    savingSelectionImage = true;
-    try {
-      final file = await selectedGraphicFiles(selected, art);
-      if (!mounted) return;
-      final result = await pickerMemory.saveFile(
-        fileName: file.name,
-        bytes: file.bytes,
-        mimeType: file.mimeType,
-      );
-      if (result != null && mounted) {
+    if (preview || exporting) return;
+    final result = await selectedGraphicExport.run(isOpen: () => mounted);
+    if (!mounted) return;
+    switch (result) {
+      case SelectedGraphicExportResult.noSelection:
+        message('Select an image first');
+      case SelectedGraphicExportResult.saved:
         message('Image saved', kind: FeedbackKind.success);
-      }
-    } catch (_) {
-      if (mounted) message('Could not save image', kind: FeedbackKind.error);
-    } finally {
-      savingSelectionImage = false;
+      case SelectedGraphicExportResult.failed:
+        message('Could not save image', kind: FeedbackKind.error);
+      case SelectedGraphicExportResult.inProgress:
+      case SelectedGraphicExportResult.cancelled:
+      case SelectedGraphicExportResult.discarded:
+        break;
     }
   }
 

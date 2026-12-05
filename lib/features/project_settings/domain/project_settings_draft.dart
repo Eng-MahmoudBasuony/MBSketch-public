@@ -19,12 +19,32 @@ class ProjectSettingsDraft {
     this.error,
   }) : width = width ?? '${settings.outputSize.width.round()}',
        height = height ?? '${settings.outputSize.height.round()}',
-       timecode = timecode ?? settings.startTimecode;
+       timecode = timecode ?? settings.startTimecode,
+       matchingPresetIndex = VideoPreset.all.indexWhere(
+         (preset) =>
+             preset.width == settings.outputSize.width &&
+             preset.height == settings.outputSize.height,
+       ),
+       quickBackgrounds = _quickBackgrounds(settings.boardBackground);
   final String title, width, height, timecode;
   final ProjectSettings settings;
   final AudioClip? music;
   final ProjectSettingsSection section;
   final String? error;
+  final int matchingPresetIndex;
+  final List<BoardBackground> quickBackgrounds;
+
+  static List<BoardBackground> _quickBackgrounds(BoardBackground selected) {
+    final backgrounds = [
+      BoardBackground.board,
+      BoardBackground.cream,
+      BoardBackground.black,
+      BoardBackground.transparent,
+    ];
+    if (!backgrounds.contains(selected)) backgrounds[1] = selected;
+    return List.unmodifiable(backgrounds);
+  }
+
   ProjectSettingsDraft copyWith({
     String? title,
     ProjectSettings? settings,

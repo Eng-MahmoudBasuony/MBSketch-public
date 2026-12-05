@@ -1,3 +1,4 @@
+import '../../domain/director_media_selection.dart';
 import '../../application/use_cases/director_spend_operation.dart';
 import '../../domain/director_spend.dart';
 import '../../domain/director_preparation.dart' show directorPreparationChanged;
@@ -235,6 +236,63 @@ class DirectorCubit extends Cubit<DirectorState> {
       }
     } finally {
       if (!isClosed) emit(state.copyWith(busy: false));
+    }
+  }
+
+  bool _selectingMedia = false;
+  bool _closingMedia = false;
+  int _mediaSelection = 0;
+
+  Future<void> importRecording(
+    SelectDirectorMedia choose, {
+    required bool Function() isOpen,
+  }) => _importMedia(choose, isOpen: isOpen, imageRole: null);
+
+  Future<void> importImage(
+    DirectorImageRole role,
+    SelectDirectorMedia choose, {
+    required bool Function() isOpen,
+  }) => _importMedia(choose, isOpen: isOpen, imageRole: role);
+
+  Future<void> _importMedia(
+    SelectDirectorMedia choose, {
+    required bool Function() isOpen,
+    required DirectorImageRole? imageRole,
+  }) async {
+    if (_selectingMedia || _closingMedia || state.busy || isClosed) return;
+    final selection = ++_mediaSelection;
+    _selectingMedia = true;
+    bool current() =>
+        !_closingMedia && !isClosed && selection == _mediaSelection && isOpen();
+    try {
+      final file = await choose();
+      if (file == null || !current()) return;
+      final length = await file.length();
+      if (!current()) return;
+      if (imageRole == null) {
+        emit(state.copyWith(mediaImportError: ''));
+        await attachRecording(
+          SceneAudioFile(file.name, file.readBytes, size: length),
+        );
+        return;
+      }
+      if (length > directorImageByteLimit) {
+        throw const FormatException('Image too large');
+      }
+      final bytes = await file.readBytes();
+      if (!current()) return;
+      emit(state.copyWith(mediaImportError: ''));
+      await attachImage(imageRole, file.name, bytes);
+    } catch (_) {
+      if (current()) {
+        emit(
+          state.copyWith(
+            mediaImportError: imageRole == null ? 'Unable to import audio.' : 'Could not attach the image. Use a PNG or JPEG up to 10 MB with a visual model.',
+          ),
+        );
+      }
+    } finally {
+      if (selection == _mediaSelection) _selectingMedia = false;
     }
   }
 
@@ -714,6 +772,8 @@ class DirectorCubit extends Cubit<DirectorState> {
 
   @override
   Future<void> close() async {
+    _closingMedia = true;
+    ++_mediaSelection;
     await stop();
     await _running;
     await _spendSubscription?.cancel();

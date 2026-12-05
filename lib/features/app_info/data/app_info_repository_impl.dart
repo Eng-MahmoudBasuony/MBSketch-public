@@ -6,10 +6,11 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import '../domain/app_version.dart';
 import '../domain/release_entry.dart';
+import '../domain/repositories/app_info_repository.dart';
 
 /// Reads package identity separately from the offline release-note archive.
-class AppInfoRepository {
-  AppInfoRepository({
+class AppInfoRepositoryImpl implements AppInfoRepository {
+  AppInfoRepositoryImpl({
     AssetBundle? bundle,
     Future<PackageInfo> Function()? readPackageInfo,
   }) : _bundle = bundle ?? rootBundle,
@@ -19,6 +20,7 @@ class AppInfoRepository {
   final AssetBundle _bundle;
   final Future<PackageInfo> Function() _readPackageInfo;
 
+  @override
   Future<AppVersion?> readInstalledVersion() async {
     try {
       final info = await _readPackageInfo();
@@ -30,6 +32,7 @@ class AppInfoRepository {
     }
   }
 
+  @override
   Future<List<ReleaseEntry>> readReleaseHistory() async {
     try {
       final decoded = jsonDecode(await _bundle.loadString(releaseHistoryAsset));

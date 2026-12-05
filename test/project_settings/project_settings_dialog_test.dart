@@ -105,6 +105,7 @@ void main() {
                 key: capture,
                 child: Scaffold(
                   body: ProjectSettingsDialog(
+                    selectCustomHand: () async => null,
                     cubit: cubit,
                     picker: FilePickerMemory(),
                   ),

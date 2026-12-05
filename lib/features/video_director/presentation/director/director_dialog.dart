@@ -1,37 +1,22 @@
+import 'widgets/director_project_audio_dialog.dart';
+import 'widgets/director_preview.dart';
+import '../../data/director_media_picker.dart';
 import 'widgets/director_spend_panel.dart';
 import '../../../design_profiles/presentation/profiles/widgets/design_profile_picker.dart';
-import '../../data/director_generation_services.dart';
 
 import 'dart:async';
-
-import '../../../technical_studio/application/technical_board_composer.dart';
-import '../../../technical_studio/application/technical_board_production.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/media/application/audio_file_reader.dart';
 import '../../../editor/application/editor_cubit.dart';
-import '../../../../core/media/application/waveform_cubit.dart';
 import '../../../../core/media/audio_playback.dart';
 import '../../../../core/platform/file_picker_memory.dart';
 import '../../../../l10n/app_strings.dart';
-import '../../../../core/rendering/timeline.dart';
-import '../../../segment_preview/presentation/preview_range/widgets/project_plan_preview.dart';
-import '../../../scene_sync/data/speech_engine.dart';
 import '../../../script_studio/application/studio_cubit.dart';
-import '../../../script_studio/data/studio_preferences.dart';
-import '../../../script_studio/data/studio_repository.dart';
-import '../../../reference_studio/data/reference_services.dart';
-import '../../../reference_studio/application/reference_production.dart';
-import '../../application/director_artwork_revision.dart';
 import '../../domain/director_reference.dart';
 import 'director_cubit.dart';
 import '../../domain/director_protocol.dart';
-import '../../application/project_director_tools.dart';
-import '../../data/director_repository.dart';
-import '../../data/director_backup.dart';
-import '../../data/director_preparation.dart';
 import '../../../design_system/presentation/buttons/app_button.dart';
 import '../../../design_system/presentation/buttons/app_icon_button.dart';
 import '../../../design_system/presentation/dialogs/app_dialog.dart';
@@ -43,91 +28,10 @@ import '../../../design_system/presentation/typography/app_text.dart';
 
 /// Composition owns the dedicated conversation resources. The editor, artwork
 /// store and native action callbacks remain borrowed and are never disposed here.
-Future<void> openVideoDirector(
-  BuildContext context, {
-  required EditorCubit editor,
-  required FilePickerMemory picker,
-  required Future<bool> Function() save,
-  required Future<void> Function() export,
-}) async {
-  final projectId = editor.state.project.id;
-  final repository = await createStudioRepository();
-  final sessions = await createDirectorRepository();
-  final backups = await createDirectorBackupStore();
-  final preparations = await createDirectorPreparationRepository();
-  final services = await createDirectorGenerationServices(projectId);
-  final ai = services.planner, imageAi = services.images;
-  final speech = createSpeechTimingEngine();
-  final previewAudio = AudioPlayback();
-  final studio = StudioCubit(
-    repository: repository,
-    ai: ai,
-    preferences: PreferencesStudioStore(),
-    projectId: '$projectId:video-director',
-    size: editor.state.project.settings.size,
-    artworks: editor.artworks,
-  );
-  final tools = ProjectDirectorTools(
-    editor: editor,
-    studio: studio,
-    speech: speech,
-    waveforms: WaveformRepository(),
-    save: save,
-    export: export,
-    backups: backups,
-    preparations: preparations,
-    spending: services.spending,
-    visualProduction: ReferenceProduction(
-      generationSessions: services.generationSessions,
-      generationDrafts: services.generationDrafts,
-      generationScope: 'director:$projectId:production',
-      planner: ai,
-      images: imageAi,
-      vectorizer: createReferenceVectorizer(),
-      technical: TechnicalBoardProduction(
-        ai,
-        TechnicalBoardComposer(editor.artworks),
-      ),
-    ),
-    artworkRevision: DirectorArtworkRevision(
-      ai,
-      editor.artworks,
-      images: imageAi,
-      generationSessions: services.generationSessions,
-      generationScope: 'director:$projectId:artwork',
-    ),
-  );
-  final director = DirectorCubit(
-    projectId: projectId,
-    ai: ai,
-    tools: tools,
-    repository: sessions,
-    model: () => studio.state.model,
-    effort: () => studio.state.effort,
-    spending: services.spending,
-  );
-  try {
-    if (!context.mounted || editor.state.project.id != projectId) return;
-    await showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      builder: (_) => VideoDirectorDialog(
-        director: director,
-        studio: studio,
-        editor: editor,
-        picker: picker,
-        audio: previewAudio,
-      ),
-    );
-  } finally {
-    await director.close();
-    await imageAi.close();
-    await previewAudio.dispose();
-    await speech.close();
-    await studio.close();
-    await services.spending.close();
-  }
-}
+export 'widgets/director_project_audio_dialog.dart'
+    show directorAudioPickerWidth;
+
+export '../../video_director_feature.dart' show openVideoDirector;
 
 class VideoDirectorDialog extends StatefulWidget {
   const VideoDirectorDialog({
@@ -149,7 +53,6 @@ class VideoDirectorDialog extends StatefulWidget {
 
 class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
   final input = TextEditingController();
-  String? importError;
   @override
   void initState() {
     super.initState();
@@ -163,96 +66,17 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
     super.dispose();
   }
 
-  Future<void> _attach() async {
-    try {
-      final files = await widget.picker.pickFiles(
-        PickerLocation.audio,
-        extensions: ['mp3', 'wav', 'm4a', 'aac', 'ogg', 'flac'],
-      );
-      if (!mounted || files.isEmpty) return;
-      final f = files.first;
-      final length = await f.length();
-      if (!mounted) return;
-      setState(() => importError = null);
-      await widget.director.attachRecording(
-        SceneAudioFile(f.name, f.readAsBytes, size: length),
-      );
-    } catch (_) {
-      if (mounted) setState(() => importError = 'Unable to import audio.');
-    }
-  }
+  Future<void> _attach() => widget.director.importRecording(
+    () => pickDirectorRecording(widget.picker),
+    isOpen: () => mounted,
+  );
 
   Future<void> _projectAudio() async {
     await widget.director.loadProjectAudio();
     if (!mounted || widget.director.state.error.isNotEmpty) return;
     final use = await showDialog<bool>(
       context: context,
-      builder: (context) => BlocBuilder<DirectorCubit, DirectorState>(
-        bloc: widget.director,
-        builder: (context, state) => AppDialog.alert(
-          title: AppText(context.l10n.useProjectAudio),
-          content: SizedBox(
-            width: directorAudioPickerWidth,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                AppText(
-                  context
-                      .l10n
-                      .chooseNarrationScenesTimelineOrderRegularCreationKeepsExistingTimingDirectAudio,
-                ),
-                const SizedBox(height: 12),
-                if (state.audioChoices.isEmpty)
-                  AppText(
-                    context
-                        .l10n
-                        .noAudibleNarrationFoundProjectAddAudioSceneFirst,
-                  ),
-                Flexible(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        for (final source in state.audioChoices)
-                          CheckboxListTile(
-                            key: ValueKey(
-                              'director-audio-scene-${source.scene.id}',
-                            ),
-                            value: state.selectedAudioSceneIds.contains(
-                              source.scene.id,
-                            ),
-                            title: AppText(source.scene.name),
-                            subtitle: AppText(
-                              '${context.l10n.seconds('${source.start.toStringAsFixed(1)}–${(source.start + source.duration).toStringAsFixed(1)}')}\n${source.clips.map((c) => c.clip.name).join(' • ')}',
-                            ),
-                            onChanged: (value) =>
-                                widget.director.selectProjectAudio(
-                                  source.scene.id,
-                                  value == true,
-                                ),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          actions: [
-            AppButton.text(
-              onPressed: () => Navigator.of(context).pop(false),
-              child: AppText(context.l10n.cancel),
-            ),
-            AppButton.primary(
-              key: const ValueKey('director-use-selected-audio'),
-              onPressed: state.selectedAudioSceneIds.isEmpty
-                  ? null
-                  : () => Navigator.of(context).pop(true),
-              child: AppText(context.l10n.useSelectedAudio),
-            ),
-          ],
-        ),
-      ),
+      builder: (_) => DirectorProjectAudioDialog(director: widget.director),
     );
     if (use == true && mounted) await widget.director.attachProjectAudio();
   }
@@ -275,29 +99,12 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
     await widget.director.directFromAudio('$request\n$brief', brief);
   }
 
-  Future<void> _attachImage(DirectorImageRole role) async {
-    try {
-      final files = await widget.picker.pickFiles(
-        PickerLocation.image,
-        extensions: ['png', 'jpg', 'jpeg'],
+  Future<void> _attachImage(DirectorImageRole role) =>
+      widget.director.importImage(
+        role,
+        () => pickDirectorImage(widget.picker),
+        isOpen: () => mounted,
       );
-      if (!mounted || files.isEmpty) return;
-      final file = files.first;
-      if (await file.length() > directorImageByteLimit) {
-        throw const FormatException('Image too large');
-      }
-      final bytes = await file.readAsBytes();
-      if (!mounted) return;
-      setState(() => importError = null);
-      await widget.director.attachImage(role, file.name, bytes);
-    } catch (_) {
-      if (mounted) {
-        setState(
-          () => importError = 'Could not attach the image. Use a PNG or JPEG up to 10 MB with a visual model.',
-        );
-      }
-    }
-  }
 
   @override
   Widget build(BuildContext context) =>
@@ -436,7 +243,7 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
   );
 
   Widget _preview() =>
-      _DirectorPreview(editor: widget.editor, audio: widget.audio);
+      DirectorPreview(editor: widget.editor, audio: widget.audio);
 
   Widget _chat(DirectorState state, {bool inlinePreview = false}) => Padding(
     padding: const EdgeInsets.all(16),
@@ -641,9 +448,14 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
                           const AppLinearProgressIndicator(),
                           AppText(context.localizeMessage(state.stage)),
                         ],
-                        if (state.error.isNotEmpty || importError != null)
+                        if (state.error.isNotEmpty ||
+                            state.mediaImportError.isNotEmpty)
                           AppText(
-                            context.localizeMessage(importError ?? state.error),
+                            context.localizeMessage(
+                              state.mediaImportError.isNotEmpty
+                                  ? state.mediaImportError
+                                  : state.error,
+                            ),
                             style: TextStyle(
                               color: Theme.of(context).colorScheme.error,
                             ),
@@ -795,56 +607,8 @@ class _VideoDirectorDialogState extends State<VideoDirectorDialog> {
 const directorComposerHeightFraction = 3 / 5;
 const directorWideLayout = 900.0;
 // Fits source names and a scene time range; narrow dialogs use Flutter's constraints.
-const directorAudioPickerWidth = 520.0;
 const directorCompactPreviewHeight = 280.0;
 const directorReferenceThumbnail = 32.0;
 
 /// Keeps the prepared Future stable across chat/account updates. Playback and
 /// rendering change only when the editor publishes a different prepared plan.
-class _DirectorPreview extends StatefulWidget {
-  const _DirectorPreview({required this.editor, required this.audio});
-  final EditorCubit editor;
-  final AudioPlayback audio;
-  @override
-  State<_DirectorPreview> createState() => _DirectorPreviewState();
-}
-
-class _DirectorPreviewState extends State<_DirectorPreview> {
-  late final StreamSubscription<EditorState> subscription;
-  ProjectPlan? plan;
-  Future<ProjectPlan>? prepared;
-  @override
-  void initState() {
-    super.initState();
-    _accept(widget.editor.state);
-    subscription = widget.editor.stream.listen((state) {
-      if (!mounted || identical(plan, state.plan)) return;
-      setState(() => _accept(state));
-    });
-  }
-
-  void _accept(EditorState state) {
-    plan = state.plan;
-    prepared = plan == null ? null : Future.value(plan);
-  }
-
-  @override
-  void dispose() {
-    unawaited(subscription.cancel());
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.all(16),
-    child: prepared == null
-        ? const Center(child: AppProgressIndicator())
-        : SingleChildScrollView(
-            child: ProjectPlanPreview(
-              plan: prepared!,
-              artworks: widget.editor.artworks,
-              audio: widget.audio,
-            ),
-          ),
-  );
-}

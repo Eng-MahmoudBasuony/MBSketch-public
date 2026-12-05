@@ -1,17 +1,13 @@
-import '../../application/artwork_completion_preview.dart';
-import '../../../segment_preview/presentation/preview_range/widgets/project_plan_preview.dart';
+export '../../artwork_completion_feature.dart' show openArtworkCompletion;
+
 import '../../application/processing/artwork_completion_pixels.dart';
 
 import 'package:flutter/services.dart' show MaxLengthEnforcement;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../editor/application/editor_cubit.dart';
 import '../../../../l10n/app_strings.dart';
-import '../../../script_studio/data/studio_ai.dart';
-import '../../../script_studio/data/studio_preferences.dart';
 import '../../application/artwork_completion_cubit.dart';
-import '../../data/reference_services.dart';
 import '../reference_editor/widgets/reference_svg_preview.dart';
 import '../../../design_system/presentation/buttons/app_button.dart';
 import '../../../design_system/presentation/dialogs/app_dialog.dart';
@@ -19,99 +15,6 @@ import '../../../design_system/presentation/feedback/app_progress_indicator.dart
 import '../../../design_system/presentation/fields/app_text_field.dart';
 import '../../../design_system/presentation/images/app_image.dart';
 import '../../../design_system/presentation/typography/app_text.dart';
-
-Future<void> openArtworkCompletion(
-  BuildContext context,
-  EditorCubit editor,
-) async {
-  final source = editor.state.project;
-  final epoch = editor.documentEpoch, revision = editor.state.revision;
-  final scene = editor.state.scene;
-  final selected = scene.graphics
-      .where((g) => editor.state.selection.contains(g.id))
-      .toList();
-  if (selected.isEmpty) return;
-  final planner = await createStudioAi();
-  String model;
-  try {
-    final connection = await planner.connect();
-    final preferred = (await PreferencesStudioStore().read())['model'];
-    model = connection.models.contains(preferred)
-        ? preferred!
-        : connection.model;
-  } finally {
-    await planner.close();
-  }
-  final (_, images) = await createReferenceServices();
-  final cubit = ArtworkCompletionCubit(
-    images: images,
-    vectorizer: createReferenceVectorizer(preserveBackground: true),
-    model: model,
-  );
-  try {
-    await cubit.load(selected);
-    if (!context.mounted) return;
-    final apply = await showDialog<bool>(
-      context: context,
-      barrierDismissible: false,
-      builder: (_) => ArtworkCompletionDialog(
-        cubit: cubit,
-        onReviewScene: () async {
-          final plan = buildArtworkCompletionPreview(
-            editor,
-            cubit,
-            source: source,
-            documentEpoch: epoch,
-            revision: revision,
-            sceneId: scene.id,
-          );
-          await showDialog<void>(
-            context: context,
-            builder: (reviewContext) => AppDialog.alert(
-              title: AppText(reviewContext.l10n.reviewRepairedScene),
-              scrollable: true,
-              content: SizedBox(
-                width: 960,
-                child: ProjectPlanPreview(
-                  plan: plan,
-                  artworks: editor.artworks,
-                ),
-              ),
-              actions: [
-                AppButton.text(
-                  onPressed: () => Navigator.pop(reviewContext),
-                  child: AppText(reviewContext.l10n.close),
-                ),
-              ],
-            ),
-          );
-        },
-      ),
-    );
-    if (apply == true &&
-        context.mounted &&
-        !editor.applyArtworkCompletion(
-          source: source,
-          documentEpoch: epoch,
-          revision: revision,
-          sceneId: scene.id,
-          replacements: cubit.approvedArtwork(),
-        )) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: AppText(context.l10n.projectChangedReopenArtworkCompletion),
-        ),
-      );
-    }
-  } finally {
-    try {
-      await cubit.cancel();
-    } finally {
-      await cubit.close();
-      await images.close();
-    }
-  }
-}
 
 class ArtworkCompletionDialog extends StatefulWidget {
   const ArtworkCompletionDialog({

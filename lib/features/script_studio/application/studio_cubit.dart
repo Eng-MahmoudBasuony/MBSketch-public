@@ -1,3 +1,5 @@
+import '../domain/studio_typography.dart';
+
 import 'dart:async';
 import 'dart:convert';
 import 'dart:ui';
@@ -360,6 +362,27 @@ class StudioCubit extends Cubit<StudioState> {
       );
     }
   });
+
+  Future<void> setTextFont(
+    StudioTextRole role,
+    StudioTextFont font, {
+    StudioTextLanguage? language,
+  }) => setDesign(
+    StudioTypography.withFont(
+      state.document.design,
+      role,
+      font,
+      language: language,
+    ),
+  );
+
+  Future<void> setTextLanguageMode(StudioTextRole role, bool enabled) =>
+      setDesign(
+        StudioTypography.withLanguageMode(state.document.design, role, enabled),
+      );
+
+  Future<void> setDrawingStyle(String style) =>
+      setDesign(state.document.design.copyWith(style: style));
 
   Future<void> setDesign(StudioDesign design) => _run((epoch) async {
     design = StudioDesign.fromJson(design.toJson());

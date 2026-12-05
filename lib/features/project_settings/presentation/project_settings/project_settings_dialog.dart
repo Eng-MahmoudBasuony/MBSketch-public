@@ -1,13 +1,11 @@
-import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../editor/application/editor_cubit.dart';
 import '../../../../core/rendering/renderer.dart';
 import '../../../../core/rendering/parchment_background.dart';
 import '../../../../core/platform/file_picker_memory.dart';
-import '../../../project_files/data/project_store.dart';
 import '../../../../l10n/app_strings.dart';
 import 'widgets/background_picker.dart';
 import '../../../hand_settings/presentation/hand_picker/hand_gallery.dart';
@@ -22,33 +20,20 @@ import 'widgets/project_detail_forms.dart';
 import 'project_music_draft.dart';
 import '../../../design_system/presentation/buttons/app_button.dart';
 import '../../../design_system/presentation/typography/app_text.dart';
+import 'widgets/project_settings_navigation.dart';
 
-Future<void> showProjectSettingsDialog(
-  BuildContext context, {
-  required EditorCubit editor,
-  required FilePickerMemory picker,
-}) async {
-  final cubit = ProjectSettingsCubit(editor);
-  final route = DialogRoute<void>(
-    context: context,
-    builder: (_) => ProjectSettingsDialog(cubit: cubit, picker: picker),
-  );
-  try {
-    await Navigator.of(context).push(route);
-    await route.completed;
-  } finally {
-    await cubit.close();
-  }
-}
+export '../../project_settings_feature.dart' show showProjectSettingsDialog;
 
 class ProjectSettingsDialog extends StatefulWidget {
   const ProjectSettingsDialog({
     super.key,
     required this.cubit,
     required this.picker,
+    required this.selectCustomHand,
   });
   final ProjectSettingsCubit cubit;
   final FilePickerMemory picker;
+  final Future<Uint8List?> Function() selectCustomHand;
   @override
   State<ProjectSettingsDialog> createState() => _ProjectSettingsDialogState();
 }
@@ -135,17 +120,8 @@ class _ProjectSettingsDialogState extends State<ProjectSettingsDialog> {
     }
   }
 
-  Future<void> customHand() async {
-    final file = await pickBytes(
-      ['png'],
-      memory: widget.picker,
-      location: PickerLocation.image,
-    );
-    if (!mounted || file == null) return;
-    widget.cubit.settings(
-      widget.cubit.state.settings.copyWith(customHand: base64Encode(file.$2)),
-    );
-  }
+  Future<void> customHand() =>
+      widget.cubit.importCustomHand(widget.selectCustomHand);
 
   Future<void> music() async {
     final value = await editProjectMusic(
@@ -242,7 +218,7 @@ class _ProjectSettingsDialogState extends State<ProjectSettingsDialog> {
             if (box.maxWidth < SettingsWorkspaceTokens.wideBreakpoint) {
               return Column(
                 children: [
-                  _SectionNavigation(
+                  ProjectSettingsNavigation(
                     selected: draft.section,
                     onSelect: widget.cubit.select,
                     horizontal: true,
@@ -262,7 +238,7 @@ class _ProjectSettingsDialogState extends State<ProjectSettingsDialog> {
                       horizontal: 14,
                       vertical: 16,
                     ),
-                    child: _SectionNavigation(
+                    child: ProjectSettingsNavigation(
                       selected: draft.section,
                       onSelect: widget.cubit.select,
                     ),
@@ -296,68 +272,4 @@ class _ProjectSettingsDialogState extends State<ProjectSettingsDialog> {
       );
     },
   );
-}
-
-class _SectionNavigation extends StatelessWidget {
-  const _SectionNavigation({
-    required this.selected,
-    required this.onSelect,
-    this.horizontal = false,
-  });
-  final ProjectSettingsSection selected;
-  final ValueChanged<ProjectSettingsSection> onSelect;
-  final bool horizontal;
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final items = [
-      (
-        ProjectSettingsSection.video,
-        'Video and board',
-        Icons.videocam_outlined,
-      ),
-      (ProjectSettingsSection.drawing, 'Drawing and pen', Icons.edit_outlined),
-      (
-        ProjectSettingsSection.audio,
-        'Editing & audio',
-        Icons.music_note_outlined,
-      ),
-      (ProjectSettingsSection.brand, 'Watermark', Icons.water_drop_outlined),
-    ];
-    final widgets = [
-      for (final (section, label, icon) in items)
-        Padding(
-          padding: EdgeInsets.only(bottom: horizontal ? 0 : 8),
-          child: Semantics(
-            selected: selected == section,
-            child: AppButton.textIcon(
-              onPressed: () => onSelect(section),
-              icon: Icon(icon, size: 24),
-              label: AppText(context.localizeMessage(label)),
-              style: TextButton.styleFrom(
-                alignment: AlignmentDirectional.centerStart,
-                foregroundColor: selected == section
-                    ? colors.primary
-                    : colors.onSurface,
-                backgroundColor: selected == section
-                    ? colors.primary.withValues(alpha: .17)
-                    : null,
-                minimumSize: Size(horizontal ? 0 : double.infinity, 66),
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(9),
-                ),
-              ),
-            ),
-          ),
-        ),
-    ];
-    return horizontal
-        ? SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.all(8),
-            child: Row(children: widgets),
-          )
-        : Column(children: widgets);
-  }
 }

@@ -3,7 +3,7 @@
     "sink": "AppText",
     "value": "${measured(row.before)} → ${measured(row.after)} LUFS",
     "reason": "Measured numeric before/after loudness with the LUFS technical unit; keep measurement formatting unchanged.",
-    "path": "lib/features/audio_leveling/presentation/audio_leveling/audio_leveling_dialog.dart"
+    "path": "lib/features/audio_leveling/presentation/audio_leveling/widgets/loudness_row.dart"
   },
   {
     "sink": "label",
@@ -43,9 +43,9 @@
   },
   {
     "sink": "AppText",
-    "value": "${d.width} × ${d.height} · ${d.rate(project.settings).label} fps\\nMP4 · H.264 · ${d.encoding(project.settings).videoKbps ~/ 1000} Mbps\\nAAC · 48 kHz · 2 ch · ${d.audioKbps} kbps",
+    "value": "${details.destination.width} × ${details.destination.height} · ${details.frameRateLabel} fps\\nMP4 · H.264 · ${details.videoMbps} Mbps\\nAAC · 48 kHz · 2 ch · ${details.destination.audioKbps} kbps",
     "reason": "Technical delivery dimensions/frame-rate summary; preserve numeric format and codec-unit presentation.",
-    "path": "lib/features/platform_export/presentation/platform_destination/platform_destination_dialog.dart"
+    "path": "lib/features/platform_export/presentation/platform_destination/widgets/platform_destination_content.dart"
   },
   {
     "sink": "AppText",
@@ -111,13 +111,13 @@
     "sink": "AppText",
     "value": "Noto Sans",
     "reason": "Actual selectable font-family identifier; translating it would misidentify the selected font.",
-    "path": "lib/features/text_editing/presentation/text_editor/text_editor_dialog.dart"
+    "path": "lib/features/text_editing/presentation/text_editor/widgets/text_font_picker.dart"
   },
   {
     "sink": "AppText",
     "value": "Noto Sans Arabic",
     "reason": "Actual selectable font-family identifier; translating it would misidentify the selected font.",
-    "path": "lib/features/text_editing/presentation/text_editor/text_editor_dialog.dart"
+    "path": "lib/features/text_editing/presentation/text_editor/widgets/text_font_picker.dart"
   },
   {
     "sink": "AppText",

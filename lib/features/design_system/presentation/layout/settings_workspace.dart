@@ -3,10 +3,12 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../../l10n/app_strings.dart';
-import '../buttons/app_button.dart';
 import '../buttons/app_icon_button.dart';
 import '../dialogs/app_dialog.dart';
 import '../typography/app_text.dart';
+import 'widgets/settings_workspace_chrome.dart';
+import 'widgets/settings_workspace_actions.dart';
+export 'settings_labeled_field.dart' show SettingsLabeledField;
 
 /// Shared, bounded settings surface: fixed header/actions and independently
 /// scrollable content. It keeps Flutter's route, focus and keyboard behavior.
@@ -106,7 +108,7 @@ class SettingsWorkspace extends StatelessWidget {
               height: surfaceHeight,
               child: Column(
                 children: [
-                  _WorkspaceChrome(
+                  SettingsWorkspaceChrome(
                     maxHeight: chromeHeight,
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
@@ -151,7 +153,7 @@ class SettingsWorkspace extends StatelessWidget {
                   ),
                   Divider(height: 1, color: border),
                   if (error != null)
-                    _WorkspaceChrome(
+                    SettingsWorkspaceChrome(
                       maxHeight: surfaceHeight * .2,
                       child: Semantics(
                         liveRegion: true,
@@ -166,14 +168,14 @@ class SettingsWorkspace extends StatelessWidget {
                     ),
                   Expanded(child: body),
                   Divider(height: 1, color: border),
-                  _WorkspaceChrome(
+                  SettingsWorkspaceChrome(
                     maxHeight: chromeHeight,
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 16,
                         vertical: 14,
                       ),
-                      child: _WorkspaceActions(
+                      child: SettingsWorkspaceActions(
                         onClose: onClose,
                         onSave: onSave,
                         onReset: onReset,
@@ -188,125 +190,4 @@ class SettingsWorkspace extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Bound chrome independently so enlarged text keeps the body bounded and
-/// leaves all header/action content reachable by scrolling.
-class _WorkspaceChrome extends StatefulWidget {
-  const _WorkspaceChrome({required this.maxHeight, required this.child});
-  final double maxHeight;
-  final Widget child;
-  @override
-  State<_WorkspaceChrome> createState() => _WorkspaceChromeState();
-}
-
-class _WorkspaceChromeState extends State<_WorkspaceChrome> {
-  final _scroll = ScrollController();
-  @override
-  void dispose() {
-    _scroll.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => ConstrainedBox(
-    constraints: BoxConstraints(maxHeight: widget.maxHeight),
-    child: Scrollbar(
-      controller: _scroll,
-      thumbVisibility: true,
-      child: ScrollConfiguration(
-        behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
-        child: SingleChildScrollView(
-          controller: _scroll,
-          primary: false,
-          child: widget.child,
-        ),
-      ),
-    ),
-  );
-}
-
-/// A visible label remains outside the control, matching desktop form scanning.
-class SettingsLabeledField extends StatelessWidget {
-  const SettingsLabeledField({
-    super.key,
-    required this.label,
-    required this.child,
-  });
-  final String label;
-  final Widget child;
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      AppText(
-        context.localizeMessage(label),
-        style: Theme.of(context).textTheme.labelMedium,
-      ),
-      const SizedBox(height: 6),
-      child,
-    ],
-  );
-}
-
-class _WorkspaceActions extends StatelessWidget {
-  const _WorkspaceActions({
-    required this.onClose,
-    required this.onSave,
-    required this.onReset,
-  });
-  final VoidCallback onClose, onSave, onReset;
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, box) {
-      final labelSize = Theme.of(context).textTheme.labelLarge?.fontSize ?? 14;
-      final textScale = math.max(
-        1.0,
-        MediaQuery.textScalerOf(context).scale(labelSize) / labelSize,
-      );
-      final compact = box.maxWidth < 520 * textScale;
-      final buttons = <Widget>[
-        AppButton.primary(
-          onPressed: onSave,
-          style: FilledButton.styleFrom(
-            minimumSize: Size(compact ? 136 : 175, 44),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(9),
-            ),
-          ),
-          child: AppText(context.l10n.saveChanges),
-        ),
-        const SizedBox(width: 12),
-        AppButton.secondary(
-          onPressed: onClose,
-          style: OutlinedButton.styleFrom(
-            minimumSize: Size(compact ? 88 : 120, 44),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(9),
-            ),
-          ),
-          child: AppText(context.l10n.cancel),
-        ),
-      ];
-      final reset = AppButton.text(
-        onPressed: onReset,
-        child: AppText(context.l10n.restoreDefaults),
-      );
-      return compact
-          ? Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                OverflowBar(
-                  spacing: 12,
-                  overflowSpacing: 8,
-                  alignment: MainAxisAlignment.start,
-                  overflowAlignment: OverflowBarAlignment.start,
-                  children: [buttons[0], buttons[2]],
-                ),
-                Align(alignment: AlignmentDirectional.centerEnd, child: reset),
-              ],
-            )
-          : Row(children: [...buttons, const Spacer(), reset]);
-    },
-  );
 }

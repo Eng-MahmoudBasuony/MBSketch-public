@@ -1,13 +1,11 @@
-import 'dart:async';
-import 'dart:convert';
+import '../../scene_audio_feature.dart';
+import 'audio_preview_cubit.dart';
 
-import 'package:audioplayers/audioplayers.dart';
+export 'audio_preview_cubit.dart';
+
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/document/domain/project.dart';
-import '../../../../core/media/audio_source.dart';
 import '../../../../l10n/app_strings.dart';
 import '../../../design_system/presentation/settings/settings_widgets.dart';
 import '../../../design_system/presentation/buttons/app_button.dart';
@@ -15,78 +13,12 @@ import '../../../design_system/presentation/buttons/app_icon_button.dart';
 import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
 import '../../../design_system/presentation/typography/app_text.dart';
 
-class AudioPreviewState {
-  const AudioPreviewState({this.id, this.loading = false, this.error = false});
-  final String? id;
-  final bool loading, error;
-}
-
-class AudioPreviewCubit extends Cubit<AudioPreviewState> {
-  AudioPreviewCubit() : super(const AudioPreviewState());
-  AudioPlayer? _player;
-  StreamSubscription<void>? _complete;
-  Future<void> _pending = Future.value();
-  int _generation = 0;
-  bool _closing = false;
-
-  void toggle(String id) {
-    if (_closing) return;
-    final generation = ++_generation;
-    final stop = state.id == id;
-    emit(AudioPreviewState(id: stop ? null : id, loading: !stop));
-    _pending = _pending.then((_) async {
-      try {
-        await _player?.stop();
-        if (_closing || generation != _generation || stop) return;
-        final data = await rootBundle.load('assets/sounds/writing_$id.wav');
-        final source = await prepareAudioSource(
-          AudioClip(
-            name: '$id.wav',
-            data: base64Encode(
-              data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
-            ),
-          ),
-        );
-        if (_closing || generation != _generation) return;
-        if (_player == null) {
-          _player = AudioPlayer();
-          _complete = _player!.onPlayerComplete.listen((_) {
-            if (!_closing && !state.loading) emit(const AudioPreviewState());
-          });
-        }
-        await _player!.setReleaseMode(ReleaseMode.stop);
-        await _player!.setSource(source);
-        await _player!.setVolume(.35);
-        if (_closing || generation != _generation) return;
-        await _player!.resume();
-        if (!_closing && generation == _generation) {
-          emit(AudioPreviewState(id: id));
-        }
-      } catch (_) {
-        if (!_closing && generation == _generation) {
-          emit(const AudioPreviewState(error: true));
-        }
-      }
-    });
-  }
-
-  @override
-  Future<void> close() async {
-    if (_closing) return;
-    _closing = true;
-    ++_generation;
-    await _pending;
-    await _complete?.cancel();
-    await _player?.dispose();
-    return super.close();
-  }
-}
-
 class AudioPresetDialog extends StatelessWidget {
-  const AudioPresetDialog({super.key});
+  const AudioPresetDialog({super.key, this.createPreview = createAudioPreview});
+  final AudioPreviewCubit Function() createPreview;
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (_) => AudioPreviewCubit(),
+    create: (_) => createPreview(),
     child: BlocBuilder<AudioPreviewCubit, AudioPreviewState>(
       builder: (context, state) {
         final colors = Theme.of(context).colorScheme;

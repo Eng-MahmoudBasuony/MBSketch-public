@@ -8,8 +8,8 @@ import '../../../design_system/presentation/buttons/app_button.dart';
 import '../../../design_system/presentation/buttons/app_icon_button.dart';
 import '../../../design_system/presentation/dialogs/app_dialog.dart';
 import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
-import '../../../design_system/presentation/fields/app_text_field.dart';
 import '../../../design_system/presentation/typography/app_text.dart';
+import 'widgets/palette_name_dialog.dart';
 
 class DrawingPalettesPanel extends StatefulWidget {
   const DrawingPalettesPanel({
@@ -41,7 +41,7 @@ class _DrawingPalettesPanelState extends State<DrawingPalettesPanel> {
     ])!.colors;
     final name = await showDialog<String>(
       context: context,
-      builder: (_) => _PaletteNameDialog(cubit: widget.cubit),
+      builder: (_) => PaletteNameDialog(cubit: widget.cubit),
     );
     if (!mounted || name == null) return;
     final result = widget.cubit.save(name, colors);
@@ -205,71 +205,4 @@ class _DrawingPalettesPanelState extends State<DrawingPalettesPanel> {
           );
         },
       );
-}
-
-class _PaletteNameDialog extends StatefulWidget {
-  const _PaletteNameDialog({required this.cubit});
-  final DrawingPalettesCubit cubit;
-  @override
-  State<_PaletteNameDialog> createState() => _PaletteNameDialogState();
-}
-
-class _PaletteNameDialogState extends State<_PaletteNameDialog> {
-  final name = TextEditingController();
-  String? error;
-  void submit() {
-    final value = name.text.trim();
-    final message =
-        value.isEmpty || value.runes.length > DrawingPalette.nameLimit
-        ? 'Enter a palette name (up to 40 characters)'
-        : widget.cubit.state.palettes.any(
-            (p) => p.name.toLowerCase() == value.toLowerCase(),
-          )
-        ? 'A palette with this name already exists'
-        : null;
-    if (message != null) {
-      setState(() => error = message);
-      return;
-    }
-    if (!widget.cubit.editable ||
-        widget.cubit.state.palettes.length >= DrawingPalettesCubit.limit) {
-      return;
-    }
-    Navigator.pop(context, value);
-  }
-
-  @override
-  void dispose() {
-    name.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => AppDialog.alert(
-    title: AppText(context.l10n.savePalette),
-    content: SizedBox(
-      width: 280,
-      child: AppTextField(
-        key: const ValueKey('palette-name'),
-        controller: name,
-        autofocus: true,
-        maxLength: DrawingPalette.nameLimit,
-        decoration: InputDecoration(
-          labelText: context.l10n.paletteName,
-          errorText: error == null ? null : context.localizeMessage(error!),
-        ),
-        onSubmitted: (_) => submit(),
-        onChanged: (_) {
-          if (error != null) setState(() => error = null);
-        },
-      ),
-    ),
-    actions: [
-      AppButton.text(
-        onPressed: () => Navigator.pop(context),
-        child: AppText(context.l10n.cancel),
-      ),
-      AppButton.primary(onPressed: submit, child: AppText(context.l10n.save)),
-    ],
-  );
 }

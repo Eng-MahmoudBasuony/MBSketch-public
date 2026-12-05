@@ -1,3 +1,8 @@
+import 'widgets/export_format_option.dart';
+export 'export_choice_cubit.dart';
+export 'widgets/export_progress_content.dart';
+import 'export_choice_cubit.dart';
+
 import 'package:mbsketch/l10n/app_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -6,31 +11,7 @@ import '../../../../core/document/domain/project.dart';
 import 'widgets/export_summary.dart';
 import '../../../design_system/presentation/buttons/app_button.dart';
 import '../../../design_system/presentation/dialogs/app_dialog.dart';
-import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
 import '../../../design_system/presentation/typography/app_text.dart';
-
-class ExportChoiceState {
-  const ExportChoiceState(this.format);
-  final String format;
-  ExportChoiceState copyWith({String? format}) =>
-      ExportChoiceState(format ?? this.format);
-}
-
-class ExportChoiceCubit extends Cubit<ExportChoiceState> {
-  ExportChoiceCubit(Set<String> formats, {String? initialFormat})
-    : available = Set.unmodifiable(formats),
-      super(
-        ExportChoiceState(
-          initialFormat != null && formats.contains(initialFormat)
-              ? initialFormat
-              : formats.first,
-        ),
-      );
-  final Set<String> available;
-  void select(String format) {
-    if (available.contains(format)) emit(state.copyWith(format: format));
-  }
-}
 
 class ExportDialog extends StatelessWidget {
   const ExportDialog({
@@ -56,18 +37,25 @@ class ExportDialog extends StatelessWidget {
   final bool canExport;
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (_) => ExportChoiceCubit({
-      if (settings.isTransparent && proRes && settings.movCodec.supportsAlpha)
-        'mov',
-      if (mp4 && !settings.isTransparent) 'mp4',
-      if (proRes &&
-          (!settings.isTransparent || settings.movCodec.supportsAlpha))
-        'mov',
-      'zip',
-    }, initialFormat: initialFormat),
+    create: (_) => ExportChoiceCubit.forSettings(
+      settings,
+      mp4: mp4,
+      proRes: proRes,
+      initialFormat: initialFormat,
+    ),
     child: BlocBuilder<ExportChoiceCubit, ExportChoiceState>(
       builder: (context, state) {
         final colors = Theme.of(context).colorScheme;
+        final availability = context.read<ExportChoiceCubit>().availability!;
+        String? reason(ExportFormatIssue? issue) => switch (issue) {
+          ExportFormatIssue.transparency =>
+            context.l10n.mp4CannotPreserveTransparencyChooseMovPng,
+          ExportFormatIssue.alphaCodec =>
+            context.l10n.chooseProRes4444ProjectSettingsAlpha,
+          ExportFormatIssue.platform =>
+            context.l10n.exportUnavailableOnPlatform,
+          null => null,
+        };
         Widget option(
           String id,
           IconData icon,
@@ -75,92 +63,18 @@ class ExportDialog extends StatelessWidget {
           String subtitle,
           String badge,
           String? disabled,
-        ) {
-          final selected = state.format == id;
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: Semantics(
-              selected: selected,
-              enabled: disabled == null,
-              child: Material(
-                color: selected
-                    ? colors.primaryContainer.withValues(alpha: .35)
-                    : colors.surface,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                  side: BorderSide(
-                    color: selected ? colors.primary : colors.outlineVariant,
-                    width: selected ? 2 : 1,
-                  ),
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: InkWell(
-                  onTap: disabled == null
-                      ? () {
-                          context.read<ExportChoiceCubit>().select(id);
-                          onFormatChanged?.call(id);
-                        }
-                      : null,
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Icon(
-                          icon,
-                          color: disabled == null
-                              ? colors.primary
-                              : colors.onSurfaceVariant,
-                        ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              AppText(
-                                title,
-                                style: Theme.of(context).textTheme.titleMedium
-                                    ?.copyWith(fontWeight: FontWeight.w600),
-                              ),
-                              const SizedBox(height: 5),
-                              AppText(
-                                disabled ?? subtitle,
-                                style: TextStyle(
-                                  color: disabled == null
-                                      ? colors.onSurfaceVariant
-                                      : colors.error,
-                                  height: 1.4,
-                                ),
-                              ),
-                              if (disabled == null) ...[
-                                const SizedBox(height: 8),
-                                AppText(
-                                  badge,
-                                  style: TextStyle(
-                                    color: colors.primary,
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                              ],
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Icon(
-                          selected
-                              ? Icons.check_circle
-                              : Icons.radio_button_unchecked,
-                          color: selected ? colors.primary : colors.outline,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          );
-        }
+        ) => ExportFormatOption(
+          icon: icon,
+          title: title,
+          subtitle: subtitle,
+          badge: badge,
+          disabledReason: disabled,
+          selected: state.format == id,
+          onSelected: () {
+            context.read<ExportChoiceCubit>().select(id);
+            onFormatChanged?.call(id);
+          },
+        );
 
         return AppDialog.alert(
           shape: RoundedRectangleBorder(
@@ -200,11 +114,7 @@ class ExportDialog extends StatelessWidget {
                     'MP4 · H.264',
                     context.l10n.readyShareOnSocialMediaPlayOnMostDevices,
                     context.l10n.compactVideoIncludesAudio,
-                    settings.isTransparent
-                        ? context.l10n.mp4CannotPreserveTransparencyChooseMovPng
-                        : !mp4
-                        ? context.l10n.exportUnavailableOnPlatform
-                        : null,
+                    reason(availability.mp4Issue),
                   ),
                   option(
                     'mov',
@@ -214,11 +124,7 @@ class ExportDialog extends StatelessWidget {
                     settings.isTransparent
                         ? context.l10n.transparentBackgroundIncludesAudio
                         : context.l10n.editingQualityLargerFileIncludesAudio,
-                    settings.isTransparent && !settings.movCodec.supportsAlpha
-                        ? context.l10n.chooseProRes4444ProjectSettingsAlpha
-                        : !proRes
-                        ? context.l10n.exportUnavailableOnPlatform
-                        : null,
+                    reason(availability.movIssue),
                   ),
                   option(
                     'zip',
@@ -257,49 +163,4 @@ class ExportDialog extends StatelessWidget {
       },
     ),
   );
-}
-
-class ExportProgressContent extends StatelessWidget {
-  const ExportProgressContent({super.key, required this.progress});
-  final double progress;
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return SizedBox(
-      width: 420,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const SizedBox(height: 12),
-          Icon(Icons.movie_creation_outlined, size: 42, color: colors.primary),
-          const SizedBox(height: 20),
-          AppText(
-            '${(progress.clamp(0, 1) * 100).round()}%',
-            textDirection: TextDirection.ltr,
-            style: Theme.of(context).textTheme.headlineMedium,
-          ),
-          const SizedBox(height: 16),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: AppLinearProgressIndicator(
-              value: progress < 1 ? progress.clamp(0, 1) : null,
-              minHeight: 8,
-            ),
-          ),
-          const SizedBox(height: 16),
-          AppText(
-            progress < 1
-                ? (context.l10n.renderingProjectFrames)
-                : (context.l10n.finalizingExportFile),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 8),
-          AppText.caption(
-            context.l10n.chooseWhereSaveWhenRenderingComplete,
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
-    );
-  }
 }

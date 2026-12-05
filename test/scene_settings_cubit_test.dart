@@ -3,6 +3,7 @@ import 'package:mbsketch/features/editor/application/editor_cubit.dart';
 import 'package:mbsketch/features/scene_settings/presentation/scene_settings/scene_settings_cubit.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/features/focus/domain/focus_effect.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -149,4 +150,115 @@ void main() {
     expect(editor.state.project, same(original));
     expect(editor.canUndo, false);
   });
+
+  test('field intentions edit only the local draft until Apply', () {
+    final original = editor.state.project;
+    draft.rename('Named scene');
+    draft.transition(2);
+    draft.hold(3);
+    expect(draft.state.scene.name, 'Named scene');
+    expect(draft.state.scene.transitionOverride, 2);
+    expect(draft.state.scene.holdDuration, 3);
+    expect(editor.state.project, same(original));
+    expect(editor.canUndo, false);
+  });
+
+  test(
+    'prepared camera rows group Focus and deletion retains other effects',
+    () {
+      final graphic = Graphic(
+        id: 'target',
+        svg: '<svg width="10" height="10"><rect width="10" height="10"/></svg>',
+      );
+      final scene = draft.state.scene.copyWith(graphics: [graphic]);
+      final moves = const FocusEffect(
+        id: 'focus',
+        targetId: 'target',
+        start: 1,
+      ).compile(scene, ProjectSettings());
+      final other = CameraMove(id: 'other', start: 20, end: 22);
+      draft.update(scene.copyWith(cameras: [...moves, other]));
+      expect(draft.state.cameraEffects.map((e) => e.isFocus), [true, false]);
+      expect(draft.state.cameraEffects.first.camera, same(moves.first));
+      expect(() => draft.state.cameraEffects.clear(), throwsUnsupportedError);
+      draft.removeCamera(moves.first);
+      expect(draft.state.scene.cameras.single, same(other));
+      expect(draft.state.scene.graphics.single, same(graphic));
+      expect(editor.canUndo, false);
+    },
+  );
+
+  test('nested camera requests reject duplicates and commit only to draft', () {
+    final original = editor.state.project;
+    final request = draft.beginCameraEdit()!;
+    expect(draft.beginCameraEdit(), isNull);
+    final camera = CameraMove(id: 'nested');
+    expect(
+      draft.completeCameraEdit(
+        request,
+        request.scene.copyWith(cameras: [camera]),
+      ),
+      true,
+    );
+    expect(draft.state.scene.cameras.single, same(camera));
+    expect(editor.state.project, same(original));
+    expect(editor.canUndo, false);
+    expect(draft.completeCameraEdit(request, request.scene), false);
+    expect(draft.beginCameraEdit(), isNotNull);
+  });
+
+  test(
+    'intervening draft edits reject a stale camera result and allow retry',
+    () {
+      final request = draft.beginCameraEdit()!;
+      draft.rename('Newer local name');
+      expect(
+        draft.completeCameraEdit(
+          request,
+          request.scene.copyWith(cameras: [CameraMove(id: 'stale')]),
+        ),
+        false,
+      );
+      expect(draft.state.scene.name, 'Newer local name');
+      expect(draft.state.scene.cameras, isEmpty);
+      expect(draft.beginCameraEdit(), isNotNull);
+    },
+  );
+
+  test('cancelled camera callback cannot complete a newer request', () {
+    final cancelled = draft.beginCameraEdit()!;
+    draft.cancelCameraEdit(cancelled);
+    final current = draft.beginCameraEdit()!;
+    expect(draft.completeCameraEdit(cancelled, cancelled.scene), false);
+    expect(draft.beginCameraEdit(), isNull);
+    expect(draft.completeCameraEdit(current, null), false);
+    expect(draft.beginCameraEdit(), isNotNull);
+  });
+
+  test('finished and closed drafts reject late camera completion', () async {
+    final request = draft.beginCameraEdit()!;
+    expect(draft.cancel(), true);
+    expect(draft.completeCameraEdit(request, request.scene), false);
+    expect(draft.beginCameraEdit(), isNull);
+    final closed = SceneSettingsCubit(editor);
+    final late = closed.beginCameraEdit()!;
+    await closed.close();
+    expect(closed.completeCameraEdit(late, late.scene), false);
+  });
+
+  test(
+    'narration completion refreshes display metadata and retains local edits',
+    () {
+      draft.rename('Local name');
+      const voice = AudioClip(name: 'Current narration', data: 'AQ==');
+      editor.replaceScene(editor.state.scene.copyWith(voiceover: voice));
+      draft.narrationEdited();
+      expect(draft.state.narrationName, voice.name);
+      expect(draft.state.scene.name, 'Local name');
+      expect(editor.state.scene.name, isNot('Local name'));
+      editor.replaceScene(editor.state.scene.copyWith(clearVoice: true));
+      draft.hold(2);
+      expect(draft.state.narrationName, isNull);
+    },
+  );
 }

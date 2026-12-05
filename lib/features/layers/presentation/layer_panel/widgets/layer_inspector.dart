@@ -10,6 +10,7 @@ import '../../../../design_system/presentation/fields/numeric_field.dart';
 import '../../../../design_system/presentation/widgets/project_ink_palette.dart';
 import '../../../../drawing/domain/drawing_geometry.dart';
 import '../layer_panel_cubit.dart';
+import '../layer_inspector_projection.dart';
 import '../../../domain/layer_operations.dart';
 import 'layer_artwork_preview.dart';
 import 'layer_batch_fields.dart';
@@ -17,7 +18,7 @@ import '../../element_exit/element_exit_dialog.dart';
 import '../../../../design_system/presentation/buttons/app_button.dart';
 import '../../../../design_system/presentation/typography/app_text.dart';
 
-class LayerInspector extends StatelessWidget {
+class LayerInspector extends StatefulWidget {
   const LayerInspector({
     super.key,
     required this.panel,
@@ -32,10 +33,33 @@ class LayerInspector extends StatelessWidget {
   final ValueChanged<Graphic> onImage, onText;
   final ValueChanged<Set<String>> onPreview, onReveal;
   @override
+  State<LayerInspector> createState() => _LayerInspectorState();
+}
+
+class _LayerInspectorState extends State<LayerInspector> {
+  final projection = LayerInspectorProjection();
+  LayerPanelCubit get panel => widget.panel;
+  EditorState get state => widget.state;
+  ValueChanged<Graphic> get onImage => widget.onImage;
+  ValueChanged<Graphic> get onText => widget.onText;
+  ValueChanged<Set<String>> get onPreview => widget.onPreview;
+  ValueChanged<Set<String>> get onReveal => widget.onReveal;
+
+  @override
+  void initState() {
+    super.initState();
+    projection.prepare(state, panel.state.memberId);
+  }
+
+  @override
+  void didUpdateWidget(LayerInspector oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    projection.prepare(state, panel.state.memberId);
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final selected = state.scene.graphics
-        .where((g) => state.selection.contains(g.id))
-        .toList();
+    final selected = projection.selected;
     if (selected.isEmpty) {
       return Center(
         child: Padding(
@@ -48,10 +72,7 @@ class LayerInspector extends StatelessWidget {
       );
     }
     final navigation = panel.state;
-    final member = selected
-        .where((g) => g.id == navigation.memberId)
-        .firstOrNull;
-    final graphic = selected.length == 1 ? selected.single : member;
+    final graphic = projection.graphic;
     return SingleChildScrollView(
       key: const ValueKey('layer-inspector-scroll'),
       padding: const EdgeInsets.all(10),
@@ -248,18 +269,8 @@ class LayerInspector extends StatelessWidget {
   }
 
   Widget _start(BuildContext context, Graphic g) {
-    final plan = state.plan;
-    if (plan == null || state.sceneIndex >= plan.segments.length) {
-      return const SizedBox.shrink();
-    }
-    final segment = plan.segments[state.sceneIndex];
-    final cue = segment.plan.graphics
-        .where((p) => p.graphic.id == g.id)
-        .firstOrNull;
-    if (cue == null) return const SizedBox.shrink();
-    final start = segment.contentStart + cue.start;
-    final text =
-        '${(start ~/ 60).toString().padLeft(2, '0')}:${(start % 60).toStringAsFixed(1).padLeft(4, '0')}';
+    final text = projection.startsAt;
+    if (text == null) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(top: 6),
       child: Column(
@@ -270,12 +281,9 @@ class LayerInspector extends StatelessWidget {
             textAlign: TextAlign.left,
             style: Theme.of(context).textTheme.labelSmall,
           ),
-          if (cue.exit case final exit?)
+          if (projection.exitStart case final exitStart?)
             AppText(
-              context.l10n.exitSS(
-                (segment.contentStart + exit.start).toStringAsFixed(2),
-                (segment.contentStart + exit.end).toStringAsFixed(2),
-              ),
+              context.l10n.exitSS(exitStart, projection.exitEnd!),
               style: Theme.of(context).textTheme.labelSmall,
             ),
         ],
