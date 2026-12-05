@@ -1546,7 +1546,9 @@ enum AppString {
   continueLabel,
   fullHd,
   arabicLanguage,
-  englishLanguage;
+  englishLanguage,
+  loadingAppInfo,
+  appInfoLoadFailed;
 
   String resolve(
     AppLocalizations localizations, [
@@ -4057,6 +4059,8 @@ enum AppString {
     AppString.fullHd => localizations.fullHd,
     AppString.arabicLanguage => localizations.arabicLanguage,
     AppString.englishLanguage => localizations.englishLanguage,
+    AppString.loadingAppInfo => localizations.loadingAppInfo,
+    AppString.appInfoLoadFailed => localizations.appInfoLoadFailed,
   };
 }
 

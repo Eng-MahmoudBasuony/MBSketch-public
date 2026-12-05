@@ -17397,5 +17397,19 @@
     "x-legacyDictionary": false,
     "x-legacyBridge": false,
     "x-origin": "Approved language switch labels found during typed UI branch audit."
+  },
+  "loadingAppInfo": "Loading app information…",
+  "@loadingAppInfo": {
+    "x-legacyKey": "Loading app information…",
+    "description": "App information loading screen status.",
+    "x-legacyBridge": false,
+    "x-legacyDictionary": false
+  },
+  "appInfoLoadFailed": "Could not load app information. Please try again.",
+  "@appInfoLoadFailed": {
+    "x-legacyKey": "Could not load app information. Please try again.",
+    "description": "App information loading screen status.",
+    "x-legacyBridge": false,
+    "x-legacyDictionary": false
   }
 }

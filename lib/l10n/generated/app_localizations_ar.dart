@@ -5373,4 +5373,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get englishLanguage => 'الإنجليزية';
+
+  @override
+  String get loadingAppInfo => 'جارٍ تحميل معلومات التطبيق…';
+
+  @override
+  String get appInfoLoadFailed =>
+      'تعذّر تحميل معلومات التطبيق. يُرجى المحاولة مجددًا.';
 }
