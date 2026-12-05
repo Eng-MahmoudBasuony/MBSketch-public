@@ -91,7 +91,11 @@ and route-construction failure. Borrowed editor/artwork services are not dispose
 
 Views render prepared immutable data and send named intentions. AppInfo uses
 separate About and release-history pages over one installed-metadata snapshot;
-the archive stays lazy. Preview owners cache one plan per immutable draft and
+the archive stays lazy. Its single feature entry opens immediately; a lifecycle-owned
+FutureBuilder renders loading, failure/retry and ready content for this finite read.
+No AppInfo Cubit is retained. Navigation rejects repeated entry/history/license
+requests per Navigator until route removal, including Navigator disposal.
+Preview owners cache one plan per immutable draft and
 invalidate review on replacement. File selection is lazy so the owning Cubit can
 reject duplicate/stale requests before invoking a platform chooser. Controllers,
 focus, localization, theme, crop geometry and viewport-dependent layout stay in

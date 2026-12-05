@@ -9256,5 +9256,19 @@
     "x-legacyKey": "English",
     "x-legacyDictionary": false,
     "x-legacyBridge": false
+  },
+  "loadingAppInfo": "جارٍ تحميل معلومات التطبيق…",
+  "@loadingAppInfo": {
+    "x-legacyKey": "Loading app information…",
+    "description": "App information loading screen status.",
+    "x-legacyBridge": false,
+    "x-legacyDictionary": false
+  },
+  "appInfoLoadFailed": "تعذّر تحميل معلومات التطبيق. يُرجى المحاولة مجددًا.",
+  "@appInfoLoadFailed": {
+    "x-legacyKey": "Could not load app information. Please try again.",
+    "description": "App information loading screen status.",
+    "x-legacyBridge": false,
+    "x-legacyDictionary": false
   }
 }

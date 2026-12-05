@@ -9471,6 +9471,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'English'**
   String get englishLanguage;
+
+  /// App information loading screen status.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading app information…'**
+  String get loadingAppInfo;
+
+  /// App information loading screen status.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load app information. Please try again.'**
+  String get appInfoLoadFailed;
 }
 
 class _AppLocalizationsDelegate

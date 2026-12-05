@@ -5379,4 +5379,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get englishLanguage => 'English';
+
+  @override
+  String get loadingAppInfo => 'Loading app information…';
+
+  @override
+  String get appInfoLoadFailed =>
+      'Could not load app information. Please try again.';
 }

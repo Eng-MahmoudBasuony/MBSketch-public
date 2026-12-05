@@ -1696,10 +1696,15 @@ class _EditorWindowState extends State<EditorWindow>
         () => guarded(action);
     return {
       'About MBSketch': available
-          ? run(() => AppInfoFeature.openAbout(context))
+          ? run(() => AppInfoFeature.open(context))
           : null,
       'What’s New': available
-          ? run(() => AppInfoFeature.openHistory(context))
+          ? run(
+              () => AppInfoFeature.open(
+                context,
+                destination: AppInfoDestination.history,
+              ),
+            )
           : null,
       'New Project': available ? run(newProject) : null,
       'Open Project': available ? run(openProject) : null,
@@ -2083,9 +2088,14 @@ class _EditorWindowState extends State<EditorWindow>
             case 'level':
               nativeCommands(editor.state)['Unify narration loudness']?.call();
             case 'about':
-              guarded(() => AppInfoFeature.openAbout(context));
+              guarded(() => AppInfoFeature.open(context));
             case 'history':
-              guarded(() => AppInfoFeature.openHistory(context));
+              guarded(
+                () => AppInfoFeature.open(
+                  context,
+                  destination: AppInfoDestination.history,
+                ),
+              );
           }
         },
         itemBuilder: (_) => [
