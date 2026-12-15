@@ -11,11 +11,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
-import '../application/ports/reference_vectorizer.dart';
-import '../application/processing/reference_background.dart';
-import '../application/processing/reference_color_trace.dart';
+import '../domain/contracts/reference_vectorizer.dart';
+import '../domain/processing/reference_background.dart';
+import '../domain/processing/reference_color_trace.dart';
 import 'native/reference_writing_native.dart';
-import '../application/ports/reference_writing_recognizer.dart';
+import '../domain/contracts/reference_writing_recognizer.dart';
 
 /// Bundled MIT-licensed native tracer. No Python, network or AI tokens required.
 class LocalReferenceVectorizer implements CancellableReferenceVectorizer {

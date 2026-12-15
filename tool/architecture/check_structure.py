@@ -12,6 +12,7 @@ import re
 
 
 ROOT = Path(__file__).resolve().parents[2]
+FEATURE_LAYERS = {"data", "domain", "presentation"}
 LEGACY_ROOTS = {"application", "domain", "engine", "infrastructure", "presentation"}
 
 
@@ -98,9 +99,13 @@ def check(root):
     edges = 0
     for file in files:
         relative = file.relative_to(root)
-        if relative.parts[1] in LEGACY_ROOTS:
-            errors.append(f"Legacy root source owner: {relative}")
-        if relative.parts[:2] == ("lib", "features") and "infrastructure" in relative.parts:
+        layer = feature_layer(relative)
+        feature_source = relative.parts[:2] == ("lib", "features")
+        if relative.parts[1] in LEGACY_ROOTS or "application" in relative.parts[2:-1]:
+            errors.append(f"Legacy source owner: {relative}")
+        elif feature_source and (len(relative.parts) < 5 or layer not in FEATURE_LAYERS):
+            errors.append(f"Place feature code under data, domain or presentation: {relative}")
+        elif feature_source and "infrastructure" in relative.parts:
             errors.append(f"Feature implementation belongs in data: {relative}")
         for kind, uri in directives(file.read_text()):
             if uri.startswith("package:mbsketch/"):
@@ -118,12 +123,16 @@ def check(root):
             if not target.is_file():
                 errors.append(f"Missing {kind} target: {relative} -> {uri}")
             if relative.parts[:2] == ("lib", "core") and dependency.parts[1] in {"features", "app"}:
-                errors.append(f"Core depends on application feature: {relative} -> {dependency}")
-            source_layer = feature_layer(relative)
+                errors.append(f"Core depends on a feature: {relative} -> {dependency}")
             target_layer = feature_layer(dependency)
-            if source_layer in {"application", "domain", "data"} and target_layer == "presentation":
+            if layer in {"domain", "data"} and dependency.parts[:3] == ("lib", "app", "di"):
+                errors.append(f"Dependency wiring belongs outside {layer}: {relative} -> {dependency}")
+            if layer == "presentation" and target_layer == "data":
+                owner = "Route" if relative.name.endswith("_route.dart") else "Presentation"
+                errors.append(f"{owner} directly depends on data: {relative} -> {dependency}")
+            if layer in {"domain", "data"} and target_layer == "presentation":
                 errors.append(f"Non-UI owner depends on presentation: {relative} -> {dependency}")
-            if source_layer == "domain" and target_layer in {"application", "data"}:
+            if layer == "domain" and target_layer == "data":
                 errors.append(f"Domain depends on implementation: {relative} -> {dependency}")
     return {"files": len(files), "edges": edges, "errors": errors}
 

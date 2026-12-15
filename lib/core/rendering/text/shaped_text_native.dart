@@ -12,6 +12,8 @@ import '../../document/domain/project.dart';
 import 'text_direction.dart';
 import 'language_fonts.dart';
 
+part 'visual_segments.dart';
+
 /// Native shaping and outlines share the exact font bytes. Flutter's paragraph
 /// engine resolves visual bidi runs; HarfBuzz supplies GSUB/GPOS and paths.
 Future<(ui.Path, List<String>)?> shapeArabicText(
@@ -167,61 +169,7 @@ Future<(ui.Path, List<String>)?> shapeArabicText(
         baseline += g.fontSize * 1.6;
         continue;
       }
-      final painter = TextPainter(
-        text: TextSpan(
-          text: text,
-          style: const TextStyle(fontFamily: 'Noto Sans Arabic', fontSize: 16),
-        ),
-        textDirection: graphicParagraphDirection(g, text),
-      )..layout();
-      final scripts = graphicFontPositions(g, text);
-      final segments = <_Segment>[];
-      for (var i = 0; i < text.length;) {
-        final length =
-            text.codeUnitAt(i) >= 0xd800 &&
-                text.codeUnitAt(i) <= 0xdbff &&
-                i + 1 < text.length
-            ? 2
-            : 1;
-        final boxes = painter.getBoxesForSelection(
-          TextSelection(baseOffset: i, extentOffset: i + length),
-        );
-        final direction = boxes.isEmpty
-            ? (segments.isEmpty
-                  ? graphicParagraphDirection(g, text)
-                  : segments.last.direction)
-            : boxes.first.direction;
-        final style = styles.firstWhere(
-          (s) => offset + i >= s.start && offset + i < s.start + s.length,
-        );
-        if (segments.isNotEmpty &&
-            segments.last.direction == direction &&
-            (!g.languageFonts.enabled || segments.last.arabic == scripts[i]) &&
-            (identical(segments.last.style, style) ||
-                (hasColoredRuns &&
-                    sameTextShapeStyle(segments.last.style, style)))) {
-          segments.last.end = i + length;
-          if (boxes.isNotEmpty) {
-            segments.last.left = math.min(segments.last.left, boxes.first.left);
-          }
-        } else {
-          segments.add(
-            _Segment(
-              i,
-              i + length,
-              direction,
-              boxes.isEmpty
-                  ? (segments.isEmpty ? 0 : segments.last.left)
-                  : boxes.first.left,
-              style,
-              scripts[i],
-            ),
-          );
-        }
-        i += length;
-      }
-      painter.dispose();
-      segments.sort((a, b) => a.left.compareTo(b.left));
+      final segments = _visualSegments(g, text, offset, styles, hasColoredRuns);
       final logicalPaths = <(int, ui.Path, int)>[];
       final input = calloc<Uint16>(text.length)
         ..asTypedList(text.length).setAll(0, text.codeUnits);
@@ -380,23 +328,6 @@ Future<(ui.Path, List<String>)?> shapeArabicText(
     hb.hb_face_destroy(face);
     hb.hb_blob_destroy(blob);
   }
-}
-
-class _Segment {
-  _Segment(
-    this.start,
-    this.end,
-    this.direction,
-    this.left,
-    this.style,
-    this.arabic,
-  );
-  final int start;
-  int end;
-  final TextDirection direction;
-  double left;
-  final TextFormatRun style;
-  final bool arabic;
 }
 
 class _LanguageFace {

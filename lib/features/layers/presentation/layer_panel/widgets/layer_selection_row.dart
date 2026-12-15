@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../editor/application/editor_cubit.dart';
+import '../../../../editor/domain/document/editor_cubit.dart';
 import '../../../../../core/document/domain/project.dart';
 import 'layer_header.dart';
 import '../../../../design_system/presentation/typography/app_text.dart';

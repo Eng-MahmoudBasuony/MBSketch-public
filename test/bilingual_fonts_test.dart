@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/core/rendering/text/language_fonts.dart';
-import 'package:mbsketch/features/script_studio/application/studio_cubit.dart';
+import 'package:mbsketch/features/script_studio/domain/sessions/studio_cubit.dart';
 import 'package:mbsketch/features/script_studio/domain/studio_document.dart';
 
 import 'script_studio_test.dart';

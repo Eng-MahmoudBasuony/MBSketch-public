@@ -2,13 +2,13 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/editor/application/editor_cubit.dart';
-import 'package:mbsketch/core/media/application/waveform_cubit.dart';
+import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
+import 'package:mbsketch/core/media/waveform_cubit.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/core/rendering/waveform.dart';
 import 'package:mbsketch/features/scene_audio/presentation/audio_editor/scene_audio_cubit.dart';
-import 'package:mbsketch/features/scene_sync/application/scene_sync_cubit.dart';
+import 'package:mbsketch/features/scene_sync/domain/sessions/scene_sync_cubit.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_document.dart';
 import 'package:mbsketch/features/scene_sync/data/speech_engine.dart';
 import 'package:mbsketch/features/scene_sync/data/scene_linker.dart';

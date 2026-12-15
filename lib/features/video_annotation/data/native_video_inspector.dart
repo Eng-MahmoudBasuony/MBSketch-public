@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
 
-import '../application/video_inspector.dart';
+import '../domain/contracts/video_inspector.dart';
 import '../domain/video_source.dart';
 
 class NativeVideoInspector implements VideoInspector {

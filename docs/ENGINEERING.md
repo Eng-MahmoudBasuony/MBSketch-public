@@ -4,6 +4,8 @@ Preserve existing project files, canvas fonts, rendering/timing, Arabic RTL and 
 
 ## Clean architecture, SOLID and extensibility
 
+Use the three feature layers in [the ownership guide](ARCHITECTURE.md#feature-ownership-and-dependency-direction). Put screen state in presentation, shared workflow owners and use cases in domain, and concrete adapters in data. Use focused factories under `lib/app/di` and keep route entry points with their screens. Release acquired resources only at their owner.
+
 - Apply SOLID through explicit responsibility and ownership boundaries, not speculative interfaces, generic managers or unnecessary layers. Introduce an abstraction when an actual variation or dependency boundary justifies it.
 - Keep business rules and validation in pure, independently testable logic. Presentation widgets display state and send user intent; they must not duplicate domain rules, project mutations or persistence logic.
 - Use small dependency contracts. Draft/session controllers borrow dependencies and own only their temporary state; document controllers own committed changes and Undo/Redo. Keep resource creation and disposal at an explicit composition/ownership boundary.

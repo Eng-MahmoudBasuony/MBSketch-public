@@ -1,12 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/video_annotation/application/video_document_access.dart';
-import 'package:mbsketch/features/video_annotation/application/video_document_persistence.dart';
-import 'package:mbsketch/features/video_annotation/application/video_media_access.dart';
-import 'package:mbsketch/features/video_annotation/application/video_workspace_files.dart';
-import 'package:mbsketch/features/video_annotation/application/video_workspace_import_cubit.dart';
-import 'package:mbsketch/features/video_annotation/application/video_workspace_session.dart';
+import 'package:mbsketch/features/video_annotation/domain/contracts/video_document_access.dart';
+import 'package:mbsketch/features/video_annotation/domain/contracts/video_document_persistence.dart';
+import 'package:mbsketch/features/video_annotation/domain/contracts/video_media_access.dart';
+import 'package:mbsketch/features/video_annotation/presentation/workspace/video_workspace_files.dart';
+import 'package:mbsketch/features/video_annotation/presentation/workspace/video_workspace_import_cubit.dart';
+import 'package:mbsketch/features/video_annotation/presentation/workspace/video_workspace_session.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_document_file.dart';
 
 import 'video_document_test.dart' as fixture;

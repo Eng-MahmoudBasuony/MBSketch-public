@@ -1,9 +1,9 @@
-import '../application/tracking_engine.dart';
-import '../application/verified_tracking_engine.dart';
-import '../application/video_document_cubit.dart';
-import '../application/video_inspector.dart';
-import '../application/video_target_draft.dart';
-import '../application/video_tracking_review.dart';
+import '../domain/contracts/tracking_engine.dart';
+import '../domain/tracking/verified_tracking_engine.dart';
+import '../domain/sessions/video_document_cubit.dart';
+import '../domain/contracts/video_inspector.dart';
+import '../domain/video_target_draft.dart';
+import '../domain/tracking/video_tracking_review.dart';
 import 'native_tracking_engine.dart';
 
 /// Desktop composition only. Native source inspection and analysis are owned

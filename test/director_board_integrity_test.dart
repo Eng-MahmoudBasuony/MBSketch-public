@@ -7,8 +7,8 @@ import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/core/rendering/local_trace_svg.dart';
 import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';
-import 'package:mbsketch/features/reference_studio/application/ports/reference_vectorizer.dart';
-import 'package:mbsketch/features/video_director/application/director_board_integrity.dart';
+import 'package:mbsketch/features/reference_studio/domain/contracts/reference_vectorizer.dart';
+import 'package:mbsketch/features/video_director/domain/reviews/director_board_integrity.dart';
 
 const _detail = '<path d="M29 29H35V35H29Z" fill="#2874a6"/>';
 const _wholeColor =

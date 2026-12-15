@@ -7,7 +7,7 @@ import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/reference_studio/application/reference_cubit.dart';
+import 'package:mbsketch/features/reference_studio/domain/sessions/reference_cubit.dart';
 import 'package:mbsketch/core/generation/contracts/reference_image_ai.dart';
 import 'package:mbsketch/features/reference_studio/data/reference_image_ai_io.dart';
 import 'package:mbsketch/core/generation/contracts/codex_auth_failure.dart';

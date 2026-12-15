@@ -1,20 +1,17 @@
-export '../../artwork_completion_feature.dart' show openArtworkCompletion;
-
-import '../../application/processing/artwork_completion_pixels.dart';
-
-import 'package:flutter/services.dart' show MaxLengthEnforcement;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show MaxLengthEnforcement;
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../l10n/app_strings.dart';
-import '../../application/artwork_completion_cubit.dart';
-import '../reference_editor/widgets/reference_svg_preview.dart';
 import '../../../design_system/presentation/buttons/app_button.dart';
 import '../../../design_system/presentation/dialogs/app_dialog.dart';
 import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
 import '../../../design_system/presentation/fields/app_text_field.dart';
 import '../../../design_system/presentation/images/app_image.dart';
 import '../../../design_system/presentation/typography/app_text.dart';
+import '../../domain/processing/artwork_completion_pixels.dart';
+import '../reference_editor/widgets/reference_svg_preview.dart';
+import 'artwork_completion_cubit.dart';
 
 class ArtworkCompletionDialog extends StatefulWidget {
   const ArtworkCompletionDialog({

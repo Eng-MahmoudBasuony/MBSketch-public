@@ -4,10 +4,10 @@ import 'dart:io';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
-import 'package:mbsketch/features/script_studio/application/studio_cubit.dart';
+import 'package:mbsketch/features/script_studio/domain/sessions/studio_cubit.dart';
 import 'package:mbsketch/features/script_studio/domain/studio_document.dart';
 import 'package:mbsketch/core/generation/contracts/studio_ai.dart';
 import 'package:mbsketch/features/script_studio/data/studio_repository.dart';

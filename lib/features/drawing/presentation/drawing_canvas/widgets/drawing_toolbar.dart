@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../l10n/app_strings.dart';
-import '../../../application/drawing_cubit.dart';
+import '../../../domain/sessions/drawing_cubit.dart';
 import '../../../domain/drawing_stroke.dart';
 import '../../../domain/drawing_tool_catalog.dart';
 import 'drawing_preset_picker.dart';

@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 import '../../../core/platform/file_picker_memory.dart';
-import '../../project_files/data/project_store.dart';
+import '../../../core/platform/pick_bytes.dart';
 
 /// Keeps platform selection and file reads outside the settings view.
 class CustomHandSelection {

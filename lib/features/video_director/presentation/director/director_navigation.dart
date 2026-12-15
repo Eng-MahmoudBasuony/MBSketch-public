@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/media/audio_playback.dart';
 import '../../../../core/platform/file_picker_memory.dart';
-import '../../../editor/application/editor_cubit.dart';
-import '../../../script_studio/application/studio_cubit.dart';
+import '../../../editor/domain/document/editor_cubit.dart';
+import '../../../script_studio/domain/sessions/studio_cubit.dart';
 import 'director_cubit.dart';
 import 'director_dialog.dart';
 

@@ -70,6 +70,17 @@ class LegacyBenchmarkImports(unittest.TestCase):
         for path, data in frozen.items():
             self.assertEqual(path.read_bytes(), data)
 
+    def test_current_compositor_parts_are_included_in_provenance(self):
+        folder = self.root / 'lib/core/rendering'
+        (folder / 'renderer.dart').write_text("part 'scene_painter.dart';\n")
+        source = b'// scene painting'
+        (folder / 'scene_painter.dart').write_bytes(source)
+        with patch.object(self.module, 'ROOT', self.root):
+            info = self.module.prepare_renderer(self.archive, self.output)
+        self.assertEqual(info['currentRendererPartHashes'], {
+            'scene_painter.dart': hashlib.sha256(source).hexdigest(),
+        })
+
     def test_changed_frozen_source_is_rejected_without_changing_manifest(self):
         data = self.manifest.read_bytes()
         with zipfile.ZipFile(self.archive, 'w') as archive:

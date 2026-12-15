@@ -3,8 +3,8 @@ import 'dart:io';
 
 import 'package:path_provider/path_provider.dart';
 
+import '../domain/contracts/design_profiles_store.dart';
 import '../domain/design_profile.dart';
-import 'design_profiles_store.dart';
 
 Future<DesignProfilesStore> createDesignProfilesStore() async {
   final root = await getApplicationSupportDirectory();

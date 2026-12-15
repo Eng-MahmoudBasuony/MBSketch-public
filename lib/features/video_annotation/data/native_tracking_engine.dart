@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
 
-import '../application/tracking_engine.dart';
+import '../domain/contracts/tracking_engine.dart';
 import '../domain/tracking_path.dart';
 import '../domain/frame_transform.dart';
 import '../domain/tracking_region.dart';

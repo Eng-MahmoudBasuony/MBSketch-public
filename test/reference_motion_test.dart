@@ -8,8 +8,8 @@ import 'package:mbsketch/core/rendering/local_trace_svg.dart';
 import 'package:mbsketch/core/rendering/renderer.dart';
 import 'package:mbsketch/core/rendering/timeline.dart';
 import 'package:mbsketch/core/rendering/paint_reveal.dart';
-import 'package:mbsketch/features/reference_studio/application/processing/reference_surfaces.dart';
-import 'package:mbsketch/features/reference_studio/application/processing/reference_cutout.dart';
+import 'package:mbsketch/features/reference_studio/domain/processing/reference_surfaces.dart';
+import 'package:mbsketch/features/reference_studio/domain/processing/reference_cutout.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

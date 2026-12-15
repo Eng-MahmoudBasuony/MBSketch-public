@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
 import 'package:mbsketch/core/document/domain/element_exit.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';

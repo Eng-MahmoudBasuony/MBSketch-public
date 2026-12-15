@@ -54,6 +54,7 @@ Future<Map<String, Object?>> memory({
             'Artwork',
             'EditorCubit',
             '_EditorWindowState',
+            'EditorWindowState',
             '_Record',
             '_OneByteString',
             '_TwoByteString',

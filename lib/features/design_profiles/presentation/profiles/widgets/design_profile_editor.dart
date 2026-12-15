@@ -3,11 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../project_files/data/project_store.dart';
-import '../../../../../l10n/app_strings.dart';
 import '../../../../../core/generation/domain/studio_design.dart';
-import '../design_profile_draft_cubit.dart';
-import '../../../domain/design_profile.dart';
+import '../../../../../core/platform/pick_bytes.dart';
+import '../../../../../l10n/app_strings.dart';
 import '../../../../design_system/presentation/buttons/app_button.dart';
 import '../../../../design_system/presentation/buttons/app_icon_button.dart';
 import '../../../../design_system/presentation/dialogs/app_dialog.dart';
@@ -15,6 +13,8 @@ import '../../../../design_system/presentation/feedback/app_progress_indicator.d
 import '../../../../design_system/presentation/fields/app_text_field.dart';
 import '../../../../design_system/presentation/images/app_image.dart';
 import '../../../../design_system/presentation/typography/app_text.dart';
+import '../../../domain/design_profile.dart';
+import '../design_profile_draft_cubit.dart';
 
 class DesignProfileEditor extends StatefulWidget {
   const DesignProfileEditor({

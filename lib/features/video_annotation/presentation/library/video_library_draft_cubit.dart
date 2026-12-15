@@ -7,9 +7,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/document/domain/project.dart';
 import '../../../../core/rendering/artwork.dart';
 import '../../domain/annotation_timing.dart';
-import '../../application/video_annotation_edits.dart';
-import '../../application/video_document_cubit.dart';
-import '../../application/video_playback_cubit.dart';
+import '../../domain/video_annotation_edits.dart';
+import '../../domain/sessions/video_document_cubit.dart';
+import '../../domain/sessions/video_playback_cubit.dart';
 
 part 'video_library_draft_state.dart';
 

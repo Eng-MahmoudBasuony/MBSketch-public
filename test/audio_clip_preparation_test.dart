@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/scene_audio/application/audio_clip_preparation.dart';
+import 'package:mbsketch/features/scene_audio/domain/audio_clip_preparation.dart';
 
 void main() {
   test('preset preparation retains exact bytes, asset identity and existing volume', () async {

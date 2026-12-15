@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/document/domain/project.dart';
-import '../../../editor/application/editor_cubit.dart';
+import '../../../editor/domain/document/editor_cubit.dart';
 import '../../../camera_workspace/domain/camera_actions.dart' as camera_actions;
 import '../../../focus/domain/focus_effect.dart';
 

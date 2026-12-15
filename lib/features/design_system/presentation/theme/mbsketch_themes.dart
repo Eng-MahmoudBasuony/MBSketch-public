@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../appearance/application/appearance_cubit.dart';
+import '../../../appearance/presentation/appearance/appearance_cubit.dart';
 import '../branding/brand_logo.dart';
 
 /// Interface colors only. Project backgrounds/ink and export are independent.

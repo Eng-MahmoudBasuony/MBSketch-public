@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../../data/saved_font_library.dart';
 import '../../../../../l10n/app_strings.dart';
 import '../../../../design_system/presentation/buttons/app_button.dart';
 import '../../../../design_system/presentation/buttons/app_icon_button.dart';
 import '../../../../design_system/presentation/dialogs/app_dialog.dart';
 import '../../../../design_system/presentation/fields/app_text_field.dart';
 import '../../../../design_system/presentation/typography/app_text.dart';
+import '../../../domain/contracts/saved_font_store.dart';
 import 'font_section_title.dart';
 
 class TextFontPicker extends StatefulWidget {

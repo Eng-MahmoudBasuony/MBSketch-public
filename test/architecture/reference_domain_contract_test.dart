@@ -1,18 +1,16 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/reference_studio/domain/animation/reference_animation_checkpoint.dart'
     as checkpoint;
-import 'package:mbsketch/features/reference_studio/application/animation/reference_animation_checkpoint.dart'
-    as legacy_checkpoint;
 import 'package:mbsketch/features/reference_studio/domain/reference_cutout_geometry.dart'
     as geometry;
-import 'package:mbsketch/features/reference_studio/application/processing/reference_cutout.dart'
+import 'package:mbsketch/features/reference_studio/domain/processing/reference_cutout.dart'
     as processor;
 
 void main() {
   test(
     'checkpoint relocation retains saved fields, defaults and public type',
     () {
-      const source = legacy_checkpoint.ReferenceAnimationCheckpoint(
+      const source = checkpoint.ReferenceAnimationCheckpoint(
         sourceRepairs: 1,
         regionRepairs: 2,
         relationshipIssues: ['Review the shared connector'],

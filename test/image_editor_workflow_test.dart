@@ -13,7 +13,7 @@ import 'package:shared_preferences_platform_interface/shared_preferences_async_p
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/core/rendering/renderer.dart';
-import 'package:mbsketch/features/image_elements/application/image_import.dart';
+import 'package:mbsketch/features/image_elements/domain/image_import.dart';
 import 'package:mbsketch/features/timeline_view/presentation/timeline/widgets/timeline_strip.dart';
 import 'package:mbsketch/features/layers/presentation/layer_panel/widgets/layer_header.dart';
 import 'package:mbsketch/features/layers/presentation/layer_panel/widgets/revealable_layer_list.dart';

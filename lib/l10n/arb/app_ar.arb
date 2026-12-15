@@ -9270,5 +9270,12 @@
     "description": "App information loading screen status.",
     "x-legacyBridge": false,
     "x-legacyDictionary": false
+  },
+  "directorPauseFailed": "تعذّر إيقاف الصوت مؤقتًا. لم تتغيّر مسودتك. حاول مرة أخرى.",
+  "@directorPauseFailed": {
+    "description": "Pause failed before sending a director request.",
+    "x-legacyKey": "Could not pause audio. Your draft is unchanged. Try again.",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
   }
 }

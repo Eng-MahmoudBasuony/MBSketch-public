@@ -7,7 +7,7 @@ import 'dart:ui' as ui;
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
-import 'package:mbsketch/features/library/application/default_demo_project.dart';
+import 'package:mbsketch/features/library/data/default_demo_project.dart';
 import 'package:mbsketch/core/document/domain/drawing_hands.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';

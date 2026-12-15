@@ -30,6 +30,14 @@ class DirectorState {
   final List<DirectorProjectAudioScene> audioChoices;
   final Set<String> selectedAudioSceneIds;
   final bool projectAudio;
+  bool get canSubmit => loaded && !busy;
+  bool get canAttachAudio => canSubmit && speechReady;
+  bool get canDirectAudio =>
+      canSubmit &&
+      recordingName.isNotEmpty &&
+      (session.profile?.references.isNotEmpty == true ||
+          references.any((image) => image.role == DirectorImageRole.style));
+
   DirectorState copyWith({
     DirectorSession? session,
     bool? busy,

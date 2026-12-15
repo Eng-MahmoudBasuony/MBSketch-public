@@ -4,17 +4,17 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/core/rendering/renderer.dart';
 import 'package:mbsketch/core/rendering/timeline.dart';
 import 'package:mbsketch/core/rendering/export_timeline.dart';
-import 'package:mbsketch/features/script_studio/application/studio_cubit.dart';
+import 'package:mbsketch/features/script_studio/domain/sessions/studio_cubit.dart';
 import 'package:mbsketch/features/script_studio/domain/studio_document.dart';
 import 'package:mbsketch/features/script_studio/domain/studio_starter_art.dart';
 
-import 'package:mbsketch/features/script_studio/application/studio_artwork_validation.dart';
+import 'package:mbsketch/features/script_studio/domain/studio_artwork_validation.dart';
 
 import 'script_studio_test.dart';
 
@@ -63,6 +63,49 @@ StudioScene exampleBoard() {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test(
+    'improve composition sends a single revision for the current scene',
+    () async {
+      final scene = exampleBoard();
+      final repo = MemoryStudioRepository()
+        ..draft = StudioDocument(scenes: [scene]);
+      final ai = FakeStudioAi()..answers.add(planJson());
+      final art = ArtworkStore();
+      final cubit = StudioCubit(
+        repository: repo,
+        ai: ai,
+        projectId: 'review',
+        size: const Size(960, 540),
+        artworks: art,
+      );
+      addTearDown(() async {
+        await cubit.close();
+        await art.dispose();
+      });
+      await cubit.load();
+      await cubit.improveComposition();
+      final prompt = jsonDecode(ai.prompts.single);
+      expect(prompt['scene']['id'], scene.id);
+      expect(
+        prompt['revision'],
+        contains('preserving narration, language and meaning'),
+      );
+      expect(
+        prompt['revision'],
+        endsWith('Do not invent facts or additional claims.'),
+      );
+      expect(cubit.state.busy, isFalse);
+    },
+  );
+  test('built-in layout capacity counts drawings but ignores captions', () {
+    final source = exampleBoard();
+    final drawing = source.elements.firstWhere((item) => !item.isText);
+    final seven = source.withElements([...source.elements, drawing, drawing]);
+    expect(seven.fitsBuiltInLayout, isTrue);
+    final eight = seven.withElements([...seven.elements, drawing]);
+    expect(eight.fitsBuiltInLayout, isFalse);
+    expect(composeStudioScene(eight, 16 / 9), same(eight));
+  });
   test('automatic layouts retain separate bilingual headings above the drawings without changing free or single-heading scenes', () {
     final source = exampleBoard();
     for (final count in [2, 3, 6]) {

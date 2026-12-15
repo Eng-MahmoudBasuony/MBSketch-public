@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../l10n/app_strings.dart';
 import '../../../../../core/generation/domain/studio_design.dart';
-import '../../../domain/design_profile.dart';
-import '../design_profiles_dialog.dart';
-import '../design_profile_label.dart';
+import '../../../../../l10n/app_strings.dart';
 import '../../../../design_system/presentation/buttons/app_button.dart';
 import '../../../../design_system/presentation/typography/app_text.dart';
+import '../../../domain/design_profile.dart';
+import '../design_profile_label.dart';
+import '../design_profiles_route.dart';
 
 /// Shared catalog entry point. Each host owns its draft and validates whether
 /// the returned selection still belongs to that draft before accepting it.

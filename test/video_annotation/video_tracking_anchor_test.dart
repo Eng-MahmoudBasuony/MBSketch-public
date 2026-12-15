@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/video_annotation/application/tracking_engine.dart';
-import 'package:mbsketch/features/video_annotation/application/video_document_cubit.dart';
-import 'package:mbsketch/features/video_annotation/application/video_tracking_review.dart';
+import 'package:mbsketch/features/video_annotation/domain/contracts/tracking_engine.dart';
+import 'package:mbsketch/features/video_annotation/domain/sessions/video_document_cubit.dart';
+import 'package:mbsketch/features/video_annotation/domain/tracking/video_tracking_review.dart';
 import 'package:mbsketch/features/video_annotation/domain/frame_transform.dart';
 import 'package:mbsketch/features/video_annotation/domain/tracking_path.dart';
 

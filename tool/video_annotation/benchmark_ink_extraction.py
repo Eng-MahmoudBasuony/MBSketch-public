@@ -126,10 +126,16 @@ def prepare_renderer(archive, output):
     # Reject every bad source/dependency before writing any generated Dart.
     for name, source in prepared.items():
         (output / name).write_text(source)
+    renderer = ROOT / 'lib/core/rendering/renderer.dart'
+    parts = re.findall(r"""(?m)^part ['"]([a-zA-Z0-9_]+[.]dart)['"];""", renderer.read_text())
     return {
         'baselineRendererSha256': source_hashes['lib/engine/renderer.dart'],
         'baselineSourceHashes': source_hashes,
-        'currentRendererSha256': hashlib.sha256((ROOT / 'lib/core/rendering/renderer.dart').read_bytes()).hexdigest(),
+        'currentRendererSha256': hashlib.sha256(renderer.read_bytes()).hexdigest(),
+        'currentRendererPartHashes': {
+            name: hashlib.sha256(renderer.with_name(name).read_bytes()).hexdigest()
+            for name in parts
+        },
         'qualification': 'same prepared plans and store; alternating order after warmup',
     }
 

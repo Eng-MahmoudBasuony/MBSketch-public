@@ -9,8 +9,8 @@ import 'package:mbsketch/core/rendering/timeline.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_composition.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_document.dart';
 import 'package:mbsketch/core/generation/contracts/studio_ai.dart';
-import 'package:mbsketch/features/video_director/application/director_attention_review.dart';
-import 'package:mbsketch/features/video_director/application/director_detail_card.dart';
+import 'package:mbsketch/features/video_director/domain/reviews/director_attention_review.dart';
+import 'package:mbsketch/features/video_director/domain/production/director_detail_card.dart';
 import 'package:mbsketch/features/video_director/domain/director_detail.dart';
 
 import 'script_studio_test.dart' show FakeStudioAi;

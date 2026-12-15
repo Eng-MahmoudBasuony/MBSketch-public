@@ -12,7 +12,7 @@ import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/document/domain/image_element.dart';
 import 'package:mbsketch/core/document/domain/raster_artwork.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
-import 'package:mbsketch/features/image_elements/application/image_import.dart';
+import 'package:mbsketch/features/image_elements/domain/image_import.dart';
 import 'package:mbsketch/features/image_elements/presentation/image_editor/image_element_dialog.dart';
 
 import 'image_elements_test.dart' show docsPng;

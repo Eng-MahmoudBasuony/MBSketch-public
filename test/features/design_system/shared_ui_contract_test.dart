@@ -6,7 +6,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/appearance/application/appearance_cubit.dart';
+import 'package:mbsketch/features/appearance/presentation/appearance/appearance_cubit.dart';
 import 'package:mbsketch/features/design_system/presentation/buttons/app_button.dart';
 import 'package:mbsketch/features/design_system/presentation/buttons/app_icon_button.dart';
 import 'package:mbsketch/features/design_system/presentation/dialogs/app_dialog.dart';

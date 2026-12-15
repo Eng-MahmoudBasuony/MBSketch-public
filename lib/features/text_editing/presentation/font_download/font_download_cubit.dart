@@ -2,13 +2,13 @@ import 'dart:typed_data';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../data/downloadable_fonts.dart';
+import '../../domain/contracts/font_download_repository.dart';
 
 part 'font_download_state.dart';
 
 class FontDownloadCubit extends Cubit<FontDownloadState> {
   FontDownloadCubit(this.repository) : super(const FontDownloadState());
-  final DownloadableFonts repository;
+  final FontDownloadRepository repository;
   int _loadRevision = 0;
   bool _closing = false;
   final Set<String> _downloadsSinceLoadStarted = {};

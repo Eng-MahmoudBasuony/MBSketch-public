@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/project_files/application/recent_projects_cubit.dart';
+import 'package:mbsketch/features/project_files/presentation/recent_projects/recent_projects_cubit.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/features/project_files/data/project_file.dart';
 import 'package:mbsketch/features/project_files/data/project_store.dart';
@@ -48,6 +48,32 @@ void main() {
     write: store.writeRecentProjects,
     path: store.recentProjectPath,
   );
+
+  test('card drop resolves current IDs and ignores missing targets', () async {
+    final a = DoodleProject(id: 'a', scenes: [Scene()]);
+    final b = DoodleProject(id: 'b', scenes: [Scene()]);
+    final c = DoodleProject(id: 'c', scenes: [Scene()]);
+    var list = [a, b, c];
+    var writes = 0;
+    final cubit = RecentProjectsCubit(
+      read: () async => list,
+      path: (_) async => null,
+      write: (items, {bool reorder = false}) async {
+        expect(reorder, isTrue);
+        writes++;
+        list = items;
+      },
+    );
+    addTearDown(cubit.close);
+    await cubit.load();
+    list = [c, a, b];
+    await cubit.load();
+    expect(await cubit.reorderById('a', 'c'), isTrue);
+    expect(cubit.state.projects, [a, c, b]);
+    expect(await cubit.reorderById('a', 'missing'), isFalse);
+    expect(await cubit.reorderById('a', 'a'), isFalse);
+    expect(writes, 1);
+  });
 
   for (final payloadSize in [0, 130000]) {
     test(

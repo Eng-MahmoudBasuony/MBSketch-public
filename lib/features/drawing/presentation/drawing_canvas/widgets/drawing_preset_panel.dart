@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../../l10n/app_strings.dart';
-import '../../../application/drawing_favorites_cubit.dart';
+import '../../../domain/sessions/drawing_favorites_cubit.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'drawing_preset_preview.dart';
+import 'drawing_preset_grid.dart';
 import '../../../domain/drawing_stroke.dart';
 import '../../../domain/drawing_tool_catalog.dart';
 import '../../../../design_system/presentation/buttons/app_button.dart';
@@ -76,7 +76,15 @@ class _PresetPanelState extends State<DrawingPresetPanel> {
                   child: LayoutBuilder(
                     builder: (context, constraints) {
                       final wide = constraints.maxWidth >= 440;
-                      final grid = _grid(context, favorites);
+                      final grid = DrawingPresetGrid(
+                        category: category,
+                        showFavorites: showFavorites,
+                        favorites: favorites.tools,
+                        selected: widget.selected,
+                        onSelected: widget.onSelected,
+                        onToggle: widget.favorites.toggle,
+                        onBrowse: () => setState(() => showFavorites = false),
+                      );
                       return wide
                           ? Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -135,10 +143,8 @@ class _PresetPanelState extends State<DrawingPresetPanel> {
                                               selected:
                                                   !showFavorites &&
                                                   category == value,
-                                              onSelected: (_) => setState(() {
-                                                category = value;
-                                                showFavorites = false;
-                                              }),
+                                              onSelected: (_) =>
+                                                  selectCategory(value),
                                             ),
                                           ),
                                       ],
@@ -177,6 +183,11 @@ class _PresetPanelState extends State<DrawingPresetPanel> {
       ),
     );
   }
+
+  void selectCategory(DoodleCategory value) => setState(() {
+    category = value;
+    showFavorites = false;
+  });
 
   Widget _favoritesButton(
     BuildContext context,
@@ -250,10 +261,7 @@ class _PresetPanelState extends State<DrawingPresetPanel> {
             borderRadius: BorderRadius.circular(10),
           ),
         ),
-        onPressed: () => setState(() {
-          category = value;
-          showFavorites = false;
-        }),
+        onPressed: () => selectCategory(value),
         child: Row(
           children: [
             Icon(_categoryIcon(value), size: 18),
@@ -263,162 +271,6 @@ class _PresetPanelState extends State<DrawingPresetPanel> {
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _grid(BuildContext context, DrawingFavoritesState favorites) {
-    final colors = Theme.of(context).colorScheme;
-    final presets = showFavorites
-        ? DrawingToolCatalog.presets
-              .where((p) => favorites.tools.contains(p.tool))
-              .toList()
-        : DrawingToolCatalog.inCategory(category);
-    if (presets.isEmpty) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.star_border, size: 32, color: colors.onSurfaceVariant),
-              const SizedBox(height: 12),
-              AppText(
-                context.l10n.starShapeFindItHere,
-                textAlign: TextAlign.center,
-              ),
-              AppButton.text(
-                onPressed: () => setState(() => showFavorites = false),
-                child: AppText(context.l10n.browseShapes),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-    return LayoutBuilder(
-      builder: (context, constraints) => GridView.builder(
-        primary: false,
-        key: ValueKey(
-          'doodle-grid-${showFavorites ? 'favorites' : category.name}',
-        ),
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: constraints.maxWidth >= 320 ? 3 : 2,
-          mainAxisExtent: 105,
-          crossAxisSpacing: 8,
-          mainAxisSpacing: 8,
-        ),
-        itemCount: presets.length,
-        itemBuilder: (context, index) {
-          final preset = presets[index];
-          final selected = widget.selected?.tool == preset.tool;
-          return Stack(
-            children: [
-              Positioned.fill(
-                child: Semantics(
-                  selected: selected,
-                  child: Tooltip(
-                    message: context.localizeMessage(preset.label),
-                    child: AppButton.secondary(
-                      key: ValueKey('doodle-preset-${preset.tool.name}'),
-                      style: OutlinedButton.styleFrom(
-                        visualDensity: VisualDensity.standard,
-                        padding: const EdgeInsets.all(8),
-                        backgroundColor: selected
-                            ? colors.primaryContainer
-                            : colors.surfaceContainerLow,
-                        foregroundColor: selected
-                            ? colors.onPrimaryContainer
-                            : colors.onSurface,
-                        side: BorderSide(
-                          color: selected
-                              ? colors.primary
-                              : colors.outlineVariant,
-                          width: selected ? 1.5 : 1,
-                        ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      onPressed: () {
-                        MenuController.maybeOf(context)?.close();
-                        widget.onSelected(preset.tool);
-                      },
-                      child: Column(
-                        children: [
-                          Expanded(
-                            child: Stack(
-                              children: [
-                                Positioned.fill(
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(4),
-                                    child: DrawingPresetPreview(
-                                      tool: preset.tool,
-                                      color: selected
-                                          ? colors.onPrimaryContainer
-                                          : colors.onSurface,
-                                    ),
-                                  ),
-                                ),
-                                if (selected)
-                                  Align(
-                                    alignment: AlignmentDirectional.topStart,
-                                    child: Icon(
-                                      Icons.check_circle,
-                                      color: colors.primary,
-                                      size: 14,
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          AppText(
-                            context.localizeMessage(preset.label),
-                            maxLines: 2,
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.labelSmall
-                                ?.copyWith(
-                                  letterSpacing: 0,
-                                  fontSize: 11,
-                                  height: 1.2,
-                                ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              PositionedDirectional(
-                top: 2,
-                end: 2,
-                child: AppIconButton(
-                  key: ValueKey('doodle-favorite-${preset.tool.name}'),
-                  isSelected: favorites.tools.contains(preset.tool),
-                  tooltip: (favorites.tools.contains(preset.tool)
-                      ? context.l10n.removeFavorites
-                      : context.l10n.addFavorites),
-                  icon: Icon(
-                    favorites.tools.contains(preset.tool)
-                        ? Icons.star
-                        : Icons.star_border,
-                    size: 18,
-                  ),
-                  color: favorites.tools.contains(preset.tool)
-                      ? colors.primary
-                      : colors.onSurfaceVariant,
-                  padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints.tightFor(
-                    width: 32,
-                    height: 32,
-                  ),
-                  onPressed: () => widget.favorites.toggle(preset.tool),
-                ),
-              ),
-            ],
-          );
-        },
       ),
     );
   }

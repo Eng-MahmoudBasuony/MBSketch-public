@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mbsketch/app/di/script_studio_dependencies.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
-import 'package:mbsketch/features/script_studio/script_studio_feature.dart';
 
 import 'script_studio_test.dart' show FakeStudioAi, MemoryStudioRepository;
 

@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 
-import '../application/video_playback.dart';
+import '../domain/contracts/video_playback.dart';
 import '../../../core/document/domain/project_json_values.dart' show newId;
 import '../domain/video_source.dart';
 

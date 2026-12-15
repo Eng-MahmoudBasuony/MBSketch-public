@@ -10,7 +10,7 @@ import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/core/rendering/renderer.dart';
 import 'package:mbsketch/core/rendering/graphic_transform.dart';
 import 'package:mbsketch/core/rendering/timeline.dart';
-import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
 
 const line =
     '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><path d="M10 50 L90 50" fill="none" stroke="red" stroke-width="2"/></svg>';

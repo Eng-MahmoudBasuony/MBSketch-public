@@ -6,9 +6,9 @@ import 'package:mbsketch/core/document/domain/raster_artwork.dart';
 import 'package:mbsketch/core/media/images/reference_analysis_image_limits.dart';
 import 'package:mbsketch/core/media/images/reference_analysis_image_normalizer.dart';
 import 'package:mbsketch/features/design_profiles/data/design_reference_importer.dart';
-import 'package:mbsketch/features/reference_studio/application/processing/reference_image_normalizer.dart'
+import 'package:mbsketch/features/reference_studio/domain/processing/reference_image_normalizer.dart'
     as full_resolution;
-import 'package:mbsketch/features/video_director/data/director_images.dart';
+import 'package:mbsketch/features/video_director/domain/director_images.dart';
 import 'package:mbsketch/features/video_director/domain/director_reference.dart';
 
 Future<Uint8List> png(int width, int height) async {

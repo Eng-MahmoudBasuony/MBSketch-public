@@ -5,6 +5,13 @@ import 'studio_document.dart';
 
 const studioLayouts = ['free', 'hub', 'process', 'comparison'];
 
+const _maxLayoutDrawings = 7;
+
+extension StudioLayoutCapacity on StudioScene {
+  bool get fitsBuiltInLayout =>
+      elements.where((element) => !element.isText).length <= _maxLayoutDrawings;
+}
+
 // Keep the established single-heading geometry. Additional headings share a
 // bounded header band; the illustration/caption area moves as one composition.
 const _headingTop = .04;
@@ -41,7 +48,7 @@ class StudioLink {
 StudioScene composeStudioScene(StudioScene scene, double aspect) {
   if (scene.layout == 'free') return scene;
   final drawings = scene.elements.indexed.where((e) => !e.$2.isText).toList();
-  if (drawings.isEmpty || drawings.length > 7) return scene;
+  if (drawings.isEmpty || drawings.length > _maxLayoutDrawings) return scene;
   final headings = scene.elements.indexed
       .where((e) => e.$2.isText && e.$2.textRole == 'title')
       .map((e) => e.$1)

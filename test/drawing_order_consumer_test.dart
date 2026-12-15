@@ -11,7 +11,7 @@ import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/features/drawing/presentation/drawing_canvas/drawing_surface.dart';
 import 'package:mbsketch/features/drawing_order/presentation/order_editor/widgets/drawing_order_overlay.dart';
 import 'package:mbsketch/features/editor/presentation/editor_window/widgets/native_app_menu.dart';
-import 'package:mbsketch/features/editor/presentation/editor_window/widgets/application_header.dart';
+import 'package:mbsketch/features/editor/presentation/editor_window/widgets/app_header.dart';
 
 import 'library_sidebar_workflow_test.dart';
 import 'preview_start_widget_test.dart' show DelayedPausePlatform;
@@ -119,7 +119,7 @@ void main() {
       await f.settle();
       final document = f.editor.state.project;
       Finder undo() => find.descendant(
-        of: find.byType(ApplicationHeader),
+        of: find.byType(AppHeader),
         matching: find.widgetWithText(TextButton, 'Undo'),
       );
       VoidCallback? callback() => tester.widget<TextButton>(undo()).onPressed;

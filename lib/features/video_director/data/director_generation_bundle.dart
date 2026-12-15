@@ -2,7 +2,7 @@ import '../../design_profiles/domain/profile_generation_snapshot.dart';
 import '../../reference_studio/domain/reference_document.dart';
 import '../../../core/generation/contracts/studio_ai.dart';
 import '../../../core/generation/contracts/reference_image_ai.dart';
-import '../application/use_cases/director_spend_operation.dart';
+import '../domain/use_cases/director_spend_operation.dart';
 
 class DirectorGenerationServices {
   const DirectorGenerationServices({

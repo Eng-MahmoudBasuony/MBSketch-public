@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../assets/brand_assets.dart';
+import '../../domain/brand_assets.dart';
 import '../images/app_image.dart';
 
 abstract final class BrandPalette {

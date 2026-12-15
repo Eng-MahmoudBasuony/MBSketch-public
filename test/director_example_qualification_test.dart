@@ -6,7 +6,7 @@ import 'package:mbsketch/core/document/domain/element_exit.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/core/rendering/renderer.dart';
 import 'package:mbsketch/core/rendering/timeline.dart';
-import 'package:mbsketch/features/video_director/application/director_example_qualification.dart';
+import 'package:mbsketch/features/video_director/domain/reviews/director_example_qualification.dart';
 import 'package:mbsketch/features/video_director/domain/director_example_qualification.dart';
 import 'package:mbsketch/features/reference_studio/domain/visual_content_contract.dart';
 

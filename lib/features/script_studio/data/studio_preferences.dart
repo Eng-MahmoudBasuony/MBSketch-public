@@ -2,10 +2,9 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
-abstract interface class StudioPreferences {
-  Future<Map<String, String>> read();
-  Future<void> write(Map<String, String> choices);
-}
+import '../domain/contracts/studio_preferences.dart';
+
+export '../domain/contracts/studio_preferences.dart';
 
 /// Non-secret generation preferences. Authentication stays in Codex's store.
 class PreferencesStudioStore implements StudioPreferences {

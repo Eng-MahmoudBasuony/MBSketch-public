@@ -4,13 +4,13 @@ import 'dart:ui';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
-import 'package:mbsketch/features/output_variants/application/output_scene_snapshot.dart';
+import 'package:mbsketch/features/output_variants/domain/use_cases/output_scene_snapshot.dart';
 import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';
-import 'package:mbsketch/features/reference_studio/application/reference_production.dart';
+import 'package:mbsketch/features/reference_studio/domain/reference_production.dart';
 import 'package:mbsketch/features/technical_studio/domain/technical_board.dart';
-import 'package:mbsketch/features/technical_studio/application/technical_board_composer.dart';
-import 'package:mbsketch/features/technical_studio/application/technical_board_production.dart';
-import 'package:mbsketch/features/video_director/application/director_board_correction.dart';
+import 'package:mbsketch/features/technical_studio/domain/composition/technical_board_composer.dart';
+import 'package:mbsketch/features/technical_studio/domain/composition/technical_board_production.dart';
+import 'package:mbsketch/features/video_director/domain/production/director_board_correction.dart';
 
 import 'script_studio_test.dart' show FakeStudioAi;
 import 'reference_production_test.dart' show ProductionImages;

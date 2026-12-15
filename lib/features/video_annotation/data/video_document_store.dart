@@ -5,10 +5,11 @@ import 'dart:isolate';
 import 'package:crypto/crypto.dart';
 
 import 'video_document_codec.dart';
-import '../application/video_document_persistence.dart';
-export '../application/video_document_persistence.dart' show SavedVideoDocument;
+import '../domain/contracts/video_document_persistence.dart';
+export '../domain/contracts/video_document_persistence.dart'
+    show SavedVideoDocument;
 
-/// Desktop file I/O only. Pickers/bookmarks belong to the application composition
+/// Desktop file I/O only. Pickers/bookmarks belong to the app composition
 /// boundary. This store never touches drawing projects, recents or autosave keys.
 class VideoDocumentStore implements VideoDocumentPersistence {
   @override

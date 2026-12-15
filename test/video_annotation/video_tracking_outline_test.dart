@@ -6,7 +6,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/video_annotation/application/video_playback_cubit.dart';
+import 'package:mbsketch/features/video_annotation/domain/sessions/video_playback_cubit.dart';
 import 'package:mbsketch/features/video_annotation/domain/frame_transform.dart';
 import 'package:mbsketch/features/video_annotation/domain/tracking_path.dart';
 import 'package:mbsketch/features/video_annotation/presentation/widgets/video_tracking_outline.dart';

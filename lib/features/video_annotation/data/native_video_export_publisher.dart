@@ -4,8 +4,8 @@ import 'package:flutter/services.dart';
 
 import '../../../core/document/domain/project_json_values.dart' show newId;
 import '../../../core/media/export_cancellation.dart';
-import '../application/video_export_work.dart';
-import '../application/video_mp4_encoder.dart';
+import '../domain/export/video_export_work.dart';
+import '../domain/contracts/video_mp4_encoder.dart';
 
 /// Each publication owns one selected-file grant. No MP4 bytes cross the method
 /// channel; native coordinated I/O streams and atomically commits the file.

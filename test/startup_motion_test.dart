@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/startup/application/startup_motion.dart';
+import 'package:mbsketch/features/startup/domain/startup_motion.dart';
 import 'package:mbsketch/features/startup/presentation/startup/widgets/startup_illustration.dart';
 
 void main() {

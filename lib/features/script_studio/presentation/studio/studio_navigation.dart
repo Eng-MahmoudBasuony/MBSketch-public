@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/document/domain/project.dart';
 import '../../../../core/rendering/artwork.dart';
-import '../../application/studio_cubit.dart';
+import '../../domain/sessions/studio_cubit.dart';
 import 'studio_dialog.dart';
 
 Future<List<Scene>?> showScriptStudioDialog(

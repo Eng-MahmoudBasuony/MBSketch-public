@@ -4,7 +4,7 @@ import '../../../../core/document/domain/project.dart';
 import '../../../../core/document/domain/custom_hand_placement.dart';
 import '../../../../core/document/domain/drawing_hands.dart';
 import '../../../project_settings/domain/project_settings_draft.dart';
-import '../../application/video_document_cubit.dart';
+import '../../domain/sessions/video_document_cubit.dart';
 
 /// Borrows document history. Draft choices neither mutate nor prepare playback.
 /// Applying replaces settings only, retaining unrelated intervening edits.

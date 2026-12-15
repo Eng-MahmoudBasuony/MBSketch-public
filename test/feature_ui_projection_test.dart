@@ -4,7 +4,7 @@ import 'package:mbsketch/core/document/domain/export_destination.dart';
 import 'package:mbsketch/features/project_settings/domain/project_settings_draft.dart';
 import 'package:mbsketch/features/platform_export/presentation/platform_destination/platform_export_cubit.dart';
 import 'package:mbsketch/features/export_session/presentation/export/export_choice_cubit.dart';
-import 'package:mbsketch/features/drawing/application/drawing_palettes_cubit.dart';
+import 'package:mbsketch/features/drawing/domain/sessions/drawing_palettes_cubit.dart';
 
 void main() {
   test(

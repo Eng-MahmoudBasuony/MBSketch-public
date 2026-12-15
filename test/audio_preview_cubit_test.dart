@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
-import 'package:mbsketch/features/scene_audio/application/ports/audio_preview_playback.dart';
+import 'package:mbsketch/features/scene_audio/domain/contracts/audio_preview_playback.dart';
 import 'package:mbsketch/features/scene_audio/presentation/preset_picker/audio_preview_cubit.dart';
 
 class PreviewPlayback implements AudioPreviewPlayback {

@@ -8,7 +8,7 @@ import '../../script_studio/data/codex_rpc_client.dart';
 import '../domain/reference_document.dart';
 import '../../design_profiles/domain/profile_generation_snapshot.dart';
 import '../../design_profiles/data/profile_generation_sessions_io.dart';
-import '../application/ports/reference_vectorizer.dart';
+import '../domain/contracts/reference_vectorizer.dart';
 import 'reference_vectorizer_io.dart';
 import '../../../core/generation/contracts/reference_image_ai.dart';
 import 'reference_image_ai_io.dart';

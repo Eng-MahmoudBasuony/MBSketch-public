@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'scene_audio_cubit.dart';
-import '../../../editor/application/editor_cubit.dart';
-import '../../../../core/media/application/waveform_cubit.dart';
+import '../../../editor/domain/document/editor_cubit.dart';
+import '../../../../core/media/waveform_cubit.dart';
 import '../../../../core/document/domain/project.dart';
 import '../../../../core/platform/file_picker_memory.dart';
 import '../../../../l10n/app_strings.dart';
@@ -90,6 +90,7 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
         ? widget.initialClipId
         : widget.cubit.state.clips.firstOrNull?.id;
     WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
       await widget.cubit.prepare();
       if (mounted && widget.pickWhenEmpty && widget.cubit.state.clips.isEmpty) {
         await add();
@@ -104,10 +105,12 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
         extensions: ['mp3', 'wav', 'm4a', 'aac', 'ogg'],
       );
       if (!mounted) return;
-      await widget.cubit.add([
+      final sources = <SceneAudioFile>[
         for (final f in files)
           SceneAudioFile(f.name, f.readAsBytes, size: await f.length()),
-      ]);
+      ];
+      if (!mounted) return;
+      await widget.cubit.add(sources);
       if (mounted && selected == null) {
         setState(() => selected = widget.cubit.state.clips.firstOrNull?.id);
       }
@@ -123,9 +126,11 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
         extensions: ['mp3', 'wav', 'm4a', 'aac', 'ogg'],
       );
       if (!mounted || file == null) return;
+      final size = await file.length();
+      if (!mounted) return;
       await widget.cubit.replace(
         clip.id,
-        SceneAudioFile(file.name, file.readAsBytes, size: await file.length()),
+        SceneAudioFile(file.name, file.readAsBytes, size: size),
       );
       if (mounted) setState(() => selected = clip.id);
     } catch (_) {
@@ -265,7 +270,7 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
                         label: context.l10n.startSceneSeconds,
                         value: clip.start,
                         onChanged: (v) =>
-                            widget.cubit.edit(clip.id, clip.clip, v),
+                            widget.cubit.adjustClip(clip, placement: v),
                       ),
                     AbsorbPointer(
                       absorbing: state.busy,
@@ -360,18 +365,6 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
   void edit(SceneAudioClip c, {double? start, double? end, double? volume}) {
     if (widget.cubit.state.busy) return;
     setState(() => applyError = null);
-    widget.cubit.edit(
-      c.id,
-      AudioClip(
-        name: c.clip.name,
-        data: c.clip.data,
-        beforeLeveling: c.clip.beforeLeveling,
-        trimStart: start ?? c.clip.trimStart,
-        trimEnd: end ?? c.clip.trimEnd,
-        volume: volume ?? c.clip.volume,
-        drawingOnly: c.clip.drawingOnly,
-      ),
-      c.start,
-    );
+    widget.cubit.adjustClip(c, start: start, end: end, volume: volume);
   }
 }

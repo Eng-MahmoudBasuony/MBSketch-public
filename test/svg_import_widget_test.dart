@@ -10,9 +10,9 @@ import 'package:file_picker_platform_interface/file_picker_platform_interface.da
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/editor/application/editor_cubit.dart';
-import 'package:mbsketch/features/appearance/application/appearance_cubit.dart';
-import 'package:mbsketch/features/library/application/library_cubit.dart';
+import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
+import 'package:mbsketch/features/appearance/presentation/appearance/appearance_cubit.dart';
+import 'package:mbsketch/features/library/domain/sessions/library_cubit.dart';
 import 'package:mbsketch/features/editor/presentation/editor_window/editor_app.dart';
 import 'package:mbsketch/app/bootstrap/mbsketch_app.dart';
 import 'package:mbsketch/features/layers/presentation/layer_panel/widgets/layer_header.dart';

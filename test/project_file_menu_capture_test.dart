@@ -14,7 +14,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/design_system/presentation/branding/brand_logo.dart';
 import 'package:mbsketch/features/home/presentation/home/widgets/home_brand.dart';
 import 'package:mbsketch/features/design_system/presentation/menus/app_menu.dart';
-import 'package:mbsketch/features/editor/presentation/editor_window/widgets/application_header.dart';
+import 'package:mbsketch/features/editor/presentation/editor_window/widgets/app_header.dart';
 import 'package:mbsketch/features/design_system/presentation/theme/header_menu_tokens.dart';
 
 import 'library_sidebar_workflow_test.dart' show LibrarySidebarFixture;
@@ -92,7 +92,7 @@ void main() {
   });
 
   Finder header() => find.byWidgetPredicate((widget) {
-    if (widget is ApplicationHeader) return true;
+    if (widget is AppHeader) return true;
     if (widget is! SizedBox || widget.height != 48 || widget.child is! Row) {
       return false;
     }

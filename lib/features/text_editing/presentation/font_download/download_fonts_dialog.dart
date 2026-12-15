@@ -3,20 +3,22 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'font_download_cubit.dart';
-import '../../data/downloadable_fonts.dart';
+import '../../../../app/di/font_sources.dart';
 import '../../../../l10n/app_strings.dart';
 import '../../../design_system/presentation/buttons/app_button.dart';
 import '../../../design_system/presentation/dialogs/app_dialog.dart';
 import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
 import '../../../design_system/presentation/typography/app_text.dart';
+import '../../domain/contracts/font_download_repository.dart';
+import 'font_download_cubit.dart';
 
 class DownloadFontsDialog extends StatelessWidget {
   const DownloadFontsDialog({super.key, this.repository});
-  final DownloadableFonts? repository;
+  final FontDownloadRepository? repository;
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (_) => FontDownloadCubit(repository ?? DownloadableFonts())..load(),
+    create: (_) =>
+        FontDownloadCubit(repository ?? createFontDownloads())..load(),
     child: BlocBuilder<FontDownloadCubit, FontDownloadState>(
       builder: (context, state) => AppDialog.alert(
         title: AppText(context.l10n.downloadArabicFonts),

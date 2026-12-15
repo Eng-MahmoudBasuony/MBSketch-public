@@ -7,10 +7,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/core/rendering/local_trace_svg.dart';
-import 'package:mbsketch/features/reference_studio/application/artwork_separation_cubit.dart';
+import 'package:mbsketch/features/reference_studio/presentation/artwork_separation/artwork_separation_cubit.dart';
 import 'package:mbsketch/core/generation/contracts/reference_image_ai.dart';
-import 'package:mbsketch/features/reference_studio/application/ports/reference_vectorizer.dart';
-import 'package:mbsketch/features/reference_studio/application/processing/reference_color_trace.dart';
+import 'package:mbsketch/features/reference_studio/domain/contracts/reference_vectorizer.dart';
+import 'package:mbsketch/features/reference_studio/domain/processing/reference_color_trace.dart';
 import 'package:mbsketch/core/generation/contracts/studio_ai.dart';
 
 import 'script_studio_test.dart' show FakeStudioAi;

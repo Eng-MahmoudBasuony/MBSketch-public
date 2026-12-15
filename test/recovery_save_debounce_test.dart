@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/project_files/application/recovery_save_debounce.dart';
+import 'package:mbsketch/features/project_files/domain/recovery_save_debounce.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 
 void main() {

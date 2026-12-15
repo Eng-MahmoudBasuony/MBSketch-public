@@ -2,6 +2,7 @@
 import pathlib
 import tempfile
 import unittest
+from qa_source_layout import CURRENT_EDITOR, CURRENT_EDITOR_STATE
 import artwork_retention_observer as observer
 
 class ObserverSafetyTests(unittest.TestCase):
@@ -12,7 +13,7 @@ class ObserverSafetyTests(unittest.TestCase):
     def test_census_is_insert_only_and_policy_source_is_restorable(self):
         with tempfile.TemporaryDirectory(prefix='mbsketch-retention-observer-') as folder:
             root = pathlib.Path(folder)
-            files = ['lib/core/rendering/artwork.dart', 'lib/features/editor/application/editor_cubit.dart', 'lib/features/editor/presentation/editor_window/editor_app.dart']
+            files = ['lib/core/rendering/artwork.dart', 'lib/features/editor/domain/document/editor_cubit.dart', CURRENT_EDITOR.as_posix(), CURRENT_EDITOR_STATE.as_posix()]
             for relative in files:
                 target = root / relative; target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text((observer.ROOT / relative).read_text())

@@ -1,6 +1,6 @@
 import '../../../../core/rendering/timeline.dart';
 import 'drawing_order_cubit.dart';
-import '../../../editor/application/editor_cubit.dart';
+import '../../../editor/domain/document/editor_cubit.dart';
 
 /// Borrows the shared artwork store and builds only on an explicit preview.
 /// No document mutation or independent clock/audio/resource owner is introduced.

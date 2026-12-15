@@ -12,11 +12,11 @@ import 'package:mbsketch/features/script_studio/domain/studio_design.dart'
     as legacy_design;
 import 'package:mbsketch/features/script_studio/domain/studio_generation_stopped.dart'
     as legacy_stopped;
-import 'package:mbsketch/features/reference_studio/application/reviews/illustration_review.dart'
+import 'package:mbsketch/features/reference_studio/domain/reviews/illustration_review.dart'
     as review;
 import 'package:mbsketch/features/reference_studio/domain/illustration_review_contract.dart'
     as contract;
-import 'package:mbsketch/features/video_director/application/director_illustration_review.dart'
+import 'package:mbsketch/features/video_director/domain/reviews/director_illustration_review.dart'
     as legacy_review;
 import 'package:mbsketch/features/video_director/domain/director_protocol.dart'
     as protocol;

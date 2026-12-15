@@ -10,7 +10,7 @@ import 'package:mbsketch/core/document/domain/raster_artwork.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/core/rendering/timeline.dart';
 import 'package:mbsketch/core/rendering/renderer.dart';
-import 'package:mbsketch/features/image_elements/application/image_import.dart';
+import 'package:mbsketch/features/image_elements/domain/image_import.dart';
 import 'package:mbsketch/core/media/export_service.dart';
 
 import 'image_elements_test.dart' show docsPng, underline;

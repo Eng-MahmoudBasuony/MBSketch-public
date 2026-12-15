@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/video_annotation/application/video_document_cubit.dart';
-import 'package:mbsketch/features/video_annotation/application/video_target_draft.dart';
+import 'package:mbsketch/features/video_annotation/domain/sessions/video_document_cubit.dart';
+import 'package:mbsketch/features/video_annotation/domain/video_target_draft.dart';
 import 'package:mbsketch/features/video_annotation/domain/frame_transform.dart';
 import 'package:mbsketch/features/video_annotation/domain/tracking_path.dart';
 import 'package:mbsketch/features/video_annotation/domain/tracking_region.dart';

@@ -1,22 +1,21 @@
-import '../domain/startup_artwork.dart';
-
 import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
 
-import '../../design_system/assets/brand_assets.dart';
+import '../domain/startup_artwork.dart';
+import '../domain/startup_assets.dart';
 
 /// Owns precisely the five opening artwork images. No global image cache,
 /// project artwork store or document resource shares ownership of these handles.
-class StartupArtworkAssets implements StartupArtwork {
+class StartupArtworkAssets implements StartupArtworkOwner {
   StartupArtworkAssets({Future<ui.Image> Function(String asset)? decodeAsset})
     : _decodeAsset = decodeAsset ?? _decode;
 
-  static const paperAsset = 'assets/startup/paper.png';
-  static const logoAsset = BrandAssets.wordmark;
-  static const strokeAsset = 'assets/startup/stroke.png';
-  static const pencilAsset = 'assets/startup/pencil.png';
-  static const captionAsset = 'assets/startup/caption.png';
+  static const paperAsset = StartupAssets.paper;
+  static const logoAsset = StartupAssets.logo;
+  static const strokeAsset = StartupAssets.stroke;
+  static const pencilAsset = StartupAssets.pencil;
+  static const captionAsset = StartupAssets.caption;
   static const _assets = [
     paperAsset,
     logoAsset,
@@ -43,7 +42,9 @@ class StartupArtworkAssets implements StartupArtwork {
   ui.Image? get caption => _images[captionAsset];
   @override
   bool get isReady => !_disposed && _images.length == _assets.length;
+  @override
   bool get isDisposed => _disposed;
+  @override
   Object? get error => _failures.values.firstOrNull;
 
   static Future<ui.Image> _decode(String asset) async {
@@ -60,6 +61,7 @@ class StartupArtworkAssets implements StartupArtwork {
 
   /// Failed attempts are retained until explicit Retry. Concurrent callers
   /// borrow the same bounded load, and no successful image is decoded twice.
+  @override
   Future<void> load() {
     if (_disposed) return Future.value();
     return _pending ??= _loadMissing();
@@ -88,6 +90,7 @@ class StartupArtworkAssets implements StartupArtwork {
     );
   }
 
+  @override
   Future<void> retryFailed() async {
     await _pending;
     if (_disposed || _failures.isEmpty) return;
@@ -96,6 +99,7 @@ class StartupArtworkAssets implements StartupArtwork {
     await load();
   }
 
+  @override
   Future<void> dispose() async {
     if (_disposed) {
       await _pending;

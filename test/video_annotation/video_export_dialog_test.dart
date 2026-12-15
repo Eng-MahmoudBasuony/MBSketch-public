@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/video_annotation/application/video_export_cubit.dart';
-import 'package:mbsketch/features/video_annotation/application/video_export_work.dart';
+import 'package:mbsketch/features/video_annotation/presentation/export/video_export_cubit.dart';
+import 'package:mbsketch/features/video_annotation/domain/export/video_export_work.dart';
 import 'package:mbsketch/features/video_annotation/presentation/export/video_export_dialog.dart';
 
 import 'video_export_cubit_test.dart' as fake;

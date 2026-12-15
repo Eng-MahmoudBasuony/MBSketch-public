@@ -6,7 +6,7 @@ import '../../../../l10n/app_strings.dart';
 import '../../../hand_settings/presentation/hand_picker/hand_gallery.dart';
 import '../../../hand_settings/presentation/hand_picker/widgets/hand_selection_card.dart';
 import '../../../design_system/presentation/settings/settings_inline_menu.dart';
-import '../../application/video_document_cubit.dart';
+import '../../domain/sessions/video_document_cubit.dart';
 import 'video_drawing_settings_cubit.dart';
 import '../../../design_system/presentation/buttons/app_button.dart';
 import '../../../design_system/presentation/dialogs/app_dialog.dart';

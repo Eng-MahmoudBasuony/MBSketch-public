@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 
-import '../../application/audio_clip_preparation.dart';
-import '../../application/use_cases/audio_edit_application.dart';
-import '../../scene_audio_feature.dart';
-import '../../../editor/application/editor_cubit.dart';
+import '../../../../app/di/scene_audio_dependencies.dart';
 import '../../../../core/document/domain/project.dart';
 import '../../../../core/platform/file_picker_memory.dart';
-import '../../../project_files/data/project_store.dart';
+import '../../../../core/platform/pick_bytes.dart';
+import '../../../editor/domain/document/editor_cubit.dart';
+import '../../domain/audio_clip_preparation.dart';
+import '../../domain/use_cases/apply_audio_edit.dart';
 import '../preset_picker/audio_preset_dialog.dart';
 import 'audio_clip_draft_dialog.dart';
 
-/// Only presents user choices; preparation and document application have their
+/// Only presents user choices; preparation and document updates have their
 /// own owners. Project settings can reuse this without applying live history.
 Future<AudioClip?> chooseBackgroundMusic(
   BuildContext context, {

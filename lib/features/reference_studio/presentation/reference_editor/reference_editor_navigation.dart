@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/document/domain/project.dart';
-import '../../application/reference_cubit.dart';
+import '../../domain/sessions/reference_cubit.dart';
 import 'reference_dialog.dart';
 
 /// The caller owns the session; this boundary only presents its dialog.

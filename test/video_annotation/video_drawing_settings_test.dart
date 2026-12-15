@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/document/domain/custom_hand_placement.dart';
-import 'package:mbsketch/features/video_annotation/application/video_document_cubit.dart';
+import 'package:mbsketch/features/video_annotation/domain/sessions/video_document_cubit.dart';
 import 'package:mbsketch/features/video_annotation/presentation/drawing_settings/video_drawing_settings_cubit.dart';
 
 import 'video_ink_plan_test.dart' as fixture;

@@ -1,12 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/video_annotation/application/video_audio_mixer.dart';
-import 'package:mbsketch/features/video_annotation/application/video_audio_plan.dart';
-import 'package:mbsketch/features/video_annotation/application/video_workspace_session.dart';
-import 'package:mbsketch/features/video_annotation/application/video_media_session.dart';
-import 'package:mbsketch/features/video_annotation/application/video_playback.dart';
-import 'package:mbsketch/features/video_annotation/application/video_playback_cubit.dart';
+import 'package:mbsketch/features/video_annotation/domain/audio/video_audio_mixer.dart';
+import 'package:mbsketch/features/video_annotation/domain/audio/video_audio_plan.dart';
+import 'package:mbsketch/features/video_annotation/presentation/workspace/video_workspace_session.dart';
+import 'package:mbsketch/features/video_annotation/domain/video_media_session.dart';
+import 'package:mbsketch/features/video_annotation/domain/contracts/video_playback.dart';
+import 'package:mbsketch/features/video_annotation/domain/sessions/video_playback_cubit.dart';
 
 import 'video_ink_plan_test.dart' as fixture;
 import 'video_playback_cubit_test.dart' as fake;

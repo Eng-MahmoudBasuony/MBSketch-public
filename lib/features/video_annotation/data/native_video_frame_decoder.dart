@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import '../application/video_frame_decoder.dart';
+import '../domain/contracts/video_frame_decoder.dart';
 import '../domain/video_source.dart';
 
 class NativeVideoFrameDecoder implements VideoFrameDecoder {

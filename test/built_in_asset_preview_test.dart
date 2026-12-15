@@ -8,7 +8,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/library/application/default_demo_project.dart';
+import 'package:mbsketch/features/library/data/default_demo_project.dart';
 import 'package:mbsketch/core/rendering/svg_paint.dart';
 import 'package:mbsketch/features/library/presentation/library_manager/widgets/built_in_asset_preview.dart';
 

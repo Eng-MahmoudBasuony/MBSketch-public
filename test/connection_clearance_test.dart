@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
 import 'package:mbsketch/core/document/domain/connection_clearance.dart';
 import 'package:mbsketch/core/document/domain/graphic_connections.dart';
 import 'package:mbsketch/core/document/domain/project.dart';

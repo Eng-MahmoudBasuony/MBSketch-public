@@ -4,20 +4,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../l10n/app_strings.dart';
-import '../../../../app/lifecycle/application_exit_review.dart';
+import '../../../../app/lifecycle/app_exit_review.dart';
 import '../../../../app/lifecycle/native_command_scope_cubit.dart';
-import '../../../../core/media/application/audio_file_reader.dart';
-import '../../application/video_document_cubit.dart';
-import '../../application/video_export_cubit.dart';
-import '../../application/video_target_draft.dart';
-import '../../application/video_tracking_review.dart';
-import '../../application/video_workspace_import_cubit.dart';
-import '../../application/video_workspace_session.dart';
-import '../../application/video_document_access.dart';
-import '../../application/video_workspace_files.dart';
-import '../../application/video_portable_copy_access.dart';
-import '../../application/video_portable_copy_cubit.dart';
-import '../../application/video_native_commands.dart';
+import '../../../../core/media/audio_file_reader.dart';
+import '../../domain/sessions/video_document_cubit.dart';
+import '../export/video_export_cubit.dart';
+import '../../domain/video_target_draft.dart';
+import '../../domain/tracking/video_tracking_review.dart';
+import 'video_workspace_import_cubit.dart';
+import 'video_workspace_session.dart';
+import 'video_workspace_files.dart';
+import '../../domain/contracts/video_portable_copy_access.dart';
+import '../portable_copy/video_portable_copy_cubit.dart';
+import 'video_native_commands.dart';
 import 'widgets/video_file_actions.dart';
 import '../drawing_settings/video_drawing_settings_dialog.dart';
 import 'video_workspace_exit_guard.dart';
@@ -27,60 +26,11 @@ import 'video_workspace_view.dart';
 import '../audio_editor/video_audio_dialog.dart';
 import '../export/video_export_dialog.dart';
 import '../portable_copy/video_portable_copy_dialog.dart';
-import '../../../design_system/presentation/buttons/app_button.dart';
+import 'widgets/video_import_panel.dart';
 import '../../../design_system/presentation/buttons/app_icon_button.dart';
-import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
 import '../../../design_system/presentation/typography/app_text.dart';
 
-/// Route ownership transfers to this composition function. The page borrows the
-/// importer/session and backend factory; unmount happens before native teardown.
-Future<void> showVideoWorkspacePage(
-  BuildContext context, {
-  required VideoWorkspaceImportCubit importer,
-  required VideoTrackingReview Function(VideoDocumentCubit, VideoTargetDraft)
-  createReview,
-  VideoTrackingReview Function(VideoDocumentCubit, String)?
-  createExistingReview,
-  VideoDocumentAccess? documentAccess,
-  AudioFileReader? audioReader,
-  Future<SceneAudioFile?> Function()? pickAudio,
-  Future<String?> Function()? importCustomHand,
-  VideoExportCubit? exporter,
-  Future<void> Function(BuildContext, VideoWorkspaceSession)? openLibrary,
-  RegisterWorkspaceExitReview? registerAppExit,
-  RegisterNativeCommandScope? registerNativeCommands,
-}) async {
-  final files = documentAccess == null
-      ? null
-      : VideoWorkspaceFiles(importer: importer, access: documentAccess);
-  try {
-    await Navigator.of(context).push<void>(
-      MaterialPageRoute(
-        builder: (_) => VideoWorkspacePage(
-          importer: importer,
-          createReview: createReview,
-          createExistingReview: createExistingReview,
-          files: files,
-          audioReader: audioReader,
-          pickAudio: pickAudio,
-          importCustomHand: importCustomHand,
-          exporter: exporter,
-          openLibrary: openLibrary,
-          registerAppExit: registerAppExit,
-          registerNativeCommands: registerNativeCommands,
-        ),
-      ),
-    );
-  } finally {
-    try {
-      await exporter?.close();
-    } finally {
-      // Independent file leases retain captured save data; importer closure also
-      // cancels a pending source picker/inspection awaited by an open-file job.
-      await Future.wait([if (files != null) files.close(), importer.close()]);
-    }
-  }
-}
+part 'widgets/video_session_action.dart';
 
 class VideoWorkspacePage extends StatefulWidget {
   const VideoWorkspacePage({
@@ -132,13 +82,7 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
         registration: register(),
         importer: widget.importer,
         files: widget.files,
-        busy: () =>
-            tracking ||
-            editingAudio ||
-            exporting ||
-            copying ||
-            insertingLibrary ||
-            editingDrawing,
+        busy: () => _operationActive,
         onSettings: () {
           final session = widget.importer.state.workspace;
           if (mounted && session != null) drawingSettings(session);
@@ -174,25 +118,35 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
     super.dispose();
   }
 
-  bool tracking = false;
-  bool editingAudio = false;
-  bool exporting = false;
-  bool insertingLibrary = false;
-  bool copying = false;
-  bool editingDrawing = false;
+  final _active = <_WorkspaceOperation>{};
+  bool get _operationActive => _active.isNotEmpty;
+  bool get tracking => _active.contains(_WorkspaceOperation.tracking);
+  bool get editingAudio => _active.contains(_WorkspaceOperation.editingAudio);
+  bool get exporting => _active.contains(_WorkspaceOperation.exporting);
+  bool get insertingLibrary =>
+      _active.contains(_WorkspaceOperation.insertingLibrary);
+  bool get copying => _active.contains(_WorkspaceOperation.copying);
+  bool get editingDrawing =>
+      _active.contains(_WorkspaceOperation.editingDrawing);
 
-  Future<void> drawingSettings(VideoWorkspaceSession session) async {
-    if (editingDrawing ||
-        tracking ||
-        editingAudio ||
-        exporting ||
-        copying ||
-        insertingLibrary) {
-      return;
-    }
-    setState(() => editingDrawing = true);
+  Future<void> _run(
+    _WorkspaceOperation operation,
+    Future<void> Function() action,
+  ) async {
+    if (!mounted || _active.contains(operation)) return;
+    setState(() => _active.add(operation));
     _nativeCommands?.refresh();
     try {
+      await action();
+    } finally {
+      if (mounted) setState(() => _active.remove(operation));
+      _nativeCommands?.refresh();
+    }
+  }
+
+  Future<void> drawingSettings(VideoWorkspaceSession session) async {
+    if (_operationActive) return;
+    await _run(_WorkspaceOperation.editingDrawing, () async {
       final clock = await session.preparePausedEdit();
       if (!mounted ||
           clock == null ||
@@ -204,10 +158,7 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
         session.document,
         importCustomHand: widget.importCustomHand,
       );
-    } finally {
-      if (mounted) setState(() => editingDrawing = false);
-      _nativeCommands?.refresh();
-    }
+    });
   }
 
   VideoPortableCopyCubit? _portableCopyOwner;
@@ -222,25 +173,26 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
         access is! VideoPortableCopyAccess) {
       return;
     }
-    setState(() => copying = true);
-    _nativeCommands?.refresh();
-    final owner = VideoPortableCopyCubit(
-      access: access as VideoPortableCopyAccess,
-      snapshot: save.capture(),
-    );
-    _portableCopyOwner = owner;
-    try {
-      await showDialog<void>(
-        context: context,
-        barrierDismissible: false,
-        builder: (_) => VideoPortableCopyDialog(owner: owner),
+    await _run(_WorkspaceOperation.copying, () async {
+      final owner = VideoPortableCopyCubit(
+        access: access as VideoPortableCopyAccess,
+        snapshot: save.capture(),
       );
-    } finally {
-      await owner.close();
-      _portableCopyOwner = null;
-      if (mounted) setState(() => copying = false);
-      _nativeCommands?.refresh();
-    }
+      _portableCopyOwner = owner;
+      try {
+        await showDialog<void>(
+          context: context,
+          barrierDismissible: false,
+          builder: (_) => VideoPortableCopyDialog(owner: owner),
+        );
+      } finally {
+        try {
+          await owner.close();
+        } finally {
+          _portableCopyOwner = null;
+        }
+      }
+    });
   }
 
   // One second is the editable initial span for a newly drawn annotation. The
@@ -249,9 +201,7 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
 
   Future<void> library(VideoWorkspaceSession session) async {
     if (insertingLibrary || tracking || editingAudio || exporting) return;
-    setState(() => insertingLibrary = true);
-    _nativeCommands?.refresh();
-    try {
+    await _run(_WorkspaceOperation.insertingLibrary, () async {
       final clock = await session.preparePausedEdit();
       if (!mounted ||
           clock == null ||
@@ -259,19 +209,14 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
         return;
       }
       await widget.openLibrary!(context, session);
-    } finally {
-      if (mounted) setState(() => insertingLibrary = false);
-      _nativeCommands?.refresh();
-    }
+    });
   }
 
   Future<void> export(VideoWorkspaceSession session) async {
     if (exporting || widget.exporter == null || widget.exporter!.state.busy) {
       return;
     }
-    setState(() => exporting = true);
-    _nativeCommands?.refresh();
-    try {
+    await _run(_WorkspaceOperation.exporting, () async {
       final position = await session.preparePausedEdit();
       if (!mounted || !identical(widget.importer.state.workspace, session)) {
         return;
@@ -291,17 +236,12 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
         owner: widget.exporter!,
         snapshot: session.document.state.document,
       );
-    } finally {
-      if (mounted) setState(() => exporting = false);
-      _nativeCommands?.refresh();
-    }
+    });
   }
 
   Future<void> audio(VideoWorkspaceSession session) async {
     if (editingAudio) return;
-    setState(() => editingAudio = true);
-    _nativeCommands?.refresh();
-    try {
+    await _run(_WorkspaceOperation.editingAudio, () async {
       final insertionTime = await session.prepareAudioEdit();
       if (!mounted) return;
       if (!identical(widget.importer.state.workspace, session)) return;
@@ -322,49 +262,43 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
         pickAudio: widget.pickAudio!,
         insertionTime: insertionTime,
       );
-    } finally {
-      if (mounted) setState(() => editingAudio = false);
-      _nativeCommands?.refresh();
-    }
+    });
   }
 
   Future<void> track(VideoWorkspaceSession session, {String? targetId}) async {
     if (tracking) return;
-    setState(() => tracking = true);
-    _nativeCommands?.refresh();
-    try {
-      final VideoTrackingReview review;
-      if (targetId != null) {
-        final factory = widget.createExistingReview;
-        if (factory == null) return;
-        review = factory(session.document, targetId);
-      } else {
-        final draft = await showVideoTargetSelectionDialog(
+    await _run(_WorkspaceOperation.tracking, () async {
+      try {
+        final VideoTrackingReview review;
+        if (targetId != null) {
+          final factory = widget.createExistingReview;
+          if (factory == null) return;
+          review = factory(session.document, targetId);
+        } else {
+          final draft = await showVideoTargetSelectionDialog(
+            context,
+            session: session,
+          );
+          if (draft == null || !mounted) return;
+          review = widget.createReview(session.document, draft);
+        }
+        await showVideoTrackingReviewDialog(
           context,
           session: session,
+          review: review,
         );
-        if (draft == null || !mounted) return;
-        review = widget.createReview(session.document, draft);
-      }
-      await showVideoTrackingReviewDialog(
-        context,
-        session: session,
-        review: review,
-      );
-    } on StateError {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: AppText(
-              context.l10n.targetVideoChangedReopenTrackingReview,
+      } on StateError {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: AppText(
+                context.l10n.targetVideoChangedReopenTrackingReview,
+              ),
             ),
-          ),
-        );
+          );
+        }
       }
-    } finally {
-      if (mounted) setState(() => tracking = false);
-      _nativeCommands?.refresh();
-    }
+    });
   }
 
   @override
@@ -391,29 +325,11 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
     appBar: AppBar(
       title: AppText(context.l10n.videoAnnotation),
       actions: [
-        BlocSelector<
-          VideoWorkspaceImportCubit,
-          VideoWorkspaceImportState,
-          VideoWorkspaceSession?
-        >(
-          bloc: widget.importer,
-          selector: (state) => state.phase == VideoWorkspaceImportPhase.ready
-              ? state.workspace
-              : null,
-          builder: (context, session) => AppIconButton(
-            tooltip: context.l10n.drawingHand,
-            onPressed:
-                session == null ||
-                    editingDrawing ||
-                    tracking ||
-                    editingAudio ||
-                    exporting ||
-                    copying ||
-                    insertingLibrary
-                ? null
-                : () => drawingSettings(session),
-            icon: const Icon(Icons.draw_outlined),
-          ),
+        _VideoSessionAction(
+          importer: widget.importer,
+          tooltip: context.l10n.drawingHand,
+          icon: Icons.draw_outlined,
+          onPressed: _operationActive ? null : drawingSettings,
         ),
         if (widget.files != null) VideoFileActions(files: widget.files!),
         if (widget.files?.access is VideoPortableCopyAccess)
@@ -429,22 +345,11 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
             ),
           ),
         if (widget.exporter != null)
-          BlocSelector<
-            VideoWorkspaceImportCubit,
-            VideoWorkspaceImportState,
-            VideoWorkspaceSession?
-          >(
-            bloc: widget.importer,
-            selector: (state) => state.phase == VideoWorkspaceImportPhase.ready
-                ? state.workspace
-                : null,
-            builder: (context, session) => AppIconButton(
-              tooltip: context.l10n.exportMp4,
-              onPressed: session == null || exporting
-                  ? null
-                  : () => export(session),
-              icon: const Icon(Icons.file_download_outlined),
-            ),
+          _VideoSessionAction(
+            importer: widget.importer,
+            tooltip: context.l10n.exportMp4,
+            icon: Icons.file_download_outlined,
+            onPressed: exporting ? null : export,
           ),
       ],
     ),
@@ -473,87 +378,21 @@ class _VideoWorkspacePageState extends State<VideoWorkspacePage> {
             ),
           );
         }
-        final idle =
-            state.phase == VideoWorkspaceImportPhase.idle ||
-            state.phase == VideoWorkspaceImportPhase.failed;
-        return Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                AppText(
-                  context.l10n.importVideoPauseOnTargetThenDrawReviewTracking,
-                ),
-                const SizedBox(height: 16),
-                if (!idle) ...[
-                  const AppProgressIndicator(),
-                  const SizedBox(height: 12),
-                  AppText(switch (state.phase) {
-                    VideoWorkspaceImportPhase.choosing =>
-                      context.l10n.chooseVideoFile,
-                    VideoWorkspaceImportPhase.inspecting =>
-                      context.l10n.checkingVideoFramesSourceIdentity,
-                    _ => context.l10n.preparingPreview,
-                  }),
-                ],
-                if (state.phase == VideoWorkspaceImportPhase.failed)
-                  AppText(
-                    (state.cleanupError == null
-                        ? context.l10n.videoCouldNotPrepared
-                        : context.l10n.closeWorkspaceRetryImportingVideo),
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
-                    ),
-                  ),
-                if (idle)
-                  AppButton.primaryIcon(
-                    onPressed: state.cleanupError == null
-                        ? widget.files?.importVideo ?? widget.importer.choose
-                        : null,
-                    icon: const Icon(Icons.video_file_outlined),
-                    label: AppText(context.l10n.importVideo),
-                  ),
-                if (idle && widget.files != null) ...[
-                  const SizedBox(height: 12),
-                  BlocBuilder<VideoWorkspaceFiles, VideoWorkspaceFilesState>(
-                    bloc: widget.files!,
-                    builder: (context, files) => Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (files.choosing) const AppProgressIndicator(),
-                        if (files.error != null)
-                          AppText(
-                            (files.needsSource
-                                ? context
-                                      .l10n
-                                      .locateOriginalVideoContentWillVerifiedBeforeReopening
-                                : context.l10n.videoDocumentCouldNotOpened),
-                          ),
-                        if (files.needsSource)
-                          AppButton.primaryIcon(
-                            onPressed: files.choosing
-                                ? null
-                                : widget.files!.relinkMissingSource,
-                            icon: const Icon(Icons.link),
-                            label: AppText(context.l10n.locateOriginalVideo),
-                          ),
-                        AppButton.secondaryIcon(
-                          onPressed: files.choosing ? null : widget.files!.open,
-                          icon: const Icon(Icons.folder_open),
-                          label: AppText(
-                            context.l10n.openVideoDocumentPortableFolder,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
+        return VideoImportPanel(
+          state: state,
+          files: widget.files,
+          onImport: widget.files?.importVideo ?? widget.importer.choose,
         );
       },
     ),
   );
+}
+
+enum _WorkspaceOperation {
+  tracking,
+  editingAudio,
+  exporting,
+  insertingLibrary,
+  copying,
+  editingDrawing,
 }

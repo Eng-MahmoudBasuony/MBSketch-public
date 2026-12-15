@@ -7,9 +7,9 @@ import 'package:path/path.dart' as paths;
 
 import '../../../core/document/domain/project_json_values.dart' show newId;
 import '../../../core/media/export_cancellation.dart';
-import '../application/video_document_access.dart';
-import '../application/video_document_persistence.dart';
-import '../application/video_portable_copy_access.dart';
+import '../domain/contracts/video_document_access.dart';
+import '../domain/contracts/video_document_persistence.dart';
+import '../domain/contracts/video_portable_copy_access.dart';
 import '../domain/video_package_name.dart';
 import 'video_document_codec.dart';
 import 'video_portable_store.dart';

@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../../core/media/application/waveform_cubit.dart';
+import '../../../../../core/media/waveform_cubit.dart';
 import '../../../../../core/rendering/waveform.dart';
 import '../../../../../core/rendering/audio_timeline.dart';
 

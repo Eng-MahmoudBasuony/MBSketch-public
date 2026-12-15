@@ -1,37 +1,158 @@
-import 'support/async_test_driver.dart';
+import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
-import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
-import 'package:mbsketch/features/editor/application/editor_cubit.dart';
-import 'package:mbsketch/core/media/application/audio_file_reader.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/media/audio_file_reader.dart';
+import 'package:mbsketch/core/platform/file_picker_memory.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
-import 'package:mbsketch/features/script_studio/application/studio_cubit.dart';
 import 'package:mbsketch/features/design_profiles/domain/design_profile.dart';
 import 'package:mbsketch/features/design_profiles/presentation/profiles/widgets/design_profile_picker.dart';
-
-import 'design_profiles_test.dart' show profile;
-
-import 'package:mbsketch/features/video_director/presentation/director/director_cubit.dart';
-import 'package:mbsketch/features/video_director/application/director_tools.dart';
+import 'package:mbsketch/features/design_system/presentation/buttons/app_button.dart';
+import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
+import 'package:mbsketch/features/scene_sync/domain/sync_document.dart';
+import 'package:mbsketch/features/script_studio/domain/sessions/studio_cubit.dart';
+import 'package:mbsketch/features/video_director/domain/contracts/director_tools.dart';
 import 'package:mbsketch/features/video_director/domain/director_project_audio.dart';
 import 'package:mbsketch/features/video_director/domain/director_recording.dart';
-import 'package:mbsketch/features/scene_sync/domain/sync_document.dart';
+import 'package:mbsketch/features/video_director/presentation/director/director_cubit.dart';
 import 'package:mbsketch/features/video_director/presentation/director/director_dialog.dart';
-import 'package:mbsketch/core/platform/file_picker_memory.dart';
+import 'package:mbsketch/l10n/app_strings.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
-import 'script_studio_test.dart' show FakeStudioAi, MemoryStudioRepository;
+import 'design_profiles_test.dart' show profile;
 import 'scene_sync_dialog_test.dart' show PreviewAudio;
+import 'script_studio_test.dart' show FakeStudioAi, MemoryStudioRepository;
+import 'support/async_test_driver.dart';
 import 'video_director_cubit_test.dart' show Sessions, Tools, answer;
+
+class _GatedAudio extends PreviewAudio {
+  int calls = 0;
+  Completer<void>? nextPause;
+
+  @override
+  Future<void> pause() {
+    calls++;
+    final gate = nextPause;
+    nextPause = null;
+    return gate?.future ?? Future<void>.value();
+  }
+}
 
 void main() {
   setUp(() {
     SharedPreferencesAsyncPlatform.instance =
         InMemorySharedPreferencesAsync.empty();
   });
+  testWidgets(
+    'director serializes both actions, keeps failed drafts and drops late pauses',
+    (tester) async {
+      await tester.binding.setSurfaceSize(const Size(600, 960));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final art = ArtworkStore();
+      final editor = EditorCubit(art);
+      final audio = _GatedAudio();
+      final ai = FakeStudioAi()..answers.add(answer('finish'));
+      final tools = ProjectAudioChoices();
+      final studio = StudioCubit(
+        repository: MemoryStudioRepository(),
+        ai: ai,
+        projectId: 'p:director',
+        size: editor.state.project.settings.size,
+        artworks: art,
+      );
+      final director = DirectorCubit(
+        projectId: 'p',
+        ai: ai,
+        tools: tools,
+        repository: Sessions(),
+        model: () => studio.state.model,
+        effort: () => studio.state.effort,
+      );
+      try {
+        await pumpPendingOperation(tester, () async {
+          await studio.load();
+          await director.load();
+          await director.loadProjectAudio();
+          await director.attachProjectAudio();
+          await director.setProfile(profile());
+        }());
+        await tester.pumpWidget(
+          MaterialApp(
+            home: VideoDirectorDialog(
+              director: director,
+              studio: studio,
+              editor: editor,
+              picker: FilePickerMemory(),
+              audio: audio,
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final field = find.byKey(const ValueKey('director-input'));
+        final input = tester
+            .widget<TextField>(
+              find.descendant(of: field, matching: find.byType(TextField)),
+            )
+            .controller!;
+        VoidCallback? action(String key) =>
+            tester.widget<AppButton>(find.byKey(ValueKey(key))).onPressed;
+        final pauseError = find.byKey(const ValueKey('director-pause-error'));
+        const draft = 'Keep this draft';
+        input.text = draft;
+        final send = action('director-send')!;
+        final automatic = action('director-automatic')!;
+        final before = audio.calls;
+        final failure = audio.nextPause = Completer<void>();
+        // All three requests arrive before a rebuild can disable either button.
+        send();
+        automatic();
+        send();
+        await tester.pump();
+        expect(audio.calls, before + 1);
+        expect(action('director-send'), isNull);
+        expect(action('director-automatic'), isNull);
+        expect(input.text, draft);
+        failure.completeError(StateError('audio backend unavailable'));
+        await tester.pumpAndSettle();
+        expect(input.text, draft);
+        expect(
+          find.text(tester.element(field).l10n.directorPauseFailed),
+          findsOneWidget,
+        );
+        expect(pauseError, findsOneWidget);
+        expect(ai.prompts, isEmpty);
+        expect(tools.calls, 0);
+
+        await pumpPendingOperation(tester, director.setProfile(null));
+        await tester.pumpAndSettle();
+        action('director-send')!();
+        await tester.pumpAndSettle();
+        expect(pauseError, findsNothing);
+        expect(input.text, isEmpty);
+        expect(ai.prompts, hasLength(1));
+
+        input.text = 'Dismiss before dispatch';
+        final latePause = audio.nextPause = Completer<void>();
+        action('director-send')!();
+        await tester.pumpWidget(const SizedBox());
+        latePause.complete();
+        await tester.pump();
+        expect(ai.prompts, hasLength(1));
+        expect(tools.calls, 0);
+        expect(tester.takeException(), isNull);
+      } finally {
+        await disposeWidgetFixture(tester, () async {
+          await director.close();
+          await studio.close();
+          await editor.close();
+          await art.dispose();
+        });
+      }
+    },
+  );
   for (final language in ['ar', 'en']) {
     for (final width in [480.0, 600.0, 1280.0]) {
       testWidgets(

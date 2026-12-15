@@ -6,7 +6,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:mbsketch/features/appearance/application/appearance_cubit.dart';
+import 'package:mbsketch/features/appearance/presentation/appearance/appearance_cubit.dart';
 import 'package:mbsketch/l10n/app_strings.dart';
 import 'package:mbsketch/features/app_info/presentation/app_info/app_info_page.dart';
 import 'package:mbsketch/features/app_info/data/app_info_repository_impl.dart';

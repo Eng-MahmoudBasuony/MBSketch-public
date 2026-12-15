@@ -3,9 +3,9 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/core/media/application/waveform_cubit.dart';
+import 'package:mbsketch/core/media/waveform_cubit.dart';
 import 'package:mbsketch/core/rendering/waveform.dart';
-import 'package:mbsketch/features/scene_sync/application/use_cases/read_sync_script.dart';
+import 'package:mbsketch/features/scene_sync/domain/use_cases/read_sync_script.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_input_selection.dart';
 import 'package:mbsketch/core/document/domain/scene_audio_rules.dart';
 

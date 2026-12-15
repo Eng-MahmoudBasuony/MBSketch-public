@@ -147,3 +147,9 @@ String studioIllustrationInstructions(String style) =>
           'that make the requested object recognizable, with no invented branding. '
           'Stay within 5..95, keep every path nonempty and inspect the geometry before returning JSON.'
     : studioDrawingInstructions;
+
+String studioCompositionInstruction(List<String> issues) =>
+    'Improve this complete board composition while preserving narration, language and meaning. '
+    'Use a coherent hub, process or comparison layout if appropriate. Preserve useful existing assets. '
+    'Define links between related drawings and attach captions using parent. '
+    'Fix these review findings: ${issues.join(' ')}. Do not invent facts or additional claims.';

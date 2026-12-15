@@ -5,7 +5,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../application/library_cubit.dart';
+import '../../domain/sessions/library_cubit.dart';
 import '../../../../core/rendering/library_graphic_validator.dart';
 import '../../../../l10n/app_strings.dart';
 import 'widgets/library_item_menu.dart';

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/scene_audio/presentation/audio_editor/audio_trim_cubit.dart';
-import 'package:mbsketch/core/media/application/waveform_cubit.dart';
+import 'package:mbsketch/core/media/waveform_cubit.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/waveform.dart';
 import 'package:mbsketch/core/media/audio_playback.dart';

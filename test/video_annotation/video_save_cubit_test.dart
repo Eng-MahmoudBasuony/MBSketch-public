@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/video_annotation/application/video_document_cubit.dart';
-import 'package:mbsketch/features/video_annotation/application/video_document_persistence.dart';
-import 'package:mbsketch/features/video_annotation/application/video_save_cubit.dart';
+import 'package:mbsketch/features/video_annotation/domain/sessions/video_document_cubit.dart';
+import 'package:mbsketch/features/video_annotation/domain/contracts/video_document_persistence.dart';
+import 'package:mbsketch/features/video_annotation/presentation/workspace/video_save_cubit.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_document_file.dart';
 import 'package:mbsketch/features/video_annotation/data/video_document_store.dart';
 

@@ -2,12 +2,12 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/core/media/application/audio_file_reader.dart';
-import 'package:mbsketch/core/media/application/waveform_cubit.dart';
+import 'package:mbsketch/core/media/audio_file_reader.dart';
+import 'package:mbsketch/core/media/waveform_cubit.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/waveform.dart';
 import 'package:mbsketch/features/video_annotation/presentation/audio_editor/video_audio_draft_cubit.dart';
-import 'package:mbsketch/features/video_annotation/application/video_document_cubit.dart';
+import 'package:mbsketch/features/video_annotation/domain/sessions/video_document_cubit.dart';
 
 import 'video_audio_plan_test.dart' as fixture;
 

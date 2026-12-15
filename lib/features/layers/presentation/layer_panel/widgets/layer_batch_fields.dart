@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../editor/application/editor_cubit.dart';
+import '../../../../editor/domain/document/editor_cubit.dart';
 import '../../../../../l10n/app_strings.dart';
 import '../../../../design_system/presentation/fields/numeric_field.dart';
 import '../layer_panel_cubit.dart';

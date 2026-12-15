@@ -1,6 +1,6 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../application/language_cubit.dart';
+import '../domain/language_store.dart';
 
 /// Persists the existing language key without changing unrelated preferences.
 class PreferencesLanguageStore implements LanguageStore {

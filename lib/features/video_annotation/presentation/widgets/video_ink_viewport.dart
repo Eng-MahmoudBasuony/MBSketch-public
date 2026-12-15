@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../application/video_ink_cubit.dart';
-import '../../application/video_ink_plan.dart';
-import '../../application/video_ink_renderer.dart';
-import '../../application/video_playback.dart';
-import '../../application/video_playback_cubit.dart';
+import '../workspace/video_ink_cubit.dart';
+import '../../domain/video_ink_plan.dart';
+import '../../domain/video_ink_renderer.dart';
+import '../../domain/contracts/video_playback.dart';
+import '../../domain/sessions/video_playback_cubit.dart';
 import 'video_playback_repaint.dart';
 
 /// Stable native texture and overlay. Clock packets invalidate only paint, not

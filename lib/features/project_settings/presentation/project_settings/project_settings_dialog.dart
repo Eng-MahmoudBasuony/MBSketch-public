@@ -3,26 +3,24 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/rendering/renderer.dart';
-import '../../../../core/rendering/parchment_background.dart';
 import '../../../../core/platform/file_picker_memory.dart';
+import '../../../../core/rendering/parchment_background.dart';
+import '../../../../core/rendering/renderer.dart';
 import '../../../../l10n/app_strings.dart';
-import 'widgets/background_picker.dart';
-import '../../../hand_settings/presentation/hand_picker/hand_gallery.dart';
-import '../../../design_system/presentation/settings/settings_widgets.dart';
+import '../../../design_system/presentation/buttons/app_button.dart';
 import '../../../design_system/presentation/layout/settings_workspace.dart';
+import '../../../design_system/presentation/settings/settings_widgets.dart';
+import '../../../design_system/presentation/typography/app_text.dart';
 import '../../../design_system/presentation/widgets/project_ink_palette.dart';
-import 'project_settings_cubit.dart';
+import '../../../hand_settings/presentation/hand_picker/hand_gallery.dart';
 import '../../domain/project_settings_draft.dart';
+import 'project_music_draft.dart';
+import 'project_settings_cubit.dart';
+import 'widgets/background_picker.dart';
+import 'widgets/project_detail_forms.dart';
+import 'widgets/project_settings_navigation.dart';
 import 'widgets/project_settings_preview.dart';
 import 'widgets/project_video_form.dart';
-import 'widgets/project_detail_forms.dart';
-import 'project_music_draft.dart';
-import '../../../design_system/presentation/buttons/app_button.dart';
-import '../../../design_system/presentation/typography/app_text.dart';
-import 'widgets/project_settings_navigation.dart';
-
-export '../../project_settings_feature.dart' show showProjectSettingsDialog;
 
 class ProjectSettingsDialog extends StatefulWidget {
   const ProjectSettingsDialog({

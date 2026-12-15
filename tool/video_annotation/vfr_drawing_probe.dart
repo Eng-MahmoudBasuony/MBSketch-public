@@ -5,8 +5,8 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:mbsketch/features/drawing/domain/drawing_stroke.dart';
-import 'package:mbsketch/features/video_annotation/application/video_playback_cubit.dart';
-import 'package:mbsketch/features/video_annotation/application/video_workspace_session.dart';
+import 'package:mbsketch/features/video_annotation/domain/sessions/video_playback_cubit.dart';
+import 'package:mbsketch/features/video_annotation/presentation/workspace/video_workspace_session.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_annotation_document.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_source.dart';
 import 'package:mbsketch/features/video_annotation/data/native_video_audio_mixer.dart';

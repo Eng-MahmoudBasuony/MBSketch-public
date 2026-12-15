@@ -6,7 +6,7 @@ import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
-import 'package:mbsketch/features/video_annotation/application/video_mp4_encoder.dart';
+import 'package:mbsketch/features/video_annotation/domain/contracts/video_mp4_encoder.dart';
 import 'package:mbsketch/features/video_annotation/data/native_video_export_publisher.dart';
 
 void main() {

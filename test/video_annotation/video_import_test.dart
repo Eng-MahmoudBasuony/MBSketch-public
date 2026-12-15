@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/video_annotation/application/video_import_cubit.dart';
-import 'package:mbsketch/features/video_annotation/application/video_inspector.dart';
-import 'package:mbsketch/features/video_annotation/application/video_document_cubit.dart';
+import 'package:mbsketch/features/video_annotation/presentation/workspace/video_import_cubit.dart';
+import 'package:mbsketch/features/video_annotation/domain/contracts/video_inspector.dart';
+import 'package:mbsketch/features/video_annotation/domain/sessions/video_document_cubit.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_source.dart';
 
 import 'video_document_test.dart' as fixture;

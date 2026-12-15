@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/app/lifecycle/native_command_scope_cubit.dart';
-import 'package:mbsketch/features/video_annotation/application/video_native_commands.dart';
-import 'package:mbsketch/features/video_annotation/application/video_document_cubit.dart';
+import 'package:mbsketch/features/video_annotation/presentation/workspace/video_native_commands.dart';
+import 'package:mbsketch/features/video_annotation/domain/sessions/video_document_cubit.dart';
 
 import 'video_workspace_files_test.dart' show readyFiles;
 import 'video_document_test.dart' as fixture;

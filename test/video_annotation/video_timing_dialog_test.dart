@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/video_annotation/application/video_document_cubit.dart';
+import 'package:mbsketch/features/video_annotation/domain/sessions/video_document_cubit.dart';
 import 'package:mbsketch/features/video_annotation/domain/annotation_timing.dart';
 import 'package:mbsketch/features/video_annotation/presentation/timing_editor/video_timing_dialog.dart';
 import 'package:mbsketch/features/design_system/presentation/fields/numeric_field.dart';

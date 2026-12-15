@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
-import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
 import 'package:mbsketch/features/focus/domain/focus_effect.dart';
 import 'package:mbsketch/features/design_system/presentation/fields/numeric_field.dart';
 import 'package:mbsketch/features/camera_workspace/presentation/camera_editor/camera_panel.dart';

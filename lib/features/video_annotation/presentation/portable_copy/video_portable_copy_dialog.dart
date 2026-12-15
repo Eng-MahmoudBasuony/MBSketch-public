@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../l10n/app_strings.dart';
 import '../../../export_session/presentation/export/export_dialog.dart'
     show ExportProgressContent;
-import '../../application/video_portable_copy_cubit.dart';
+import 'video_portable_copy_cubit.dart';
 import '../../domain/video_package_name.dart';
 import '../../../design_system/presentation/buttons/app_button.dart';
 import '../../../design_system/presentation/dialogs/app_dialog.dart';

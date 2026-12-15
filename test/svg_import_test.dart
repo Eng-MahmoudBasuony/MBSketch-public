@@ -3,9 +3,9 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/editor/application/editor_cubit.dart';
-import 'package:mbsketch/features/library/application/library_cubit.dart';
-import 'package:mbsketch/features/image_elements/application/use_cases/svg_import.dart';
+import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
+import 'package:mbsketch/features/library/domain/sessions/library_cubit.dart';
+import 'package:mbsketch/features/image_elements/domain/use_cases/svg_import.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
 

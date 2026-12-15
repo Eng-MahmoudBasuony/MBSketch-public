@@ -5,8 +5,8 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/widgets.dart';
 import 'package:audioplayers_platform_interface/audioplayers_platform_interface.dart';
-import 'package:mbsketch/features/startup/application/startup_cubit.dart';
-import 'package:mbsketch/features/startup/application/startup_intro_cubit.dart';
+import 'package:mbsketch/features/startup/presentation/startup/startup_cubit.dart';
+import 'package:mbsketch/features/startup/presentation/startup/startup_intro_cubit.dart';
 
 import 'template_addition_workflow_test.dart' show TemplatePreparedAudio;
 import 'preview_start_widget_test.dart' show SilentAudioGlobal;

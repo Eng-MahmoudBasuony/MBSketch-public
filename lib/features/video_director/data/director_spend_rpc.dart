@@ -1,7 +1,7 @@
 import '../../../core/generation/contracts/studio_generation_stopped.dart';
 import '../../script_studio/data/codex_rpc_client.dart';
 
-import '../application/use_cases/director_spend_operation.dart';
+import '../domain/use_cases/director_spend_operation.dart';
 import '../domain/director_spend.dart';
 
 // Only a few RPC threads are active concurrently; do not retain every past ID.

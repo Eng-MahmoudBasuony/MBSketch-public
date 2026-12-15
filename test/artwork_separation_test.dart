@@ -3,10 +3,10 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
-import 'package:mbsketch/features/reference_studio/application/artwork_separation_cubit.dart';
+import 'package:mbsketch/features/reference_studio/presentation/artwork_separation/artwork_separation_cubit.dart';
 import 'package:mbsketch/features/reference_studio/domain/animation/artwork_separation_policy.dart';
 import 'package:mbsketch/features/reference_studio/domain/animation/reference_animation_checkpoint.dart';
 import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';

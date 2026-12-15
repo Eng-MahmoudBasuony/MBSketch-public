@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../editor/application/editor_cubit.dart';
+import '../../../editor/domain/document/editor_cubit.dart';
 import 'layer_reveal_intent.dart';
 import '../../../../core/document/domain/project.dart';
 import '../../../drawing/domain/drawing_geometry.dart';

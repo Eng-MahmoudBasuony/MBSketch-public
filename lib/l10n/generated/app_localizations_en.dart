@@ -5386,4 +5386,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get appInfoLoadFailed =>
       'Could not load app information. Please try again.';
+
+  @override
+  String get directorPauseFailed =>
+      'Could not pause audio. Your draft is unchanged. Try again.';
 }

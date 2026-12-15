@@ -7,8 +7,8 @@ import 'package:audioplayers_platform_interface/audioplayers_platform_interface.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/editor/application/editor_cubit.dart';
-import 'package:mbsketch/features/library/application/library_cubit.dart';
+import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
+import 'package:mbsketch/features/library/domain/sessions/library_cubit.dart';
 import 'package:mbsketch/features/library/data/flutter_demo_artwork.dart'
     show dashDemoAsset, flutterDemoAsset;
 import 'package:mbsketch/core/document/domain/project.dart';

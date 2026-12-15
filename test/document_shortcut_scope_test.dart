@@ -1,9 +1,45 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mbsketch/features/editor/presentation/editor_window/bindings/document_shortcuts.dart';
 import 'package:mbsketch/features/editor/presentation/editor_window/widgets/document_shortcut_scope.dart';
 
 void main() {
+  testWidgets(
+    'plain shortcuts stay separate from Command and Control variants',
+    (tester) async {
+      final calls = <String>[];
+      await tester.pumpWidget(
+        MaterialApp(
+          home: DocumentShortcutScope(
+            bindings: documentShortcuts(
+              commands: {LogicalKeyboardKey.keyS: () => calls.add('save')},
+              shiftedCommands: {
+                LogicalKeyboardKey.keyS: () => calls.add('copy'),
+              },
+              plainKeys: {LogicalKeyboardKey.escape: () => calls.add('cancel')},
+            ),
+            child: const Focus(autofocus: true, child: SizedBox()),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      for (final modifier in [
+        LogicalKeyboardKey.metaLeft,
+        LogicalKeyboardKey.controlLeft,
+      ]) {
+        await tester.sendKeyDownEvent(modifier);
+        await tester.sendKeyEvent(LogicalKeyboardKey.keyS);
+        await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+        await tester.sendKeyEvent(LogicalKeyboardKey.keyS);
+        await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+        await tester.sendKeyUpEvent(modifier);
+      }
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      expect(calls, ['save', 'copy', 'save', 'copy', 'cancel']);
+    },
+  );
+
   testWidgets(
     'document shortcuts survive disposal of focused inspector input',
     (tester) async {

@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import '../../../audio_leveling/application/narration_leveling_document.dart';
+import '../../../audio_leveling/domain/narration_leveling_document.dart';
 import '../../../audio_leveling/domain/audio_leveling.dart';
 import 'video_audio_draft_cubit.dart';
-import '../../application/video_narration_rules.dart';
+import '../../domain/video_narration_rules.dart';
 
-export '../../application/video_narration_rules.dart';
+export '../../domain/video_narration_rules.dart';
 
 /// Leveling borrows the outer audio draft. Applying here never commits document
 /// history; the outer Apply includes all trim/gain/leveling edits in one Undo.

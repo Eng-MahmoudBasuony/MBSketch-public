@@ -1,13 +1,14 @@
 import 'dart:convert';
-
-import 'profile_visual_contract.dart';
-
 import 'dart:typed_data';
 
-import 'package:crypto/crypto.dart';
 import 'package:archive/archive.dart' show getCrc32;
+import 'package:crypto/crypto.dart';
 
 import '../../../core/generation/domain/studio_design.dart';
+import 'profile_visual_contract.dart';
+
+const defaultDesignProfileId = 'illustrated-teaching-default-v1';
+const defaultDesignProfileName = 'Default';
 
 /// Bounds apply to normalized, portable PNGs, not the original imported files.
 /// Six references keep each generation request bounded; the byte budget also
@@ -153,6 +154,11 @@ class DesignProfile {
     }
   }
   final String id, name, direction;
+
+  /// Renaming the bundled profile makes its name user content.
+  bool get hasDefaultLabel =>
+      id == defaultDesignProfileId && name == defaultDesignProfileName;
+
   final StudioDesign design;
   final List<DesignReference> references;
   int get referenceBytes => references.fold(0, (n, r) => n + r.png.length);

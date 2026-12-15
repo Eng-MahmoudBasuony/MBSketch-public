@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/appearance/application/appearance_cubit.dart';
+import 'package:mbsketch/features/appearance/presentation/appearance/appearance_cubit.dart';
 import 'package:mbsketch/features/appearance/data/appearance_store.dart';
 import 'package:mbsketch/features/editor/presentation/editor_window/editor_app.dart';
 import 'package:mbsketch/app/bootstrap/mbsketch_app.dart';

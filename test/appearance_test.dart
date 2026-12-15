@@ -3,7 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/appearance/application/appearance_cubit.dart';
+import 'package:mbsketch/features/appearance/presentation/appearance/appearance_cubit.dart';
 import 'package:mbsketch/features/appearance/data/appearance_store.dart';
 import 'package:mbsketch/features/design_system/presentation/branding/brand_logo.dart';
 import 'package:mbsketch/features/design_system/presentation/theme/mbsketch_themes.dart';

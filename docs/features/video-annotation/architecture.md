@@ -128,10 +128,10 @@ read-only inputs. No branch reset, project conversion or publication occurred.
   source/target identity. Exact displayed-frame lookup hides missing observations;
   no interpolation through cuts or gaps. Partial analysis preserves manual
   corrections and unrelated intervals, and rejects stale source/target results.
-- `application/tracking_engine.dart`: external worker contract. A request owns a
+- `domain/contracts/tracking_engine.dart`: external worker contract. A request owns a
   half-open interval. An operation owns its resources and idempotent cancellation;
   the composition root owns the engine lifetime.
-- `application/tracking_session_cubit.dart`: temporary tracking draft. It borrows
+- `domain/tracking/tracking_session_cubit.dart`: temporary tracking draft. It borrows
   the engine, cancels superseded work, ignores late failures and successes, and
   retains the previous path if result validation fails. It does not mutate project
   state or document history. Committed document history has a separate owner in VideoDocumentCubit.

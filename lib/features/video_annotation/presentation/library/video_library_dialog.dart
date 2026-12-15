@@ -3,15 +3,15 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../library/application/library_cubit.dart';
+import '../../../library/domain/sessions/library_cubit.dart';
 import '../../../../core/document/domain/project.dart';
 import '../../../../l10n/app_strings.dart';
 import '../../../library/presentation/library_manager/widgets/library_catalog_grid.dart';
-import '../../../drawing/application/drawing_cubit.dart';
+import '../../../drawing/domain/sessions/drawing_cubit.dart';
 import '../../../drawing/domain/drawing_stroke.dart';
 import '../../../drawing/presentation/drawing_canvas/drawing_surface.dart';
 import 'video_library_draft_cubit.dart';
-import '../../application/video_workspace_session.dart';
+import '../workspace/video_workspace_session.dart';
 import '../../domain/annotation_timing.dart';
 import '../widgets/video_dialog_viewport.dart';
 import '../widgets/video_ink_viewport.dart';

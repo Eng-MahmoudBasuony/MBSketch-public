@@ -3,7 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/appearance/application/appearance_cubit.dart';
+import 'package:mbsketch/features/appearance/presentation/appearance/appearance_cubit.dart';
 import 'package:mbsketch/features/startup/presentation/startup/startup_view.dart';
 import 'package:mbsketch/features/design_system/presentation/theme/mbsketch_themes.dart';
 

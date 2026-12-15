@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../l10n/app_strings.dart';
 import '../../../design_system/presentation/fields/numeric_field.dart';
-import '../../application/video_document_cubit.dart';
+import '../../domain/sessions/video_document_cubit.dart';
 import 'video_timing_draft_cubit.dart';
 import '../../domain/annotation_timing.dart';
 import '../../domain/video_annotation_document.dart';

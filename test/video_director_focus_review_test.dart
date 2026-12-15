@@ -5,19 +5,19 @@ import 'dart:ui';
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
-import 'package:mbsketch/features/editor/application/editor_cubit.dart';
-import 'package:mbsketch/core/media/application/waveform_cubit.dart';
+import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
+import 'package:mbsketch/core/media/waveform_cubit.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/core/rendering/renderer.dart';
 import 'package:mbsketch/core/rendering/timeline.dart';
 import 'package:mbsketch/features/scene_sync/data/speech_engine_io.dart';
-import 'package:mbsketch/features/script_studio/application/studio_cubit.dart';
+import 'package:mbsketch/features/script_studio/domain/sessions/studio_cubit.dart';
 import 'package:mbsketch/features/script_studio/data/codex_rpc_client.dart';
 import 'package:mbsketch/features/script_studio/data/studio_ai_io.dart';
 import 'package:mbsketch/features/script_studio/data/studio_repository_io.dart';
-import 'package:mbsketch/features/video_director/application/director_attention_review.dart';
-import 'package:mbsketch/features/video_director/application/project_director_tools.dart';
+import 'package:mbsketch/features/video_director/domain/reviews/director_attention_review.dart';
+import 'package:mbsketch/features/video_director/data/project_director_tools.dart';
 import 'package:mbsketch/core/media/export_service.dart';
 
 class _Paths extends PathProviderPlatform {

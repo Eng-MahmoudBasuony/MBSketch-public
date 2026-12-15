@@ -3,8 +3,8 @@ import 'dart:typed_data';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../data/saved_font_library.dart';
-import '../../data/text_font_catalog.dart';
+import '../../../../app/di/font_sources.dart';
+import '../../domain/contracts/saved_font_store.dart';
 
 class TextFontState {
   TextFontState({
@@ -24,14 +24,14 @@ class TextFontState {
 /// results and consumes portable font bytes; it owns no library write workflow.
 class TextFontCubit extends Cubit<TextFontState> {
   TextFontCubit({
-    SavedFontLibrary? library,
+    SavedFontStore? library,
     Future<List<(String, String)>> Function()? discover,
     Future<Uint8List> Function(String)? readDevice,
-  }) : library = library ?? SavedFontLibrary(),
-       discover = discover ?? availableTextFonts,
-       readDevice = readDevice ?? readTextFont,
+  }) : library = library ?? createSavedFontStore(),
+       discover = discover ?? discoverDeviceFonts,
+       readDevice = readDevice ?? readDeviceFont,
        super(TextFontState());
-  final SavedFontLibrary library;
+  final SavedFontStore library;
   final Future<List<(String, String)>> Function() discover;
   final Future<Uint8List> Function(String) readDevice;
   int _catalogEpoch = 0, _deviceEpoch = 0, _operationEpoch = 0;
@@ -78,7 +78,7 @@ class TextFontCubit extends Cubit<TextFontState> {
   }) => _run(
     () async {
       final bytes = await read();
-      if (bytes.length > SavedFontLibrary.maxBytes) {
+      if (bytes.length > SavedFontStore.maxBytes) {
         throw const FormatException();
       }
       return (name, base64Encode(bytes));

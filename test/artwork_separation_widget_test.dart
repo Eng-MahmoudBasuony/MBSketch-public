@@ -5,7 +5,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
-import 'package:mbsketch/features/reference_studio/application/artwork_separation_cubit.dart';
+import 'package:mbsketch/features/reference_studio/presentation/artwork_separation/artwork_separation_cubit.dart';
 import 'package:mbsketch/features/reference_studio/presentation/artwork_separation/artwork_separation_dialog.dart';
 import 'package:mbsketch/features/reference_studio/domain/animation/artwork_separation_policy.dart';
 

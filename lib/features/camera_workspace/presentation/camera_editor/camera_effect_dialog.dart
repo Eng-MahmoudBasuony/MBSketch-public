@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../domain/camera_edit_validation.dart';
-import '../../../editor/application/editor_cubit.dart';
+import '../../../editor/domain/document/editor_cubit.dart';
 import '../../../../core/document/domain/project.dart';
 import '../../../../core/rendering/renderer.dart';
 import '../../../../l10n/app_strings.dart';

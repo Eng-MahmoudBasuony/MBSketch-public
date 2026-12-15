@@ -8,7 +8,7 @@ import 'package:mbsketch/core/document/domain/image_element.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/core/rendering/renderer.dart';
 import 'package:mbsketch/core/rendering/timeline.dart';
-import 'package:mbsketch/features/video_director/application/director_artwork_revision.dart';
+import 'package:mbsketch/features/video_director/domain/production/director_artwork_revision.dart';
 import 'package:mbsketch/features/video_director/domain/director_reference.dart';
 import 'package:mbsketch/core/media/export_service.dart';
 

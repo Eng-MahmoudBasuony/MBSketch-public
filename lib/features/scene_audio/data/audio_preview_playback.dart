@@ -2,7 +2,7 @@ import 'package:audioplayers/audioplayers.dart';
 
 import '../../../core/document/domain/project.dart';
 import '../../../core/media/audio_source.dart';
-import '../application/ports/audio_preview_playback.dart';
+import '../domain/contracts/audio_preview_playback.dart';
 
 class PlayerAudioPreviewPlayback implements AudioPreviewPlayback {
   PlayerAudioPreviewPlayback() : _player = AudioPlayer();

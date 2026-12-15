@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 
 import '../../../core/document/domain/project_json_values.dart' show newId;
-import '../application/video_media_access.dart';
+import '../domain/contracts/video_media_access.dart';
 
 class NativeVideoMediaAccess implements VideoMediaAccess {
   NativeVideoMediaAccess({MethodChannel? channel})

@@ -5,8 +5,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../l10n/app_strings.dart';
 import '../../../design_system/presentation/fields/numeric_field.dart';
-import '../../application/video_document_cubit.dart';
-import '../../application/video_geometry_draft_cubit.dart';
+import '../../domain/sessions/video_document_cubit.dart';
+import '../workspace/video_geometry_draft_cubit.dart';
 import '../../domain/video_annotation_document.dart';
 import '../../../design_system/presentation/buttons/app_button.dart';
 import '../../../design_system/presentation/dialogs/app_dialog.dart';

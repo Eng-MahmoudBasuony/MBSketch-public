@@ -6,7 +6,7 @@ import '../../../../core/document/domain/image_element.dart';
 import '../../../../core/document/domain/project.dart';
 import '../../../../core/document/domain/raster_artwork.dart';
 import '../../../../core/rendering/artwork.dart';
-import '../../application/image_edit_preparation.dart';
+import '../../domain/use_cases/image_edit_preparation.dart';
 import '../../domain/image_color.dart';
 
 part 'image_editor_state.dart';

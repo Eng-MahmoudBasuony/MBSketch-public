@@ -16,7 +16,7 @@ import preview_cleanup_observer
 import run_png_file_audit
 import run_range_controls_audit
 import text_cache_observer
-from qa_source_layout import write_qa_template
+from qa_source_layout import CURRENT_EDITOR_STATE, write_qa_template
 
 
 SOURCE_PAIRS = {
@@ -34,7 +34,7 @@ SOURCE_PAIRS = {
     ),
     'artwork': ('lib/core/rendering/artwork.dart', 'lib/engine/artwork.dart'),
     'document': (
-        'lib/features/editor/application/editor_cubit.dart',
+        'lib/features/editor/domain/document/editor_cubit.dart',
         'lib/application/editor_cubit.dart',
     ),
     'export': (
@@ -63,6 +63,13 @@ def snapshot(root):
     }
 
 
+def combined_editor(widget, state):
+    """Recreate the historical declaration boundaries from current classes."""
+    widget = widget[widget.index('class EditorWindow extends StatefulWidget {'):]
+    state = state[state.index('class EditorWindowState extends '):]
+    return widget + '\n' + state
+
+
 def sources(root, legacy):
     paths = {}
     for name, pair in SOURCE_PAIRS.items():
@@ -70,12 +77,19 @@ def sources(root, legacy):
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes((ROOT / pair[0]).read_bytes())
         paths[name] = destination
+    state = (ROOT / CURRENT_EDITOR_STATE).read_text()
     if legacy:
+        # Exercise the old single-library boundaries with the same disposal
+        # and timeline code that the current implementation uses.
+        entry = paths['editor']
+        entry.write_text(combined_editor(entry.read_text(), state))
         # Import-adaptation discovery needs only the archived app declaration.
         # Full frozen-source coverage is recorded separately in the ignored receipt.
         with paths['editor'].open('a') as output:
             output.write('\nclass OpenDoodlerApp extends StatefulWidget {}\n')
     else:
+        paths['editor'] = root / CURRENT_EDITOR_STATE
+        paths['editor'].write_text(state)
         bootstrap = root / 'lib/app/bootstrap/mbsketch_app.dart'
         bootstrap.parent.mkdir(parents=True, exist_ok=True)
         bootstrap.write_bytes((ROOT / 'lib/app/bootstrap/mbsketch_app.dart').read_bytes())
@@ -122,6 +136,9 @@ class ComparativeObserverLayoutsTest(unittest.TestCase):
                                      'exportClosing.whenComplete(art.dispose)']:
                             self.assertEqual(observed.count(call), original.count(call), call)
                         self.assertEqual(observed.count('Map<String, Future<dynamic>>? previewAuditCleanup;'), 1)
+                        if not legacy:
+                            self.assertIn("export 'editor_window_state.dart' show previewAuditCleanup;",
+                                          (root / SOURCE_PAIRS['editor'][0]).read_text())
                         if installer == artwork_retention_observer.install:
                             artwork = paths['artwork'].read_text()
                             document = paths['document'].read_text()
@@ -134,6 +151,21 @@ class ComparativeObserverLayoutsTest(unittest.TestCase):
                         with self.assertRaises(ValueError):
                             installer(root)
 
+    def test_pre_split_feature_layout_keeps_probes_in_entry(self):
+        for installer, marker in [
+            (preview_cleanup_observer.install, 'Map<String, Future<dynamic>>? previewAuditCleanup;'),
+            (run_range_controls_audit.instrument, 'final w11BuildCounts ='),
+        ]:
+            with self.subTest(installer=installer), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                paths = sources(root, False)
+                entry = root / SOURCE_PAIRS['editor'][0]
+                entry.write_text(combined_editor(entry.read_text(), paths['editor'].read_text()))
+                paths['editor'].unlink()
+                installer(root)
+                self.assertEqual(entry.read_text().count(marker), 1)
+                self.assertFalse(paths['editor'].exists())
+
     def test_range_counter_imports_resolve_to_the_instrumented_checkout(self):
         for legacy in [False, True]:
             with self.subTest(legacy=legacy), tempfile.TemporaryDirectory() as folder:
@@ -143,6 +175,9 @@ class ComparativeObserverLayoutsTest(unittest.TestCase):
                 run_range_controls_audit.instrument(root)
                 editor = paths['editor'].read_text()
                 self.assertEqual(editor.count('final w11BuildCounts ='), 1)
+                if not legacy:
+                    self.assertIn("export 'editor_window_state.dart' show w11BuildCounts;",
+                                  (root / SOURCE_PAIRS['editor'][0]).read_text())
                 self.assertEqual(editor.count("w11Build('rangeOwner');"), 1)
                 for token in ['ProjectPlan.build(', 'art.dispose()', 'ticker.dispose()']:
                     self.assertEqual(editor.count(token), original.count(token))

@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/core/document/domain/graphic.dart';
 import 'package:mbsketch/core/document/domain/project.dart' show AudioClip;
-import 'package:mbsketch/features/video_annotation/application/video_document_cubit.dart';
+import 'package:mbsketch/features/video_annotation/domain/sessions/video_document_cubit.dart';
 import 'package:mbsketch/features/video_annotation/domain/annotation_timing.dart';
 import 'package:mbsketch/features/video_annotation/domain/frame_transform.dart';
 import 'package:mbsketch/features/video_annotation/domain/tracking_path.dart';

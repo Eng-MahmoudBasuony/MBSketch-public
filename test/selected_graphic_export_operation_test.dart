@@ -5,8 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/core/rendering/graphic_file_export.dart';
-import 'package:mbsketch/features/editor/application/editor_cubit.dart';
-import 'package:mbsketch/features/image_elements/application/use_cases/selected_graphic_export.dart';
+import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
+import 'package:mbsketch/features/image_elements/domain/use_cases/selected_graphic_export.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

@@ -6,7 +6,7 @@ import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/features/camera_workspace/presentation/camera_editor/camera_panel.dart';
 import 'package:mbsketch/features/focus/domain/focus_effect.dart';
 import 'package:mbsketch/features/segment_preview/presentation/preview_range/preview_range_dialog.dart';
-import 'package:mbsketch/features/timeline_view/application/playback_scope_cubit.dart';
+import 'package:mbsketch/features/timeline_view/domain/sessions/playback_scope_cubit.dart';
 import 'package:mbsketch/features/design_system/presentation/widgets/timing_field.dart';
 
 import 'camera_audio_settings_workflow_test.dart'

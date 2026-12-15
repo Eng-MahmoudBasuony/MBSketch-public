@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 
-import '../../../project_files/application/recent_projects_cubit.dart';
 import '../../../../core/document/domain/project.dart';
 import '../../../../l10n/app_strings.dart';
-import '../../../startup/data/startup_artwork_assets.dart';
-import 'widgets/recent_projects.dart';
-import 'widgets/home_brand.dart';
 import '../../../design_system/presentation/buttons/app_button.dart';
 import '../../../design_system/presentation/images/app_image.dart';
 import '../../../design_system/presentation/typography/app_text.dart';
+import '../../../project_files/presentation/recent_projects/recent_projects_cubit.dart';
+import '../../../startup/domain/startup_assets.dart';
+import 'widgets/home_brand.dart';
+import 'widgets/recent_projects.dart';
 
 abstract final class HomeLayout {
   static const maxWidth = 1440.0;
@@ -24,10 +24,10 @@ abstract final class HomeLayout {
 Future<void> precacheHomeArtwork(BuildContext context) => Future.wait([
   for (final asset in [
     HomeLayout.boardAsset,
-    StartupArtworkAssets.paperAsset,
-    StartupArtworkAssets.logoAsset,
-    StartupArtworkAssets.strokeAsset,
-    StartupArtworkAssets.pencilAsset,
+    StartupAssets.paper,
+    StartupAssets.logo,
+    StartupAssets.stroke,
+    StartupAssets.pencil,
   ])
     precacheImage(AssetImage(asset), context),
 ]);

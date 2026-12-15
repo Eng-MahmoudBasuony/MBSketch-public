@@ -1,30 +1,25 @@
-import '../../application/use_cases/output_version_operation.dart';
-
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../editor/application/editor_cubit.dart';
-import '../../../../core/document/domain/project.dart';
 import '../../../../core/document/domain/output_variant.dart';
+import '../../../../core/document/domain/project.dart';
+import '../../../../core/media/audio_playback.dart';
 import '../../../../core/rendering/artwork.dart';
 import '../../../../core/rendering/timeline.dart';
-import '../../../../core/media/audio_playback.dart';
 import '../../../../l10n/app_strings.dart';
-import '../../../segment_preview/presentation/preview_range/widgets/project_plan_preview.dart';
-import '../../domain/output_composition.dart';
-import 'output_draft_cubit.dart';
-import 'output_preview_cubit.dart';
 import '../../../design_system/presentation/buttons/app_button.dart';
-import '../../../design_system/presentation/buttons/app_icon_button.dart';
 import '../../../design_system/presentation/dialogs/app_dialog.dart';
 import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
 import '../../../design_system/presentation/fields/app_text_field.dart';
 import '../../../design_system/presentation/typography/app_text.dart';
-
-export '../../output_variants_feature.dart' show showOutputPreparation;
+import '../../../editor/domain/document/editor_cubit.dart';
+import '../../domain/output_composition.dart';
+import '../../domain/use_cases/output_version_operation.dart';
+import 'output_draft_cubit.dart';
+import 'output_preview_cubit.dart';
+import 'widgets/output_preview_panel.dart';
 
 /// Presentation borrows one prepared session; its feature entry owns cleanup.
 Future<OutputVariant?> showOutputPreparationDialog(
@@ -85,7 +80,6 @@ class _OutputDialog extends StatefulWidget {
 class _OutputDialogState extends State<_OutputDialog> {
   late int width = widget.existing?.width ?? widget.initialWidth ?? 1080,
       height = widget.existing?.height ?? widget.initialHeight ?? 1920;
-  int previewEpoch = 0;
   int? selectedScene;
   final feedback = TextEditingController();
   late final outputName = TextEditingController(
@@ -217,102 +211,16 @@ class _OutputDialogState extends State<_OutputDialog> {
                       ),
                     if (previewState.plan != null) ...[
                       const SizedBox(height: 12),
-                      Wrap(
-                        spacing: 6,
-                        runSpacing: 6,
-                        children: [
-                          for (final entry
-                              in widget.source.scenes.indexed.where(
-                                (e) => e.$2.graphics.isNotEmpty,
-                              ))
-                            ChoiceChip(
-                              label: AppText(entry.$2.name),
-                              selected: selectedScene == entry.$1,
-                              onSelected: (_) =>
-                                  setState(() => selectedScene = entry.$1),
-                            ),
-                        ],
-                      ),
-                      Center(
-                        child: SizedBox(
-                          width: math.min(
-                            740,
-                            320 * state.draft!.width / state.draft!.height,
-                          ),
-                          height: 380,
-                          child: ProjectPlanPreview(
-                            key: ValueKey(previewEpoch),
-                            plan: previewState.plan!,
-                            artworks: widget.art,
-                            audio: widget.audio,
-                            initialFraction: selectedScene == null
-                                ? 1
-                                : widget
-                                          .sourcePlan
-                                          .segments[selectedScene!]
-                                          .contentStart /
-                                      widget.sourcePlan.duration,
-                          ),
-                        ),
-                      ),
-                      AppButton.textIcon(
-                        icon: const Icon(Icons.fullscreen),
-                        label: AppText(context.l10n.openLargerPreview),
-                        onPressed: () async {
-                          setState(() => previewEpoch++);
-                          await widget.audio.pause();
-                          if (!context.mounted) return;
-                          final audio = AudioPlayback();
-                          try {
-                            await showDialog<void>(
-                              context: context,
-                              builder: (ctx) => AppDialog.fullscreen(
-                                child: Column(
-                                  children: [
-                                    Align(
-                                      alignment: AlignmentDirectional.centerEnd,
-                                      child: AppIconButton(
-                                        tooltip: ctx.l10n.close,
-                                        icon: const Icon(Icons.close),
-                                        onPressed: () => Navigator.pop(ctx),
-                                      ),
-                                    ),
-                                    Expanded(
-                                      child: LayoutBuilder(
-                                        builder: (ctx, constraints) => Center(
-                                          child: SizedBox(
-                                            width: math.min(
-                                              constraints.maxWidth - 32,
-                                              (constraints.maxHeight - 80) *
-                                                  state.draft!.size.aspectRatio,
-                                            ),
-                                            child: ProjectPlanPreview(
-                                              plan: previewState.plan!,
-                                              artworks: widget.art,
-                                              audio: audio,
-                                              initialFraction:
-                                                  selectedScene == null
-                                                  ? 1
-                                                  : widget
-                                                            .sourcePlan
-                                                            .segments[selectedScene!]
-                                                            .contentStart /
-                                                        widget
-                                                            .sourcePlan
-                                                            .duration,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            );
-                          } finally {
-                            await audio.dispose();
-                          }
-                        },
+                      OutputPreviewPanel(
+                        scenes: widget.source.scenes,
+                        selectedScene: selectedScene,
+                        onSelect: (index) =>
+                            setState(() => selectedScene = index),
+                        sourcePlan: widget.sourcePlan,
+                        variant: previewState.variant!,
+                        plan: previewState.plan!,
+                        art: widget.art,
+                        audio: widget.audio,
                       ),
                       CheckboxListTile(
                         value: previewState.reviewed,

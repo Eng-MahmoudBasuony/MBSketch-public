@@ -21,13 +21,13 @@
     "sink": "AppText",
     "value": "English",
     "reason": "Language picker endonym: retain its own script in both interface locales.",
-    "path": "lib/features/editor/presentation/editor_window/editor_app.dart"
+    "path": "lib/features/editor/presentation/editor_window/widgets/editor_language_menu.dart"
   },
   {
     "sink": "AppText",
     "value": "العربية",
     "reason": "Language picker endonym: retain its own script in both interface locales.",
-    "path": "lib/features/editor/presentation/editor_window/editor_app.dart"
+    "path": "lib/features/editor/presentation/editor_window/widgets/editor_language_menu.dart"
   },
   {
     "sink": "label",
@@ -118,17 +118,5 @@
     "value": "Noto Sans Arabic",
     "reason": "Actual selectable font-family identifier; translating it would misidentify the selected font.",
     "path": "lib/features/text_editing/presentation/text_editor/widgets/text_font_picker.dart"
-  },
-  {
-    "sink": "AppText",
-    "value": "${item.duration.toStringAsFixed(1)}s ",
-    "reason": "Existing timeline duration numeric value and s unit, optionally preceded by the user-authored scene name.",
-    "path": "lib/features/timeline_view/presentation/timeline/widgets/timeline_strip.dart"
-  },
-  {
-    "sink": "message",
-    "value": "${scene.name} · ${item.duration.toStringAsFixed(1)}s",
-    "reason": "Existing timeline duration numeric value and s unit, optionally preceded by the user-authored scene name.",
-    "path": "lib/features/timeline_view/presentation/timeline/widgets/timeline_strip.dart"
   }
 ]

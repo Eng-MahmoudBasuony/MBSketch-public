@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../l10n/app_strings.dart';
 import '../export/export_dialog.dart';
-import '../../application/export_session_cubit.dart';
+import 'export_session_cubit.dart';
 import '../../../design_system/presentation/buttons/app_button.dart';
 import '../../../design_system/presentation/dialogs/app_dialog.dart';
 import '../../../design_system/presentation/typography/app_text.dart';

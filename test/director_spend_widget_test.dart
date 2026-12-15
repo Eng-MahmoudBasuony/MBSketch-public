@@ -5,7 +5,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/video_director/presentation/director/director_cubit.dart';
-import 'package:mbsketch/features/video_director/application/use_cases/director_spend_operation.dart';
+import 'package:mbsketch/features/video_director/domain/use_cases/director_spend_operation.dart';
 import 'package:mbsketch/features/video_director/domain/director_spend.dart';
 import 'package:mbsketch/features/video_director/domain/director_spend_estimate.dart';
 import 'package:mbsketch/features/video_director/data/director_spend_io.dart';

@@ -50,6 +50,19 @@ def source_fixture(root, legacy, application=None):
 
 
 class SourceLayoutAdaptersTests(unittest.TestCase):
+    def test_pre_split_feature_imports_in_archived_worktree(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            current = 'features/editor/domain/document/editor_cubit.dart'
+            archived = 'features/editor/application/editor_cubit.dart'
+            write(root, 'lib/' + archived)
+            source = f"import 'package:mbsketch/{current}' show EditorCubit;\n"
+            self.assertEqual(layout_tools.adapt_dart_template(root, source),
+                             source.replace(current, archived))
+            write(root, 'lib/' + current)
+            with self.assertRaisesRegex(ValueError, 'ambiguous'):
+                layout_tools.adapt_dart_template(root, source)
+
     def test_detects_current_and_both_existing_legacy_application_names(self):
         for legacy, application in [
             (False, 'MBSketchApp'),
@@ -65,6 +78,25 @@ class SourceLayoutAdaptersTests(unittest.TestCase):
                     self.assertEqual(layout.application_class, application)
                     expected = layout_tools.LEGACY_EDITOR if legacy else layout_tools.CURRENT_EDITOR
                     self.assertEqual(layout.editor, root / expected)
+
+    def test_split_state_is_the_only_instrumentation_owner(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            source_fixture(root, False)
+            entry = root / layout_tools.CURRENT_EDITOR
+            state = write(root, layout_tools.CURRENT_EDITOR_STATE,
+                          'class EditorWindowState extends State<EditorWindow> {}\n')
+            with self.assertRaisesRegex(ValueError, 'layout'):
+                layout_tools.detect_source_layout(root)
+            entry.write_text("import 'editor_window_state.dart';\n"
+                             "class EditorWindow extends StatefulWidget {}\n")
+            layout = layout_tools.detect_source_layout(root)
+            self.assertEqual(layout.editor, state)
+            self.assertEqual(layout.editor_relative, layout_tools.CURRENT_EDITOR_STATE)
+            self.assertFalse(layout.legacy)
+            state.unlink()
+            with self.assertRaisesRegex(ValueError, 'layout'):
+                layout_tools.detect_source_layout(root)
 
     def test_detect_rejects_missing_mixed_and_incomplete_layouts(self):
         cases = [[], [layout_tools.CURRENT_EDITOR],

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../l10n/app_strings.dart';
-import '../../../application/playback_scope_cubit.dart';
+import '../../../domain/sessions/playback_scope_cubit.dart';
 import '../timeline_time_label.dart';
 import '../../../../design_system/presentation/buttons/app_button.dart';
 import '../../../../design_system/presentation/typography/app_text.dart';

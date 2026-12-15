@@ -1,5 +1,5 @@
+import '../domain/contracts/director_repository.dart';
 import '../domain/director_session.dart';
-import 'director_repository.dart';
 
 Future<DirectorRepository> createDirectorRepository() async => _SessionMemory();
 

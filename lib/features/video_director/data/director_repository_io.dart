@@ -4,8 +4,8 @@ import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 
 import '../../script_studio/domain/studio_document.dart';
+import '../domain/contracts/director_repository.dart';
 import '../domain/director_session.dart';
-import 'director_repository.dart';
 
 Future<DirectorRepository> createDirectorRepository() async =>
     FileDirectorRepository(

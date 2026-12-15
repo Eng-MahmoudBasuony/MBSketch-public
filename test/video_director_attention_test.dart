@@ -6,7 +6,7 @@ import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_document.dart';
 import 'package:mbsketch/core/generation/contracts/studio_ai.dart';
-import 'package:mbsketch/features/video_director/application/director_attention_review.dart';
+import 'package:mbsketch/features/video_director/domain/reviews/director_attention_review.dart';
 
 import 'script_studio_test.dart' show FakeStudioAi;
 

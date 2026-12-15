@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../domain/contracts/design_profiles_store.dart';
 import '../../domain/design_profile.dart';
-import '../../data/design_profiles_store.dart';
 
 part 'design_profiles_state.dart';
 

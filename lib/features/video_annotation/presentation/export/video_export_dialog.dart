@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../l10n/app_strings.dart';
 import '../../../export_session/presentation/export/export_dialog.dart'
     show ExportProgressContent;
-import '../../application/video_export_cubit.dart';
+import 'video_export_cubit.dart';
 import '../../domain/video_annotation_document.dart';
 import '../../../design_system/presentation/buttons/app_button.dart';
 import '../../../design_system/presentation/dialogs/app_dialog.dart';
@@ -27,7 +27,7 @@ Future<void> showVideoExportDialog(
 }
 
 /// Borrows one export owner; state preparation, files and cancellation stay in
-/// application/native owners. The existing progress presentation is shared.
+/// session and native owners. The existing progress presentation is shared.
 class VideoExportDialog extends StatelessWidget {
   const VideoExportDialog({super.key, required this.owner});
   final VideoExportCubit owner;

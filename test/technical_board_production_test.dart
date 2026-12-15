@@ -6,16 +6,16 @@ import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
-import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
 import 'package:mbsketch/features/text_editing/presentation/text_editor/formatted_text_controller.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
-import 'package:mbsketch/features/reference_studio/application/reference_cubit.dart';
+import 'package:mbsketch/features/reference_studio/domain/sessions/reference_cubit.dart';
 import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';
-import 'package:mbsketch/features/reference_studio/application/reference_production.dart';
-import 'package:mbsketch/features/technical_studio/application/technical_board_composer.dart';
-import 'package:mbsketch/features/technical_studio/application/technical_board_production.dart';
+import 'package:mbsketch/features/reference_studio/domain/reference_production.dart';
+import 'package:mbsketch/features/technical_studio/domain/composition/technical_board_composer.dart';
+import 'package:mbsketch/features/technical_studio/domain/composition/technical_board_production.dart';
 import 'package:mbsketch/features/technical_studio/domain/technical_board.dart';
-import 'package:mbsketch/features/video_director/application/director_board_integrity.dart';
+import 'package:mbsketch/features/video_director/domain/reviews/director_board_integrity.dart';
 
 import 'reference_studio_test.dart'
     show FakeImages, FakeVectorizer, MemoryReferenceRepository, png;

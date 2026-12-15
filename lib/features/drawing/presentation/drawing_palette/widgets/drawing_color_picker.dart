@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../application/drawing_recent_colors_cubit.dart';
-import '../../../application/drawing_palettes_cubit.dart';
+import '../../../domain/sessions/drawing_recent_colors_cubit.dart';
+import '../../../domain/sessions/drawing_palettes_cubit.dart';
 import '../drawing_palettes_panel.dart';
 import 'drawing_color_swatch.dart';
 

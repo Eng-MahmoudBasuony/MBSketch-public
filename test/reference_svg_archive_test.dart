@@ -3,7 +3,7 @@ import 'dart:ui';
 
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/reference_studio/application/reference_svg_archive.dart';
+import 'package:mbsketch/features/reference_studio/domain/reference_svg_archive.dart';
 import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';
 
 void main() {

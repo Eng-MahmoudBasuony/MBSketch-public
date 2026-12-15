@@ -5380,4 +5380,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get appInfoLoadFailed =>
       'تعذّر تحميل معلومات التطبيق. يُرجى المحاولة مجددًا.';
+
+  @override
+  String get directorPauseFailed =>
+      'تعذّر إيقاف الصوت مؤقتًا. لم تتغيّر مسودتك. حاول مرة أخرى.';
 }

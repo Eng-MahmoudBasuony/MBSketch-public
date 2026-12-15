@@ -5,11 +5,11 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
-import 'package:mbsketch/features/video_annotation/application/tracking_engine.dart';
-import 'package:mbsketch/features/video_annotation/application/video_audio_mixer.dart';
-import 'package:mbsketch/features/video_annotation/application/video_audio_plan.dart';
-import 'package:mbsketch/features/video_annotation/application/video_media_session.dart';
-import 'package:mbsketch/features/video_annotation/application/video_workspace_session.dart';
+import 'package:mbsketch/features/video_annotation/domain/contracts/tracking_engine.dart';
+import 'package:mbsketch/features/video_annotation/domain/audio/video_audio_mixer.dart';
+import 'package:mbsketch/features/video_annotation/domain/audio/video_audio_plan.dart';
+import 'package:mbsketch/features/video_annotation/domain/video_media_session.dart';
+import 'package:mbsketch/features/video_annotation/presentation/workspace/video_workspace_session.dart';
 import 'package:mbsketch/features/video_annotation/domain/annotation_timing.dart';
 import 'package:mbsketch/features/video_annotation/domain/tracking_path.dart';
 import 'package:mbsketch/features/video_annotation/domain/tracking_region.dart';

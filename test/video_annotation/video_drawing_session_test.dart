@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/drawing/application/drawing_cubit.dart';
+import 'package:mbsketch/features/drawing/domain/sessions/drawing_cubit.dart';
 import 'package:mbsketch/features/drawing/domain/drawing_stroke.dart';
-import 'package:mbsketch/features/video_annotation/application/video_document_cubit.dart';
-import 'package:mbsketch/features/video_annotation/application/video_drawing_session.dart';
-import 'package:mbsketch/features/video_annotation/application/video_playback_cubit.dart';
-import 'package:mbsketch/features/video_annotation/application/video_playback.dart';
+import 'package:mbsketch/features/video_annotation/domain/sessions/video_document_cubit.dart';
+import 'package:mbsketch/features/video_annotation/domain/video_drawing_session.dart';
+import 'package:mbsketch/features/video_annotation/domain/sessions/video_playback_cubit.dart';
+import 'package:mbsketch/features/video_annotation/domain/contracts/video_playback.dart';
 
 import 'video_ink_plan_test.dart' as fixture;
 import 'video_playback_cubit_test.dart' as fake;

@@ -2,11 +2,12 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
-import '../domain/design_profile.dart';
 import '../../../core/generation/domain/studio_design.dart';
+import '../domain/design_profile.dart';
 
-const defaultDesignProfileId = 'illustrated-teaching-default-v1';
-const defaultDesignProfileName = 'Default';
+export '../domain/design_profile.dart'
+    show defaultDesignProfileId, defaultDesignProfileName;
+
 const _assetRoot = 'assets/design_profiles/default';
 
 /// Bundled, selectable preset. It is independent of the user's writable

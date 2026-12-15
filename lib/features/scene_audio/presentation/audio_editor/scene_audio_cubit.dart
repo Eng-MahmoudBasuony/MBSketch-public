@@ -2,12 +2,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/document/domain/project.dart';
 import '../../../../core/document/domain/scene_audio_rules.dart';
-import '../../../../core/media/application/audio_file_reader.dart';
-import '../../../editor/application/editor_cubit.dart';
-import '../../../../core/media/application/waveform_cubit.dart';
+import '../../../../core/media/audio_file_reader.dart';
+import '../../../editor/domain/document/editor_cubit.dart';
+import '../../../../core/media/waveform_cubit.dart';
 
 export '../../../../core/document/domain/scene_audio_rules.dart';
-export '../../../../core/media/application/audio_file_reader.dart' show SceneAudioFile;
+export '../../../../core/media/audio_file_reader.dart' show SceneAudioFile;
 
 part 'scene_audio_state.dart';
 
@@ -46,6 +46,38 @@ class SceneAudioCubit extends Cubit<SceneAudioState> {
     for (final c in state.clips)
       c.id == id ? c.copyWith(clip: clip, start: start) : c,
   ], state.sequential);
+
+  /// Merge partial changes against the latest draft, even before a UI rebuild.
+  void adjustClip(
+    SceneAudioClip displayed, {
+    double? placement,
+    double? start,
+    double? end,
+    double? volume,
+  }) {
+    if (isClosed || state.busy) return;
+    final current = state.clips.where((c) => c.id == displayed.id).firstOrNull;
+    if (current == null) return;
+    final audio = current.clip;
+    // Replacing a recording keeps the placement ID. Ignore its old controls.
+    if (audio.name != displayed.clip.name ||
+        audio.data != displayed.clip.data) {
+      return;
+    }
+    final adjusted = start == null && end == null && volume == null
+        ? audio
+        : AudioClip(
+            name: audio.name,
+            data: audio.data,
+            beforeLeveling: audio.beforeLeveling,
+            trimStart: start ?? audio.trimStart,
+            trimEnd: end ?? audio.trimEnd,
+            volume: volume ?? audio.volume,
+            drawingOnly: audio.drawingOnly,
+          );
+    edit(current.id, adjusted, placement ?? current.start);
+  }
+
   void remove(String id) =>
       _update(state.clips.where((c) => c.id != id).toList(), state.sequential);
   void reorder(int oldIndex, int newIndex) {

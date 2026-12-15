@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 /// Consistent compact controls for the layer list, inspector and move draft.
-/// Colors and typography remain owned by the active application theme.
+/// Colors and typography remain owned by the active app theme.
 class LayerControlsTheme extends StatelessWidget {
   const LayerControlsTheme({super.key, required this.child});
   final Widget child;

@@ -6,11 +6,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../l10n/app_strings.dart';
 import '../../../drawing/presentation/drawing_canvas/widgets/drawing_toolbar.dart';
-import '../../application/video_document_cubit.dart';
-import '../../application/video_selection_cubit.dart';
-import '../../application/video_playback_cubit.dart';
-import '../../application/video_media_session.dart';
-import '../../application/video_workspace_session.dart';
+import '../../domain/sessions/video_document_cubit.dart';
+import 'video_selection_cubit.dart';
+import '../../domain/sessions/video_playback_cubit.dart';
+import '../../domain/video_media_session.dart';
+import 'video_workspace_session.dart';
 import '../../domain/video_annotation_document.dart';
 import 'widgets/video_drawing_viewport.dart';
 import '../widgets/video_transport.dart';

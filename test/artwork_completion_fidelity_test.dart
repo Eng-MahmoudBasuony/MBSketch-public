@@ -9,7 +9,7 @@ import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/core/rendering/local_trace_svg.dart';
 import 'package:mbsketch/core/rendering/renderer.dart';
 import 'package:mbsketch/core/rendering/timeline.dart';
-import 'package:mbsketch/features/reference_studio/application/processing/artwork_completion_pixels.dart';
+import 'package:mbsketch/features/reference_studio/domain/processing/artwork_completion_pixels.dart';
 import 'package:mbsketch/features/reference_studio/data/reference_vectorizer_io.dart';
 import 'package:xml/xml.dart';
 

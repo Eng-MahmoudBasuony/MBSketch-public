@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../drawing/application/drawing_cubit.dart';
+import '../../../../drawing/domain/sessions/drawing_cubit.dart';
 import '../../../../drawing/domain/drawing_stroke.dart';
 import '../../../../drawing/presentation/drawing_canvas/drawing_surface.dart';
 import '../../target_selection/video_target_selection_cubit.dart';

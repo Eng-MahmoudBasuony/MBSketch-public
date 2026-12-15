@@ -1,20 +1,18 @@
-export '../../design_profiles_feature.dart' show showDesignProfiles;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/document/domain/project.dart';
-import '../../../../l10n/app_strings.dart';
 import '../../../../core/generation/domain/studio_design.dart';
-import 'design_profiles_cubit.dart';
-import '../../domain/design_profile.dart';
-import 'design_profile_label.dart';
+import '../../../../l10n/app_strings.dart';
 import '../../../design_system/presentation/buttons/app_button.dart';
 import '../../../design_system/presentation/buttons/app_icon_button.dart';
 import '../../../design_system/presentation/dialogs/app_dialog.dart';
 import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
 import '../../../design_system/presentation/images/app_image.dart';
 import '../../../design_system/presentation/typography/app_text.dart';
+import '../../domain/design_profile.dart';
+import 'design_profile_label.dart';
+import 'design_profiles_cubit.dart';
 import 'widgets/default_style_choice.dart';
 import 'widgets/design_profile_editor.dart';
 

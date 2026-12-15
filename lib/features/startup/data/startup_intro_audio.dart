@@ -4,8 +4,8 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-import '../application/startup_intro_cubit.dart';
-import '../application/startup_motion.dart';
+import '../domain/startup_intro_audio.dart';
+import '../domain/startup_motion.dart';
 import '../../../core/document/domain/project.dart';
 import '../../../core/media/audio_source.dart';
 

@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/editor/application/editor_cubit.dart';
-import 'package:mbsketch/features/editor/application/playback_reconciliation.dart';
+import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
+import 'package:mbsketch/features/editor/domain/playback_reconciliation.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/core/rendering/timeline.dart';
-import 'package:mbsketch/features/drawing/application/drawing_cubit.dart';
+import 'package:mbsketch/features/drawing/domain/sessions/drawing_cubit.dart';
 import 'package:mbsketch/features/drawing/domain/drawing_stroke.dart';
-import 'package:mbsketch/features/timeline_view/application/playback_scope_cubit.dart';
+import 'package:mbsketch/features/timeline_view/domain/sessions/playback_scope_cubit.dart';
 
 void main() {
   test(

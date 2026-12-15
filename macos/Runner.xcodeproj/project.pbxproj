@@ -24,6 +24,9 @@
 		E551A811B97A02585BBE413E /* ReferenceWritingRecognition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AF693CAA4C1ECE35B0F20FF /* ReferenceWritingRecognition.swift */; };
 		A83169AD384642669A59CE01 /* VideoExportFilesPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A83169AD384642669A59CE02 /* VideoExportFilesPlugin.swift */; };
 		D7DA837A1F0B445BA912DC13 /* VideoPlaybackPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7DA837A1F0B445BA912DC14 /* VideoPlaybackPlugin.swift */; };
+		12629F5D9FF458688D92139A /* VideoFilePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F85973E756555A98F91CDF0 /* VideoFilePanel.swift */; };
+		F7223DD9AFB55BF5916CF8E2 /* VideoMediaAccessPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 422999F1E218554797097447 /* VideoMediaAccessPlugin.swift */; };
+		1582A2F44A9254E1A8D5FAB8 /* VideoDocumentAccessPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17EA0A3475C8578F8660C9E5 /* VideoDocumentAccessPlugin.swift */; };
 		D7DA837A1F0B445BA912DC11 /* VideoFrameClock.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7DA837A1F0B445BA912DC12 /* VideoFrameClock.swift */; };
 		331C80D8294CF71000263BE5 /* RunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331C80D7294CF71000263BE5 /* RunnerTests.swift */; };
 		335BBD1B22A9A15E00E9071D /* GeneratedPluginRegistrant.swift in Sources */ = {isa = PBXBuildFile; fileRef = 335BBD1A22A9A15E00E9071D /* GeneratedPluginRegistrant.swift */; };
@@ -68,6 +71,9 @@
 		1AF693CAA4C1ECE35B0F20FF /* ReferenceWritingRecognition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../lib/features/reference_studio/data/native/ReferenceWritingRecognition.swift"; sourceTree = SOURCE_ROOT; };
 		A83169AD384642669A59CE02 /* VideoExportFilesPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../lib/features/video_annotation/data/native/VideoExportFilesPlugin.swift"; sourceTree = SOURCE_ROOT; };
 		D7DA837A1F0B445BA912DC14 /* VideoPlaybackPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../lib/features/video_annotation/data/native/VideoPlaybackPlugin.swift"; sourceTree = SOURCE_ROOT; };
+		0F85973E756555A98F91CDF0 /* VideoFilePanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../lib/features/video_annotation/data/native/VideoFilePanel.swift"; sourceTree = SOURCE_ROOT; };
+		422999F1E218554797097447 /* VideoMediaAccessPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../lib/features/video_annotation/data/native/VideoMediaAccessPlugin.swift"; sourceTree = SOURCE_ROOT; };
+		17EA0A3475C8578F8660C9E5 /* VideoDocumentAccessPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../lib/features/video_annotation/data/native/VideoDocumentAccessPlugin.swift"; sourceTree = SOURCE_ROOT; };
 		D7DA837A1F0B445BA912DC12 /* VideoFrameClock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../lib/features/video_annotation/data/native/VideoFrameClock.swift"; sourceTree = SOURCE_ROOT; };
 		331C80D5294CF71000263BE5 /* RunnerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RunnerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		331C80D7294CF71000263BE5 /* RunnerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunnerTests.swift; sourceTree = "<group>"; };
@@ -177,6 +183,9 @@
 				33CC10F02044A3C60003C045 /* AppDelegate.swift */,
 				33CC11122044BFA00003C045 /* MainFlutterWindow.swift */,
 				D7DA837A1F0B445BA912DC14 /* VideoPlaybackPlugin.swift */,
+				0F85973E756555A98F91CDF0 /* VideoFilePanel.swift */,
+				422999F1E218554797097447 /* VideoMediaAccessPlugin.swift */,
+				17EA0A3475C8578F8660C9E5 /* VideoDocumentAccessPlugin.swift */,
 				A83169AD384642669A59CE02 /* VideoExportFilesPlugin.swift */,
 				1AF693CAA4C1ECE35B0F20FF /* ReferenceWritingRecognition.swift */,
 				D7DA837A1F0B445BA912DC12 /* VideoFrameClock.swift */,
@@ -380,6 +389,9 @@
 			files = (
 				33CC11132044BFA00003C045 /* MainFlutterWindow.swift in Sources */,
 				D7DA837A1F0B445BA912DC13 /* VideoPlaybackPlugin.swift in Sources */,
+				12629F5D9FF458688D92139A /* VideoFilePanel.swift in Sources */,
+				F7223DD9AFB55BF5916CF8E2 /* VideoMediaAccessPlugin.swift in Sources */,
+				1582A2F44A9254E1A8D5FAB8 /* VideoDocumentAccessPlugin.swift in Sources */,
 				A83169AD384642669A59CE01 /* VideoExportFilesPlugin.swift in Sources */,
 				E551A811B97A02585BBE413E /* ReferenceWritingRecognition.swift in Sources */,
 				D7DA837A1F0B445BA912DC11 /* VideoFrameClock.swift in Sources */,

@@ -9,3 +9,12 @@ abstract interface class StartupArtwork {
   ui.Image? get caption;
   bool get isReady;
 }
+
+/// Lifecycle surface for the editor. Painters only borrow [StartupArtwork].
+abstract interface class StartupArtworkOwner implements StartupArtwork {
+  bool get isDisposed;
+  Object? get error;
+  Future<void> load();
+  Future<void> retryFailed();
+  Future<void> dispose();
+}

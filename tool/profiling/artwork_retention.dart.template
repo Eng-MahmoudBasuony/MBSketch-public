@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/document/domain/raster_artwork.dart';
 import 'package:mbsketch/core/rendering/timeline.dart';
@@ -43,6 +43,7 @@ Future<Map<String, Object?>> memory() async {
         for (final member in (result['result'] as Map)['members'] as List)
           if (const {
             '_EditorWindowState',
+            'EditorWindowState',
             'EditorCubit',
             'ArtworkStore',
             'AudioPlayback',

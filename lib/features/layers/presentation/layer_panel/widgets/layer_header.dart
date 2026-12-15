@@ -4,11 +4,13 @@ import 'package:flutter/material.dart';
 
 import '../../../../../core/document/domain/project.dart';
 import '../../../../../core/rendering/artwork.dart';
-import '../../../../../core/rendering/board_background_painter.dart';
 import '../../../../../l10n/app_strings.dart';
 import '../../../../design_system/presentation/buttons/app_icon_button.dart';
-import '../../../../design_system/presentation/feedback/app_progress_indicator.dart';
 import '../../../../design_system/presentation/typography/app_text.dart';
+
+import 'layer_thumbnail.dart';
+
+export 'layer_thumbnail.dart' show LayerThumbnailPainter;
 
 /// The thumbnail shares cached export artwork; visibility only dims its display.
 class LayerHeader extends StatelessWidget {
@@ -41,13 +43,9 @@ class LayerHeader extends StatelessWidget {
               width: 36,
               height: 36,
               child: RepaintBoundary(
-                child: FutureBuilder<Artwork>(
-                  future: artworks.load(graphic),
-                  builder: (context, snapshot) => snapshot.hasData
-                      ? CustomPaint(
-                          painter: LayerThumbnailPainter(snapshot.data!),
-                        )
-                      : const Icon(Icons.image_outlined, size: 20),
+                child: LayerThumbnail.compact(
+                  artworks: artworks,
+                  graphic: graphic,
                 ),
               ),
             ),
@@ -163,27 +161,9 @@ class LayerHeader extends StatelessWidget {
               height: 72,
               child: Opacity(
                 opacity: graphic.visible ? 1 : .4,
-                child: FutureBuilder<Artwork>(
-                  future: artworks.load(graphic),
-                  builder: (context, snapshot) {
-                    if (snapshot.connectionState != ConnectionState.done) {
-                      return const Center(
-                        child: SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: AppProgressIndicator(strokeWidth: 2),
-                        ),
-                      );
-                    }
-                    if (!snapshot.hasData) {
-                      return const Center(
-                        child: Icon(Icons.broken_image_outlined),
-                      );
-                    }
-                    return CustomPaint(
-                      painter: LayerThumbnailPainter(snapshot.data!),
-                    );
-                  },
+                child: LayerThumbnail.regular(
+                  artworks: artworks,
+                  graphic: graphic,
                 ),
               ),
             ),
@@ -338,32 +318,6 @@ class LayerAction extends StatelessWidget {
       ),
     );
   }
-}
-
-class LayerThumbnailPainter extends CustomPainter {
-  const LayerThumbnailPainter(this.artwork);
-  final Artwork artwork;
-  @override
-  void paint(Canvas canvas, Size size) {
-    BoardBackgroundPainter.checkerboard(canvas, size);
-    final scale = math.min(
-      (size.width - 12) / artwork.size.width,
-      (size.height - 12) / artwork.size.height,
-    );
-    canvas.save();
-    canvas.clipRect(Offset.zero & size);
-    canvas.translate(
-      (size.width - artwork.size.width * scale) / 2,
-      (size.height - artwork.size.height * scale) / 2,
-    );
-    canvas.scale(scale);
-    artwork.paint(canvas);
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(LayerThumbnailPainter oldDelegate) =>
-      !identical(artwork, oldDelegate.artwork);
 }
 
 /// Scope the interaction platform of embedded layer controls without changing

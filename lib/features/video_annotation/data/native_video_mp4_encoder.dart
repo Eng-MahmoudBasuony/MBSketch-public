@@ -5,8 +5,8 @@ import 'dart:typed_data';
 
 import '../../../core/media/export_cancellation.dart';
 import '../../../core/media/ffmpeg_frame_pipe.dart';
-import '../application/video_export_schedule.dart';
-import '../application/video_mp4_encoder.dart';
+import '../domain/export/video_export_schedule.dart';
+import '../domain/contracts/video_mp4_encoder.dart';
 
 class NativeVideoMp4Encoder implements VideoMp4Encoder {
   const NativeVideoMp4Encoder();

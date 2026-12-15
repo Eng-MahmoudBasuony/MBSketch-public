@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/library/application/library_cubit.dart';
+import 'package:mbsketch/features/library/domain/sessions/library_cubit.dart';
 import 'package:mbsketch/core/document/domain/library_repository.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 

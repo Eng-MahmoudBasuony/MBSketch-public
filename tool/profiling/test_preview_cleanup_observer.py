@@ -1,6 +1,7 @@
 import pathlib
 import tempfile
 import unittest
+from qa_source_layout import CURRENT_EDITOR, CURRENT_EDITOR_STATE
 
 import preview_cleanup_observer as observer
 
@@ -11,10 +12,12 @@ class CleanupObserverTest(unittest.TestCase):
             observer.install(observer.ROOT)
 
     def test_observation_preserves_call_order_and_does_not_add_cleanup_calls(self):
-        original = (observer.ROOT / 'lib/features/editor/presentation/editor_window/editor_app.dart').read_text()
+        original = (observer.ROOT / CURRENT_EDITOR_STATE).read_text()
         with tempfile.TemporaryDirectory() as directory:
-            target = pathlib.Path(directory) / 'lib/presentation/editor_app.dart'
+            target = pathlib.Path(directory) / CURRENT_EDITOR_STATE
             target.parent.mkdir(parents=True)
+            (pathlib.Path(directory) / CURRENT_EDITOR).write_bytes(
+                (observer.ROOT / CURRENT_EDITOR).read_bytes())
             target.write_text(original)
             observer.install(directory)
             source = target.read_text()

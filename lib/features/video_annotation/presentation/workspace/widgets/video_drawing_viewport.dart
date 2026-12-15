@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../drawing/application/drawing_cubit.dart';
+import '../../../../drawing/domain/sessions/drawing_cubit.dart';
 import '../../../../drawing/presentation/drawing_canvas/drawing_surface.dart';
-import '../../../application/video_drawing_session.dart';
-import '../../../application/video_workspace_session.dart';
+import '../../../domain/video_drawing_session.dart';
+import '../video_workspace_session.dart';
 import 'video_canvas_move_surface.dart';
 
 /// Fits both texture and existing drawing surface to the same source rectangle.

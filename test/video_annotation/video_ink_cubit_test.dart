@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
-import 'package:mbsketch/features/video_annotation/application/video_ink_cubit.dart';
+import 'package:mbsketch/features/video_annotation/presentation/workspace/video_ink_cubit.dart';
 
 import 'video_ink_plan_test.dart' as fixture;
 

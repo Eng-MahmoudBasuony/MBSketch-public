@@ -10,7 +10,7 @@ import 'package:mbsketch/core/rendering/graphic_transform.dart';
 import 'package:mbsketch/core/rendering/timeline.dart';
 import 'package:mbsketch/features/focus/domain/focus_effect.dart';
 import 'package:mbsketch/features/focus/presentation/focus_editor/focus_draft_cubit.dart';
-import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/core/rendering/renderer.dart';
 import 'package:mbsketch/features/drawing/domain/drawing_geometry.dart';

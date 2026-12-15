@@ -1,21 +1,16 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 
+import '../domain/contracts/font_download_repository.dart';
 import 'downloaded_font_cache.dart';
 
-class DownloadableFont {
-  const DownloadableFont(this.id, this.name, this.url, this.digest);
-  final String id, name, url, digest;
-  bool valid(Uint8List bytes) =>
-      bytes.length <= 8 * 1024 * 1024 &&
-      sha256.convert(bytes).toString() == digest;
-}
+export '../domain/contracts/font_download_repository.dart'
+    show DownloadableFont;
 
-class DownloadableFonts {
+class DownloadableFonts implements FontDownloadRepository {
   DownloadableFonts({
     this.read = readDownloadedFont,
     this.write = writeDownloadedFont,
@@ -24,6 +19,7 @@ class DownloadableFonts {
   final Future<Uint8List?> Function(String) read;
   final Future<void> Function(String, Uint8List) write;
   final http.Client Function() client;
+  @override
   Future<List<DownloadableFont>> catalog() async =>
       (jsonDecode(
             await rootBundle.loadString('assets/fonts/download-catalog.json'),
@@ -37,11 +33,13 @@ class DownloadableFonts {
             ),
           )
           .toList();
+  @override
   Future<Uint8List?> cached(DownloadableFont font) async {
     final bytes = await read(font.id);
     return bytes != null && font.valid(bytes) ? bytes : null;
   }
 
+  @override
   Future<Uint8List> obtain(DownloadableFont font) async {
     final saved = await cached(font);
     if (saved != null) return saved;

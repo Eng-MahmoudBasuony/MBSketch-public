@@ -10,7 +10,7 @@ import 'package:mbsketch/core/document/domain/connection_clearance.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';
 import 'package:mbsketch/core/generation/contracts/studio_ai.dart';
-import 'package:mbsketch/features/video_director/application/director_illustrated_connections.dart';
+import 'package:mbsketch/features/video_director/domain/production/director_illustrated_connections.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_document.dart';
 import 'package:mbsketch/features/video_director/domain/director_unit_layout.dart';
 

@@ -1,8 +1,9 @@
 import 'package:mbsketch/core/generation/contracts/codex_failure.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:mbsketch/features/reference_studio/application/ports/reference_vectorizer.dart';
+import 'package:mbsketch/features/reference_studio/domain/contracts/reference_vectorizer.dart';
 import 'package:mbsketch/features/reference_studio/data/reference_vectorizer_io.dart';
 
 import 'dart:io';
@@ -17,7 +18,7 @@ import 'package:mbsketch/core/rendering/svg_paint.dart';
 import 'package:mbsketch/core/rendering/renderer.dart';
 import 'package:mbsketch/core/rendering/timeline.dart';
 import 'package:mbsketch/core/rendering/export_timeline.dart';
-import 'package:mbsketch/features/reference_studio/application/reference_cubit.dart';
+import 'package:mbsketch/features/reference_studio/domain/sessions/reference_cubit.dart';
 import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';
 import 'package:mbsketch/core/generation/contracts/reference_image_ai.dart';
 import 'package:mbsketch/features/reference_studio/data/reference_image_ai_io.dart';

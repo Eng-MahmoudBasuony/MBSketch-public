@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../core/document/domain/project.dart';
-import '../../../data/built_in_templates.dart';
 import '../../../../../l10n/app_strings.dart';
-import 'library_item_menu.dart';
 import '../../../../design_system/presentation/typography/app_text.dart';
+import '../../../domain/built_in_template_catalog.dart';
+import 'library_item_menu.dart';
 
-/// Template-list presentation; application, persistence and history stay owned
+/// Template-list presentation; insertion, persistence and history stay owned
 /// by the caller. Existing shared menus retain their local dialog ownership.
 class LibraryTemplatesList extends StatelessWidget {
   const LibraryTemplatesList({
@@ -29,7 +29,7 @@ class LibraryTemplatesList extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListView(
     children: [
-      for (final name in BuiltInTemplates.names.where(
+      for (final name in BuiltInTemplateCatalog.names.where(
         (name) =>
             name.toLowerCase().contains(filter) ||
             context.localizeMessage(name).toLowerCase().contains(filter),

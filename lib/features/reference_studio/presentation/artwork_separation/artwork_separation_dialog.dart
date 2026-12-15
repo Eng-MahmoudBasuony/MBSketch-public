@@ -1,14 +1,12 @@
-export '../../artwork_separation_feature.dart' show openArtworkSeparation;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../l10n/app_strings.dart';
-import '../../application/artwork_separation_cubit.dart';
 import '../../../design_system/presentation/buttons/app_button.dart';
 import '../../../design_system/presentation/dialogs/app_dialog.dart';
 import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
 import '../../../design_system/presentation/typography/app_text.dart';
+import 'artwork_separation_cubit.dart';
 
 class ArtworkSeparationDialog extends StatefulWidget {
   const ArtworkSeparationDialog({

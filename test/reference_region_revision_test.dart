@@ -8,13 +8,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';
 import 'package:mbsketch/core/generation/contracts/reference_image_ai.dart';
 import 'package:mbsketch/features/reference_studio/data/reference_image_ai_io.dart';
-import 'package:mbsketch/features/reference_studio/application/reference_production.dart';
-import 'package:mbsketch/features/reference_studio/application/processing/reference_color_trace.dart';
-import 'package:mbsketch/features/reference_studio/application/ports/reference_vectorizer.dart';
+import 'package:mbsketch/features/reference_studio/domain/reference_production.dart';
+import 'package:mbsketch/features/reference_studio/domain/processing/reference_color_trace.dart';
+import 'package:mbsketch/features/reference_studio/domain/contracts/reference_vectorizer.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
-import 'package:mbsketch/features/output_variants/application/output_scene_snapshot.dart';
-import 'package:mbsketch/features/video_director/application/director_board_integrity.dart';
+import 'package:mbsketch/features/output_variants/domain/use_cases/output_scene_snapshot.dart';
+import 'package:mbsketch/features/video_director/domain/reviews/director_board_integrity.dart';
 import 'package:mbsketch/features/reference_studio/domain/reference_region_policy.dart';
 import 'package:mbsketch/features/script_studio/data/studio_ai_io.dart';
 

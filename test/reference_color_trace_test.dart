@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/core/rendering/local_trace_svg.dart';
-import 'package:mbsketch/features/reference_studio/application/processing/reference_color_trace.dart';
+import 'package:mbsketch/features/reference_studio/domain/processing/reference_color_trace.dart';
 import 'package:xml/xml.dart';
 
 void main() {

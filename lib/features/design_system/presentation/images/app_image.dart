@@ -309,150 +309,31 @@ class AppImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return switch (_kind) {
-      _ImageKind.asset => Image.asset(
-        source!,
-        width: width,
-        height: height,
-        fit: fit,
-        alignment: alignment,
-        excludeFromSemantics: excludeFromSemantics,
-        semanticLabel: semanticLabel,
-        gaplessPlayback: gaplessPlayback,
-        matchTextDirection: matchTextDirection,
-        filterQuality: filterQuality,
-        errorBuilder: errorBuilder,
-        frameBuilder: frameBuilder,
-        color: color,
-        colorBlendMode: colorBlendMode,
-        cacheWidth: cacheWidth,
-        cacheHeight: cacheHeight,
-        scale: scale,
-        bundle: bundle,
-        package: package,
+      _ImageKind.asset => _raster(
+        scale == null
+            ? AssetImage(source!, bundle: bundle, package: package)
+            : ExactAssetImage(
+                source!,
+                scale: scale!,
+                bundle: bundle,
+                package: package,
+              ),
       ),
-      _ImageKind.memory => Image.memory(
-        bytes!,
-        width: width,
-        height: height,
-        fit: fit,
-        alignment: alignment,
-        excludeFromSemantics: excludeFromSemantics,
-        semanticLabel: semanticLabel,
-        gaplessPlayback: gaplessPlayback,
-        matchTextDirection: matchTextDirection,
-        filterQuality: filterQuality,
-        errorBuilder: errorBuilder,
-        frameBuilder: frameBuilder,
-        color: color,
-        colorBlendMode: colorBlendMode,
-        cacheWidth: cacheWidth,
-        cacheHeight: cacheHeight,
-        scale: scale ?? 1.0,
+      _ImageKind.memory => _raster(MemoryImage(bytes!, scale: scale ?? 1.0)),
+      _ImageKind.network => _raster(
+        NetworkImage(source!, scale: scale ?? 1.0, headers: headers),
       ),
-      _ImageKind.network => Image.network(
-        source!,
-        width: width,
-        height: height,
-        fit: fit,
-        alignment: alignment,
-        excludeFromSemantics: excludeFromSemantics,
-        semanticLabel: semanticLabel,
-        gaplessPlayback: gaplessPlayback,
-        matchTextDirection: matchTextDirection,
-        filterQuality: filterQuality,
-        errorBuilder: errorBuilder,
-        frameBuilder: frameBuilder,
-        color: color,
-        colorBlendMode: colorBlendMode,
-        cacheWidth: cacheWidth,
-        cacheHeight: cacheHeight,
-        scale: scale ?? 1.0,
-        headers: headers,
-        loadingBuilder: loadingBuilder,
+      _ImageKind.file => _raster(
+        appFileImageProvider(source!, scale: scale ?? 1.0),
       ),
-      _ImageKind.file => Image(
-        image: ResizeImage.resizeIfNeeded(
-          cacheWidth,
-          cacheHeight,
-          appFileImageProvider(source!, scale: scale ?? 1.0),
-        ),
-        width: width,
-        height: height,
-        fit: fit,
-        alignment: alignment,
-        excludeFromSemantics: excludeFromSemantics,
-        semanticLabel: semanticLabel,
-        gaplessPlayback: gaplessPlayback,
-        matchTextDirection: matchTextDirection,
-        filterQuality: filterQuality,
-        errorBuilder: errorBuilder,
-        frameBuilder: frameBuilder,
-        color: color,
-        colorBlendMode: colorBlendMode,
+      _ImageKind.svgAsset => _svg(
+        SvgAssetLoader(source!, assetBundle: bundle, packageName: package),
       ),
-      _ImageKind.svgAsset => SvgPicture.asset(
-        source!,
-        width: width,
-        height: height,
-        fit: fit ?? BoxFit.contain,
-        alignment: alignment,
-        excludeFromSemantics: excludeFromSemantics,
-        matchTextDirection: matchTextDirection,
-        colorFilter: colorFilter,
-        placeholderBuilder: placeholderBuilder,
-        semanticsLabel: semanticLabel,
-        errorBuilder: errorBuilder == null
-            ? null
-            : (context, error, stack) => errorBuilder!(context, error, stack),
-        bundle: bundle,
-        package: package,
+      _ImageKind.svgNetwork => _svg(
+        SvgNetworkLoader(source!, headers: headers),
       ),
-      _ImageKind.svgNetwork => SvgPicture.network(
-        source!,
-        width: width,
-        height: height,
-        fit: fit ?? BoxFit.contain,
-        alignment: alignment,
-        excludeFromSemantics: excludeFromSemantics,
-        matchTextDirection: matchTextDirection,
-        colorFilter: colorFilter,
-        placeholderBuilder: placeholderBuilder,
-        semanticsLabel: semanticLabel,
-        errorBuilder: errorBuilder == null
-            ? null
-            : (context, error, stack) => errorBuilder!(context, error, stack),
-        headers: headers,
-      ),
-      _ImageKind.svgMemory => SvgPicture.memory(
-        bytes!,
-        width: width,
-        height: height,
-        fit: fit ?? BoxFit.contain,
-        alignment: alignment,
-        excludeFromSemantics: excludeFromSemantics,
-        matchTextDirection: matchTextDirection,
-        colorFilter: colorFilter,
-        placeholderBuilder: placeholderBuilder,
-        semanticsLabel: semanticLabel,
-        errorBuilder: errorBuilder == null
-            ? null
-            : (context, error, stack) => errorBuilder!(context, error, stack),
-      ),
-      _ImageKind.svgString => SvgPicture.string(
-        source!,
-        width: width,
-        height: height,
-        fit: fit ?? BoxFit.contain,
-        alignment: alignment,
-        excludeFromSemantics: excludeFromSemantics,
-        matchTextDirection: matchTextDirection,
-        colorFilter: colorFilter,
-        placeholderBuilder: placeholderBuilder,
-        semanticsLabel: semanticLabel,
-        errorBuilder: errorBuilder == null
-            ? null
-            : (context, error, stack) => errorBuilder!(context, error, stack),
-      ),
+      _ImageKind.svgMemory => _svg(SvgBytesLoader(bytes!)),
+      _ImageKind.svgString => _svg(SvgStringLoader(source!)),
       _ImageKind.raw => RawImage(
         image: image,
         width: width,
@@ -467,4 +348,37 @@ class AppImage extends StatelessWidget {
       ),
     };
   }
+
+  Image _raster(ImageProvider provider) => Image(
+    image: ResizeImage.resizeIfNeeded(cacheWidth, cacheHeight, provider),
+    loadingBuilder: loadingBuilder,
+    width: width,
+    height: height,
+    fit: fit,
+    alignment: alignment,
+    excludeFromSemantics: excludeFromSemantics,
+    semanticLabel: semanticLabel,
+    gaplessPlayback: gaplessPlayback,
+    matchTextDirection: matchTextDirection,
+    filterQuality: filterQuality,
+    errorBuilder: errorBuilder,
+    frameBuilder: frameBuilder,
+    color: color,
+    colorBlendMode: colorBlendMode,
+  );
+  SvgPicture _svg(BytesLoader loader) => SvgPicture(
+    loader,
+    width: width,
+    height: height,
+    fit: fit ?? BoxFit.contain,
+    alignment: alignment,
+    excludeFromSemantics: excludeFromSemantics,
+    matchTextDirection: matchTextDirection,
+    colorFilter: colorFilter,
+    placeholderBuilder: placeholderBuilder,
+    semanticsLabel: semanticLabel,
+    errorBuilder: errorBuilder == null
+        ? null
+        : (context, error, stack) => errorBuilder!(context, error, stack),
+  );
 }

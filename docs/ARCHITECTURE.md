@@ -1,10 +1,10 @@
 # Architecture and development guide
 
-[Back to MBSketch](../README.md)
+[Back to MBSketch](../README.md) · [Find and change editor behavior](EDITOR_GUIDE.md)
 
 ## Is the engine Dart, Flutter, or native?
 
-**The application and rendering engine are written in Dart.** Flutter provides the UI, `dart:ui` canvas, paths, pictures, images and the Skia/Impeller rendering backend.
+**The app and rendering engine are written in Dart.** Flutter provides the UI, `dart:ui` canvas, paths, pictures, images and the Skia/Impeller rendering backend.
 
 The Dart engine in `lib/core/rendering` handles SVG geometry, drawing timing, hand movement, camera effects, transitions, backgrounds, and frame preparation. The canvas, preview, and export share this implementation.
 
@@ -17,7 +17,7 @@ Native code is used only at integration boundaries:
 | Arabic shaping | HarfBuzz through Dart FFI or local WebAssembly | GSUB/GPOS, joining, ligatures and glyph outlines |
 | Video/audio encoding | FFmpeg through FFmpegKit | H.264, ProRes, AAC/PCM, trim, delay and mixing |
 | Web encoding | JavaScript bridge + FFmpeg WebAssembly | Local MP4 encoding inside the browser |
-| Platform runners | Swift/Objective-C, Kotlin/Java, C++ | Standard Flutter host applications and plugin registration |
+| Platform runners | Swift/Objective-C, Kotlin/Java, C++ | Standard Flutter host apps and plugin registration |
 | Original C# code | Reference only | Formula comparison and port verification; not shipped in MBSketch |
 
 ## Technology stack
@@ -68,30 +68,46 @@ use case.
 
 | Location | Responsibility | Allowed direction |
 | --- | --- | --- |
-| `app` | Bootstrap, application composition and lifecycle | Composes features and core dependencies |
+| `app` | Bootstrap, app composition and lifecycle | Composes features and core dependencies |
 | `core` | Shared document/media contracts, rendering, typography and platform boundaries | Does not import product features or app composition |
-| `features/<name>/presentation/<screen>` | View/dialog, screen Cubit, immutable State and local widgets | Uses application workflows and domain models |
-| `features/<name>/application` | Document, session and operation owners; meaningful use cases | Coordinates domain and explicitly supplied dependencies |
-| `features/<name>/domain` | Models, rules, validation and small dependency contracts | Does not import feature application, presentation or data |
-| `features/<name>/data` | Files, preferences, platform implementations and conditional factories | Implements the feature's dependency contracts |
-| `l10n` | Authored ARB messages and generated typed English/Arabic resources | Presentation resolves messages; existing application feedback retains its compatibility boundary |
+| `features/<name>/presentation/<screen>` | View, screen Cubit, State, local widgets | Uses domain models and operations |
+| `features/<name>/domain` | Rules, contracts, document and session owners, use cases | No imports from feature data or presentation |
+| `features/<name>/data` | Files, preferences, platform adapters and conditional factories | Implements domain contracts |
+| `l10n` | ARB catalogs and generated typed English/Arabic resources | Views resolve labels at the UI boundary |
 
-Cubit remains the state-management mechanism. Presentation Cubits own a dialog
-or interaction draft. Headless owners such as `EditorCubit`, `DrawingCubit`,
-`StartupCubit`, export and generation sessions remain in application; moving them
-under a screen would make their ownership misleading. Same-library State parts
-keep existing type identity and private-member access.
+A screen owns its local Cubit and controls. The editor keeps one committed
+document in `editor/domain/document/editor_cubit.dart`. Its operations in
+`editor/domain/use_cases` share that history. A session used by multiple
+workflows lives in the owning feature's `domain/sessions`. For example, scene
+sync runs both in its dialog and during automated direction. Keep pure rules
+separate from these stateful sessions. Preserve same-library State parts.
 
-Feature-root entry points (`*_feature.dart`) explicitly compose platform/data
-adapters and their owning sessions. Existing presentation import paths may export
-these entries for compatibility. Presentation navigation retains routes, dialog
-results and context checks; business owners never receive `BuildContext`.
-Construction and cleanup use one lifetime boundary, including partial acquisition
-and route-construction failure. Borrowed editor/artwork services are not disposed.
+Only `data`, `domain` and `presentation` belong directly under a feature.
+Add only the layers the feature uses. Put a screen entry in
+`presentation/<screen>/<name>_route.dart`. It owns navigation, context
+checks and presentation of the result. Callers import the route directly.
+Dialogs and leaf widgets do not re-export routes.
+
+Use focused factories in [app/di](../lib/app/di) for concrete dependencies.
+The structure check rejects imports from presentation into data, including cross-feature imports. Inject the operation or import the factory for the workflow you open. The library and scene audio
+factories supply operations and previews without creating artificial routes.
+For external services, keep the contract in domain and the adapter in data.
+
+Example flow for narration volume:
+
+1. [The route](../lib/features/audio_leveling/presentation/audio_leveling/audio_leveling_route.dart)
+   accepts the current document and the borrowed waveform service.
+2. [The factory](../lib/app/di/audio_leveling_dependencies.dart) opens the
+   local engine and supplies it to a fresh draft Cubit.
+3. The route presents the dialog. [DependencyScope](../lib/app/di/injection_container.dart)
+   releases the Cubit before the engine on completion or failure. Register a
+   resource immediately after acquisition. Keep borrowed services outside
+   the release list. Owners with explicit ownership transfer, such as the
+   director session, keep their own cleanup order.
 
 Views render prepared immutable data and send named intentions. AppInfo uses
 separate About and release-history pages over one installed-metadata snapshot;
-the archive stays lazy. Its single feature entry opens immediately; a lifecycle-owned
+the archive stays lazy. Its route opens immediately; a lifecycle-owned
 FutureBuilder renders loading, failure/retry and ready content for this finite read.
 No AppInfo Cubit is retained. Navigation rejects repeated entry/history/license
 requests per Navigator until route removal, including Navigator disposal.
@@ -113,7 +129,8 @@ lib/
 ├── main.dart                         # Binding, font licenses and runApp
 ├── app/
 │   ├── bootstrap/                    # App composition and startup registration
-│   └── lifecycle/                    # Application exit review
+│   ├── di/                          # Per-workflow factories and resource scopes
+│   └── lifecycle/                    # App exit review
 ├── core/
 │   ├── document/                     # Shared project/graphic models
 │   ├── generation/                   # Shared AI request/result contracts
@@ -122,10 +139,9 @@ lib/
 │   └── rendering/                    # Shared planning, SVG, text and renderer
 ├── features/
 │   ├── editor/
-│   │   ├── application/
-│   │   │   ├── editor_cubit.dart      # Committed document and history owner
-│   │   │   └── use_cases/             # Read context, prepare edit, commit edit
-│   │   ├── domain/                   # Context/proposal validation values
+│   │   ├── domain/
+│   │   │   ├── document/             # Committed document and history
+│   │   │   └── use_cases/            # Read context, prepare edit, commit edit
 │   │   └── presentation/editor_window/
 │   ├── drawing_order/
 │   │   ├── domain/                   # Scope, ordering policy and validation
@@ -147,7 +163,6 @@ lib/
 │   │   └── widgets/                  # Existing shared UI primitives
 │   └── <feature>/
 │       ├── presentation/<screen>/    # View, Cubit, State, widgets
-│       ├── application/              # When workflow/session ownership needs it
 │       ├── domain/                   # When models/rules/contracts need it
 │       └── data/                     # When an external implementation exists
 └── l10n/                            # ARB catalogs, generated APIs and UI facade
@@ -155,7 +170,7 @@ lib/
 
 Feature ownership follows the existing flows:
 
-| Feature | Presentation | Application/domain/data responsibilities |
+| Feature | Presentation | Domain and data responsibilities |
 | --- | --- | --- |
 | `editor`, `home`, `startup` | Editor shell, home and startup screens | Document/history, previews, startup sessions and assets |
 | `project_files`, `library` | Save/recent/library screens | Save/import operations, library queries, preferences/files |
@@ -163,7 +178,7 @@ Feature ownership follows the existing flows:
 | `text_editing`, `image_elements`, `hand_settings` | Text/image/hand dialogs | Preparation, font/image/hand data and validation |
 | `camera_workspace`, `focus`, `timeline_view`, `segment_preview` | Camera/focus/timeline/preview controls | Existing timing, framing, playback and preview operations |
 | `scene_audio`, `audio_leveling`, `scene_sync` | Audio, leveling and sync dialogs | Audio rules, source/preparation adapters and sync sessions |
-| `scene_settings`, `project_settings`, `output_variants` | Settings and output dialogs | Existing validated drafts, variants and application operations |
+| `scene_settings`, `project_settings`, `output_variants` | Settings and output dialogs | Existing validated drafts, variants and edit operations |
 | `reference_studio`, `script_studio`, `technical_studio`, `design_profiles`, `video_director` | Generation/review workspaces | Generation sessions, pure contracts, processing and provider adapters |
 | `video_annotation` | Workspace and per-dialog subfolders | Video document/session owners, media access and native implementations |
 | `export_session`, `platform_export`, `snapshot` | Export/progress controls | Export lifecycle, delivery contracts and platform adapters |
@@ -175,7 +190,7 @@ A reusable layout/interaction belongs in `design_system/presentation`; each scre
 selects its own compact/wide composition using the existing shared workspace
 policies. The split interaction owns focus, pointer and keyboard resizing; its
 editor adapter owns the existing timeline-height preference, limits and ordered
-persistence. Canvas/time coordinates remain LTR inside RTL application chrome.
+persistence. Canvas/time coordinates remain LTR inside RTL app chrome.
 There is no additional Cubit or settings system for breakpoints.
 
 Common controls are custom Widgets composed over native Flutter Widgets;
@@ -194,12 +209,53 @@ No MCP transport or plugin is introduced by this structure change.
 
 Future MCP/CLI adapters translate immutable request payloads into these existing
 operations. Read tools return a snapshot; preparation returns a reviewable
-proposal; application uses the validated commit operation with its original
+proposal; the editor uses the validated commit operation with its original
 document/scene identity. The feature operation retains eligibility, cancellation,
 stale-result handling and one-step Undo/Redo. The adapter must not evaluate
 arbitrary Dart or manipulate the project's JSON/history behind `EditorCubit`.
 Transport exposure and user-facing review are separate implementation work,
 not implied by preparing this shared command boundary.
+
+### Following a Reference Studio edit
+
+The [visual editor](../lib/features/reference_studio/presentation/reference_editor/reference_dialog.dart)
+and automated production call the same [ReferenceCubit](../lib/features/reference_studio/domain/sessions/reference_cubit.dart).
+The caller owns the session. A dialog borrows it and keys the workspace to its identity.
+
+| Change | Owner under `reference_studio/domain` | Invariant |
+| --- | --- | --- |
+| Prompt, style or board edits | `reference_draft_edits.dart` and `reference_document_edits.dart` | Return an immutable draft and keep unrelated boards intact. |
+| Load, clear or undo a prompt | `sessions/reference_draft_session.dart` | Keep approved boards. A failed undo remains retryable. |
+| Cancellation and storage | `sessions/reference_operation_controller.dart` and `sessions/reference_draft_writer.dart` | Invalidate stale callbacks, serialize writes and publish only current saves. |
+| Plan and generate | `use_cases/planning`, `use_cases/generation` and `sessions/reference_generation_sessions.dart` | Resume only matching checkpoints. Save the candidate before completing generation. |
+| Trace or prepare approved artwork | `use_cases/regions` and `use_cases/preparation` | Save each conversion for retry. Leave the committed editor history to the caller. |
+
+For example, follow `approve` to `approveBoard`, then the draft writer and the saved state.
+Exercise this path with `test/reference_document_edits_test.dart`. The session and
+dialog tests cover superseded operations and replacing the borrowed session.
+
+### Following a studio request
+
+| Entry point | Follow the work | Behavior to preserve |
+| --- | --- | --- |
+| [SceneSyncCubit](../lib/features/scene_sync/domain/sessions/scene_sync_cubit.dart) | `SyncInputSession` handles picker requests. `SyncSceneLinks` matches narration to artwork. `SyncAnalysis` runs transcription and optional accent review. `PrepareSyncPreview` compiles the draft. | Ignore superseded imports, retry failed snapshots and commit only against the captured editor revision. |
+| [StudioCubit](../lib/features/script_studio/domain/sessions/studio_cubit.dart) | See `studio_account_session.dart` for model choices and `request_studio_plan.dart` and `request_studio_drawing.dart` for generation. `complete_scene_drawings.dart` rechecks the original scene after each saved drawing. `studio_document_edits.dart` applies the result. | Drain accepted input writes. A redraw targets the scene that requested it even when selection changes. |
+| [DirectorCubit](../lib/features/video_director/presentation/director/director_cubit.dart) | `restoreDirectorSession` reads state before the Cubit installs the profile. `RunDirectorTurn` coordinates commands. `DirectorSessionWriter` serializes conversation and style writes. | Persist the user turn before side effects. A failed write must allow retry. Reject new work while closing. |
+
+The timing-sensitive cases are exercised in `test/studio_session_ordering_test.dart`,
+`test/scene_sync_clip_order_test.dart` and `test/scene_sync_snapshot_retry_test.dart`.
+
+### Where to change a behavior
+
+| Behavior | Owner | Invariant |
+| --- | --- | --- |
+| Undo and gestures | [Project history](../lib/features/editor/domain/document/project_history.dart) and [selection](../lib/features/editor/domain/document/scene_selection.dart) | The editor commits a gesture once. History retains the original project snapshots. |
+| Local graphic library | [Index and recovery](../lib/features/project_files/data/indexed_graphic_library.dart) | Preserve existing project paths and serialized asset identities. |
+| Repair and separation | [Repair sources](../lib/features/reference_studio/domain/use_cases/load_repair_sources.dart) and [review](../lib/features/reference_studio/domain/reviews/artwork_separation_review.dart) | Both operations validate and crop the same original pixels. A proposed change stays in the draft until approved. |
+| Narration timing | [Scheduling policy](../lib/features/scene_sync/domain/sync_scheduler.dart) | Each call owns its plan. Resolve reveal order before placing immediate marks and filling idle gaps with deferred emphasis. |
+| SVG and ink | [SVG traversal](../lib/core/rendering/svg_contours.dart) and [compositor](../lib/core/rendering/renderer.dart) | The scene painter and hand painter share preview and export transforms. |
+| Video workspace | [Route](../lib/features/video_annotation/presentation/workspace/video_workspace_route.dart) | The route releases the importer and file resources. Page controls borrow the active session. |
+
 
 ## The Dart rendering engine
 
@@ -385,7 +441,7 @@ PNG archives and browser staging enforce a 256MB memory guard. Long projects are
 
 ## Localization and RTL
 
-English/Arabic wording lives in `lib/l10n/arb` and is generated with Flutter gen_l10n. Presentation uses `context.l10n`; existing dynamic application messages retain the generated compatibility boundary in `app_strings.dart`. The UI uses Inter for Latin text and Tajawal for Arabic. Layout supports RTL/LTR, while canvas coordinates and timeline direction remain document/time coordinates and are not mirrored as text layout.
+English/Arabic wording lives in `lib/l10n/arb` and is generated with Flutter gen_l10n. Presentation uses `context.l10n`; existing dynamic app messages retain the generated compatibility boundary in `app_strings.dart`. The UI uses Inter for Latin text and Tajawal for Arabic. Layout supports RTL/LTR, while canvas coordinates and timeline direction remain document/time coordinates and are not mirrored as text layout.
 
 Every new widget should be tested with Arabic, English, narrow width and long labels.
 
@@ -393,7 +449,7 @@ Every new widget should be tested with Arabic, English, narrow width and long la
 
 1. Add persistent data to the domain model with `copyWith`, JSON and a backward-compatible default.
 2. Put feature rules in its `domain` and shared rendering calculations in `core/rendering`; add a focused regression test.
-3. Use a Cubit only when the feature owns mutable application/view state.
+3. Use a Cubit only when the feature owns mutable app/view state.
 4. Keep Widgets focused on rendering state and sending intent.
 5. Reuse the calculation across Canvas, Preview and Export.
 6. Add English and Arabic strings; validate RTL and LTR.

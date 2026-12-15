@@ -9,7 +9,7 @@ import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/core/rendering/renderer.dart';
 import 'package:mbsketch/core/rendering/timeline.dart';
 import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';
-import 'package:mbsketch/features/technical_studio/application/technical_board_composer.dart';
+import 'package:mbsketch/features/technical_studio/domain/composition/technical_board_composer.dart';
 import 'package:mbsketch/features/technical_studio/domain/technical_board.dart';
 
 void main() {

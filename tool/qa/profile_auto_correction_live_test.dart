@@ -5,7 +5,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/design_profiles/data/default_design_profile.dart';
-import 'package:mbsketch/features/reference_studio/application/reference_cubit.dart';
+import 'package:mbsketch/features/reference_studio/domain/sessions/reference_cubit.dart';
 import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';
 import 'package:mbsketch/features/script_studio/data/codex_rpc_client.dart';
 

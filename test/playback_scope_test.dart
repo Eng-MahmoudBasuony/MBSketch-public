@@ -5,7 +5,7 @@ import 'package:mbsketch/core/rendering/audio_timeline.dart';
 import 'package:mbsketch/core/rendering/timeline.dart';
 import 'package:mbsketch/features/focus/domain/focus_effect.dart';
 import 'package:mbsketch/features/segment_preview/domain/preview_range.dart';
-import 'package:mbsketch/features/timeline_view/application/playback_scope_cubit.dart';
+import 'package:mbsketch/features/timeline_view/domain/sessions/playback_scope_cubit.dart';
 import 'package:mbsketch/features/timeline_view/presentation/timeline/timeline_view_cubit.dart';
 import 'package:mbsketch/features/timeline_view/presentation/timeline/timeline_time_label.dart';
 

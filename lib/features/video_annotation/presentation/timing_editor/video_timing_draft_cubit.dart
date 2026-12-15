@@ -3,8 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../domain/annotation_timing.dart';
 import '../../domain/video_annotation_document.dart';
 import '../../domain/video_source.dart';
-import '../../application/video_annotation_edits.dart';
-import '../../application/video_document_cubit.dart';
+import '../../domain/video_annotation_edits.dart';
+import '../../domain/sessions/video_document_cubit.dart';
 
 part 'video_timing_draft_state.dart';
 

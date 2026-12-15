@@ -1,6 +1,3 @@
-import '../support/ui_golden_profile.dart';
-import '../support/async_test_driver.dart';
-
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -9,20 +6,24 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
-import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
-import 'package:mbsketch/features/appearance/application/appearance_cubit.dart';
-import 'package:mbsketch/features/editor/application/editor_cubit.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
+import 'package:mbsketch/core/platform/file_picker_memory.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/core/rendering/renderer.dart';
-import 'package:mbsketch/features/project_settings/presentation/project_settings/widgets/background_picker.dart';
-import 'package:mbsketch/features/project_settings/presentation/project_settings/widgets/project_settings_preview.dart';
+import 'package:mbsketch/features/appearance/presentation/appearance/appearance_cubit.dart';
+import 'package:mbsketch/features/design_system/presentation/theme/mbsketch_themes.dart';
+import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
+import 'package:mbsketch/features/project_settings/domain/project_settings_draft.dart';
 import 'package:mbsketch/features/project_settings/presentation/project_settings/project_settings_cubit.dart';
 import 'package:mbsketch/features/project_settings/presentation/project_settings/project_settings_dialog.dart';
-import 'package:mbsketch/features/project_settings/domain/project_settings_draft.dart';
-import 'package:mbsketch/core/platform/file_picker_memory.dart';
-import 'package:mbsketch/features/design_system/presentation/theme/mbsketch_themes.dart';
+import 'package:mbsketch/features/project_settings/presentation/project_settings/project_settings_route.dart';
+import 'package:mbsketch/features/project_settings/presentation/project_settings/widgets/background_picker.dart';
+import 'package:mbsketch/features/project_settings/presentation/project_settings/widgets/project_settings_preview.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+
+import '../support/async_test_driver.dart';
+import '../support/ui_golden_profile.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

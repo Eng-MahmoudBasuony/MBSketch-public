@@ -10,7 +10,8 @@ from pathlib import Path
 import shutil
 import subprocess
 
-from qa_source_layout import write_qa_template, resolve_source_file
+from qa_source_layout import (resolve_editor_owner, resolve_source_file,
+                              write_editor_observer, write_qa_template)
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -18,17 +19,17 @@ def instrument(checkout):
     checkout = checkout.resolve()
     if checkout == ROOT or ROOT in checkout.parents:
         raise ValueError('Separate QA snapshot required')
-    path = resolve_source_file(checkout, 'lib/features/editor/presentation/editor_window/editor_app.dart', 'lib/presentation/editor_app.dart')
+    path = resolve_editor_owner(checkout)
     editor_relative = path.relative_to(checkout / 'lib').as_posix()
     text = path.read_text()
     if 'w11BuildCounts' in text or text.count('  Widget timeline(EditorState s) {') != 1:
         raise ValueError('Unexpected or already instrumented source')
     # Counters are QA-only and identical at the owner boundary in both versions.
-    text = text.replace('class EditorWindow extends StatefulWidget {',
-        "final w11BuildCounts = <String,int>{};\nvoid w11Build(String name) => w11BuildCounts.update(name,(n)=>n+1,ifAbsent:()=>1);\n\nclass EditorWindow extends StatefulWidget {",1)
+    counters = ("final w11BuildCounts = <String,int>{};\n"
+                "void w11Build(String name) => w11BuildCounts.update(name,(n)=>n+1,ifAbsent:()=>1);")
     text = text.replace('  Widget timeline(EditorState s) {',
                         "  Widget timeline(EditorState s) {\n    w11Build('rangeOwner');",1)
-    path.write_text(text)
+    write_editor_observer(path, text, counters, 'w11BuildCounts')
     for relative, marker in [('lib/features/timeline_view/timeline_panel.dart','panel'),
                               ('lib/features/segment_preview/preview_range_dialog.dart','dialog')]:
         path = resolve_source_file(checkout, {

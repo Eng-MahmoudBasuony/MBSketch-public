@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../l10n/app_strings.dart';
-import '../../../application/drawing_palettes_cubit.dart';
+import '../../../domain/sessions/drawing_palettes_cubit.dart';
 import '../../../../design_system/presentation/buttons/app_button.dart';
 import '../../../../design_system/presentation/dialogs/app_dialog.dart';
 import '../../../../design_system/presentation/fields/app_text_field.dart';

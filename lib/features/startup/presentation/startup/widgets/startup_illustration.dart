@@ -4,7 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
-import '../../../application/startup_motion.dart';
+import '../../../domain/startup_motion.dart';
 
 import '../../../domain/startup_artwork.dart';
 
@@ -83,7 +83,7 @@ abstract final class StartupIllustrationGeometry {
       metric.getTangentForOffset(metric.length * progress.clamp(0.0, 1.0))!;
 }
 
-/// Owns only the one presentation clock. Coordination/audio live in application.
+/// Owns only the one presentation clock. The intro Cubit coordinates audio.
 class StartupIllustration extends StatefulWidget {
   const StartupIllustration({
     super.key,
@@ -178,7 +178,7 @@ class _StartupIllustrationState extends State<StartupIllustration>
     super.didChangeDependencies();
     final media = MediaQuery.of(context);
     final reduced = media.disableAnimations || media.accessibleNavigation;
-    // Notify application outside build. No repeated cycle after Retry or resize.
+    // Notify the intro Cubit outside build. No repeated cycle after Retry or resize.
     if (!_begun) {
       // A reduced/stopped presentation must paint its final composition on
       // the first frame, before onBegin can allow a ready transition.

@@ -3,8 +3,8 @@ import 'dart:ui' show AppExitResponse;
 import 'package:flutter/material.dart';
 
 import '../../../../l10n/app_strings.dart';
-import '../../../../app/lifecycle/application_exit_review.dart';
-import '../../application/video_workspace_files.dart';
+import '../../../../app/lifecycle/app_exit_review.dart';
+import 'video_workspace_files.dart';
 import '../../../design_system/presentation/buttons/app_button.dart';
 import '../../../design_system/presentation/dialogs/app_dialog.dart';
 import '../../../design_system/presentation/typography/app_text.dart';

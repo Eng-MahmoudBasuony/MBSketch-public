@@ -4,13 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../editor/application/editor_cubit.dart';
+import '../../../editor/domain/document/editor_cubit.dart';
 import '../../../../core/document/domain/project.dart';
 import '../../../../l10n/app_strings.dart';
 import 'layer_reveal_intent.dart';
 import 'widgets/revealable_layer_list.dart';
 import 'layer_panel_cubit.dart';
-import '../../application/layer_catalog.dart';
+import 'layer_catalog.dart';
 import 'widgets/layer_inspector.dart';
 import '../layer_move/layer_move_dialog.dart';
 import 'widgets/layer_controls_theme.dart';
@@ -19,6 +19,9 @@ import '../../../design_system/presentation/buttons/app_button.dart';
 import '../../../design_system/presentation/buttons/app_icon_button.dart';
 import '../../../design_system/presentation/fields/app_text_field.dart';
 import '../../../design_system/presentation/typography/app_text.dart';
+
+part 'widgets/layer_selection_actions.dart';
+part 'widgets/layer_search_header.dart';
 
 /// Composition boundary for borrowed editor/artwork/reveal dependencies.
 /// Owns only its input controller and layout; no project mutation or planning in
@@ -158,9 +161,7 @@ class LayersWorkspaceState extends State<LayersWorkspace> {
           }
         },
         builder: (context, navigation) {
-          final s = widget.state,
-              theme = Theme.of(context),
-              colors = theme.colorScheme;
+          final s = widget.state;
 
           return LayoutBuilder(
             builder: (context, box) {
@@ -186,156 +187,14 @@ class LayersWorkspaceState extends State<LayersWorkspace> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(10, 4, 10, 0),
-                      child: Row(
-                        textDirection: TextDirection.ltr,
-                        children: [
-                          Expanded(
-                            child: AppText(
-                              '${context.l10n.layers} (${s.scene.graphics.length})',
-                              textAlign: TextAlign.left,
-                              style: theme.textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                          SizedBox(
-                            height: 28,
-                            child: PopupMenuButton<LayerFilter>(
-                              tooltip: context.l10n.filterLayers,
-                              icon: const Icon(
-                                Icons.filter_alt_outlined,
-                                size: 18,
-                              ),
-                              onSelected: (v) {
-                                panel.filter(v == LayerFilter.selection);
-                              },
-                              itemBuilder: (_) => [
-                                PopupMenuItem(
-                                  value: LayerFilter.all,
-                                  child: AppText(context.l10n.allLayers),
-                                ),
-                                PopupMenuItem(
-                                  value: LayerFilter.selection,
-                                  child: AppText(
-                                    context.l10n.selectedLayersOnly,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
-                      child: SizedBox(
-                        height: 30,
-                        child: AppTextField(
-                          controller: search,
-                          onChanged: panel.search,
-                          style: theme.textTheme.bodySmall,
-                          decoration: InputDecoration(
-                            isDense: true,
-                            contentPadding: const EdgeInsets.symmetric(
-                              horizontal: 10,
-                              vertical: 8,
-                            ),
-                            hintText: context.l10n.searchElements,
-                            suffixIcon: const Icon(Icons.search, size: 16),
-                          ),
-                        ),
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(10, 4, 10, 4),
-                      child: AppText(
-                        (navigation.query.isEmpty && !navigation.selectionOnly
-                            ? context.l10n.topLayersDrawLast
-                            : context.l10n.clearFiltersDragLayers),
-                        style: theme.textTheme.labelSmall?.copyWith(
-                          color: colors.onSurfaceVariant,
-                        ),
-                      ),
+                    _LayerSearchHeader(
+                      count: s.scene.graphics.length,
+                      panel: panel,
+                      search: search,
+                      navigation: navigation,
                     ),
                     Expanded(child: layerList(navigation)),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 4,
-                      ),
-                      child: Row(
-                        textDirection: TextDirection.ltr,
-                        children: [
-                          Expanded(
-                            child: AppButton.secondaryIcon(
-                              onPressed: selected
-                                  ? () => showLayerMoveDialog(
-                                      context,
-                                      widget.editor,
-                                    )
-                                  : null,
-                              icon: const Icon(Icons.open_with, size: 16),
-                              label: AppText(
-                                context.l10n.moveSelection,
-                                style: theme.textTheme.labelSmall,
-                              ),
-                            ),
-                          ),
-                          _action(
-                            context,
-                            'Duplicate',
-                            Icons.copy,
-                            selected ? widget.editor.duplicate : null,
-                          ),
-                          _action(
-                            context,
-                            'Group',
-                            Icons.group_work_outlined,
-                            s.selection.length > 1 ? widget.editor.group : null,
-                          ),
-                          _action(
-                            context,
-                            'Delete',
-                            Icons.delete_outline,
-                            selected ? widget.editor.deleteSelection : null,
-                          ),
-                          SizedBox(
-                            width: 28,
-                            child: PopupMenuButton<String>(
-                              enabled: selected,
-                              tooltip: context.l10n.moreLayerActions,
-                              icon: const Icon(Icons.more_horiz, size: 18),
-                              padding: EdgeInsets.zero,
-                              constraints: const BoxConstraints(minWidth: 28),
-                              onSelected: (value) => value == 'ungroup'
-                                  ? widget.editor.ungroup()
-                                  : widget.editor.align(value),
-                              itemBuilder: (_) => [
-                                if (s.scene.graphics.any(
-                                  (g) =>
-                                      s.selection.contains(g.id) &&
-                                      g.groupId != null,
-                                ))
-                                  PopupMenuItem(
-                                    value: 'ungroup',
-                                    child: AppText(context.l10n.ungroup),
-                                  ),
-                                PopupMenuItem(
-                                  value: 'left',
-                                  child: AppText(context.l10n.alignLeft),
-                                ),
-                                PopupMenuItem(
-                                  value: 'center',
-                                  child: AppText(context.l10n.alignCenter),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                    _LayerSelectionActions(widget.editor, s),
                     if (selected)
                       MouseRegion(
                         cursor: SystemMouseCursors.resizeUpDown,
@@ -377,19 +236,6 @@ class LayersWorkspaceState extends State<LayersWorkspace> {
         },
       ),
     ),
-  );
-  Widget _action(
-    BuildContext context,
-    String label,
-    IconData icon,
-    VoidCallback? action,
-  ) => AppIconButton(
-    tooltip: context.localizeMessage(label),
-    visualDensity: VisualDensity.compact,
-    constraints: const BoxConstraints(minWidth: 28, minHeight: 32),
-    padding: const EdgeInsets.all(4),
-    onPressed: action,
-    icon: Icon(icon, size: 18),
   );
 }
 

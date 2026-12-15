@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/document/domain/project.dart';
-import '../../../editor/application/editor_cubit.dart';
+import '../../../editor/domain/document/editor_cubit.dart';
 import '../../../../l10n/app_strings.dart';
-import '../../application/artwork_separation_cubit.dart';
+import 'artwork_separation_cubit.dart';
 import '../../../segment_preview/presentation/preview_range/widgets/project_plan_preview.dart';
 import '../../../design_system/presentation/buttons/app_button.dart';
 import '../../../design_system/presentation/dialogs/app_dialog.dart';

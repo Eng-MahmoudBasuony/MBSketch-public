@@ -1,7 +1,7 @@
 """Observe existing dispose Futures only in a separate, disposable QA checkout."""
 from pathlib import Path
 
-from qa_source_layout import resolve_source_file
+from qa_source_layout import resolve_editor_owner, write_editor_observer
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -10,7 +10,7 @@ def install(checkout):
     checkout = Path(checkout).resolve()
     if checkout == ROOT or ROOT in checkout.parents:
         raise ValueError('Cleanup observation requires a separate QA checkout')
-    path = resolve_source_file(checkout, 'lib/features/editor/presentation/editor_window/editor_app.dart', 'lib/presentation/editor_app.dart')
+    path = resolve_editor_owner(checkout)
     source = path.read_text()
     anchor = '  void dispose() {'
     selection = '    selectionDrag.reset();'
@@ -63,8 +63,5 @@ def install(checkout):
         line = lines[matches[0]]
         lines[matches[0]] = line[:len(line) - len(line.lstrip())] + new
     updated = source[:start] + '\n'.join(lines) + source[end:]
-    declaration = 'class EditorWindow extends StatefulWidget {'
-    if updated.count(declaration) != 1:
-        raise ValueError('Expected editor declaration was not found')
-    updated = updated.replace(declaration, 'Map<String, Future<dynamic>>? previewAuditCleanup;\n\n' + declaration, 1)
-    path.write_text(updated)
+    write_editor_observer(path, updated, 'Map<String, Future<dynamic>>? previewAuditCleanup;',
+                          'previewAuditCleanup')

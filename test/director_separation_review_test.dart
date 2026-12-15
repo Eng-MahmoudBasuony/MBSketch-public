@@ -9,7 +9,7 @@ import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';
 import 'package:mbsketch/features/reference_studio/domain/reference_region_policy.dart';
 import 'package:mbsketch/core/generation/contracts/studio_ai.dart';
-import 'package:mbsketch/features/video_director/application/director_separation_review.dart';
+import 'package:mbsketch/features/video_director/domain/reviews/director_separation_review.dart';
 import 'package:mbsketch/features/video_director/domain/director_protocol.dart'
     show directorArtworkReviewUnavailable;
 

@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../application/appearance_cubit.dart';
+import '../domain/appearance_store.dart';
 
 /// Stores one atomic appearance snapshot without changing any other preference.
 /// Current predecessors used an in-memory ThemeMode only: no legacy theme or

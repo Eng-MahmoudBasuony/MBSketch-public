@@ -3,7 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 
 import '../../../../l10n/app_strings.dart';
-import '../../application/processing/reference_cutout.dart';
+import '../../domain/processing/reference_cutout.dart';
 import '../../../design_system/presentation/buttons/app_button.dart';
 import '../../../design_system/presentation/dialogs/app_dialog.dart';
 import '../../../design_system/presentation/images/app_image.dart';

@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:mbsketch/features/startup/data/startup_intro_audio.dart';
-import 'package:mbsketch/features/startup/application/startup_cubit.dart';
-import 'package:mbsketch/features/startup/application/startup_intro_cubit.dart';
+import 'package:mbsketch/features/startup/presentation/startup/startup_cubit.dart';
+import 'package:mbsketch/features/startup/presentation/startup/startup_intro_cubit.dart';
 
 class LifetimeOpeningPlayer implements AudioPlayer {
   LifetimeOpeningPlayer({this.blockDispose = true});

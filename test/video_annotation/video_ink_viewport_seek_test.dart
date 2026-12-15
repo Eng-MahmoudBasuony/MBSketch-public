@@ -7,10 +7,10 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/core/rendering/renderer.dart';
-import 'package:mbsketch/features/video_annotation/application/video_ink_cubit.dart';
-import 'package:mbsketch/features/video_annotation/application/video_ink_renderer.dart';
-import 'package:mbsketch/features/video_annotation/application/video_playback.dart';
-import 'package:mbsketch/features/video_annotation/application/video_playback_cubit.dart';
+import 'package:mbsketch/features/video_annotation/presentation/workspace/video_ink_cubit.dart';
+import 'package:mbsketch/features/video_annotation/domain/video_ink_renderer.dart';
+import 'package:mbsketch/features/video_annotation/domain/contracts/video_playback.dart';
+import 'package:mbsketch/features/video_annotation/domain/sessions/video_playback_cubit.dart';
 import 'package:mbsketch/features/video_annotation/presentation/widgets/video_ink_viewport.dart';
 
 import 'video_ink_plan_test.dart' as fixture;

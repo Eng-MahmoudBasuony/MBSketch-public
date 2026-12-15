@@ -4,8 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/media/audio_playback.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
-import 'package:mbsketch/features/output_variants/output_variants_feature.dart';
 import 'package:mbsketch/features/output_variants/presentation/output_editor/output_draft_cubit.dart';
+import 'package:mbsketch/features/output_variants/presentation/output_editor/output_preparation_session.dart';
 
 import 'script_studio_test.dart' show FakeStudioAi;
 

@@ -11,7 +11,7 @@ import '../../script_studio/data/codex_rpc_client.dart';
 import '../../script_studio/data/studio_ai_io.dart';
 import '../../reference_studio/data/reference_image_ai_io.dart';
 import '../../reference_studio/domain/reference_region_policy.dart';
-import '../application/use_cases/director_spend_operation.dart';
+import '../domain/use_cases/director_spend_operation.dart';
 import '../domain/director_spend.dart';
 import 'director_spend_io.dart';
 import 'director_spend_rpc.dart';

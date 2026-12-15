@@ -1,9 +1,12 @@
 import 'dart:async';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/video_annotation/application/video_media_access.dart';
-import 'package:mbsketch/features/video_annotation/application/video_workspace_import_cubit.dart';
-import 'package:mbsketch/features/video_annotation/application/video_workspace_session.dart';
+import 'package:mbsketch/features/video_annotation/presentation/workspace/video_workspace_route.dart';
+import 'package:mbsketch/features/video_annotation/presentation/workspace/video_workspace_page.dart';
+import 'package:mbsketch/features/video_annotation/domain/contracts/video_media_access.dart';
+import 'package:mbsketch/features/video_annotation/presentation/workspace/video_workspace_import_cubit.dart';
+import 'package:mbsketch/features/video_annotation/presentation/workspace/video_workspace_session.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_source.dart';
 import 'package:mbsketch/features/video_annotation/data/video_document_codec.dart';
 
@@ -72,6 +75,32 @@ VideoSource movedSource(VideoSource source, String path) => VideoSource(
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  testWidgets('closing an empty workspace releases its importer exactly once', (
+    tester,
+  ) async {
+    final log = <String>[];
+    final importer = VideoWorkspaceImportCubit(
+      access: _Access(log),
+      inspector: Inspector(),
+      createWorkspace: (_) => throw StateError('No media was selected'),
+    );
+    await tester.pumpWidget(const MaterialApp(home: Scaffold()));
+    final closed = showVideoWorkspacePage(
+      tester.element(find.byType(Scaffold)),
+      importer: importer,
+      createReview: (_, _) => throw StateError('No review was requested'),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(VideoWorkspacePage), findsOneWidget);
+    expect(importer.isClosed, isFalse);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await closed;
+    expect(find.byType(VideoWorkspacePage), findsNothing);
+    expect(importer.isClosed, isTrue);
+    expect(log, ['access']);
+  });
+
   test(
     'relink rejects a different video before workspace or history creation',
     () async {

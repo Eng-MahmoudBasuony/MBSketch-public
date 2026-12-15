@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/rendering/graphic_transform.dart';
-import '../../../../drawing/application/drawing_cubit.dart';
+import '../../../../drawing/domain/sessions/drawing_cubit.dart';
 import '../../../../drawing/domain/drawing_stroke.dart';
-import '../../../application/video_canvas_move_cubit.dart';
-import '../../../application/video_selection_cubit.dart';
-import '../../../application/video_ink_cubit.dart';
-import '../../../application/video_playback_cubit.dart';
-import '../../../application/video_workspace_session.dart';
+import '../video_canvas_move_cubit.dart';
+import '../video_selection_cubit.dart';
+import '../video_ink_cubit.dart';
+import '../../../domain/sessions/video_playback_cubit.dart';
+import '../video_workspace_session.dart';
 import '../../widgets/video_ink_viewport.dart';
 
 /// Editor-only pointer layer. Native texture and borrowed pictures keep their

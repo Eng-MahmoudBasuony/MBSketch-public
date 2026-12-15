@@ -3,12 +3,12 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/media/export_cancellation.dart';
-import 'package:mbsketch/features/video_annotation/application/video_audio_mixer.dart';
-import 'package:mbsketch/features/video_annotation/application/video_audio_plan.dart';
-import 'package:mbsketch/features/video_annotation/application/use_cases/video_export_operation.dart';
-import 'package:mbsketch/features/video_annotation/application/video_export_schedule.dart';
-import 'package:mbsketch/features/video_annotation/application/video_inspector.dart';
-import 'package:mbsketch/features/video_annotation/application/video_mp4_encoder.dart';
+import 'package:mbsketch/features/video_annotation/domain/audio/video_audio_mixer.dart';
+import 'package:mbsketch/features/video_annotation/domain/audio/video_audio_plan.dart';
+import 'package:mbsketch/features/video_annotation/domain/export/use_cases/video_export_operation.dart';
+import 'package:mbsketch/features/video_annotation/domain/export/video_export_schedule.dart';
+import 'package:mbsketch/features/video_annotation/domain/contracts/video_inspector.dart';
+import 'package:mbsketch/features/video_annotation/domain/contracts/video_mp4_encoder.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_annotation_document.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_source.dart';
 

@@ -8,7 +8,7 @@ import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/core/rendering/timeline.dart';
 import 'package:mbsketch/core/rendering/renderer.dart';
 import 'package:mbsketch/core/rendering/element_exit_plan.dart';
-import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
 import 'package:mbsketch/features/segment_preview/domain/preview_range.dart';
 
 Graphic square(String id) => Graphic(

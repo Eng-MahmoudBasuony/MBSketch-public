@@ -1,30 +1,28 @@
-export '../../text_editing_feature.dart' show pickAppTextFont;
-import '../../../design_system/presentation/theme/preset_color_tokens.dart';
-import '../../../design_system/presentation/widgets/preset_color_swatch.dart';
-import '../../../design_system/presentation/menus/app_menu.dart';
-import '../font_download/download_fonts_dialog.dart';
-
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'text_editor_cubit.dart';
-import 'text_font_cubit.dart';
-import '../../../../core/document/domain/project.dart';
+import '../../../../app/di/text_editing_dependencies.dart';
 import '../../../../core/document/domain/code_text.dart';
+import '../../../../core/document/domain/project.dart';
 import '../../../../core/rendering/text/text_direction.dart';
-import '../../data/saved_font_library.dart';
 import '../../../../l10n/app_strings.dart';
-import 'formatted_text_controller.dart';
 import '../../../design_system/presentation/branding/brand_logo.dart';
 import '../../../design_system/presentation/buttons/app_button.dart';
 import '../../../design_system/presentation/dialogs/app_dialog.dart';
-import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
 import '../../../design_system/presentation/fields/app_text_field.dart';
-import '../../../design_system/presentation/images/app_image.dart';
+import '../../../design_system/presentation/menus/app_menu.dart';
+import '../../../design_system/presentation/theme/preset_color_tokens.dart';
 import '../../../design_system/presentation/typography/app_text.dart';
+import '../../../design_system/presentation/widgets/preset_color_swatch.dart';
+import '../../domain/contracts/saved_font_store.dart';
+import '../font_download/download_fonts_dialog.dart';
+import 'formatted_text_controller.dart';
+import 'text_editor_cubit.dart';
+import 'text_font_cubit.dart';
 import 'widgets/text_font_picker.dart';
+import 'widgets/text_preview_panel.dart';
 
 class TextEditorDialog extends StatefulWidget {
   const TextEditorDialog({
@@ -39,7 +37,7 @@ class TextEditorDialog extends StatefulWidget {
   final Graphic graphic;
   final bool editing;
   final Future<(String, Uint8List)?> Function() pickFont;
-  final SavedFontLibrary? savedFonts;
+  final SavedFontStore? savedFonts;
   @override
   State<TextEditorDialog> createState() => _TextEditorDialogState();
 }
@@ -54,7 +52,7 @@ class _TextEditorDialogState extends State<TextEditorDialog> {
   late final size = TextEditingController(
     text: widget.graphic.fontSize.toString(),
   );
-  late final fontSession = TextFontCubit(library: widget.savedFonts);
+  late final fontSession = createFontPicker(library: widget.savedFonts);
   List<(String, String)> get fonts => fontSession.state.fonts;
   List<SavedFont> get savedFonts => fontSession.state.saved;
   bool get importing => fontSession.state.busy;
@@ -140,7 +138,6 @@ class _TextEditorDialogState extends State<TextEditorDialog> {
       bloc: cubit,
       builder: (context, state) {
         final g = state.graphic, colors = Theme.of(context).colorScheme;
-        final preview = state.preview;
         final controls = Column(
           key: _controlsKey,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -191,14 +188,14 @@ class _TextEditorDialogState extends State<TextEditorDialog> {
                     ),
                     items: [
                       for (final entry in [
-                        ('false:false', 'Regular'),
-                        ('true:false', 'Bold'),
-                        ('false:true', 'Italic'),
-                        ('true:true', 'Bold Italic'),
+                        ('false:false', context.l10n.regular),
+                        ('true:false', context.l10n.bold),
+                        ('false:true', context.l10n.italic),
+                        ('true:true', context.l10n.boldItalic),
                       ])
                         DropdownMenuItem(
                           value: entry.$1,
-                          child: AppText(context.localizeMessage(entry.$2)),
+                          child: AppText(entry.$2),
                         ),
                     ],
                     onChanged: g.fontData != null
@@ -254,11 +251,11 @@ class _TextEditorDialogState extends State<TextEditorDialog> {
               runSpacing: 8,
               children: [
                 for (final entry in [
-                  ('underline', 'Underline', g.underline),
-                  ('strike', 'Strikethrough', g.strike),
+                  ('underline', context.l10n.underline, g.underline),
+                  ('strike', context.l10n.strikethrough, g.strike),
                 ])
                   FilterChip(
-                    label: AppText(context.localizeMessage(entry.$2)),
+                    label: AppText(entry.$2),
                     selected: entry.$3,
                     onSelected: (value) {
                       text.apply(entry.$1, value);
@@ -322,64 +319,7 @@ class _TextEditorDialogState extends State<TextEditorDialog> {
               ),
           ],
         );
-        final previewPanel = Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            AppText.title(context.l10n.livePreview),
-            const SizedBox(height: 8),
-            AppText(context.l10n.sameOutlinesUsedOnCanvasExport),
-            const SizedBox(height: 16),
-            Container(
-              height: 220,
-              padding: const EdgeInsets.all(24),
-              decoration: BoxDecoration(
-                color: g.color == 0xffffffff
-                    ? colors.inverseSurface
-                    : Colors.white,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: colors.outline.withValues(alpha: .3)),
-              ),
-              child: Center(
-                child: state.busy
-                    ? const AppProgressIndicator()
-                    : preview != null
-                    ? AppImage.memory(
-                        preview.png,
-                        fit: BoxFit.contain,
-                        gaplessPlayback: false,
-                      )
-                    : AppText(
-                        switch (state.error) {
-                          final String legacyUiMessage =>
-                            context.localizeMessage(legacyUiMessage),
-                          _ => context.l10n.writeTextPreviewIt,
-                        },
-                        style: TextStyle(
-                          color: state.error == null
-                              ? Colors.black54
-                              : colors.error,
-                        ),
-                      ),
-              ),
-            ),
-            if (preview != null) ...[
-              const SizedBox(height: 8),
-              AppText(
-                '${preview.size.width.toStringAsFixed(1)} × ${preview.size.height.toStringAsFixed(1)}',
-                textDirection: TextDirection.ltr,
-                textAlign: TextAlign.center,
-              ),
-              for (final warning in preview.warnings)
-                Padding(
-                  padding: const EdgeInsets.only(top: 12),
-                  child: AppText(
-                    context.localizeMessage(warning),
-                    style: TextStyle(color: colors.error),
-                  ),
-                ),
-            ],
-          ],
-        );
+        final previewPanel = TextPreviewPanel(state: state);
         return AppDialog.alert(
           title: AppText(
             (widget.editing ? context.l10n.editText : context.l10n.addText),

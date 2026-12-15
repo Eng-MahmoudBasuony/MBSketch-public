@@ -7,7 +7,7 @@ import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:mbsketch/features/reference_studio/application/reference_cubit.dart';
+import 'package:mbsketch/features/reference_studio/domain/sessions/reference_cubit.dart';
 import 'package:mbsketch/features/reference_studio/presentation/reference_editor/reference_dialog.dart';
 import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';
 

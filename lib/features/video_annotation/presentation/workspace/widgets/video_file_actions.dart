@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../l10n/app_strings.dart';
-import '../../../application/video_save_cubit.dart';
-import '../../../application/video_workspace_files.dart';
+import '../video_save_cubit.dart';
+import '../video_workspace_files.dart';
 import '../../../../design_system/presentation/buttons/app_icon_button.dart';
 import '../../../../design_system/presentation/feedback/app_progress_indicator.dart';
 

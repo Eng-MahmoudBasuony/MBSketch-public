@@ -6,8 +6,8 @@ import 'dart:isolate';
 import 'package:ffmpeg_kit_flutter_new/ffmpeg_kit.dart';
 import 'package:ffmpeg_kit_flutter_new/return_code.dart';
 
-import '../application/video_audio_mixer.dart';
-import '../application/video_audio_plan.dart';
+import '../domain/audio/video_audio_mixer.dart';
+import '../domain/audio/video_audio_plan.dart';
 
 /// Native bundled FFmpeg does the PCM mixing. Unit/native-export qualification
 /// can use the existing NATIVE_EXPORT_TEST CLI gate; production never needs it.

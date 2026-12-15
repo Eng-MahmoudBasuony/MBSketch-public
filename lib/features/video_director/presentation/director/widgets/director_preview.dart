@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../../core/media/audio_playback.dart';
 import '../../../../../core/rendering/timeline.dart';
-import '../../../../editor/application/editor_cubit.dart';
+import '../../../../editor/domain/document/editor_cubit.dart';
 import '../../../../segment_preview/presentation/preview_range/widgets/project_plan_preview.dart';
 import '../../../../design_system/presentation/feedback/app_progress_indicator.dart';
 

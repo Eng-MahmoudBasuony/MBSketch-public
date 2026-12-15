@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/video_annotation/application/video_annotation_edits.dart';
-import 'package:mbsketch/features/video_annotation/application/video_document_cubit.dart';
-import 'package:mbsketch/features/video_annotation/application/video_geometry_draft_cubit.dart';
+import 'package:mbsketch/features/video_annotation/domain/video_annotation_edits.dart';
+import 'package:mbsketch/features/video_annotation/domain/sessions/video_document_cubit.dart';
+import 'package:mbsketch/features/video_annotation/presentation/workspace/video_geometry_draft_cubit.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_annotation_document.dart';
 
 import 'video_ink_plan_test.dart' as fixture;

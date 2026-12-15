@@ -2,10 +2,10 @@ import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
-import 'package:mbsketch/features/video_annotation/application/video_canvas_move_cubit.dart';
-import 'package:mbsketch/features/video_annotation/application/video_document_cubit.dart';
-import 'package:mbsketch/features/video_annotation/application/video_ink_cubit.dart';
-import 'package:mbsketch/features/video_annotation/application/video_playback_cubit.dart';
+import 'package:mbsketch/features/video_annotation/presentation/workspace/video_canvas_move_cubit.dart';
+import 'package:mbsketch/features/video_annotation/domain/sessions/video_document_cubit.dart';
+import 'package:mbsketch/features/video_annotation/presentation/workspace/video_ink_cubit.dart';
+import 'package:mbsketch/features/video_annotation/domain/sessions/video_playback_cubit.dart';
 import 'package:mbsketch/features/video_annotation/domain/video_annotation_document.dart';
 
 import 'video_ink_plan_test.dart' as fixture;

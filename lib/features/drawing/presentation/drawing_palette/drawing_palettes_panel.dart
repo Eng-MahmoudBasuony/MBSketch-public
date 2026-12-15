@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../l10n/app_strings.dart';
 import 'widgets/drawing_color_swatch.dart';
-import '../../application/drawing_palettes_cubit.dart';
+import '../../domain/sessions/drawing_palettes_cubit.dart';
 import '../../../design_system/presentation/buttons/app_button.dart';
 import '../../../design_system/presentation/buttons/app_icon_button.dart';
 import '../../../design_system/presentation/dialogs/app_dialog.dart';

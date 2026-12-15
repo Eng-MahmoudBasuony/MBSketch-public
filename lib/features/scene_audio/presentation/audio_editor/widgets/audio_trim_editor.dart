@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../audio_trim_cubit.dart';
-import '../../../../../core/media/application/waveform_cubit.dart';
+import '../../../../../core/media/waveform_cubit.dart';
 import '../../../../../core/document/domain/project.dart';
 import '../../../../../core/rendering/audio_timeline.dart';
 import '../../../../../core/media/audio_playback.dart';

@@ -9483,6 +9483,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not load app information. Please try again.'**
   String get appInfoLoadFailed;
+
+  /// Pause failed before sending a director request.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not pause audio. Your draft is unchanged. Try again.'**
+  String get directorPauseFailed;
 }
 
 class _AppLocalizationsDelegate

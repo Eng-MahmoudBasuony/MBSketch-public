@@ -11,7 +11,7 @@ import 'package:mbsketch/features/scene_sync/domain/sync_composition.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_document.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_scheduler.dart';
 import 'package:mbsketch/features/scene_sync/data/scene_linker.dart';
-import 'package:mbsketch/features/technical_studio/application/technical_board_composer.dart';
+import 'package:mbsketch/features/technical_studio/domain/composition/technical_board_composer.dart';
 import 'package:mbsketch/features/technical_studio/domain/technical_board.dart';
 import 'package:mbsketch/features/technical_studio/domain/technical_board_geometry.dart';
 

@@ -7,9 +7,9 @@ import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/core/rendering/renderer.dart';
 import 'package:mbsketch/core/rendering/timeline.dart';
-import 'package:mbsketch/features/snapshot/application/scene_snapshot.dart';
-import 'package:mbsketch/features/snapshot/application/snapshot_brand.dart';
-import 'package:mbsketch/features/snapshot/application/snapshot_cubit.dart';
+import 'package:mbsketch/features/snapshot/domain/scene_snapshot.dart';
+import 'package:mbsketch/features/snapshot/domain/snapshot_brand.dart';
+import 'package:mbsketch/features/snapshot/presentation/snapshot/snapshot_cubit.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

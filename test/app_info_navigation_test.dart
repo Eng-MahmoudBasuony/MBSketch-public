@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/app_info/app_info_feature.dart';
-import 'package:mbsketch/features/app_info/presentation/navigation/app_info_navigation.dart';
 import 'package:mbsketch/features/app_info/domain/app_info_snapshot.dart';
 import 'package:mbsketch/features/app_info/presentation/app_info/app_info_page.dart';
+import 'package:mbsketch/features/app_info/presentation/app_info/app_info_route.dart';
+import 'package:mbsketch/features/app_info/presentation/navigation/app_info_navigation.dart';
 import 'package:mbsketch/features/app_info/presentation/release_history/release_history_page.dart';
 import 'package:mbsketch/l10n/app_strings.dart';
 
@@ -51,8 +51,8 @@ void main() {
         return reads == 1 ? first.future : Future.value(info);
       }
 
-      final route = AppInfoFeature.open(origin, load: load);
-      await AppInfoFeature.open(
+      final route = AppInfoRoute.open(origin, load: load);
+      await AppInfoRoute.open(
         origin,
         destination: AppInfoDestination.history,
         load: load,
@@ -66,11 +66,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(AppInfoPage), findsOneWidget);
       Navigator.of(origin).pop();
-      await AppInfoFeature.open(origin, load: load);
+      await AppInfoRoute.open(origin, load: load);
       expect(observer.pushes, 1);
       await tester.pumpAndSettle();
       await route;
-      final reopened = AppInfoFeature.open(
+      final reopened = AppInfoRoute.open(
         origin,
         destination: AppInfoDestination.history,
         load: load,
@@ -105,7 +105,7 @@ void main() {
           ),
         ),
       );
-      final route = AppInfoFeature.open(
+      final route = AppInfoRoute.open(
         origin,
         load: () async {
           reads++;
@@ -157,7 +157,7 @@ void main() {
     );
     await tester.pumpWidget(const SizedBox());
     var reads = 0;
-    await AppInfoFeature.open(
+    await AppInfoRoute.open(
       origin,
       load: () async {
         reads++;
@@ -184,7 +184,7 @@ void main() {
           ),
         ),
       );
-      final route = AppInfoFeature.open(origin, load: () => pending.future);
+      final route = AppInfoRoute.open(origin, load: () => pending.future);
       await tester.pump(const Duration(milliseconds: 400));
       await tester.pumpWidget(const SizedBox());
       await tester.pump();
@@ -221,7 +221,7 @@ void main() {
     );
     final routes = [
       for (final context in contexts)
-        AppInfoFeature.open(
+        AppInfoRoute.open(
           context,
           load: () {
             reads++;

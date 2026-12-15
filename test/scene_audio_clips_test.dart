@@ -5,8 +5,8 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/features/scene_audio/presentation/audio_editor/scene_audio_cubit.dart';
-import 'package:mbsketch/features/editor/application/editor_cubit.dart';
-import 'package:mbsketch/core/media/application/waveform_cubit.dart';
+import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
+import 'package:mbsketch/core/media/waveform_cubit.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/core/rendering/audio_timeline.dart';
 import 'package:mbsketch/core/rendering/timeline.dart';
@@ -45,6 +45,71 @@ class Peaks extends WaveformRepository {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('adjustments from one snapshot preserve trim, gain and placement', () {
+    const backup = AudioClip(name: 'original.wav', data: 'BAUG');
+    const recording = AudioClip(
+      name: 'a.wav',
+      data: 'AQID',
+      beforeLeveling: backup,
+    );
+    final source = Scene(
+      audioClips: [clip('a', start: 1).copyWith(clip: recording)],
+      audioSequential: false,
+    );
+    final editor = Editor(
+      ArtworkStore(),
+      project: DoodleProject(scenes: [source]),
+    );
+    final draft = SceneAudioCubit(editor, Peaks());
+    addTearDown(editor.close);
+    addTearDown(draft.close);
+
+    // Multiple callbacks can use the same snapshot before the next frame.
+    final displayed = draft.state.clips.single;
+    draft.adjustClip(displayed, start: .25);
+    draft.adjustClip(displayed, volume: .5);
+    draft.adjustClip(displayed, placement: 2);
+    draft.adjustClip(displayed, end: 1.75);
+    final updated = draft.state.clips.single;
+    expect(updated.clip.trimStart, .25);
+    expect(updated.clip.trimEnd, 1.75);
+    expect(updated.clip.volume, .5);
+    expect(updated.clip.beforeLeveling, same(backup));
+    expect(updated.start, 2);
+    expect(editor.state.scene, same(source));
+    expect(draft.apply(sceneDuration: 6, extendHold: false), isNull);
+    expect(editor.state.scene.audioClips.single.clip.volume, .5);
+    editor.undo();
+    expect(editor.state.scene, same(source));
+  });
+  test(
+    'adjustments from one snapshot ignore replaced and removed audio',
+    () async {
+      final source = Scene(audioClips: [clip('a')]);
+      final editor = Editor(
+        ArtworkStore(),
+        project: DoodleProject(scenes: [source]),
+      );
+      final draft = SceneAudioCubit(editor, Peaks());
+      addTearDown(editor.close);
+      addTearDown(draft.close);
+
+      final displayed = draft.state.clips.single;
+      await draft.replace(
+        displayed.id,
+        SceneAudioFile('a.wav', () async => Uint8List.fromList([4, 5, 6])),
+      );
+      final replaced = draft.state;
+      expect(replaced.clips.single.clip.data, isNot(displayed.clip.data));
+      draft.adjustClip(displayed, start: .5);
+      expect(draft.state, same(replaced));
+      draft.remove(displayed.id);
+      final removed = draft.state;
+      draft.adjustClip(displayed, volume: .5);
+      expect(draft.state, same(removed));
+      expect(editor.state.scene, same(source));
+    },
+  );
   test(
     'single legacy narration survives adding multiple files in the same draft',
     () async {

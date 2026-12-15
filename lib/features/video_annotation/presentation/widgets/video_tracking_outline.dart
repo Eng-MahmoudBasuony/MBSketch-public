@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
-import '../../application/video_playback_cubit.dart';
+import '../../domain/sessions/video_playback_cubit.dart';
 import '../../domain/tracking_path.dart';
 import '../../domain/video_tracking_target.dart';
 import 'video_playback_repaint.dart';

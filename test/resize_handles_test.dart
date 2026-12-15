@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:mbsketch/features/editor/application/editor_cubit.dart';
+import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
 
 import 'package:flutter_test/flutter_test.dart';

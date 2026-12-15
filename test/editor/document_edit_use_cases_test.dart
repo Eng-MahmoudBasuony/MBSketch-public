@@ -5,10 +5,10 @@ import 'package:mbsketch/core/document/domain/connection_clearance.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/core/rendering/timeline.dart';
-import 'package:mbsketch/features/editor/application/editor_cubit.dart';
-import 'package:mbsketch/features/editor/application/use_cases/commit_document_edit.dart';
-import 'package:mbsketch/features/editor/application/use_cases/prepare_document_edit.dart';
-import 'package:mbsketch/features/editor/application/use_cases/read_editor_context.dart';
+import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
+import 'package:mbsketch/features/editor/domain/use_cases/commit_document_edit.dart';
+import 'package:mbsketch/features/editor/domain/use_cases/prepare_document_edit.dart';
+import 'package:mbsketch/features/editor/domain/use_cases/read_editor_context.dart';
 import 'package:mbsketch/features/editor/domain/editor_context.dart';
 import 'package:mbsketch/features/editor/domain/prepared_document_edit.dart';
 

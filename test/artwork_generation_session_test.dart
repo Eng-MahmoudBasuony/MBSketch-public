@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/core/generation/contracts/reference_image_ai.dart';
 import 'package:mbsketch/core/generation/contracts/studio_ai.dart';
-import 'package:mbsketch/features/reference_studio/application/artwork_generation_session.dart';
+import 'package:mbsketch/features/reference_studio/domain/sessions/artwork_generation_session.dart';
 
 class _Planner extends Fake implements StudioAi {
   int closed = 0;

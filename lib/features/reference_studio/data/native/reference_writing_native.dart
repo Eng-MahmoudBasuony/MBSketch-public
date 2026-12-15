@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 
 import '../../../../core/document/domain/project_json_values.dart';
 import '../../../../core/rendering/paint_writing.dart';
-import '../../application/ports/reference_writing_recognizer.dart';
+import '../../domain/contracts/reference_writing_recognizer.dart';
 
 /// Each converter owns this adapter's requests, never another session's work.
 class NativeReferenceWritingRecognizer implements ReferenceWritingRecognizer {

@@ -7,24 +7,24 @@ import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/editor/application/editor_cubit.dart';
-import 'package:mbsketch/core/media/application/waveform_cubit.dart';
+import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
+import 'package:mbsketch/core/media/waveform_cubit.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/features/design_profiles/domain/design_profile.dart';
 import 'package:mbsketch/features/design_profiles/domain/project_design_profiles.dart';
 import 'package:mbsketch/features/design_profiles/data/default_design_profile.dart';
-import 'package:mbsketch/features/script_studio/application/studio_cubit.dart';
+import 'package:mbsketch/features/script_studio/domain/sessions/studio_cubit.dart';
 import 'package:mbsketch/core/generation/contracts/studio_ai.dart';
 import 'package:mbsketch/core/generation/domain/studio_design.dart';
 import 'package:mbsketch/core/generation/contracts/reference_image_ai.dart';
 import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';
-import 'package:mbsketch/features/video_director/application/director_board_correction.dart';
-import 'package:mbsketch/features/reference_studio/application/reference_production.dart';
+import 'package:mbsketch/features/video_director/domain/production/director_board_correction.dart';
+import 'package:mbsketch/features/reference_studio/domain/reference_production.dart';
 import 'package:mbsketch/features/video_director/presentation/director/director_cubit.dart';
-import 'package:mbsketch/features/video_director/application/director_artwork_revision.dart';
-import 'package:mbsketch/features/video_director/application/director_tools.dart';
-import 'package:mbsketch/features/video_director/application/project_director_tools.dart';
+import 'package:mbsketch/features/video_director/domain/production/director_artwork_revision.dart';
+import 'package:mbsketch/features/video_director/domain/contracts/director_tools.dart';
+import 'package:mbsketch/features/video_director/data/project_director_tools.dart';
 import 'package:mbsketch/features/video_director/domain/director_reference.dart';
 import 'package:mbsketch/features/video_director/domain/director_protocol.dart';
 import 'package:mbsketch/features/video_director/domain/director_session.dart';
@@ -462,6 +462,38 @@ void main() {
     await art.dispose();
     await images.close();
   });
+  for (final useProjectAudio in [false, true]) {
+    final operation = useProjectAudio ? 'replace drawings' : 'create video';
+    test(
+      '$operation skips planning when profile preparation becomes stale',
+      () async {
+        final before = editor.state.project;
+        host.setDesignProfile(preset);
+        if (useProjectAudio) {
+          await host.projectAudio(() => true);
+          await host.attachProjectAudio({'manual'}, () => true);
+        }
+        expect(studio.state.document.profile, isNull);
+        final result = await host.execute(
+          DirectorCommand('', 'create_video', {
+            'script': useProjectAudio ? '' : 'A new vector plan',
+            'brief': '',
+            'artworkMode': 'vector',
+          }),
+          host.captureVersion(),
+          // Invalidate at the profile write boundary without relying on timers.
+          () => studio.state.document.profile == null,
+          (_) {},
+        );
+        expect(studio.state.document.profile, isNotNull);
+        expect(result.data['reason'], 'stale_project');
+        expect(ai.prompts, isEmpty);
+        expect(ai.sets, isEmpty);
+        expect(editor.state.project, same(before));
+        expect(editor.canUndo, isFalse);
+      },
+    );
+  }
   test('clearing a reopened director profile removes the saved vector draft reference context before the next plan', () async {
     // The director and its dedicated Studio draft survive independently.
     // This fresh host has no in-memory record of applying the restored profile.

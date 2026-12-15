@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
-import '../../application/video_playback_cubit.dart';
+import '../../domain/sessions/video_playback_cubit.dart';
 
 /// UI-owned paint invalidation bridge; no document or preparation work runs here.
 class VideoPlaybackRepaint extends ChangeNotifier {

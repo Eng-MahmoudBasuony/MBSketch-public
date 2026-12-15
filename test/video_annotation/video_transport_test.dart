@@ -2,7 +2,7 @@ import '../support/async_test_driver.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/video_annotation/application/video_playback_cubit.dart';
+import 'package:mbsketch/features/video_annotation/domain/sessions/video_playback_cubit.dart';
 import 'package:mbsketch/features/video_annotation/presentation/widgets/video_transport.dart';
 
 import 'video_document_test.dart' as fixture;

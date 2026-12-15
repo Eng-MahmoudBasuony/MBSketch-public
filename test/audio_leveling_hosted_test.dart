@@ -4,9 +4,9 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
-import 'package:mbsketch/features/editor/application/editor_cubit.dart';
-import 'package:mbsketch/core/media/application/waveform_cubit.dart';
-import 'package:mbsketch/features/audio_leveling/application/audio_leveling_cubit.dart';
+import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
+import 'package:mbsketch/core/media/waveform_cubit.dart';
+import 'package:mbsketch/features/audio_leveling/presentation/audio_leveling/audio_leveling_cubit.dart';
 import 'package:mbsketch/features/audio_leveling/data/loudness_engine.dart';
 
 void main() {

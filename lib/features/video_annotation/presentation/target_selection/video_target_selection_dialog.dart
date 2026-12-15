@@ -3,13 +3,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/document/domain/project_json_values.dart' show newId;
 import '../../../../l10n/app_strings.dart';
-import '../../../drawing/application/drawing_cubit.dart';
+import '../../../drawing/domain/sessions/drawing_cubit.dart';
 import '../../../drawing/domain/drawing_stroke.dart';
 import '../../../drawing/presentation/drawing_canvas/drawing_surface.dart';
-import '../../application/video_playback_cubit.dart';
-import '../../application/video_target_draft.dart';
+import '../../domain/sessions/video_playback_cubit.dart';
+import '../../domain/video_target_draft.dart';
 import 'video_target_selection_cubit.dart';
-import '../../application/video_workspace_session.dart';
+import '../workspace/video_workspace_session.dart';
 import '../../domain/tracking_region.dart';
 import '../../domain/video_annotation_document.dart';
 import '../widgets/video_ink_viewport.dart';

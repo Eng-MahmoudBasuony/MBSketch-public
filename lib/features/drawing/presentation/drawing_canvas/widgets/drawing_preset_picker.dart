@@ -4,7 +4,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../../../../l10n/app_strings.dart';
-import '../../../application/drawing_cubit.dart';
+import '../../../domain/sessions/drawing_cubit.dart';
 
 import 'drawing_preset_preview.dart';
 import '../../../domain/drawing_tool_catalog.dart';

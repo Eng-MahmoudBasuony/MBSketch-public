@@ -1548,7 +1548,8 @@ enum AppString {
   arabicLanguage,
   englishLanguage,
   loadingAppInfo,
-  appInfoLoadFailed;
+  appInfoLoadFailed,
+  directorPauseFailed;
 
   String resolve(
     AppLocalizations localizations, [
@@ -4061,6 +4062,7 @@ enum AppString {
     AppString.englishLanguage => localizations.englishLanguage,
     AppString.loadingAppInfo => localizations.loadingAppInfo,
     AppString.appInfoLoadFailed => localizations.appInfoLoadFailed,
+    AppString.directorPauseFailed => localizations.directorPauseFailed,
   };
 }
 

@@ -10,7 +10,7 @@ import 'package:mbsketch/features/startup/data/startup_artwork_assets.dart';
 import 'package:mbsketch/features/startup/presentation/startup/widgets/startup_illustration.dart';
 import 'package:mbsketch/features/startup/presentation/startup/startup_view.dart';
 import 'package:mbsketch/features/design_system/presentation/theme/mbsketch_themes.dart';
-import 'package:mbsketch/features/appearance/application/appearance_cubit.dart';
+import 'package:mbsketch/features/appearance/presentation/appearance/appearance_cubit.dart';
 
 class _NonlinearCaptionScaler extends TextScaler {
   const _NonlinearCaptionScaler();

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../../startup/data/startup_artwork_assets.dart';
-import '../../../../startup/presentation/startup/widgets/startup_illustration.dart';
 import '../../../../design_system/presentation/images/app_image.dart';
+import '../../../../startup/domain/startup_assets.dart';
+import '../../../../startup/presentation/startup/widgets/startup_illustration.dart';
 
 /// Same approved image layers as the opening, without owning its clock/audio.
 class HomeBrand extends StatelessWidget {
@@ -37,16 +37,13 @@ class HomeBrand extends StatelessWidget {
               );
               return Stack(
                 children: [
+                  layer(StartupAssets.logo, StartupIllustrationGeometry.logo),
                   layer(
-                    StartupArtworkAssets.logoAsset,
-                    StartupIllustrationGeometry.logo,
-                  ),
-                  layer(
-                    StartupArtworkAssets.strokeAsset,
+                    StartupAssets.stroke,
                     StartupIllustrationGeometry.stroke,
                   ),
                   layer(
-                    StartupArtworkAssets.pencilAsset,
+                    StartupAssets.pencil,
                     StartupIllustrationGeometry.pencil,
                   ),
                 ],

@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/document/domain/project.dart';
-import '../../application/ports/audio_preview_playback.dart';
+import '../../domain/contracts/audio_preview_playback.dart';
 import 'audio_preview_state.dart';
 
 export 'audio_preview_state.dart';

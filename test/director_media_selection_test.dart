@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/core/media/application/audio_file_reader.dart';
+import 'package:mbsketch/core/media/audio_file_reader.dart';
 import 'package:mbsketch/features/video_director/domain/director_media_selection.dart';
 import 'package:mbsketch/features/video_director/domain/director_reference.dart';
 import 'package:mbsketch/features/video_director/presentation/director/director_cubit.dart';

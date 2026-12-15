@@ -1,4 +1,4 @@
-import 'package:mbsketch/features/video_director/application/use_cases/director_spend_operation.dart';
+import 'package:mbsketch/features/video_director/domain/use_cases/director_spend_operation.dart';
 import 'package:mbsketch/features/video_director/domain/director_spend.dart';
 import 'package:mbsketch/features/video_director/data/director_spend_io.dart';
 
@@ -9,18 +9,18 @@ import 'dart:ui';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/editor/application/editor_cubit.dart';
-import 'package:mbsketch/core/media/application/waveform_cubit.dart';
+import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
+import 'package:mbsketch/core/media/waveform_cubit.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/document/domain/scene_audio_rules.dart';
 import 'package:mbsketch/core/rendering/audio_timeline.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/core/rendering/timeline.dart';
-import 'package:mbsketch/features/reference_studio/application/reference_production.dart';
-import 'package:mbsketch/features/script_studio/application/studio_cubit.dart';
-import 'package:mbsketch/features/video_director/application/project_director_tools.dart';
-import 'package:mbsketch/features/video_director/application/director_story_planner.dart';
-import 'package:mbsketch/features/video_director/application/director_separation_review.dart';
+import 'package:mbsketch/features/reference_studio/domain/reference_production.dart';
+import 'package:mbsketch/features/script_studio/domain/sessions/studio_cubit.dart';
+import 'package:mbsketch/features/video_director/data/project_director_tools.dart';
+import 'package:mbsketch/features/video_director/domain/production/director_story_planner.dart';
+import 'package:mbsketch/features/video_director/domain/reviews/director_separation_review.dart';
 import 'package:mbsketch/features/video_director/domain/director_protocol.dart';
 import 'package:mbsketch/features/video_director/domain/director_reference.dart';
 import 'package:mbsketch/features/video_director/domain/director_storyboard.dart';
@@ -30,7 +30,7 @@ import 'package:mbsketch/features/video_director/data/director_backup_io.dart';
 import 'package:mbsketch/features/video_director/domain/director_project_audio.dart';
 import 'package:mbsketch/features/video_director/domain/director_preparation.dart';
 import 'package:mbsketch/features/video_director/domain/director_example_qualification.dart';
-import 'package:mbsketch/features/video_director/application/director_example_qualification.dart';
+import 'package:mbsketch/features/video_director/domain/reviews/director_example_qualification.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_document.dart';
 
 import 'package:mbsketch/features/technical_studio/domain/technical_board.dart';

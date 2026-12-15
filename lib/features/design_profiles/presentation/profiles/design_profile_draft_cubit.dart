@@ -2,8 +2,9 @@ import 'dart:typed_data';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../app/di/design_profiles_dependencies.dart';
+import '../../domain/contracts/design_reference_decoder.dart';
 import '../../domain/design_profile.dart';
-import '../../data/design_reference_importer.dart';
 
 part 'design_profile_draft_state.dart';
 
@@ -13,9 +14,9 @@ part 'design_profile_draft_state.dart';
 class DesignProfileDraftCubit extends Cubit<DesignProfileDraftState> {
   DesignProfileDraftCubit(
     DesignProfile profile, {
-    this.importer = const DesignReferenceImporter(),
+    this.importer = defaultReferenceDecoder,
   }) : super(DesignProfileDraftState(profile));
-  final DesignReferenceImporter importer;
+  final DesignReferenceDecoder importer;
   int _epoch = 0;
   bool update({String? name, String? direction, String? style}) {
     if (state.busy || isClosed) return false;

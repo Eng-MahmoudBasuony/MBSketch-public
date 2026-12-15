@@ -4,7 +4,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 
 import '../../../../design_system/presentation/images/app_image.dart';
-import '../../../application/processing/reference_cutout.dart';
+import '../../../domain/processing/reference_cutout.dart';
 import '../../../domain/reference_document.dart';
 import 'reference_encoded_image.dart';
 import 'reference_svg_preview.dart';

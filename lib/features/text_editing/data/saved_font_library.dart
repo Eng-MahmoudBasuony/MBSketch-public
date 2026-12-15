@@ -5,34 +5,12 @@ import 'package:crypto/crypto.dart';
 import 'package:glyph_path/glyph_path.dart' as glyph;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../domain/contracts/saved_font_store.dart';
 import 'saved_font_cache.dart';
 
-class SavedFont {
-  const SavedFont({
-    required this.id,
-    required this.name,
-    required this.fileName,
-  });
+export '../domain/contracts/saved_font_store.dart' show SavedFont;
 
-  final String id;
-  final String name;
-  final String fileName;
-
-  Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'fileName': fileName,
-  };
-
-  static SavedFont? fromJson(Object? value) {
-    if (value is! Map) return null;
-    final id = value['id'], name = value['name'], fileName = value['fileName'];
-    if (id is! String || name is! String || fileName is! String) return null;
-    return SavedFont(id: id, name: name, fileName: fileName);
-  }
-}
-
-class SavedFontLibrary {
+class SavedFontLibrary implements SavedFontStore {
   SavedFontLibrary({
     this.preferences,
     this.readBytes = readSavedFont,
@@ -41,7 +19,7 @@ class SavedFontLibrary {
   });
 
   static const _manifestKey = 'mbsketch.saved-fonts.v1';
-  static const maxBytes = 32 * 1024 * 1024;
+  static const maxBytes = SavedFontStore.maxBytes;
 
   final SharedPreferencesAsync? preferences;
   SharedPreferencesAsync get _store => preferences ?? SharedPreferencesAsync();
@@ -49,6 +27,7 @@ class SavedFontLibrary {
   final Future<void> Function(String, Uint8List) writeBytes;
   final Future<void> Function(String) deleteBytes;
 
+  @override
   Future<List<SavedFont>> list() async {
     final raw = await _store.getString(_manifestKey);
     if (raw == null) return [];
@@ -68,6 +47,7 @@ class SavedFontLibrary {
     }
   }
 
+  @override
   Future<SavedFont> save(String fileName, Uint8List bytes) async {
     if (!_isSupportedFont(bytes)) {
       throw const FormatException('Unsupported font file.');
@@ -90,6 +70,7 @@ class SavedFontLibrary {
     return current.where((font) => font.id == id).firstOrNull ?? entry;
   }
 
+  @override
   Future<Uint8List> load(SavedFont font) async {
     final bytes = await readBytes(font.id);
     if (bytes == null || !_isSupportedFont(bytes)) {
@@ -98,6 +79,7 @@ class SavedFontLibrary {
     return bytes;
   }
 
+  @override
   Future<void> remove(SavedFont font) async {
     final remaining = (await list())
         .where((item) => item.id != font.id)

@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/reference_studio/application/reviews/illustration_review.dart';
+import 'package:mbsketch/features/reference_studio/domain/reviews/illustration_review.dart';
 import 'package:mbsketch/features/reference_studio/domain/visual_content_contract.dart';
 
 void main() {

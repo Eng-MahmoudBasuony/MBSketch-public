@@ -2,6 +2,18 @@
   "schemaVersion": 1,
   "contracts": [
     {
+      "id": "timeline-card-refresh",
+      "behavior": "Reusing unchanged overview cards keeps previews, selection, geometry and locale current. Drag cancellation stops scroll and the selected scene remains stable on direct preview.",
+      "tests": [
+        "test/timeline_card_reuse_test.dart",
+        "test/timeline_strip_test.dart",
+        "test/scene_reorder_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [],
+      "manualChecks": ["Change scene selection and language, then preview the first scene. Drag toward each edge and cancel. Check that scrolling stops."]
+    },
+    {
       "id": "independent-reference-connectors",
       "behavior": "New manual reference image candidates reserve independently animated complete subjects and contain no baked explanatory connectors. The same shared separation review, source-ink integrity and native relationship routing used by automatic production prepare ordinary independently timed Graphics. Actual composed content receives a final review. Persist isolated region/conversion/review/relationship checkpoints, preserve native IDs on resume, bound source/region/relationship corrections across restarts, and correct relationships without regenerating source pixels. Legacy boards retain their existing path. Explicit existing-artwork separation extracts source pixels only, uses actual owned-cutout review, and conservatively rejects ambiguous occlusion. A learned connector-ink boundary may separate coloured strokes touching a neutral subject border without transferring that border; every original pixel has exactly one owner. Keep original subject details, layout/rotation, metadata, total timing and unrelated scenes/audio. Apply once through EditorCubit history; cancel and stale/colliding inputs do not mutate the project. Retain every ordered profile reference and explicit connector styling during native relationship inference and final five-dimension visual review; contradictory identity approvals cannot cache a scene. Whole manual boards are reviewed at destination width capped by reference resolution; narrow outputs are not upscaled, and the existing 480px director default is preserved. Explanatory inter-subject connections remain separate; integral UI navigation/action glyphs, link symbols and code operators retain their complete subject and cannot alone trigger source redraw. Review uses original teaching purpose when manual narration is absent.",
       "tests": [
@@ -182,13 +194,14 @@
     },
     {
       "id": "director-operation-request-safety",
-      "behavior": "The actual director composition wraps text, vision/segmentation and image transports in one durable per-operation request ledger. Reserve before dispatch with atomic cross-process locking; failed, cancelled and uncertain attempts remain counted. Reopen, model/account/input changes and caught format errors cannot silently reset the ceiling. Explicit idle limit changes retain reservations and a new operation archives the previous ledger. Successful-path minimum estimates account for classification, illustration preparation/reviews, every visit sync and finish; unknown branches are a range, not a retry or money bound. A four-board/nine-visit illustration classification stops a 20-text operation before an image when its minimum becomes 22. Fresh generated source/region checkpoints are pending, never reviewed approval; exact bound resumes repeat content/integrity and retain existing legacy reviewed preparation as pending source when eligible. Replacement repairs retain the prior reviewed checkpoint until verified; partial replacement artifacts are not currently resumable.",
+      "behavior": "The actual director composition wraps text, vision/segmentation and image transports in one durable per-operation request ledger. Reserve before dispatch with atomic cross-process locking; failed, cancelled and uncertain attempts remain counted. Reopen, model/account/input changes and caught format errors cannot silently reset the ceiling. Explicit idle limit changes retain reservations and a new operation archives the previous ledger. Successful-path minimum estimates account for classification, illustration preparation/reviews, every visit sync and finish; unknown branches are a range, not a retry or money bound. A four-board/nine-visit illustration classification stops a 20-text operation before an image when its minimum becomes 22. Fresh generated source/region checkpoints are pending, never reviewed approval; exact bound resumes repeat content/integrity and retain existing legacy reviewed preparation as pending source when eligible. Replacement repairs retain the prior reviewed checkpoint until verified; partial replacement artifacts are not currently resumable. Stopping while the user message is being saved lets that write finish but skips further source preparation and inference.",
       "tests": [
         "test/director_spend_test.dart",
         "test/director_spend_composition_test.dart",
         "test/director_spend_widget_test.dart",
         "test/director_preparation_test.dart",
         "test/video_director_automatic_test.dart",
+        "test/video_director_turn_policy_test.dart",
         "test/video_director_cubit_test.dart",
         "test/video_director_widget_test.dart",
         "test/reference_production_test.dart",
@@ -515,6 +528,7 @@
         "test/video_annotation/video_tracking_review_dialog_test.dart",
         "test/video_annotation/video_tracking_outline_test.dart",
         "test/video_annotation/video_workspace_import_test.dart",
+        "test/video_annotation/video_import_panel_test.dart",
         "test/video_annotation/tracking_correction_test.dart",
         "test/video_annotation/video_save_cubit_test.dart",
         "test/video_annotation/video_dialog_viewport_test.dart",
@@ -542,7 +556,7 @@
         "test/video_annotation/native_portable_access_test.dart",
         "test/video_annotation/video_drawing_settings_test.dart",
         "test/video_annotation/video_native_commands_test.dart",
-        "test/application_exit_review_test.dart",
+        "test/app_exit_review_test.dart",
         "test/native_command_scope_test.dart",
         "test/video_annotation/video_selection_test.dart",
         "test/video_annotation/video_custom_hand_import_test.dart",
@@ -643,6 +657,9 @@
         "test/video_director_widget_test.dart",
         "test/video_director_repository_test.dart",
         "test/script_studio_test.dart",
+        "test/studio_session_ordering_test.dart",
+        "test/scene_sync_snapshot_retry_test.dart",
+        "test/scene_sync_clip_order_test.dart",
         "test/script_studio_rpc_test.dart",
         "test/scene_sync_policy_test.dart",
         "test/scene_sync_cubit_test.dart",
@@ -656,6 +673,12 @@
         "test/reference_multiple_scenes_test.dart",
         "test/reference_studio_test.dart",
         "test/reference_clear_test.dart",
+        "test/reference_draft_session_test.dart",
+        "test/reference_dialog_session_test.dart",
+        "test/reference_generation_model_test.dart",
+        "test/reference_document_edits_test.dart",
+        "test/reference_cancellation_boundaries_test.dart",
+        "test/reference_compact_arabic_test.dart",
         "test/reference_constraints_test.dart",
         "test/reference_sequence_test.dart",
         "test/reference_joint_board_test.dart",
@@ -1559,8 +1582,9 @@
     },
     {
       "id": "feature-session-ownership",
-      "behavior": "Feature entry points compose owned platform services; rendering and route effects remain presentation. Readiness, parallel loads, duplicate requests, independent failures, failure retry, partial construction and close release all acquired owners and reject stale publication without introducing document/render/history authorities. AppInfo is a finite FutureBuilder load with visible localized loading/failure/retry, no unused Cubit/state, a single public entry and per-Navigator admission until route removal; history reuses its prepared snapshot and late results cannot reopen a closed route.",
+      "behavior": "Per-workflow factories supply services to presentation routes. Scoped owners release acquired resources in reverse order even after partial setup or cancellation errors. Readiness, parallel loads, duplicate requests, independent failures, failure retry, partial construction and close release all acquired owners and reject stale publication without introducing document/render/history authorities. AppInfo is a finite FutureBuilder load with visible localized loading/failure/retry, no unused Cubit/state, a single public entry and per-Navigator admission until route removal; history reuses its prepared snapshot and late results cannot reopen a closed route.",
       "tests": [
+        "test/dependency_scope_test.dart",
         "test/app_info_loading_test.dart",
         "test/app_info_navigation_test.dart",
         "test/app_info_view_lifecycle_test.dart",
@@ -1604,6 +1628,7 @@
         "test/audio_leveling_review_projection_test.dart",
         "test/text_font_owner_test.dart",
         "test/output_preview_owner_test.dart",
+        "test/output_preview_panel_test.dart",
         "test/layer_inspector_projection_test.dart"
       ],
       "fixtures": [],

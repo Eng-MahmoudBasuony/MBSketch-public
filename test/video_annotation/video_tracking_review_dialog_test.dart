@@ -2,9 +2,9 @@ import '../support/async_test_driver.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/video_annotation/application/video_workspace_session.dart';
-import 'package:mbsketch/features/video_annotation/application/video_tracking_review.dart';
-import 'package:mbsketch/features/video_annotation/application/tracking_engine.dart';
+import 'package:mbsketch/features/video_annotation/presentation/workspace/video_workspace_session.dart';
+import 'package:mbsketch/features/video_annotation/domain/tracking/video_tracking_review.dart';
+import 'package:mbsketch/features/video_annotation/domain/contracts/tracking_engine.dart';
 import 'package:mbsketch/features/video_annotation/domain/tracking_path.dart';
 import 'package:mbsketch/features/video_annotation/domain/frame_transform.dart';
 import 'package:mbsketch/features/video_annotation/presentation/tracking_review/video_tracking_review_dialog.dart';

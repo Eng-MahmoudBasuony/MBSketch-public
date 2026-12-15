@@ -3,11 +3,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../l10n/app_strings.dart';
 import '../../../design_system/presentation/fields/numeric_field.dart';
-import '../../application/tracking_session_cubit.dart';
-import '../../application/video_tracking_preview.dart';
-import '../../application/video_tracking_review.dart';
-import '../../application/video_workspace_session.dart';
-import '../../application/video_playback_cubit.dart';
+import '../../domain/tracking/tracking_session_cubit.dart';
+import 'video_tracking_preview.dart';
+import '../../domain/tracking/video_tracking_review.dart';
+import '../workspace/video_workspace_session.dart';
+import '../../domain/sessions/video_playback_cubit.dart';
 import '../../domain/annotation_timing.dart';
 import '../../domain/tracking_region.dart';
 import '../widgets/video_ink_viewport.dart';

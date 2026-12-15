@@ -5,7 +5,7 @@ import 'dart:ui';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
-import 'package:mbsketch/features/reference_studio/application/processing/reference_background.dart';
+import 'package:mbsketch/features/reference_studio/domain/processing/reference_background.dart';
 import 'package:mbsketch/features/reference_studio/data/reference_vectorizer_io.dart';
 
 void main() {

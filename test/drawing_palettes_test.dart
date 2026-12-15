@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/drawing/application/drawing_cubit.dart';
-import 'package:mbsketch/features/drawing/application/drawing_palettes_cubit.dart';
+import 'package:mbsketch/features/drawing/domain/sessions/drawing_cubit.dart';
+import 'package:mbsketch/features/drawing/domain/sessions/drawing_palettes_cubit.dart';
 import 'package:mbsketch/features/drawing/domain/drawing_stroke.dart';
 import 'package:mbsketch/features/drawing/data/drawing_palettes_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';

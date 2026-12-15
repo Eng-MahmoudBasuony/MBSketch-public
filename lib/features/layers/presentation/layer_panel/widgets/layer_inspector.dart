@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../editor/application/editor_cubit.dart';
+import '../../../../editor/domain/document/editor_cubit.dart';
 import '../../../../../core/document/domain/project.dart';
 import '../../../../../core/document/domain/image_element.dart';
 import '../../../../../l10n/app_strings.dart';

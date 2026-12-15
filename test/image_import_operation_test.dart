@@ -3,11 +3,11 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/editor/application/editor_cubit.dart';
-import 'package:mbsketch/features/image_elements/application/use_cases/image_import_operation.dart';
+import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
+import 'package:mbsketch/features/image_elements/domain/use_cases/image_import_operation.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
-import 'package:mbsketch/features/image_elements/application/image_import.dart';
+import 'package:mbsketch/features/image_elements/domain/image_import.dart';
 
 class _ControlledImport extends ImageImport {
   _ControlledImport(super.artworks);

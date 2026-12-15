@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../editor/application/editor_cubit.dart';
+import '../../../editor/domain/document/editor_cubit.dart';
 import '../../../../core/document/domain/project.dart';
 
 /// Cached read model for the inspector, never a second selection/document owner.

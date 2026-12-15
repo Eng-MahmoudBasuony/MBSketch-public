@@ -13,10 +13,10 @@ import 'package:mbsketch/features/scene_sync/domain/sync_link_refinement.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_emphasis.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_clearance.dart';
 import 'package:mbsketch/features/scene_sync/domain/sync_emphasis_options.dart';
-import 'package:mbsketch/features/scene_sync/data/sync_clearance_builder.dart';
+import 'package:mbsketch/features/scene_sync/domain/sync_clearance_builder.dart';
 import 'package:mbsketch/features/scene_sync/data/scene_linker.dart';
 import 'package:mbsketch/features/scene_sync/data/whisper_result.dart';
-import 'package:mbsketch/features/scene_sync/application/sync_draft_preparation.dart';
+import 'package:mbsketch/features/scene_sync/domain/sync_draft_preparation.dart';
 
 SpeechTranscript speech() => SpeechTranscript(
   words: [

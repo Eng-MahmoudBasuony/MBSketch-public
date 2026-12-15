@@ -8,9 +8,9 @@ import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/core/rendering/local_trace_svg.dart';
 import 'package:mbsketch/core/rendering/renderer.dart';
 import 'package:mbsketch/core/rendering/timeline.dart';
-import 'package:mbsketch/features/reference_studio/application/reference_cubit.dart';
-import 'package:mbsketch/features/reference_studio/application/processing/reference_color_trace.dart';
-import 'package:mbsketch/features/reference_studio/application/processing/reference_cutout.dart';
+import 'package:mbsketch/features/reference_studio/domain/sessions/reference_cubit.dart';
+import 'package:mbsketch/features/reference_studio/domain/processing/reference_color_trace.dart';
+import 'package:mbsketch/features/reference_studio/domain/processing/reference_cutout.dart';
 import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';
 import 'package:mbsketch/features/reference_studio/domain/reference_scene_repair.dart';
 

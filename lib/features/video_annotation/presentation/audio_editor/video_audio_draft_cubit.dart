@@ -1,13 +1,13 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/media/application/audio_file_reader.dart';
+import '../../../../core/media/audio_file_reader.dart';
 import '../../../../core/document/domain/project.dart' show AudioClip, newId;
 import '../../../../core/document/domain/scene_audio_rules.dart';
 import '../../../audio_leveling/domain/audio_leveling.dart';
-import '../../application/video_narration_rules.dart';
+import '../../domain/video_narration_rules.dart';
 import '../../domain/video_annotation_document.dart';
-import '../../application/video_audio_edits.dart';
-import '../../application/video_document_cubit.dart';
+import '../../domain/audio/video_audio_edits.dart';
+import '../../domain/sessions/video_document_cubit.dart';
 
 part 'video_audio_draft_state.dart';
 

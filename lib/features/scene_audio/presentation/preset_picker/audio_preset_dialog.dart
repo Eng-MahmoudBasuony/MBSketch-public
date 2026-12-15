@@ -1,17 +1,16 @@
-import '../../scene_audio_feature.dart';
-import 'audio_preview_cubit.dart';
-
-export 'audio_preview_cubit.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../app/di/scene_audio_dependencies.dart';
 import '../../../../l10n/app_strings.dart';
-import '../../../design_system/presentation/settings/settings_widgets.dart';
 import '../../../design_system/presentation/buttons/app_button.dart';
 import '../../../design_system/presentation/buttons/app_icon_button.dart';
 import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
+import '../../../design_system/presentation/settings/settings_widgets.dart';
 import '../../../design_system/presentation/typography/app_text.dart';
+import 'audio_preview_cubit.dart';
+
+export 'audio_preview_cubit.dart';
 
 class AudioPresetDialog extends StatelessWidget {
   const AudioPresetDialog({super.key, this.createPreview = createAudioPreview});

@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../l10n/app_strings.dart';
 import '../../../timeline_view/presentation/timeline/timeline_time_label.dart';
-import '../../application/video_playback_cubit.dart';
+import '../../domain/sessions/video_playback_cubit.dart';
 import 'video_playback_repaint.dart';
 import '../../../design_system/presentation/buttons/app_icon_button.dart';
 import '../../../design_system/presentation/typography/app_text.dart';

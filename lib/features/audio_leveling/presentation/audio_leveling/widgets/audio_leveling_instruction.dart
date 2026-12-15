@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../../../../../l10n/app_strings.dart';
-import '../../../application/audio_leveling_draft_cubit.dart';
+import '../audio_leveling_draft_cubit.dart';
 
 /// Localizes the draft's already-decided next action; no eligibility policy or
 /// document work belongs in the presentation mapping.

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../../../app/lifecycle/application_exit_review.dart';
+import '../../../../app/lifecycle/app_exit_review.dart';
 import '../../../../app/lifecycle/native_command_scope_cubit.dart';
-import '../../../../core/media/application/audio_file_reader.dart';
-import '../../../library/application/library_cubit.dart';
+import '../../../../core/media/audio_file_reader.dart';
+import '../../../library/domain/sessions/library_cubit.dart';
 import '../../../../core/document/domain/project.dart';
 
 bool get nativeVideoWorkspaceSupported => false;

@@ -4,13 +4,12 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mbsketch/features/app_info/presentation/app_info/app_info_page.dart';
 import 'package:mbsketch/features/app_info/domain/app_info_snapshot.dart';
 import 'package:mbsketch/features/app_info/domain/app_version.dart';
 import 'package:mbsketch/features/app_info/domain/release_entry.dart';
-
+import 'package:mbsketch/features/app_info/presentation/app_info/app_info_page.dart';
+import 'package:mbsketch/features/design_system/domain/brand_assets.dart';
 import 'package:mbsketch/features/design_system/presentation/branding/brand_logo.dart';
-import 'package:mbsketch/features/design_system/assets/brand_assets.dart';
 
 void main() {
   final raw = jsonDecode(

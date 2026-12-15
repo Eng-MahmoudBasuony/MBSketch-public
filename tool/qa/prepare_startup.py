@@ -518,7 +518,7 @@ def render_gate(bundle_id, source_commit, nonce, reference_content_size=False, i
     if reference_content_size or intro_diagnostics:
         declarations += "import 'package:flutter/services.dart';\n"
     if intro_diagnostics:
-        declarations += "import 'dart:async';\nimport 'dart:developer' show Timeline;\nimport 'dart:ui' show FrameTiming, FramePhase;\nimport 'features/startup/application/startup_intro_cubit.dart';\nimport 'features/startup/application/startup_cubit.dart';\n"
+        declarations += "import 'dart:async';\nimport 'dart:developer' show Timeline;\nimport 'dart:ui' show FrameTiming, FramePhase;\nimport 'features/startup/presentation/startup/startup_intro_cubit.dart';\nimport 'features/startup/presentation/startup/startup_cubit.dart';\n"
     if reference_content_size: declarations += VIEWPORT_HELPER
     if intro_diagnostics: declarations += DIAGNOSTIC_DART
     return (GATE.replace('@BUNDLE@',json.dumps(bundle_id)).replace('@COMMIT@',json.dumps(source_commit))

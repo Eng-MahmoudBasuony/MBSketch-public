@@ -12,7 +12,7 @@ import 'package:mbsketch/features/reference_studio/data/reference_vectorizer_io.
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/foundation.dart' show listEquals;
-import 'package:mbsketch/features/reference_studio/application/reference_cubit.dart';
+import 'package:mbsketch/features/reference_studio/domain/sessions/reference_cubit.dart';
 import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';
 
 import 'reference_studio_test.dart' as helpers;

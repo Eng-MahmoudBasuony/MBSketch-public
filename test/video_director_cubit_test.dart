@@ -6,7 +6,7 @@ import 'dart:ui' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/core/generation/contracts/studio_ai.dart';
 import 'package:mbsketch/features/video_director/presentation/director/director_cubit.dart';
-import 'package:mbsketch/features/video_director/application/director_tools.dart';
+import 'package:mbsketch/features/video_director/domain/contracts/director_tools.dart';
 import 'package:mbsketch/features/video_director/domain/director_protocol.dart';
 import 'package:mbsketch/features/video_director/domain/director_session.dart';
 import 'package:mbsketch/features/video_director/domain/director_review_budget.dart';
@@ -33,6 +33,17 @@ class Sessions implements DirectorRepository {
   Future<void> write(DirectorSession next) async {
     if (fail) throw StateError('disk');
     session = DirectorSession.fromJson(jsonDecode(jsonEncode(next.toJson())));
+  }
+}
+
+class DelayedSessions extends Sessions {
+  final writing = Completer<void>();
+  final resume = Completer<void>();
+  @override
+  Future<void> write(DirectorSession next) async {
+    if (!writing.isCompleted) writing.complete();
+    await resume.future;
+    await super.write(next);
   }
 }
 
@@ -140,6 +151,37 @@ class VisualAi extends FakeStudioAi implements VisualStudioAi {
 }
 
 void main() {
+  test(
+    'stop during user persistence prevents further source preparation',
+    () async {
+      final sessions = DelayedSessions();
+      final host = SourceMaterialTools();
+      final ai = FakeStudioAi();
+      final director = DirectorCubit(
+        projectId: 'stopped',
+        ai: ai,
+        tools: host,
+        repository: sessions,
+        model: () => 'test',
+        effort: () => '',
+      );
+      addTearDown(() async {
+        if (!sessions.resume.isCompleted) sessions.resume.complete();
+        await director.close();
+        await ai.close();
+      });
+      await director.load();
+      final work = director.send('Make a board');
+      await sessions.writing.future;
+      await director.stop();
+      sessions.resume.complete();
+      await work;
+      expect(sessions.session!.promptMessages.last.text, 'Make a board');
+      expect(host.material, isEmpty);
+      expect(ai.prompts, isEmpty);
+      expect(director.state.busy, isFalse);
+    },
+  );
   test('failed automatic production retains its cause and ends without another model turn', () async {
     final ai = FakeStudioAi()..answers.add(answer('finish'));
     final host = FailedAutomaticTools();
