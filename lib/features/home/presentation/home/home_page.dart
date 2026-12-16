@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/document/domain/project.dart';
 import '../../../../l10n/app_strings.dart';
+import '../../../design_system/presentation/layout/touch_target_scope.dart';
 import '../../../design_system/presentation/buttons/app_button.dart';
 import '../../../design_system/presentation/images/app_image.dart';
 import '../../../design_system/presentation/typography/app_text.dart';
@@ -229,30 +230,32 @@ class ProjectStartActions extends StatelessWidget {
   final VoidCallback? onVideo;
   final bool videoEnabled;
   @override
-  Widget build(BuildContext context) => Wrap(
-    alignment: WrapAlignment.center,
-    spacing: 16,
-    runSpacing: 12,
-    children: [
-      AppButton.elevatedIcon(
-        onPressed: onNew,
-        icon: const Icon(Icons.add),
-        style: ElevatedButton.styleFrom(minimumSize: const Size(180, 48)),
-        label: AppText(context.l10n.newProject),
-      ),
-      AppButton.secondaryIcon(
-        onPressed: onOpen,
-        icon: const Icon(Icons.folder_open),
-        style: OutlinedButton.styleFrom(minimumSize: const Size(180, 48)),
-        label: AppText(context.l10n.openProject),
-      ),
-      if (onVideo != null)
-        AppButton.secondaryIcon(
-          onPressed: videoEnabled ? onVideo : null,
-          icon: const Icon(Icons.video_library_outlined),
-          label: AppText(context.l10n.videoAnnotation),
+  Widget build(BuildContext context) => TouchTargetScope(
+    child: Wrap(
+      alignment: WrapAlignment.center,
+      spacing: 16,
+      runSpacing: 12,
+      children: [
+        AppButton.elevatedIcon(
+          onPressed: onNew,
+          icon: const Icon(Icons.add),
+          style: ElevatedButton.styleFrom(minimumSize: const Size(180, 48)),
+          label: AppText(context.l10n.newProject),
         ),
-    ],
+        AppButton.secondaryIcon(
+          onPressed: onOpen,
+          icon: const Icon(Icons.folder_open),
+          style: OutlinedButton.styleFrom(minimumSize: const Size(180, 48)),
+          label: AppText(context.l10n.openProject),
+        ),
+        if (onVideo != null)
+          AppButton.secondaryIcon(
+            onPressed: videoEnabled ? onVideo : null,
+            icon: const Icon(Icons.video_library_outlined),
+            label: AppText(context.l10n.videoAnnotation),
+          ),
+      ],
+    ),
   );
 }
 
@@ -297,9 +300,11 @@ class RecoveryBanner extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 12),
-          AppButton.secondary(
-            onPressed: onRecover,
-            child: AppText(context.l10n.restore),
+          TouchTargetScope(
+            child: AppButton.secondary(
+              onPressed: onRecover,
+              child: AppText(context.l10n.restore),
+            ),
           ),
         ],
       ),

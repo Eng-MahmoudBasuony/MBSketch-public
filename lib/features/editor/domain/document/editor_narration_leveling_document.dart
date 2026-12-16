@@ -1,7 +1,7 @@
-import '../../../core/document/domain/project.dart';
-import '../../editor/domain/document/editor_cubit.dart';
-import 'audio_leveling.dart';
-import 'narration_leveling_document.dart';
+import '../../../../core/document/domain/project.dart';
+import '../../../audio_leveling/domain/audio_leveling.dart';
+import '../../../audio_leveling/domain/narration_leveling_document.dart';
+import 'editor_cubit.dart';
 
 class EditorNarrationLevelingDocument implements NarrationLevelingDocument {
   EditorNarrationLevelingDocument(this.editor)

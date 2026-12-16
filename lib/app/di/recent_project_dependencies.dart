@@ -3,12 +3,12 @@ import '../../features/project_files/data/project_file.dart';
 import '../../features/project_files/data/project_preview_revision.dart';
 import '../../features/project_files/data/project_store.dart';
 
-/// Each preview opens its own store so it cannot replace the editor's save path.
+/// Preview only consumes the document, never its save destination.
 final class RecentProjectFiles {
   const RecentProjectFiles();
 
-  Future<DoodleProject> preview(DoodleProject project) =>
-      ProjectStore().openRecent(project);
+  Future<DoodleProject> preview(DoodleProject project) async =>
+      (await ProjectStore().openRecent(project)).project;
 
   Future<String> revision(String? path) => projectPreviewRevision(path);
 

@@ -1,8 +1,7 @@
 import 'dart:convert';
 import 'dart:math' as math;
-import 'dart:ui' show Path;
-
-import 'package:flutter/services.dart';
+import 'dart:typed_data';
+import 'dart:ui' show Path, Size, Offset, Rect, TextDirection;
 
 import '../../../../core/document/domain/code_text.dart';
 import '../../../../core/document/domain/project.dart';
@@ -54,15 +53,26 @@ class TechnicalFontFailure implements Exception {
 /// Borrows the shared renderer; owns font-byte preparation only. It creates an
 /// uncommitted ordinary Scene. Reference/Editor Cubits retain approval/history.
 class TechnicalBoardComposer {
-  TechnicalBoardComposer(this.art);
+  TechnicalBoardComposer(this.art, {this.readFont = bundledFontBytes});
   final ArtworkStore art;
+  final Future<Uint8List> Function(String) readFont;
   Future<(String, String)>? _fonts;
-  Future<(String, String)> _loadFonts() => _fonts ??= () async {
-    Future<String> load(String name) async => base64Encode(
-      (await rootBundle.load('assets/fonts/$name.ttf')).buffer.asUint8List(),
-    );
-    return (await load('JetBrainsMono-Regular'), await load('Kalam-Bold'));
-  }();
+
+  Future<(String, String)> _loadFonts() async {
+    final pending = _fonts ??= _readFonts();
+    try {
+      return await pending;
+    } catch (_) {
+      if (identical(_fonts, pending)) _fonts = null;
+      rethrow;
+    }
+  }
+
+  Future<(String, String)> _readFonts() async {
+    final code = await readFont('assets/fonts/JetBrainsMono-Regular.ttf');
+    final labels = await readFont('assets/fonts/Kalam-Bold.ttf');
+    return (base64Encode(code), base64Encode(labels));
+  }
 
   Future<Scene> compose(
     TechnicalBoard board,

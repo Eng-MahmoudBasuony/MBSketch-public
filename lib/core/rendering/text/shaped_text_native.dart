@@ -4,15 +4,13 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:ffi/ffi.dart';
-import 'package:flutter/painting.dart';
 import 'package:flutter/services.dart';
 import 'package:harfbuzz_ffi/harfbuzz_ffi_bindings.dart' as hb;
 
 import '../../document/domain/project.dart';
 import 'text_direction.dart';
 import 'language_fonts.dart';
-
-part 'visual_segments.dart';
+import 'visual_segments.dart';
 
 /// Native shaping and outlines share the exact font bytes. Flutter's paragraph
 /// engine resolves visual bidi runs; HarfBuzz supplies GSUB/GPOS and paths.
@@ -169,7 +167,7 @@ Future<(ui.Path, List<String>)?> shapeArabicText(
         baseline += g.fontSize * 1.6;
         continue;
       }
-      final segments = _visualSegments(g, text, offset, styles, hasColoredRuns);
+      final segments = visualSegments(g, text, offset, styles, hasColoredRuns);
       final logicalPaths = <(int, ui.Path, int)>[];
       final input = calloc<Uint16>(text.length)
         ..asTypedList(text.length).setAll(0, text.codeUnits);

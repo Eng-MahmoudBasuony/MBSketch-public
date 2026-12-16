@@ -5,6 +5,7 @@ import 'scene_audio_cubit.dart';
 import '../../../editor/domain/document/editor_cubit.dart';
 import '../../../../core/media/waveform_cubit.dart';
 import '../../../../core/document/domain/project.dart';
+import '../../../../core/platform/audio_picker.dart';
 import '../../../../core/platform/file_picker_memory.dart';
 import '../../../../l10n/app_strings.dart';
 import '../../../design_system/presentation/fields/numeric_field.dart';
@@ -100,15 +101,7 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
 
   Future<void> add() async {
     try {
-      final files = await widget.picker.pickFiles(
-        PickerLocation.audio,
-        extensions: ['mp3', 'wav', 'm4a', 'aac', 'ogg'],
-      );
-      if (!mounted) return;
-      final sources = <SceneAudioFile>[
-        for (final f in files)
-          SceneAudioFile(f.name, f.readAsBytes, size: await f.length()),
-      ];
+      final sources = await widget.picker.pickAudioFiles();
       if (!mounted) return;
       await widget.cubit.add(sources);
       if (mounted && selected == null) {
@@ -121,17 +114,9 @@ class _SceneAudioDialogState extends State<_SceneAudioDialog> {
 
   Future<void> replace(SceneAudioClip clip) async {
     try {
-      final file = await widget.picker.pickFile(
-        PickerLocation.audio,
-        extensions: ['mp3', 'wav', 'm4a', 'aac', 'ogg'],
-      );
-      if (!mounted || file == null) return;
-      final size = await file.length();
-      if (!mounted) return;
-      await widget.cubit.replace(
-        clip.id,
-        SceneAudioFile(file.name, file.readAsBytes, size: size),
-      );
+      final source = await widget.picker.pickAudioFile();
+      if (!mounted || source == null) return;
+      await widget.cubit.replace(clip.id, source);
       if (mounted) setState(() => selected = clip.id);
     } catch (_) {
       if (mounted) setState(() => applyError = 'Unable to import audio.');

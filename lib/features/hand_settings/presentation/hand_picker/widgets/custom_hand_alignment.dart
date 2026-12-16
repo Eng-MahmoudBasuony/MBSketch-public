@@ -78,7 +78,7 @@ class _CustomHandAlignmentState extends State<CustomHandAlignment> {
                   builder: (context, bounds) => Semantics(
                     label: context.l10n.penTipAlignment,
                     child: GestureDetector(
-                      onTapDown: (details) => widget.onChanged(
+                      onTapUp: (details) => widget.onChanged(
                         CustomHandPlacement(
                           tipX: (details.localPosition.dx / bounds.maxWidth)
                               .clamp(0, 1),
@@ -162,12 +162,24 @@ class _CustomHandAlignmentState extends State<CustomHandAlignment> {
         Align(
           alignment: AlignmentDirectional.centerEnd,
           child: AppButton.text(
-            onPressed: () => widget.onChanged(CustomHandPlacement.legacy),
+            onPressed: resetAlignment,
             child: AppText(context.l10n.resetHandAlignment),
           ),
         ),
       ],
     );
+  }
+
+  int _resetVersion = 0;
+
+  void resetAlignment() {
+    // Reset even when a rejected draft left the numeric model unchanged.
+    setState(() {
+      _resetVersion++;
+      invalidFields.clear();
+    });
+    widget.onValidityChanged?.call(true);
+    widget.onChanged(CustomHandPlacement.legacy);
   }
 
   Widget coordinateField(
@@ -176,6 +188,7 @@ class _CustomHandAlignmentState extends State<CustomHandAlignment> {
     double number,
     int axis,
   ) => NumericField(
+    key: ValueKey((axis, _resetVersion)),
     label: label,
     value: number,
     validator: (text) {

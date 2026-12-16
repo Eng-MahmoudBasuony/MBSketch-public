@@ -22,6 +22,7 @@ Future<(String, String)?> pickAppTextFont(
         savedFonts: fonts.state.saved,
         includeAutomatic: true,
         removeSavedFont: fonts.remove,
+        refreshFailed: fonts.state.refreshFailed,
       ),
     );
     if (selection == null || !context.mounted) return null;

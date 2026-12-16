@@ -53,6 +53,23 @@ class View { final text = "export 'another.dart';"; }
         })
         self.assertEqual(len(report["errors"]), 4)
 
+    def test_rejects_mutual_domain_dependencies_across_distinct_files(self):
+        files = {
+            "lib/features/editor/domain/session.dart":
+                "import 'package:mbsketch/features/audio/domain/model.dart';",
+            "lib/features/audio/domain/model.dart": "class Audio {}",
+            "lib/features/editor/domain/result.dart": "class Result {}",
+        }
+        self.assertEqual(self.run_tree(files)["errors"], [])
+        files["lib/features/audio/domain/adapter.dart"] = (
+            "import '../../editor/domain/result.dart';"
+        )
+        errors = self.run_tree(files)["errors"]
+        self.assertEqual(len(errors), 1)
+        self.assertIn("Mutual feature domain dependencies", errors[0])
+        self.assertIn("adapter.dart", errors[0])
+        self.assertIn("session.dart", errors[0])
+
     def test_rejects_retired_layer_in_features_and_shared_media(self):
         for owner in ("lib/features/editor", "lib/core/media"):
             with self.subTest(owner=owner):

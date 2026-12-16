@@ -4,6 +4,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 
 import '../../../core/document/domain/library_repository.dart';
+import '../domain/opened_project.dart';
 import 'linked_asset.dart';
 import 'project_decode.dart';
 import 'project_file.dart';
@@ -49,7 +50,6 @@ class ProjectStore implements LibraryRepository, PagedLibraryRepository {
     return result;
   }
 
-  List<String> importWarnings = const [];
   final SharedPreferencesAsync prefs = SharedPreferencesAsync();
   Future<void> autosave(DoodleProject project) =>
       prefs.setString('opendoodler.recovery', project.encode());
@@ -63,8 +63,6 @@ class ProjectStore implements LibraryRepository, PagedLibraryRepository {
             debugLabel: 'startup-recovery',
           );
   }
-
-  String? openedPath, openedContents;
 
   static const _recentLimit = 8;
   ({String text, List<DoodleProject> projects})? _recentSnapshot;
@@ -174,7 +172,9 @@ class ProjectStore implements LibraryRepository, PagedLibraryRepository {
     return List.of(projects);
   }
 
-  Future<DoodleProject?> open({
+  /// Editors defer recent-file writes until the current session accepts the result.
+  Future<OpenedProject?> open({
+    bool rememberOnOpen = true,
     String? knownContents,
     DoodleProject? shareMediaFrom,
   }) async {
@@ -192,32 +192,32 @@ class ProjectStore implements LibraryRepository, PagedLibraryRepository {
       (path) => readLinkedAsset(path, files.path),
       shareMediaFrom: shareMediaFrom,
     );
-    openedPath =
+    final openedPath =
         !kIsWeb &&
             result.warnings.isEmpty &&
             (files.path?.toLowerCase().endsWith('.mbsketch') ?? false)
         ? files.path
         : null;
-    openedContents = contents;
-    importWarnings = result.warnings;
-    if (openedPath != null) {
+    if (rememberOnOpen && openedPath != null) {
       try {
         await remember(result.project, path: openedPath);
       } catch (_) {}
     }
-    return result.project;
+    return OpenedProject(
+      result.project,
+      path: openedPath,
+      contents: contents,
+      warnings: result.warnings,
+    );
   }
 
-  Future<DoodleProject> openRecent(
+  Future<OpenedProject> openRecent(
     DoodleProject cached, {
     String? knownContents,
     DoodleProject? shareMediaFrom,
   }) async {
-    openedPath = null;
-    openedContents = null;
-    importWarnings = const [];
     final path = await prefs.getString('mbsketch.project.path.${cached.id}');
-    if (path == null || kIsWeb) return cached;
+    if (path == null || kIsWeb) return OpenedProject(cached);
     try {
       final contents = _shareContents(
         await readProjectFile(path),
@@ -231,15 +231,19 @@ class ProjectStore implements LibraryRepository, PagedLibraryRepository {
       if (result.project.id != cached.id) {
         throw const FormatException('Different project');
       }
-      openedPath = result.warnings.isEmpty ? path : null;
-      openedContents = contents;
-      importWarnings = result.warnings;
-      return result.project;
+      return OpenedProject(
+        result.project,
+        path: result.warnings.isEmpty ? path : null,
+        contents: contents,
+        warnings: result.warnings,
+      );
     } catch (_) {
-      importWarnings = const [
-        'Opened the cached copy. Use Open Project to reconnect the original file, or save a new copy.',
-      ];
-      return cached;
+      return OpenedProject(
+        cached,
+        warnings: const [
+          'Opened the cached copy. Use Open Project to reconnect the original file, or save a new copy.',
+        ],
+      );
     }
   }
 

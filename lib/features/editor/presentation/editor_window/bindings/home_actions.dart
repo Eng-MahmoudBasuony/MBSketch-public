@@ -44,29 +44,10 @@ final class HomeActions {
     previewRevision: (p) =>
         _files.revision(_window.recentProjects.state.paths[p.id]),
     recovery: _window.recovery,
-    onRecover: () {
-      _window.projectSave.attach();
-      _window.editor.load(_window.recovery!);
-      _window.updateView(() => _window.launched = true);
-    },
+    onRecover: () => homeOperation(_projects.recoverProject),
     canReveal: _files.canReveal,
     onReveal: _files.reveal,
-    onOpenRecent: (p) => homeOperation(() async {
-      final project = await _window.store.openRecent(
-        p,
-        knownContents: _window.projectSave.state.contents,
-        shareMediaFrom: _window.editor.state.project,
-      );
-      if (!_window.mounted) return;
-      _window.projectSave.attach(
-        path: _window.store.openedPath,
-        contents: _window.store.openedContents,
-      );
-      _window.editor.load(project);
-      _window.updateView(() => _window.launched = true);
-      if (_window.store.importWarnings.isNotEmpty) {
-        _window.message(_window.store.importWarnings.join('\n'));
-      }
-    }),
+    onOpenRecent: (project) =>
+        homeOperation(() => _projects.openRecent(project)),
   );
 }

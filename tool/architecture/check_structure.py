@@ -97,6 +97,7 @@ def check(root):
     if not files:
         errors.append("No Dart source files found under lib")
     edges = 0
+    domain_edges = {}
     for file in files:
         relative = file.relative_to(root)
         layer = feature_layer(relative)
@@ -125,6 +126,10 @@ def check(root):
             if relative.parts[:2] == ("lib", "core") and dependency.parts[1] in {"features", "app"}:
                 errors.append(f"Core depends on a feature: {relative} -> {dependency}")
             target_layer = feature_layer(dependency)
+            if layer == target_layer == "domain":
+                owner, other = relative.parts[2], dependency.parts[2]
+                if owner != other:
+                    domain_edges.setdefault((owner, other), (relative, dependency))
             if layer in {"domain", "data"} and dependency.parts[:3] == ("lib", "app", "di"):
                 errors.append(f"Dependency wiring belongs outside {layer}: {relative} -> {dependency}")
             if layer == "presentation" and target_layer == "data":
@@ -134,6 +139,14 @@ def check(root):
                 errors.append(f"Non-UI owner depends on presentation: {relative} -> {dependency}")
             if layer == "domain" and target_layer == "data":
                 errors.append(f"Domain depends on implementation: {relative} -> {dependency}")
+    # The reverse direction may be in different files, even without a Dart cycle.
+    for (owner, other), (source, target) in domain_edges.items():
+        reverse = domain_edges.get((other, owner))
+        if owner < other and reverse:
+            errors.append(
+                f"Mutual feature domain dependencies: {source} -> {target} "
+                f"and {reverse[0]} -> {reverse[1]}"
+            )
     return {"files": len(files), "edges": edges, "errors": errors}
 
 

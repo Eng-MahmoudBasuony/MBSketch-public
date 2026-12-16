@@ -2,6 +2,87 @@
   "schemaVersion": 1,
   "contracts": [
     {
+      "id": "project-open-isolation",
+      "behavior": "Each open owns its own destination, contents and warnings, including a cached fallback.",
+      "tests": [
+        "test/project_store_file_test.dart",
+        "test/project_recent_file_test.dart",
+        "test/recent_metadata_ordering_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [],
+      "manualChecks": [
+        "Open two documents in quick succession and verify the active save target."
+      ]
+    },
+    {
+      "id": "calibration-gesture-reset",
+      "behavior": "Tap calibration ignores scrolling and reset clears invalid drafts in either direction.",
+      "tests": [
+        "test/custom_hand_alignment_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [],
+      "manualChecks": [
+        "Scroll across the calibration image and reset invalid coordinates."
+      ]
+    },
+    {
+      "id": "font-read-recovery",
+      "behavior": "Catalog failures preserve the last good snapshot and failed technical font loads can be retried.",
+      "tests": [
+        "test/text_font_owner_test.dart",
+        "test/technical_board_production_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [],
+      "manualChecks": [
+        "Retry after a transient font read failure."
+      ]
+    },
+    {
+      "id": "shared-text-audio-boundaries",
+      "behavior": "Shared visual segmentation preserves styled text and the audio picker defers payload reads.",
+      "tests": [
+        "test/visual_segments_test.dart",
+        "test/audio_picker_test.dart",
+        "test/web_arabic_shaping_backend_test.dart",
+        "test/arabic_shaping_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [],
+      "manualChecks": [
+        "Compare mixed-script rendering across desktop and web and replace scene audio."
+      ]
+    },
+    {
+      "id": "editor-workflow-boundaries",
+      "behavior": "Editor-backed adapters preserve sync, preview and leveling behavior.",
+      "tests": [
+        "test/preview_start_operation_test.dart",
+        "test/scene_sync_cubit_test.dart",
+        "test/audio_leveling_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [],
+      "manualChecks": [
+        "Edit a scene during preview preparation and confirm stale work is ignored."
+      ]
+    },
+    {
+      "id": "mobile-editor-scaled-controls",
+      "behavior": "Narrow bilingual editors keep tracks visible, playback reachable and zoom controls accessible by scrolling as text grows.",
+      "tests": [
+        "test/mobile_timeline_layout_test.dart",
+        "test/editor_playback_controls_test.dart",
+        "test/drawing_preset_picker_test.dart",
+        "test/app_header_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [],
+      "manualChecks": ["Create an Arabic project and check its editable default name. Draw a rectangle and play at 360x640 with 130% text. Compare with 100%, scroll to zoom and inspect menu touch targets."]
+    },
+    {
       "id": "timeline-card-refresh",
       "behavior": "Reusing unchanged overview cards keeps previews, selection, geometry and locale current. Drag cancellation stops scroll and the selected scene remains stable on direct preview.",
       "tests": [

@@ -19,6 +19,7 @@ import '../../../../core/rendering/timeline.dart';
 import '../../../../l10n/app_strings.dart';
 import '../../../camera_workspace/presentation/camera_editor/camera_draft_cubit.dart';
 import '../../../design_system/presentation/buttons/app_icon_button.dart';
+import '../../../design_system/presentation/layout/touch_target_scope.dart';
 import '../../../design_system/presentation/feedback/app_feedback.dart';
 import '../../../drawing/domain/sessions/drawing_cubit.dart';
 import '../../../drawing_order/presentation/order_editor/drawing_order_cubit.dart';
@@ -27,12 +28,12 @@ import '../../../layers/presentation/layer_panel/layer_reveal_intent.dart';
 import '../../../library/domain/sessions/library_cubit.dart';
 import '../../../project_files/domain/recovery_save_debounce.dart';
 import '../../../project_files/presentation/project_save/project_save_cubit.dart';
-import '../../../segment_preview/domain/use_cases/preview_start_operation.dart';
 import '../../../snapshot/presentation/snapshot/snapshot_cubit.dart';
 import '../../../startup/presentation/startup/startup_cubit.dart';
 import '../../../startup/presentation/startup/startup_intro_cubit.dart';
 import '../../../timeline_view/domain/sessions/playback_scope_cubit.dart';
 import '../../domain/document/editor_cubit.dart';
+import '../../domain/use_cases/preview_start_operation.dart';
 import 'controllers/board_gesture_controller.dart';
 import 'controllers/camera_preview_clock.dart';
 import 'controllers/preview_playback_clock.dart';
@@ -189,7 +190,15 @@ abstract class EditorSession extends State<EditorWindow>
         tooltip: localizeMessage(tooltip),
         icon: Icon(data, size: 19),
         onPressed: action,
-        constraints: const BoxConstraints(minWidth: 30, minHeight: 30),
+        visualDensity: TouchTargetScope.applies(context)
+            ? VisualDensity.standard
+            : null,
+        constraints: TouchTargetScope.applies(context)
+            ? const BoxConstraints.tightFor(
+                width: kMinInteractiveDimension,
+                height: kMinInteractiveDimension,
+              )
+            : const BoxConstraints(minWidth: 30, minHeight: 30),
         padding: const EdgeInsets.all(5),
       );
 }

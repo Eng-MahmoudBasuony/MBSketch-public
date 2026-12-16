@@ -18,9 +18,11 @@ class DrawingPresetPicker extends StatefulWidget {
     super.key,
     required this.cubit,
     required this.state,
+    this.compact = false,
   });
   final DrawingCubit cubit;
   final DrawingState state;
+  final bool compact;
   @override
   State<DrawingPresetPicker> createState() => _DrawingPresetPickerState();
 }
@@ -42,11 +44,12 @@ class _DrawingPresetPickerState extends State<DrawingPresetPicker> {
     final colors = Theme.of(context).colorScheme;
     final selected = DrawingToolCatalog.preset(state.tool);
     final screen = MediaQuery.sizeOf(context);
+    final anchorWidth = widget.compact ? kMinInteractiveDimension : 112.0;
     final width = math.min(580.0, math.max(240.0, screen.width - 32));
     final height = math.min(390.0, math.max(180.0, screen.height - 100));
     return MenuAnchor(
       consumeOutsideTap: true,
-      alignmentOffset: Offset(-(width - 112) / 2, 8),
+      alignmentOffset: Offset(-(width - anchorWidth) / 2, 8),
       onOpen: () => cubit.setPickerOpen(true),
       onClose: () => cubit.setPickerOpen(false),
       style: MenuStyle(
@@ -76,7 +79,9 @@ class _DrawingPresetPickerState extends State<DrawingPresetPicker> {
         ),
       ],
       builder: (context, controller, _) => Tooltip(
-        message: context.l10n.doodlePresets,
+        message: widget.compact
+            ? context.l10n.shapes
+            : context.l10n.doodlePresets,
         child: AppButton.text(
           key: const ValueKey('drawing-presets-button'),
           style: TextButton.styleFrom(
@@ -86,8 +91,12 @@ class _DrawingPresetPickerState extends State<DrawingPresetPicker> {
             foregroundColor: selected == null
                 ? colors.onSurface
                 : colors.onPrimaryContainer,
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            minimumSize: const Size(112, 40),
+            padding: EdgeInsets.symmetric(horizontal: widget.compact ? 2 : 10),
+            minimumSize: Size(
+              anchorWidth,
+              widget.compact ? kMinInteractiveDimension : 40,
+            ),
+            visualDensity: widget.compact ? VisualDensity.standard : null,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(9),
             ),
@@ -98,19 +107,28 @@ class _DrawingPresetPickerState extends State<DrawingPresetPicker> {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (selected == null)
-                const Icon(Icons.draw_outlined, size: 20)
+                Icon(
+                  Icons.draw_outlined,
+                  size: 20,
+                  semanticLabel: widget.compact ? context.l10n.shapes : null,
+                )
               else
                 SizedBox(
                   width: 26,
                   height: 24,
-                  child: DrawingPresetPreview(
-                    tool: state.tool,
-                    color: colors.onPrimaryContainer,
+                  child: Semantics(
+                    label: widget.compact ? context.l10n.shapes : null,
+                    child: DrawingPresetPreview(
+                      tool: state.tool,
+                      color: colors.onPrimaryContainer,
+                    ),
                   ),
                 ),
-              const SizedBox(width: 6),
-              AppText(context.l10n.shapes),
-              const SizedBox(width: 4),
+              if (!widget.compact) ...[
+                const SizedBox(width: 6),
+                AppText(context.l10n.shapes),
+                const SizedBox(width: 4),
+              ],
               const Icon(Icons.expand_more, size: 16),
             ],
           ),

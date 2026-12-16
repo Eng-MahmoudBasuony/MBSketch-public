@@ -5,7 +5,7 @@ import 'package:mbsketch/core/media/audio_file_reader.dart';
 import 'package:mbsketch/core/media/waveform_cubit.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/features/audio_leveling/presentation/audio_leveling/audio_leveling_draft_cubit.dart';
-import 'package:mbsketch/features/audio_leveling/domain/editor_narration_leveling_document.dart';
+import 'package:mbsketch/features/editor/domain/document/editor_narration_leveling_document.dart';
 import 'package:mbsketch/features/audio_leveling/domain/narration_leveling_document.dart';
 import 'package:mbsketch/features/audio_leveling/domain/audio_leveling.dart';
 import 'package:mbsketch/features/video_annotation/presentation/audio_editor/video_audio_draft_cubit.dart';

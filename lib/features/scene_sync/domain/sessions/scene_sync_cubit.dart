@@ -7,7 +7,7 @@ import '../../../../core/document/domain/project.dart';
 import '../../../../core/document/domain/scene_audio_rules.dart';
 import '../../../../core/media/audio_file_reader.dart' show SceneAudioFile;
 import '../../../../core/media/waveform_cubit.dart';
-import '../../../editor/domain/document/editor_cubit.dart';
+import '../contracts/scene_sync_context.dart';
 import '../contracts/scene_linker.dart';
 import '../contracts/speech_engine.dart';
 import '../sync_document.dart';
@@ -53,7 +53,7 @@ class SceneSyncCubit extends Cubit<SceneSyncState> {
       }
     });
   }
-  final EditorCubit editor;
+  final SceneSyncContext editor;
   final SpeechTimingEngine speech;
   final SceneSpeechLinker linker;
   final Future<Uint8List> Function() snapshot;
@@ -61,7 +61,7 @@ class SceneSyncCubit extends Cubit<SceneSyncState> {
   final DoodleProject source;
   final Scene sourceScene;
   final int epoch, revision;
-  StreamSubscription<EditorState>? _subscription;
+  StreamSubscription<SceneSyncSnapshot>? _subscription;
   int _generation = 0, _draftRevision = 0;
   late final _inputs = SyncInputSession(
     read: () => state,

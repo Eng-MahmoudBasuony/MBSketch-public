@@ -9,6 +9,15 @@ import 'app_header.dart';
 
 typedef EditorMenuBuilder = List<Widget> Function(bool compact, double width);
 
+List<Widget> _menus(EditorMenuBuilder buildMenus, bool compact, double width) {
+  final menus = buildMenus(compact, width);
+  if (width >= HeaderMenuTokens.compactBreakpoint) return menus;
+  return [
+    for (final menu in menus)
+      SizedBox.square(dimension: kMinInteractiveDimension, child: menu),
+  ];
+}
+
 class LauncherTopBar extends StatelessWidget {
   const LauncherTopBar({super.key, required this.menuBuilder});
   final EditorMenuBuilder menuBuilder;
@@ -31,7 +40,7 @@ class LauncherTopBar extends StatelessWidget {
                         )
                       : const SizedBox(width: 110, child: HomeBrand()),
                 ),
-                ...menuBuilder(compact, box.maxWidth),
+                ..._menus(menuBuilder, compact, box.maxWidth),
                 const Spacer(),
               ],
             ),
@@ -61,12 +70,14 @@ class EditorTopBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppHeader(
       title: title,
-      brandBuilder: (compact) => BrandLogo(
-        size: compact
-            ? HeaderMenuTokens.compactWordmarkWidth
-            : HeaderMenuTokens.editorWordmarkWidth,
-      ),
-      menuBuilder: menuBuilder,
+      brandBuilder: (compact) => MediaQuery.sizeOf(context).width < 380
+          ? const BrandLogo(size: 32, showName: false)
+          : BrandLogo(
+              size: compact
+                  ? HeaderMenuTokens.compactWordmarkWidth
+                  : HeaderMenuTokens.editorWordmarkWidth,
+            ),
+      menuBuilder: (compact, width) => _menus(menuBuilder, compact, width),
       actionGroups: [
         [
           HeaderAction(

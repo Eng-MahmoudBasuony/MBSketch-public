@@ -16,11 +16,13 @@ class TextFontPicker extends StatefulWidget {
     required this.savedFonts,
     required this.removeSavedFont,
     this.includeAutomatic = false,
+    this.refreshFailed = false,
   });
   final List<(String, String)> fonts;
   final List<SavedFont> savedFonts;
   final Future<void> Function(SavedFont) removeSavedFont;
   final bool includeAutomatic;
+  final bool refreshFailed;
   @override
   State<TextFontPicker> createState() => _FontPickerState();
 }
@@ -67,6 +69,13 @@ class _FontPickerState extends State<TextFontPicker> {
           Expanded(
             child: ListView(
               children: [
+                if (widget.refreshFailed)
+                  AppText(
+                    context.l10n.fontCatalogRefreshFailed,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
                 if (widget.includeAutomatic)
                   ListTile(
                     title: AppText(context.l10n.automaticByTextLanguage),

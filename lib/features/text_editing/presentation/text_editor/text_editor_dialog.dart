@@ -101,6 +101,7 @@ class _TextEditorDialogState extends State<TextEditorDialog> {
         fonts: fonts,
         savedFonts: savedFonts,
         removeSavedFont: fontSession.remove,
+        refreshFailed: fontSession.state.refreshFailed,
       ),
     );
     if (selection == null || !mounted) return;

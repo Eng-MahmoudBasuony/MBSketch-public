@@ -17418,5 +17418,19 @@
     "x-legacyKey": "Could not pause audio. Your draft is unchanged. Try again.",
     "x-legacyDictionary": false,
     "x-legacyBridge": false
+  },
+  "untitledProject": "Untitled Project",
+  "@untitledProject": {
+    "description": "Editable initial name for a new project.",
+    "x-legacyKey": "Untitled Project",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "fontCatalogRefreshFailed": "Some font lists could not be refreshed.",
+  "@fontCatalogRefreshFailed": {
+    "description": "Font picker warning when device or saved font discovery fails.",
+    "x-legacyKey": "Some font lists could not be refreshed.",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
   }
 }

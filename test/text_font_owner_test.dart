@@ -34,7 +34,48 @@ class _RetryLibrary extends _Library {
   }
 }
 
+class _Catalog extends _Library {
+  bool fail = false;
+  @override
+  Future<List<SavedFont>> list() async {
+    if (fail) throw StateError('offline');
+    return [const SavedFont(id: 'test', name: 'Test', fileName: 'test.ttf')];
+  }
+}
+
 void main() {
+  test(
+    'failed catalog refresh retains results and isolated errors until retry',
+    () async {
+      final library = _Catalog();
+      bool fail = false;
+      final cubit = TextFontCubit(
+        library: library,
+        discover: () async {
+          if (fail) throw StateError('offline');
+          return [('device', '/device')];
+        },
+      );
+      addTearDown(cubit.close);
+      await cubit.load();
+      library.fail = fail = true;
+      await cubit.load();
+      expect(cubit.state.fonts.single.$1, 'device');
+      expect(cubit.state.saved.single.id, 'test');
+      expect(cubit.state.deviceReadFailed, isTrue);
+      expect(cubit.state.savedReadFailed, isTrue);
+      library.fail = false;
+      await cubit.load(refreshDevice: false);
+      expect(cubit.state.savedReadFailed, isFalse);
+      expect(cubit.state.deviceReadFailed, isTrue);
+      await cubit.open('bad', () async => throw StateError('bad'));
+      expect(cubit.state.refreshFailed, isTrue);
+      fail = false;
+      await cubit.load();
+      expect(cubit.state.refreshFailed, isFalse);
+      expect(cubit.state.error, isNotNull);
+    },
+  );
   test(
     'saved refresh does not discard a pending independent device scan',
     () async {

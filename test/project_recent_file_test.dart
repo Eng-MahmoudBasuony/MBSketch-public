@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -36,9 +37,9 @@ void main() {
       final opened = await restarted.openRecent(
         (await restarted.recent()).single,
       );
-      expect(opened.title, disk.title);
-      expect(restarted.openedPath, '/lesson.mbsketch');
-      expect(restarted.openedContents, disk.encode());
+      expect(opened.project.title, disk.title);
+      expect(opened.path, '/lesson.mbsketch');
+      expect(opened.contents, disk.encode());
     },
     skip: !Platform.isMacOS,
   );
@@ -69,10 +70,10 @@ void main() {
       knownContents: known,
       shareMediaFrom: old,
     );
-    expect(identical(store.openedContents, known), true);
+    expect(identical(first.contents, known), true);
     expect(
       identical(
-        first.scenes.first.graphics.single.svg,
+        first.project.scenes.first.graphics.single.svg,
         old.scenes.first.graphics.single.svg,
       ),
       true,
@@ -83,37 +84,37 @@ void main() {
       knownContents: known,
       shareMediaFrom: old,
     );
-    expect(next.title, 'Fresh from disk');
-    expect(store.openedContents, disk);
+    expect(next.project.title, 'Fresh from disk');
+    expect(next.contents, disk);
     expect(reads, 2);
     disk = '{invalid JSON';
-    expect(
-      (await store.openRecent(
-        old,
-        knownContents: known,
-        shareMediaFrom: old,
-      )).encode(),
-      old.encode(),
+    final fallback = await store.openRecent(
+      old,
+      knownContents: known,
+      shareMediaFrom: old,
     );
-    expect(store.openedPath, isNull);
-    expect(store.importWarnings, isNotEmpty);
+    expect(fallback.project.encode(), old.encode());
+    expect(fallback.path, isNull);
+    expect(fallback.warnings, isNotEmpty);
   }, skip: !Platform.isMacOS);
 
   test('legacy recent stays detached and missing file preserves cached data safely', () async {
     final cached = DoodleProject(title: 'Recoverable');
     final store = ProjectStore();
     await store.remember(cached);
-    expect((await store.openRecent(cached)).encode(), cached.encode());
-    expect(store.openedPath, isNull);
+    final detached = await store.openRecent(cached);
+    expect(detached.project.encode(), cached.encode());
+    expect(detached.path, isNull);
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
           channel,
           (_) async => throw PlatformException(code: 'unavailable'),
         );
     await store.remember(cached, path: '/missing.mbsketch');
-    expect((await store.openRecent(cached)).encode(), cached.encode());
-    expect(store.openedPath, isNull);
-    expect(store.importWarnings, isNotEmpty);
+    final fallback = await store.openRecent(cached);
+    expect(fallback.project.encode(), cached.encode());
+    expect(fallback.path, isNull);
+    expect(fallback.warnings, isNotEmpty);
   });
 
   test(
@@ -128,11 +129,42 @@ void main() {
           );
       final store = ProjectStore();
       await store.remember(cached, path: '/replaced.mbsketch');
-      expect((await store.openRecent(cached)).id, cached.id);
-      expect(store.openedPath, isNull);
-      expect(store.openedContents, isNull);
-      expect(store.importWarnings, isNotEmpty);
+      final fallback = await store.openRecent(cached);
+      expect(fallback.project.id, cached.id);
+      expect(fallback.path, isNull);
+      expect(fallback.contents, isNull);
+      expect(fallback.warnings, isNotEmpty);
     },
     skip: !Platform.isMacOS,
   );
+  test('late fallback must not inherit another project save path', () async {
+    final a = DoodleProject(title: 'A'), b = DoodleProject(title: 'B');
+    final started = Completer<void>(), go = Completer<void>();
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (call) async {
+          if (call.method != 'readProject') return null;
+          if ((call.arguments as Map)['path'] == '/A.mbsketch') {
+            started.complete();
+            await go.future;
+            throw PlatformException(code: 'missing');
+          }
+          return b.encode();
+        });
+    final store = ProjectStore();
+    await store.remember(a, path: '/A.mbsketch');
+    await store.remember(b, path: '/B.mbsketch');
+    final pending = store.openRecent(a);
+    await started.future.timeout(const Duration(seconds: 3));
+
+    final second = await store.openRecent(b);
+    expect(second.project.id, b.id);
+    expect(second.path, '/B.mbsketch');
+    go.complete();
+    final first = await pending;
+    expect(first.project.id, a.id);
+    expect(first.warnings, isNotEmpty);
+    expect(first.path, isNull);
+    expect(first.contents, isNull);
+    expect(second.contents, b.encode());
+  }, skip: !Platform.isMacOS);
 }

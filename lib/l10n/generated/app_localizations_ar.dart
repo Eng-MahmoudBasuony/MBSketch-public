@@ -5384,4 +5384,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get directorPauseFailed =>
       'تعذّر إيقاف الصوت مؤقتًا. لم تتغيّر مسودتك. حاول مرة أخرى.';
+
+  @override
+  String get untitledProject => 'مشروع بدون عنوان';
+
+  @override
+  String get fontCatalogRefreshFailed => 'تعذّر تحديث بعض قوائم الخطوط.';
 }

@@ -5,15 +5,16 @@ import 'package:flutter/services.dart';
 
 import '../../../../../app/di/video_hand_dependencies.dart';
 import '../../../../../core/document/domain/project.dart';
-import '../../../../../core/media/audio_file_reader.dart';
-import '../../../../../core/platform/file_picker_memory.dart';
+import '../../../../../core/platform/audio_picker.dart';
 import '../../../../../l10n/app_strings.dart';
+import '../../../../design_system/presentation/layout/touch_target_scope.dart';
 import '../../../../design_system/presentation/buttons/app_button.dart';
 import '../../../../design_system/presentation/dialog_completion.dart';
 import '../../../../design_system/presentation/dialogs/app_dialog.dart';
 import '../../../../design_system/presentation/feedback/app_feedback.dart';
 import '../../../../design_system/presentation/fields/app_text_field.dart';
 import '../../../../design_system/presentation/typography/app_text.dart';
+import '../../../../project_files/domain/opened_project.dart';
 import '../../../../video_annotation/presentation/workspace/native_video_workspace.dart';
 import '../editor_session.dart';
 import 'playback_actions.dart';
@@ -92,18 +93,7 @@ final class ProjectActions {
         registerAppExit: _window.appExit.registerWorkspace,
         registerNativeCommands: _window.nativeCommandScope.register,
         importCustomHand: () => pickVideoHand(_window.pickerMemory),
-        pickAudio: () async {
-          final file = await _window.pickerMemory.pickFile(
-            PickerLocation.audio,
-            extensions: ['mp3', 'wav', 'm4a', 'aac', 'ogg'],
-          );
-          if (file == null) return null;
-          return SceneAudioFile(
-            file.name,
-            file.readAsBytes,
-            size: await file.length(),
-          );
-        },
+        pickAudio: _window.pickerMemory.pickAudioFile,
       );
     } finally {
       if (_window.mounted) {
@@ -112,32 +102,78 @@ final class ProjectActions {
     }
   }
 
-  Future<void> newProject() async {
-    if (!await mayClose() || !_window.mounted) return;
-    final name = await textDialog('New Project', 'Untitled Project');
-    if (name == null) return;
-    _playback.stop();
-    _window.projectSave.attach();
-    _window.editor.load(DoodleProject(title: name));
-    _window.updateView(() => _window.launched = true);
-  }
+  Future<void> newProject() => _replaceDocument(() async {
+    final name = await _askForProjectName(_window.context.l10n.untitledProject);
+    return name == null ? null : OpenedProject(DoodleProject(title: name));
+  });
 
-  Future<void> openProject() async {
-    if (!await mayClose()) return;
-    final project = await _window.store.open(
+  Future<void> openProject() => _replaceDocument(
+    () => _window.store.open(
+      rememberOnOpen: false,
       knownContents: _window.projectSave.state.contents,
       shareMediaFrom: _window.editor.state.project,
-    );
-    if (project == null) return;
-    _playback.stop();
-    _window.projectSave.attach(
-      path: _window.store.openedPath,
-      contents: _window.store.openedContents,
-    );
-    _window.editor.load(project);
-    _window.updateView(() => _window.launched = true);
-    if (_window.store.importWarnings.isNotEmpty) {
-      _window.message(_window.store.importWarnings.join("\n"));
+    ),
+    rememberSelection: true,
+  );
+
+  Future<void> openRecent(DoodleProject cached) => _replaceDocument(
+    () => _window.store.openRecent(
+      cached,
+      knownContents: _window.projectSave.state.contents,
+      shareMediaFrom: _window.editor.state.project,
+    ),
+  );
+
+  Future<void> recoverProject() => _replaceDocument(() async {
+    final recovery = _window.recovery;
+    return recovery == null ? null : OpenedProject(recovery);
+  });
+
+  // Home, shortcuts and native menu commands share this one per-window gate.
+  bool _replacing = false;
+  Future<void> _replaceDocument(
+    Future<OpenedProject?> Function() read, {
+    bool rememberSelection = false,
+  }) async {
+    if (_replacing || !_window.mounted) return;
+    final editor = _window.editor;
+    final save = _window.projectSave;
+    final epoch = editor.documentEpoch;
+    final revision = editor.state.revision;
+    final session = save.session;
+    final wasLaunched = _window.launched;
+    bool current() =>
+        _window.mounted &&
+        !editor.isClosed &&
+        !save.isClosed &&
+        editor.documentEpoch == epoch &&
+        editor.state.revision == revision &&
+        _window.launched == wasLaunched &&
+        save.session == session &&
+        !save.state.saving;
+
+    _replacing = true;
+    try {
+      if (!await mayClose() || !current()) return;
+      final operation = save.operation;
+      final opened = await read();
+      if (opened == null || !current() || save.operation != operation) return;
+      _playback.stop();
+      save.attach(path: opened.path, contents: opened.contents);
+      editor.load(opened.project);
+      _window.updateView(() => _window.launched = true);
+      if (opened.warnings.isNotEmpty) {
+        _window.message(opened.warnings.join('\n'));
+      }
+      if (rememberSelection && opened.path != null) {
+        try {
+          await _window.store.remember(opened.project, path: opened.path);
+        } catch (_) {
+          // A history write must not invalidate a successfully loaded document.
+        }
+      }
+    } finally {
+      _replacing = false;
     }
   }
 
@@ -223,18 +259,24 @@ final class ProjectActions {
     }
   }
 
-  Future<String?> textDialog(String title, String initial) =>
-      showDialog<String>(
-        context: _window.context,
-        builder: (ctx) {
-          var value = initial;
-          return AppDialog.alert(
-            title: AppText(_window.localizeMessage(title)),
-            content: AppTextField.form(
-              initialValue: initial,
-              autofocus: true,
-              onChanged: (v) => value = v,
-              onFieldSubmitted: (v) => Navigator.pop(ctx, v),
+  Future<String?> _askForProjectName(String initial) {
+    var value = initial;
+    return showDialog<String>(
+      context: _window.context,
+      builder: (ctx) {
+        return TouchTargetScope(
+          child: AppDialog.alert(
+            title: AppText(ctx.l10n.newProject),
+            content: ConstrainedBox(
+              constraints: const BoxConstraints(
+                minHeight: kMinInteractiveDimension,
+              ),
+              child: AppTextField.form(
+                initialValue: initial,
+                autofocus: true,
+                onChanged: (v) => value = v,
+                onFieldSubmitted: (v) => Navigator.pop(ctx, v),
+              ),
             ),
             actions: [
               AppButton.text(
@@ -246,7 +288,9 @@ final class ProjectActions {
                 child: AppText(ctx.l10n.create),
               ),
             ],
-          );
-        },
-      );
+          ),
+        );
+      },
+    );
+  }
 }

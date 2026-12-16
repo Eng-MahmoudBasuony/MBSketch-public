@@ -1,8 +1,8 @@
 import '../../../../core/document/domain/project.dart';
 import '../../../../core/media/waveform_cubit.dart';
 import '../../../editor/domain/document/editor_cubit.dart';
+import '../../../editor/domain/document/editor_narration_leveling_document.dart';
 import '../../domain/contracts/loudness_engine.dart';
-import '../../domain/editor_narration_leveling_document.dart';
 import 'audio_leveling_draft_cubit.dart';
 
 export 'audio_leveling_draft_cubit.dart'

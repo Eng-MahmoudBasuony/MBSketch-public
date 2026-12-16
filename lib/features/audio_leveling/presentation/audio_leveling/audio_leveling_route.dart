@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../app/di/audio_leveling_dependencies.dart';
 import '../../../../core/media/waveform_cubit.dart';
 import '../../../editor/domain/document/editor_cubit.dart';
-import '../../domain/editor_narration_leveling_document.dart';
+import '../../../editor/domain/document/editor_narration_leveling_document.dart';
 import '../../domain/narration_leveling_document.dart';
 import 'audio_leveling_dialog.dart';
 

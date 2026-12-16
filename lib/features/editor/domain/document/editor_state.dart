@@ -1,6 +1,6 @@
 part of 'editor_cubit.dart';
 
-class EditorState implements DrawingOrderSnapshot {
+class EditorState implements DrawingOrderSnapshot, SceneSyncSnapshot {
   const EditorState({
     required this.project,
     this.sceneIndex = 0,
@@ -10,12 +10,16 @@ class EditorState implements DrawingOrderSnapshot {
     this.error,
     this.revision = 0,
   });
+  @override
   final DoodleProject project;
-  final int sceneIndex, revision;
+  final int sceneIndex;
+  @override
+  final int revision;
   final Set<String> selection;
   final ProjectPlan? plan;
   final bool busy;
   final String? error;
+  @override
   Scene get scene => project.scenes[sceneIndex];
   @override
   Scene get orderScene => scene;

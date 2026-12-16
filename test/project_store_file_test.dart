@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:file_picker_darwin/file_picker_darwin.dart';
@@ -17,6 +18,17 @@ class _CountedProject extends DoodleProject {
   String encode() {
     encodings++;
     return super.encode();
+  }
+}
+
+class _DelayedBookmarks extends ProjectStore {
+  final entered = Completer<void>();
+  final release = Completer<void>();
+  @override
+  Future<void> remember(DoodleProject project, {String? path}) async {
+    if (project.title != 'A') return;
+    entered.complete();
+    await release.future;
   }
 }
 
@@ -94,11 +106,11 @@ void main() {
       knownContents: contents,
       shareMediaFrom: project,
     );
-    expect(opened!.encode(), contents);
-    expect(identical(store.openedContents, contents), true);
+    expect(opened!.project.encode(), contents);
+    expect(identical(opened.contents, contents), true);
     expect(
       identical(
-        opened.scenes.first.graphics.single.svg,
+        opened.project.scenes.first.graphics.single.svg,
         project.scenes.first.graphics.single.svg,
       ),
       true,
@@ -106,21 +118,19 @@ void main() {
     final changed = project.copyWith(title: 'External change');
     final changedContents = changed.encode();
     await File(selectedPath!).writeAsString(changedContents);
-    expect(
-      (await store.open(
-        knownContents: contents,
-        shareMediaFrom: project,
-      ))!.title,
-      'External change',
-    );
-    expect(store.openedContents, changedContents);
-    expect(identical(store.openedContents, contents), false);
+    final changedResult = (await store.open(
+      knownContents: contents,
+      shareMediaFrom: project,
+    ))!;
+    expect(changedResult.project.title, 'External change');
+    expect(changedResult.contents, changedContents);
+    expect(identical(changedResult.contents, contents), false);
     await File(selectedPath!).writeAsString('{invalid JSON');
     await expectLater(
       store.open(knownContents: contents, shareMediaFrom: project),
       throwsFormatException,
     );
-    expect(store.openedContents, changedContents);
+    expect(changedResult.contents, changedContents);
   });
 
   test('open binds native project but legacy import stays detached', () async {
@@ -128,13 +138,15 @@ void main() {
     final store = ProjectStore();
     selectedPath = '${folder.path}/lesson.mbsketch';
     await File(selectedPath!).writeAsString(project.encode());
-    expect((await store.open())!.id, project.id);
-    expect(store.openedPath, selectedPath);
-    expect(store.openedContents, project.encode());
+    final native = (await store.open())!;
+    expect(native.project.id, project.id);
+    expect(native.path, selectedPath);
+    expect(native.contents, project.encode());
     selectedPath = '${folder.path}/legacy.obap';
     await File(selectedPath!).writeAsString(project.encode());
-    expect((await store.open())!.id, project.id);
-    expect(store.openedPath, isNull);
+    final legacy = (await store.open())!;
+    expect(legacy.project.id, project.id);
+    expect(legacy.path, isNull);
     selectedPath = null;
     expect(await store.open(), isNull);
   });
@@ -150,6 +162,48 @@ void main() {
       expect(saved.saved, true);
       expect(saved.path, selectedPath);
       expect(await File(selectedPath!).readAsString(), project.encode());
+    },
+  );
+
+  test('two native opens retain their own save destinations across a delayed bookmark', () async {
+    final store = _DelayedBookmarks();
+    final a = DoodleProject(title: 'A'), b = DoodleProject(title: 'B');
+    final pathA = '${folder.path}/A.mbsketch',
+        pathB = '${folder.path}/B.mbsketch';
+    await File(pathA).writeAsString(a.encode());
+    await File(pathB).writeAsString(b.encode());
+    selectedPath = pathA;
+    final pending = store.open();
+    await store.entered.future.timeout(const Duration(seconds: 4));
+    selectedPath = pathB;
+    final second = (await store.open())!;
+    store.release.complete();
+    final first = (await pending)!;
+    expect(first.project.id, a.id);
+    expect(first.path, pathA);
+    expect(first.contents, a.encode());
+    expect(second.project.id, b.id);
+    expect(second.path, pathB);
+    expect(second.contents, b.encode());
+  });
+
+  test(
+    'discarded selection cannot replace the recent path for the same ID',
+    () async {
+      final store = ProjectStore();
+      final current = DoodleProject(title: 'Current');
+      final old = current.copyWith(title: 'Old');
+      final original = '${folder.path}/current.mbsketch';
+      await store.remember(current, path: original);
+      selectedPath = '${folder.path}/old.mbsketch';
+      await File(selectedPath!).writeAsString(old.encode());
+      final candidate = await store.open(rememberOnOpen: false);
+      expect(candidate!.path, selectedPath);
+      expect((await store.recent()).single.title, current.title);
+      expect(
+        await store.prefs.getString('mbsketch.project.path.${current.id}'),
+        original,
+      );
     },
   );
 }

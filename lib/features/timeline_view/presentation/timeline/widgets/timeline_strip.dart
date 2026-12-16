@@ -14,6 +14,7 @@ import '../../../../../core/rendering/timeline.dart';
 import '../../../../../core/rendering/timeline_layout.dart';
 import '../../../../../l10n/app_strings.dart';
 import '../../../../design_system/presentation/buttons/app_button.dart';
+import '../../../../design_system/presentation/layout/touch_target_scope.dart';
 import '../../../../design_system/presentation/buttons/app_icon_button.dart';
 import '../../../../design_system/presentation/typography/app_text.dart';
 import '../../../../focus/domain/focus_effect.dart';

@@ -34,11 +34,11 @@ class TimelineRangeControls extends StatelessWidget {
               ? context.l10n.noPlayableSegmentAvailable
               : context.localizeMessage(reason)
         : scope.name;
-    Widget bound(String label, double? value) => Row(
-      mainAxisSize: MainAxisSize.min,
+    Widget bound(String label, double? value) => Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 8,
       children: [
         AppText(label, style: Theme.of(context).textTheme.labelMedium),
-        const SizedBox(width: 8),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
           decoration: BoxDecoration(
@@ -82,9 +82,11 @@ class TimelineRangeControls extends StatelessWidget {
                   ? (v) => onLoopChanged(v ?? false)
                   : null,
             ),
-            AppText(
-              context.l10n.loopRange,
-              style: Theme.of(context).textTheme.labelMedium,
+            Flexible(
+              child: AppText(
+                context.l10n.loopRange,
+                style: Theme.of(context).textTheme.labelMedium,
+              ),
             ),
           ],
         ),

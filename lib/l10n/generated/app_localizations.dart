@@ -9489,6 +9489,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not pause audio. Your draft is unchanged. Try again.'**
   String get directorPauseFailed;
+
+  /// Editable initial name for a new project.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled Project'**
+  String get untitledProject;
+
+  /// Font picker warning when device or saved font discovery fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Some font lists could not be refreshed.'**
+  String get fontCatalogRefreshFailed;
 }
 
 class _AppLocalizationsDelegate

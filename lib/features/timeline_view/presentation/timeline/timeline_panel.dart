@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/rendering/timeline.dart';
 import '../../../../l10n/app_strings.dart';
 import 'timeline_view_cubit.dart';
+import 'widgets/timeline_panel_layout.dart';
 import '../../../design_system/presentation/buttons/app_button.dart';
 import '../../../design_system/presentation/buttons/app_icon_button.dart';
 import '../../../design_system/presentation/typography/app_text.dart';
@@ -145,205 +146,210 @@ class _TimelinePanelState extends State<TimelinePanel> {
         decoration: BoxDecoration(
           border: Border(top: BorderSide(color: colors.outlineVariant)),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            BlocBuilder<TimelineViewCubit, TimelineViewState>(
-              bloc: view,
-              builder: (context, state) => LayoutBuilder(
-                builder: (context, constraints) {
-                  final active = widget.playbackFit ?? state.fit;
-                  final narrow = constraints.maxWidth < 1100;
-                  final entries = [
-                    (TimelineFit.project, context.l10n.fitProject),
-                    (TimelineFit.scene, context.l10n.fitCurrentScene),
-                    (TimelineFit.selection, context.l10n.fitSelection),
-                  ];
-                  bool enabled(TimelineFit mode) =>
-                      mode != TimelineFit.selection ||
-                      widget.onScopeChanged != null ||
-                      widget.selectionRange != null;
-                  final fits = Container(
-                    decoration: BoxDecoration(
-                      border: Border.all(color: colors.outlineVariant),
-                      borderRadius: BorderRadius.circular(7),
-                    ),
-                    padding: const EdgeInsets.all(3),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        for (final (mode, title) in entries)
-                          AppButton.text(
-                            key: ValueKey('timeline-fit-${mode.name}'),
-                            style: TextButton.styleFrom(
-                              minimumSize: const Size(118, 36),
-                              backgroundColor: active == mode
-                                  ? colors.primaryContainer
-                                  : null,
-                              foregroundColor: active == mode
-                                  ? colors.onPrimaryContainer
-                                  : colors.onSurfaceVariant,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(5),
-                              ),
-                            ),
-                            onPressed: enabled(mode)
-                                ? () => _choose(mode)
-                                : null,
-                            child: AppText(title),
-                          ),
-                      ],
-                    ),
-                  );
-                  final scopeMenu = PopupMenuButton<TimelineFit>(
-                    tooltip: context.l10n.displayPlaybackRange,
-                    onSelected: _choose,
-                    itemBuilder: (_) => [
+        child: TimelinePanelLayout(
+          tracks: widget.tracks(view),
+          controls: BlocBuilder<TimelineViewCubit, TimelineViewState>(
+            bloc: view,
+            builder: (context, state) => LayoutBuilder(
+              builder: (context, constraints) {
+                final active = widget.playbackFit ?? state.fit;
+                final available =
+                    constraints.maxWidth /
+                    MediaQuery.textScalerOf(context).scale(1);
+                final narrow = available < 1100;
+                final entries = [
+                  (TimelineFit.project, context.l10n.fitProject),
+                  (TimelineFit.scene, context.l10n.fitCurrentScene),
+                  (TimelineFit.selection, context.l10n.fitSelection),
+                ];
+                bool enabled(TimelineFit mode) =>
+                    mode != TimelineFit.selection ||
+                    widget.onScopeChanged != null ||
+                    widget.selectionRange != null;
+                final fits = Container(
+                  decoration: BoxDecoration(
+                    border: Border.all(color: colors.outlineVariant),
+                    borderRadius: BorderRadius.circular(7),
+                  ),
+                  padding: const EdgeInsets.all(3),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
                       for (final (mode, title) in entries)
-                        CheckedPopupMenuItem(
-                          value: mode,
-                          checked: active == mode,
-                          enabled: enabled(mode),
+                        AppButton.text(
+                          key: ValueKey('timeline-fit-${mode.name}'),
+                          style: TextButton.styleFrom(
+                            minimumSize: const Size(118, 36),
+                            backgroundColor: active == mode
+                                ? colors.primaryContainer
+                                : null,
+                            foregroundColor: active == mode
+                                ? colors.onPrimaryContainer
+                                : colors.onSurfaceVariant,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(5),
+                            ),
+                          ),
+                          onPressed: enabled(mode) ? () => _choose(mode) : null,
                           child: AppText(title),
                         ),
                     ],
-                    child: Padding(
-                      padding: const EdgeInsets.all(10),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          AppText(
+                  ),
+                );
+                final scopeMenu = PopupMenuButton<TimelineFit>(
+                  tooltip: context.l10n.displayPlaybackRange,
+                  onSelected: _choose,
+                  itemBuilder: (_) => [
+                    for (final (mode, title) in entries)
+                      CheckedPopupMenuItem(
+                        value: mode,
+                        checked: active == mode,
+                        enabled: enabled(mode),
+                        child: AppText(title),
+                      ),
+                  ],
+                  child: Container(
+                    constraints: const BoxConstraints(
+                      minHeight: kMinInteractiveDimension,
+                    ),
+                    padding: const EdgeInsets.all(10),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(
+                          child: AppText(
                             entries
                                     .where((e) => e.$1 == active)
                                     .firstOrNull
                                     ?.$2 ??
                                 context.l10n.timelineView,
                           ),
-                          const Icon(Icons.expand_more, size: 18),
-                        ],
-                      ),
+                        ),
+                        const Icon(Icons.expand_more, size: 18),
+                      ],
                     ),
-                  );
-                  final navigation = Wrap(
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    spacing: 8,
-                    children: [
-                      AppButton.secondaryIcon(
-                        onPressed: () {
-                          final time = widget.currentTime();
-                          if (time < state.start || time > state.end) {
-                            view.pan(time - state.span * .5);
-                          }
-                        },
-                        icon: const Icon(Icons.my_location, size: 18),
-                        label: AppText(context.l10n.showPlayhead),
-                      ),
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          AppIconButton(
-                            tooltip: context.l10n.timelineZoomOut,
-                            onPressed: () => _zoom(1.25),
-                            icon: const Icon(Icons.remove),
-                          ),
-                          Tooltip(
+                  ),
+                );
+                final navigation = Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 8,
+                  children: [
+                    AppButton.secondaryIcon(
+                      onPressed: () {
+                        final time = widget.currentTime();
+                        if (time < state.start || time > state.end) {
+                          view.pan(time - state.span * .5);
+                        }
+                      },
+                      icon: const Icon(Icons.my_location, size: 18),
+                      label: AppText(context.l10n.showPlayhead),
+                    ),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        AppIconButton(
+                          tooltip: context.l10n.timelineZoomOut,
+                          onPressed: () => _zoom(1.25),
+                          icon: const Icon(Icons.remove),
+                        ),
+                        Flexible(
+                          child: Tooltip(
                             message: context.l10n.visibleTime,
                             child: AppText(
                               '${context.l10n.displayedPeriod}: \u2066${state.span.toStringAsFixed(1)}\u2069 ${context.l10n.secondsUnit}',
                               style: Theme.of(context).textTheme.labelMedium,
                             ),
                           ),
-                          AppIconButton(
-                            tooltip: context.l10n.timelineZoom,
-                            onPressed: () => _zoom(.8),
-                            icon: const Icon(Icons.add),
+                        ),
+                        AppIconButton(
+                          tooltip: context.l10n.timelineZoom,
+                          onPressed: () => _zoom(.8),
+                          icon: const Icon(Icons.add),
+                        ),
+                      ],
+                    ),
+                  ],
+                );
+                return Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 8, 8, 6),
+                      child: Column(
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(child: widget.playbackControls),
+                              if (!narrow) ...[
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                  ),
+                                  child: AppText.label(
+                                    context.l10n.displayPlaybackRange,
+                                  ),
+                                ),
+                                fits,
+                              ],
+                              AppIconButton(
+                                tooltip: context.l10n.addSceneMenuAction,
+                                onPressed: widget.onAdd,
+                                icon: const Icon(Icons.add_box_outlined),
+                              ),
+                            ],
                           ),
+                          if (narrow)
+                            SizedBox(
+                              width: double.infinity,
+                              child: Wrap(
+                                alignment: WrapAlignment.spaceBetween,
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                children: [
+                                  AppText(
+                                    context.l10n.displayPlaybackRange,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .labelMedium,
+                                  ),
+                                  if (available >= 600) fits else scopeMenu,
+                                ],
+                              ),
+                            ),
                         ],
                       ),
-                    ],
-                  );
-                  return Column(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(12, 8, 8, 6),
-                        child: Column(
-                          children: [
-                            Row(
+                    ),
+                    Divider(height: 1, color: colors.outlineVariant),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 4,
+                      ),
+                      child: narrow
+                          ? Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
-                                Expanded(child: widget.playbackControls),
-                                if (!narrow) ...[
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 12,
-                                    ),
-                                    child: AppText.label(
-                                      context.l10n.displayPlaybackRange,
-                                    ),
-                                  ),
-                                  fits,
-                                ],
-                                AppIconButton(
-                                  tooltip: context.l10n.addSceneMenuAction,
-                                  onPressed: widget.onAdd,
-                                  icon: const Icon(Icons.add_box_outlined),
+                                if (widget.rangeControls != null)
+                                  widget.rangeControls!,
+                                Align(
+                                  alignment: AlignmentDirectional.centerEnd,
+                                  child: navigation,
                                 ),
                               ],
+                            )
+                          : Row(
+                              children: [
+                                if (widget.rangeControls != null)
+                                  Expanded(child: widget.rangeControls!)
+                                else
+                                  const Spacer(),
+                                navigation,
+                              ],
                             ),
-                            if (narrow)
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: AppText(
-                                      context.l10n.displayPlaybackRange,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .labelMedium,
-                                    ),
-                                  ),
-                                  if (constraints.maxWidth >= 600)
-                                    fits
-                                  else
-                                    scopeMenu,
-                                ],
-                              ),
-                          ],
-                        ),
-                      ),
-                      Divider(height: 1, color: colors.outlineVariant),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 4,
-                        ),
-                        child: narrow
-                            ? Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  if (widget.rangeControls != null)
-                                    widget.rangeControls!,
-                                  Align(
-                                    alignment: AlignmentDirectional.centerEnd,
-                                    child: navigation,
-                                  ),
-                                ],
-                              )
-                            : Row(
-                                children: [
-                                  if (widget.rangeControls != null)
-                                    Expanded(child: widget.rangeControls!)
-                                  else
-                                    const Spacer(),
-                                  navigation,
-                                ],
-                              ),
-                      ),
-                    ],
-                  );
-                },
-              ),
+                    ),
+                  ],
+                );
+              },
             ),
-            Expanded(child: widget.tracks(view)),
-          ],
+          ),
         ),
       ),
     );

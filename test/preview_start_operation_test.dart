@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
-import 'package:mbsketch/features/segment_preview/domain/use_cases/preview_start_operation.dart';
+import 'package:mbsketch/features/editor/domain/use_cases/preview_start_operation.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/features/timeline_view/domain/sessions/playback_scope_cubit.dart';

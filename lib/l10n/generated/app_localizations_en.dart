@@ -5390,4 +5390,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get directorPauseFailed =>
       'Could not pause audio. Your draft is unchanged. Try again.';
+
+  @override
+  String get untitledProject => 'Untitled Project';
+
+  @override
+  String get fontCatalogRefreshFailed =>
+      'Some font lists could not be refreshed.';
 }

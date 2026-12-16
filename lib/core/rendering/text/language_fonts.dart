@@ -59,6 +59,10 @@ Future<Uint8List> languageFontBytes(Graphic g, bool arabic, bool bold) async {
   final path = family == 'Noto Sans Arabic'
       ? 'assets/fonts/NotoSansArabic.ttf'
       : 'assets/fonts/NotoSans-${bold ? 'Bold' : 'Regular'}.ttf';
+  return bundledFontBytes(path);
+}
+
+Future<Uint8List> bundledFontBytes(String path) async {
   final data = await rootBundle.load(path);
   return data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
 }

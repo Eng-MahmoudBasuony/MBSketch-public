@@ -64,19 +64,23 @@ class EditorPlaybackControls extends StatelessWidget {
               tooltip: strings.stopPreviewMenuAction,
               icon: const Icon(Icons.stop, size: 19),
               onPressed: onStop,
-              constraints: const BoxConstraints(minWidth: 30, minHeight: 30),
+              constraints: compact
+                  ? const BoxConstraints.tightFor(
+                      width: kMinInteractiveDimension,
+                      height: kMinInteractiveDimension,
+                    )
+                  : const BoxConstraints(minWidth: 30, minHeight: 30),
               padding: const EdgeInsets.all(5),
             ),
           SizedBox(
-            width: compact ? 170 : 190,
+            width: compact ? box.maxWidth : null,
             child: ValueListenableBuilder<double>(
               valueListenable: clock,
               builder: (context, currentTime, _) => AppText.title(
                 '${timelineTimeLabel(currentTime)} / ${timelineTimeLabel(duration)}',
                 key: const ValueKey('timeline-current-time'),
                 textDirection: TextDirection.ltr,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.start,
               ),
             ),
           ),

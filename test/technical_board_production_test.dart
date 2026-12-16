@@ -9,6 +9,7 @@ import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
 import 'package:mbsketch/features/text_editing/presentation/text_editor/formatted_text_controller.dart';
 import 'package:mbsketch/core/rendering/artwork.dart';
+import 'package:mbsketch/core/rendering/text/language_fonts.dart';
 import 'package:mbsketch/features/reference_studio/domain/sessions/reference_cubit.dart';
 import 'package:mbsketch/features/reference_studio/domain/reference_document.dart';
 import 'package:mbsketch/features/reference_studio/domain/reference_production.dart';
@@ -374,6 +375,32 @@ void main() {
       expect(images.calls, 0);
     },
   );
+  test(
+    'concurrent font reads share failures then retry and cache success',
+    () async {
+      final board = TechnicalBoard.fromJson(await fixture('file_wide'));
+      var reads = 0;
+      final composer = TechnicalBoardComposer(
+        art,
+        readFont: (path) async {
+          if (++reads == 1) throw StateError('transient font failure');
+          return bundledFontBytes(path);
+        },
+      );
+      Future<Scene> compose() =>
+          composer.compose(board, const Size(960, 540), active: () => true);
+      await Future.wait([
+        expectLater(compose(), throwsStateError),
+        expectLater(compose(), throwsStateError),
+      ]);
+      expect(reads, 1);
+      expect((await compose()).graphics, isNotEmpty);
+      expect(reads, 3);
+      await compose();
+      expect(reads, 3);
+    },
+  );
+
   test(
     'the rejected 52-column URL stays exact, readable, editable and reversible',
     () async {

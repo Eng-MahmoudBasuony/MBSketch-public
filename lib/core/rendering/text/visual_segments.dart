@@ -1,6 +1,13 @@
-part of 'shaped_text_native.dart';
+import 'dart:math' as math;
 
-List<_Segment> _visualSegments(
+import 'package:flutter/painting.dart';
+
+import '../../document/domain/project.dart';
+import 'language_fonts.dart';
+import 'text_direction.dart';
+
+/// Both shaping backends consume identical visual runs in UTF-16 offsets.
+List<VisualSegment> visualSegments(
   Graphic g,
   String text,
   int offset,
@@ -13,10 +20,11 @@ List<_Segment> _visualSegments(
       style: const TextStyle(fontFamily: 'Noto Sans Arabic', fontSize: 16),
     ),
     textDirection: graphicParagraphDirection(g, text),
-  )..layout();
+  );
   try {
+    painter.layout();
     final scripts = graphicFontPositions(g, text);
-    final segments = <_Segment>[];
+    final segments = <VisualSegment>[];
     for (var i = 0; i < text.length;) {
       final length =
           text.codeUnitAt(i) >= 0xd800 &&
@@ -47,7 +55,7 @@ List<_Segment> _visualSegments(
         }
       } else {
         segments.add(
-          _Segment(
+          VisualSegment(
             i,
             i + length,
             direction,
@@ -68,8 +76,8 @@ List<_Segment> _visualSegments(
   }
 }
 
-class _Segment {
-  _Segment(
+class VisualSegment {
+  VisualSegment(
     this.start,
     this.end,
     this.direction,

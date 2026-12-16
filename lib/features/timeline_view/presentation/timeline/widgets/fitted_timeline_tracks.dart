@@ -24,6 +24,11 @@ final class _FittedTimelineTracks extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final view = strip.view!.state, plan = strip.plan!;
     final music = strip.project.music;
+    // The empty lane spans y=28..76. Keep existing waveform geometry intact.
+    final touch = TouchTargetScope.applies(context);
+    bool useFullLane(TimelineCard item) =>
+        touch && strip.project.scenes[item.index].voiceover == null;
+
     bool visible(double x, double width) =>
         x + width >= view.start * layout.pixelsPerSecond - 40 &&
         x <= view.end * layout.pixelsPerSecond + 40;
@@ -80,9 +85,12 @@ final class _FittedTimelineTracks extends StatelessWidget {
             if (visible(item.x, item.width)) ...[
               Positioned(
                 left: item.x,
-                top: 34,
-                width: math.max(28, item.width),
-                height: 36,
+                top: useFullLane(item) ? 28 : 34,
+                // Do not extend one scene's target into its neighbour.
+                width: useFullLane(item) && layout.cards.length == 1
+                    ? math.max(kMinInteractiveDimension, item.width)
+                    : math.max(28, item.width),
+                height: useFullLane(item) ? kMinInteractiveDimension : 36,
                 child: strip.project.scenes[item.index].voiceover != null
                     ? sceneAudioLane(
                         strip.project.scenes[item.index],

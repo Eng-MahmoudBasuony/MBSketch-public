@@ -1,7 +1,7 @@
 import '../../../../core/media/audio_playback.dart';
 import '../../../../core/rendering/timeline.dart';
-import '../../../editor/domain/document/editor_cubit.dart';
 import '../../../timeline_view/domain/sessions/playback_scope_cubit.dart';
+import '../document/editor_cubit.dart';
 
 /// Authorizes only preview startup after the existing audio pause boundary.
 /// Presentation owns the clock/display and activation; dependencies are borrowed.

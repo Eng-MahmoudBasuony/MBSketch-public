@@ -16,6 +16,7 @@ import '../../../drawing_order/domain/drawing_order_context.dart';
 import '../../../drawing_order/domain/drawing_order_policy.dart';
 import '../../../layers/domain/layer_operations.dart';
 import '../../../reference_studio/domain/animation/artwork_separation_policy.dart';
+import '../../../scene_sync/domain/contracts/scene_sync_context.dart';
 import '../../../scene_sync/domain/sync_composition.dart';
 import '../../../scene_sync/domain/sync_document.dart';
 import 'artwork_drafts.dart';
@@ -28,9 +29,11 @@ part 'project_history.dart';
 
 enum DrawingOrderCommitResult { applied, unchanged, stale, invalid }
 
-class EditorCubit extends Cubit<EditorState> implements DrawingOrderContext {
+class EditorCubit extends Cubit<EditorState>
+    implements DrawingOrderContext, SceneSyncContext {
   EditorCubit(this.artworks, {DoodleProject? project})
     : super(EditorState(project: project ?? DoodleProject()));
+  @override
   final ArtworkStore artworks;
   final _history = _ProjectHistory();
   List<Graphic> _clipboard = [];
@@ -166,6 +169,7 @@ class EditorCubit extends Cubit<EditorState> implements DrawingOrderContext {
 
   /// A reviewed timing draft commits once. Exact document identity plus epoch
   /// rejects intervening edits, even an edit followed by Undo or a reload.
+  @override
   bool applySceneSynchronization({
     required DoodleProject source,
     required int epoch,

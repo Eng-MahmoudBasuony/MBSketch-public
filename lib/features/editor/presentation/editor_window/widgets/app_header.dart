@@ -78,31 +78,34 @@ class AppHeader extends StatelessWidget {
                   ),
                 ),
                 if (compact)
-                  AppMenuButton<HeaderAction>(
-                    tooltip: context.l10n.headerActions,
-                    icon: const Icon(Icons.more_horiz_rounded),
-                    onSelected: (action) => action.onPressed?.call(),
-                    itemBuilder: (_) => [
-                      for (final (index, group) in actionGroups.indexed) ...[
-                        if (index > 0) const PopupMenuDivider(),
-                        for (final action in group)
-                          PopupMenuItem<HeaderAction>(
-                            value: action,
-                            enabled: action.onPressed != null,
-                            child: Row(
-                              children: [
-                                Icon(action.icon, size: 20),
-                                const SizedBox(width: 8),
-                                Flexible(
-                                  child: AppText(
-                                    context.localizeMessage(action.label),
+                  SizedBox.square(
+                    dimension: kMinInteractiveDimension,
+                    child: AppMenuButton<HeaderAction>(
+                      tooltip: context.l10n.headerActions,
+                      icon: const Icon(Icons.more_horiz_rounded),
+                      onSelected: (action) => action.onPressed?.call(),
+                      itemBuilder: (_) => [
+                        for (final (index, group) in actionGroups.indexed) ...[
+                          if (index > 0) const PopupMenuDivider(),
+                          for (final action in group)
+                            PopupMenuItem<HeaderAction>(
+                              value: action,
+                              enabled: action.onPressed != null,
+                              child: Row(
+                                children: [
+                                  Icon(action.icon, size: 20),
+                                  const SizedBox(width: 8),
+                                  Flexible(
+                                    child: AppText(
+                                      context.localizeMessage(action.label),
+                                    ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
-                          ),
+                        ],
                       ],
-                    ],
+                    ),
                   )
                 else
                   for (final (index, group) in actionGroups.indexed) ...[

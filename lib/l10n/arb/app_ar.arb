@@ -9277,5 +9277,13 @@
     "x-legacyKey": "Could not pause audio. Your draft is unchanged. Try again.",
     "x-legacyDictionary": false,
     "x-legacyBridge": false
+  },
+  "untitledProject": "مشروع بدون عنوان",
+  "fontCatalogRefreshFailed": "تعذّر تحديث بعض قوائم الخطوط.",
+  "@fontCatalogRefreshFailed": {
+    "description": "Font picker warning when device or saved font discovery fails.",
+    "x-legacyKey": "Some font lists could not be refreshed.",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
   }
 }
