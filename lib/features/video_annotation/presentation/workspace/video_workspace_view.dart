@@ -22,6 +22,9 @@ import '../../../design_system/presentation/feedback/app_progress_indicator.dart
 import '../../../design_system/presentation/typography/app_text.dart';
 import 'widgets/video_annotation_list.dart';
 
+part 'widgets/video_inspector.dart';
+part 'widgets/video_workspace_header.dart';
+
 /// Borrowed workspace body. The route owns the session, file grants and async
 /// commands; the inspector callback opens an independently owned edit draft.
 /// Native clock changes repaint the viewport/transport without rebuilding this
@@ -61,62 +64,13 @@ class VideoWorkspaceView extends StatelessWidget {
     bloc: session.document,
     builder: (context, state) => Column(
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: AppText(
-                state.document.title,
-                style: Theme.of(context).textTheme.titleLarge,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-            if (onTrackTarget != null)
-              BlocSelector<VideoPlaybackCubit, VideoPlaybackState, bool>(
-                bloc: session.media.playback,
-                selector: (state) => state.phase == VideoPlaybackPhase.paused,
-                builder: (context, paused) => AppIconButton(
-                  tooltip: context.l10n.selectTrackingTarget,
-                  onPressed: paused ? onTrackTarget : null,
-                  icon: const Icon(Icons.track_changes),
-                ),
-              ),
-            if (onReviewTarget != null && state.document.targets.isNotEmpty)
-              BlocSelector<VideoPlaybackCubit, VideoPlaybackState, bool>(
-                bloc: session.media.playback,
-                selector: (state) => state.phase == VideoPlaybackPhase.paused,
-                builder: (context, paused) => VideoTrackingTargetMenu(
-                  document: state.document,
-                  enabled: paused,
-                  onReview: onReviewTarget!,
-                ),
-              ),
-            if (onAudio != null)
-              AppIconButton(
-                tooltip: context.l10n.videoAudio,
-                onPressed: onAudio,
-                icon: const Icon(Icons.audio_file_outlined),
-              ),
-            if (onLibrary != null)
-              BlocSelector<VideoPlaybackCubit, VideoPlaybackState, bool>(
-                bloc: session.media.playback,
-                selector: (state) => state.phase == VideoPlaybackPhase.paused,
-                builder: (context, paused) => AppIconButton(
-                  tooltip: context.l10n.addLibraryAnnotation,
-                  onPressed: paused ? onLibrary : null,
-                  icon: const Icon(Icons.collections_outlined),
-                ),
-              ),
-            AppIconButton(
-              tooltip: context.l10n.undo,
-              onPressed: state.canUndo ? session.document.undo : null,
-              icon: const Icon(Icons.undo),
-            ),
-            AppIconButton(
-              tooltip: context.l10n.redo,
-              onPressed: state.canRedo ? session.document.redo : null,
-              icon: const Icon(Icons.redo),
-            ),
-          ],
+        _VideoWorkspaceHeader(
+          state: state,
+          session: session,
+          onTrackTarget: onTrackTarget,
+          onReviewTarget: onReviewTarget,
+          onAudio: onAudio,
+          onLibrary: onLibrary,
         ),
         SizedBox(
           height:
@@ -140,31 +94,10 @@ class VideoWorkspaceView extends StatelessWidget {
         Expanded(
           child: LayoutBuilder(
             builder: (context, constraints) {
-              final list = BlocBuilder<VideoSelectionCubit, String?>(
-                bloc: session.selection,
-                builder: (context, selected) => VideoAnnotationList(
-                  selected: selected,
-                  onSelect: session.selection.select,
-                  document: state.document,
-                  onGeometry: (annotation) => unawaited(
-                    showVideoGeometryDialog(
-                      context,
-                      owner: session.document,
-                      annotation: annotation,
-                    ),
-                  ),
-                  onDelete: (annotation) =>
-                      session.removeAnnotation(annotation.id),
-                  onInspect:
-                      onInspect ??
-                      (annotation) => unawaited(
-                        showVideoTimingDialog(
-                          context,
-                          owner: session.document,
-                          annotation: annotation,
-                        ),
-                      ),
-                ),
+              final list = _VideoInspector(
+                session: session,
+                document: state.document,
+                onInspect: onInspect,
               );
               final viewport = LayoutBuilder(
                 builder: (context, space) {

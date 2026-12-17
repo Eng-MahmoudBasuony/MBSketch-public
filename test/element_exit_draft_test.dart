@@ -140,6 +140,9 @@ void main() {
           }
 
           await choose();
+          await exercisePreview(tester);
+          expect(editor.state.project, same(source));
+          expect(editor.canUndo, isFalse);
           await tester.tap(find.text(cancel));
           await tester.pumpAndSettle();
           expect(editor.state.project, same(source));
@@ -168,4 +171,32 @@ void main() {
       );
     }
   }
+}
+
+Future<void> exercisePreview(WidgetTester tester) async {
+  Future<void> reveal(IconData icon) async {
+    await tester.ensureVisible(find.byIcon(icon));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(icon));
+  }
+
+  await reveal(Icons.preview_outlined);
+  await tester.pumpAndSettle();
+  final slider = find.byType(Slider);
+  double progress() => tester.widget<Slider>(slider).value;
+  final initial = progress();
+  await reveal(Icons.play_arrow);
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 100));
+  expect(progress(), greaterThan(initial));
+  await tester.tap(find.byIcon(Icons.pause));
+  await tester.pump();
+  final paused = progress();
+  await tester.pump(const Duration(milliseconds: 200));
+  expect(progress(), paused);
+  await tester.ensureVisible(slider);
+  await tester.pumpAndSettle();
+  await tester.tapAt(tester.getCenter(slider));
+  await tester.pumpAndSettle();
+  expect(progress(), closeTo(.5, .02));
 }

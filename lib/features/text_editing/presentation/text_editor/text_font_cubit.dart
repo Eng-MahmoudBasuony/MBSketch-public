@@ -5,33 +5,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/di/font_sources.dart';
 import '../../domain/contracts/saved_font_store.dart';
+import '../../../../core/document/domain/project.dart';
+import '../../domain/use_cases/resolve_font_variants.dart';
 
-class TextFontState {
-  TextFontState({
-    List<(String, String)> fonts = const [],
-    List<SavedFont> saved = const [],
-    this.busy = false,
-    this.error,
-    this.savedReadFailed = false,
-    this.deviceReadFailed = false,
-  }) : fonts = List.unmodifiable(fonts),
-       saved = List.unmodifiable(saved);
-  final List<(String, String)> fonts;
-  final List<SavedFont> saved;
-  final bool busy;
-  final String? error;
-  final bool savedReadFailed, deviceReadFailed;
-  bool get refreshFailed => savedReadFailed || deviceReadFailed;
-
-  TextFontState operation({bool busy = false, String? error}) => TextFontState(
-    fonts: fonts,
-    saved: saved,
-    busy: busy,
-    error: error,
-    savedReadFailed: savedReadFailed,
-    deviceReadFailed: deviceReadFailed,
-  );
-}
+part 'text_font_state.dart';
+part 'font_selection.dart';
 
 /// Owns device discovery and persistent font operations. UI supplies file/dialog
 /// results and consumes portable font bytes; it owns no library write workflow.
@@ -129,39 +107,13 @@ class TextFontCubit extends Cubit<TextFontState> {
     'Unable to save this font file.',
     throwOnFailure: throwOnFailure,
   );
-  Future<(String, String)?> resolve(
-    String selection, {
-    bool throwOnFailure = false,
-  }) async {
-    if (selection == 'automatic') return ('', '');
-    if (selection == 'bundled' || selection == 'arabic') {
-      return (selection == 'arabic' ? 'Noto Sans Arabic' : 'Noto Sans', '');
-    }
-    if (selection.startsWith('saved:')) {
-      final entry = state.saved
-          .where((font) => font.id == selection.substring(6))
-          .firstOrNull;
-      if (entry != null) {
-        return open(
-          entry.name,
-          () => library.load(entry),
-          throwOnFailure: throwOnFailure,
-        );
-      }
-    }
-    if (selection.startsWith('device:')) {
-      final index = int.tryParse(selection.substring(7));
-      if (index != null && index >= 0 && index < state.fonts.length) {
-        final entry = state.fonts[index];
-        return save(
-          entry.$1,
-          () => readDevice(entry.$2),
-          throwOnFailure: throwOnFailure,
-        );
-      }
-    }
-    return null;
-  }
+  ResolveFontVariants familyResolver(Iterable<Graphic> project) =>
+      createFontResolver(
+        project: project,
+        library: library,
+        device: () async => state.fonts,
+        readDevice: readDevice,
+      );
 
   Future<(String, String)?> _run(
     Future<(String, String)> Function() operation,

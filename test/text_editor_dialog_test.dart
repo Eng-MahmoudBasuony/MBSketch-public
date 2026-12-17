@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mbsketch/features/design_system/presentation/widgets/preset_color_swatch.dart';
 import 'package:mbsketch/features/text_editing/presentation/text_editor/text_editor_cubit.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
 import 'package:mbsketch/features/text_editing/presentation/text_editor/text_editor_dialog.dart';
@@ -10,6 +11,62 @@ void main() {
   late TextPreview preview;
   setUpAll(() async {
     preview = await renderTextPreview(Graphic(text: 'Sample'));
+  });
+  testWidgets('palette applies to selected text and retains emphasis', (
+    tester,
+  ) async {
+    Graphic? rendered;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: TextEditorDialog(
+            graphic: Graphic(
+              text: 'بيت Flutter',
+              formatRuns: const [
+                TextFormatRun(start: 4, length: 7, bold: true),
+              ],
+            ),
+            editing: true,
+            pickFont: () async => null,
+            previewLoader: (g) async {
+              rendered = g;
+              return preview;
+            },
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final input = tester.widget<EditableText>(find.byType(EditableText).first);
+    input.controller.selection = const TextSelection(
+      baseOffset: 4,
+      extentOffset: 11,
+    );
+    await tester.pumpAndSettle();
+    final swatch = find.byType(PresetColorSwatch).at(2);
+    await tester.ensureVisible(swatch);
+    await tester.pumpAndSettle();
+    await tester.tap(swatch);
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 300));
+    final runs = resolveTextRuns(rendered!.text!, rendered!.formatRuns);
+    expect(runs.first.color, isNull);
+    expect(runs.last.color, tester.widget<PresetColorSwatch>(swatch).color);
+    expect(runs.last.bold, isTrue);
+    expect(rendered!.color, 0xff000000);
+    final style = find.text('Bold');
+    await tester.ensureVisible(style);
+    await tester.pumpAndSettle();
+    await tester.tap(style);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Bold Italic'));
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 300));
+    final styled = resolveTextRuns(rendered!.text!, rendered!.formatRuns);
+    expect(styled.first.italic, isFalse);
+    expect(styled.last.bold && styled.last.italic, isTrue);
+    expect(styled.last.color, runs.last.color);
+    await tester.pumpWidget(const SizedBox());
   });
   testWidgets(
     'manual text edits retain language fonts until a replacement font is chosen',

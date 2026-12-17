@@ -13673,7 +13673,7 @@
       "line": 1569
     }
   },
-  "importedFileSuppliesOwnFontFaceChooseBoldItalicFileAnotherStyle": "The imported file supplies its own font face. Choose its bold or italic file for another style.",
+  "importedFileSuppliesOwnFontFaceChooseBoldItalicFileAnotherStyle": "Matching styles from this family are selected automatically. If a style is missing, add its file to the font library.",
   "@importedFileSuppliesOwnFontFaceChooseBoldItalicFileAnotherStyle": {
     "description": "Preserved legacy interface message.",
     "x-legacyKey": "The imported file supplies its own font face. Choose its bold or italic file for another style.",
@@ -17430,6 +17430,225 @@
   "@fontCatalogRefreshFailed": {
     "description": "Font picker warning when device or saved font discovery fails.",
     "x-legacyKey": "Some font lists could not be refreshed.",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpServer": "MCP server",
+  "@mcpServer": {
+    "description": "Local read-only MCP connection controls and setup.",
+    "x-legacyKey": "MCP server",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpRunning": "Sharing enabled",
+  "@mcpRunning": {
+    "description": "Local read-only MCP connection controls and setup.",
+    "x-legacyKey": "MCP server running",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpTools": "Tools • MCP",
+  "@mcpTools": {
+    "description": "Local read-only MCP connection controls and setup.",
+    "x-legacyKey": "Tools • MCP",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpStart": "Connect",
+  "@mcpStart": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Start server",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpDisclosure": "Local apps can read unsaved changes. Your assistant may send data to a remote model. Disconnect or close the project to revoke access.",
+  "@mcpDisclosure": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Anyone with the token can read unsaved changes and may send data to a remote model. Access ends when you stop the server or switch or close the project.",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpFailed": "Could not start the local server. Try again.",
+  "@mcpFailed": {
+    "description": "Local read-only MCP connection controls and setup.",
+    "x-legacyKey": "Could not start the local server. Try again.",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpInstructions": "Paste the command first. Copy the token, then press Return in Terminal. Clear the clipboard afterwards.",
+  "@mcpInstructions": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Paste the command first. Copy the token, then press Return in Terminal. Clear the clipboard afterwards.",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpCopyToken": "Copy private token",
+  "@mcpCopyToken": {
+    "description": "Local read-only MCP connection controls and setup.",
+    "x-legacyKey": "Copy private token",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpVisualDisclosure": "Also share layer names, hidden and visible text, layout, camera and audio timing, and rendered frames.",
+  "@mcpVisualDisclosure": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Also share layer names, hidden and visible text, layout, camera and audio timing, and rendered frames.",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpVisualStart": "Scenes & frames",
+  "@mcpVisualStart": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Scenes & frames",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpVerified": "Connection verified. The assistant bridge read the project overview.",
+  "@mcpVerified": {"x-legacyKey":"Codex connection verified","x-legacyBridge":false,"x-legacyDictionary":false,"description": "First successful read through the local Codex bridge."},
+  "mcpDesktop": "Ask the selected assistant to describe the open MBSketch project. Restart the assistant if the tools are missing.",
+  "@mcpDesktop": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Copy the token, then ask Codex in this repository to inspect the project on the port above. Keep the token out of chat and clear your clipboard afterwards.",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpTerminal": "Terminal",
+  "@mcpTerminal": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Terminal",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpConnect": "Choose an assistant",
+  "@mcpConnect": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Connect to Codex",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpSummary": "Project overview",
+  "@mcpSummary": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Project overview",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpSummaryDetails": "Scene and selection IDs, counts, timing and canvas size.",
+  "@mcpSummaryDetails": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Scene and selection IDs, counts, timing and canvas size.",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpChoose": "Permissions",
+  "@mcpChoose": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Choose what Codex can read. It can’t edit your project.",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpOff": "Offline",
+  "@mcpOff": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Offline",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpOnline": "Ready",
+  "@mcpOnline": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Running",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpStarting": "Starting…",
+  "@mcpStarting": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Starting…",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpProject": "Current project",
+  "@mcpProject": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Current project",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpClaude": "Claude",
+  "@mcpClaude": {"description": "Desktop MCP client name", "x-legacyKey": "Claude MCP client", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpCursor": "Cursor",
+  "@mcpCursor": {"description": "Desktop MCP client name", "x-legacyKey": "Cursor MCP client", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpAsk": "Ask before editing",
+  "@mcpAsk": {"description": "MCP access and local edit review", "x-legacyKey": "MCP Ask", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpFull": "Full access",
+  "@mcpFull": {"description": "MCP access and local edit review", "x-legacyKey": "MCP Full", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpReadHint": "Inspect scenes and frames without editing.",
+  "@mcpReadHint": {"description": "MCP access and local edit review", "x-legacyKey": "MCP ReadHint", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpAskHint": "Review each change to timing, pen, strokes or hand.",
+  "@mcpAskHint": {"description": "MCP access and local edit review", "x-legacyKey": "MCP AskHint", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpFullHint": "Apply timing, pen, stroke and hand changes immediately with Undo.",
+  "@mcpFullHint": {"description": "MCP access and local edit review", "x-legacyKey": "MCP FullHint", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpAdvanced": "Advanced settings",
+  "@mcpAdvanced": {"description": "MCP access and local edit review", "x-legacyKey": "MCP Advanced", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpReview": "Review drawing duration",
+  "@mcpReview": {"description": "MCP access and local edit review", "x-legacyKey": "MCP Review", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpTiming": "Project duration in seconds",
+  "@mcpTiming": {"description": "MCP access and local edit review", "x-legacyKey": "MCP Timing", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpBefore": "Before",
+  "@mcpBefore": {"description": "MCP access and local edit review", "x-legacyKey": "MCP Before", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpAfter": "After",
+  "@mcpAfter": {"description": "MCP access and local edit review", "x-legacyKey": "MCP After", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpReviewHint": "Times are in seconds. Later layers may shift. This request expires in five minutes.",
+  "@mcpReviewHint": {"description": "MCP access and local edit review", "x-legacyKey": "MCP ReviewHint", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpWriteWarning": "Local apps running as you may also request changes. Full access applies them without confirmation.",
+  "@mcpWriteWarning": {"description": "MCP access and local edit review", "x-legacyKey": "MCP WriteWarning", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpPreviewTime": "Preview at",
+  "@mcpPreviewTime": {"description": "MCP access and local edit review", "x-legacyKey": "MCP PreviewTime", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpInkReview": "Review pen and strokes",
+  "@mcpInkReview": {"description": "MCP stroke review", "x-legacyKey": "MCP InkReview", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpHandReview": "Change hand for all scenes",
+  "@mcpHandReview": {"description": "MCP stroke review", "x-legacyKey": "MCP HandReview", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpTravel": "Pen travel between strokes (artwork units)",
+  "@mcpTravel": {"description": "MCP stroke review", "x-legacyKey": "MCP Travel", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpStrokeHint": "Only the selected drawing changes. The request expires in five minutes.",
+  "@mcpStrokeHint": {"description": "MCP stroke review", "x-legacyKey": "MCP StrokeHint", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpHandHint": "The new hand applies to the whole project. The request expires in five minutes.",
+  "@mcpHandHint": {"description": "MCP stroke review", "x-legacyKey": "MCP HandHint", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpRoute": "Stroke order and direction",
+  "@mcpRoute": {"description": "MCP stroke review", "x-legacyKey": "MCP Route", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpClient": "Codex",
+  "@mcpClient": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Codex Desktop",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpEndpoint": "Local endpoint",
+  "@mcpEndpoint": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Local endpoint",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpStop": "Disconnect",
+  "@mcpStop": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Stop server",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpReadOnly": "Read only",
+  "@mcpReadOnly": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Read only",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpCopyFailed": "Could not copy to the clipboard. Try again.",
+  "@mcpCopyFailed": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Could not copy to the clipboard. Try again.",
     "x-legacyDictionary": false,
     "x-legacyBridge": false
   }

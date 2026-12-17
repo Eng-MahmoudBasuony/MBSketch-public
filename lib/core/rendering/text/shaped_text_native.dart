@@ -17,6 +17,8 @@ import 'visual_segments.dart';
 Future<(ui.Path, List<String>)?> shapeArabicText(
   Graphic g, {
   void Function(ui.Path path, int color)? onColoredPath,
+  void Function(int cluster, ui.Path path, bool nonSpacing)? onGlyph,
+  void Function(ui.Rect bounds, int color, bool rtl)? onUnderline,
   void Function(ui.Rect bounds)? onLayoutBounds,
 }) async {
   if (!RegExp(r'[\u0600-\u08ff\ufb50-\ufdff\ufe70-\ufeff]')
@@ -138,7 +140,8 @@ Future<(ui.Path, List<String>)?> shapeArabicText(
     nullptr,
   );
   final output = ui.Path();
-  final lines = <(TextDirection, double, List<(ui.Path, int)>)>[];
+  final lines =
+      <(TextDirection, double, List<(int, ui.Path, int, bool?, bool)>)>[];
   final warnings = <String>[
     if (!g.languageFonts.enabled &&
         g.fontData == null &&
@@ -168,18 +171,29 @@ Future<(ui.Path, List<String>)?> shapeArabicText(
         continue;
       }
       final segments = visualSegments(g, text, offset, styles, hasColoredRuns);
-      final logicalPaths = <(int, ui.Path, int)>[];
+      final logicalPaths = <(int, ui.Path, int, bool?, bool)>[];
       final input = calloc<Uint16>(text.length)
         ..asTypedList(text.length).setAll(0, text.codeUnits);
       var x = 0.0;
       try {
         for (final segment in segments) {
           var selectedFont = font;
-          if (g.languageFonts.enabled) {
-            final key = '${segment.arabic}:${segment.style.bold}';
+          final variant = g.variantFor(segment.style, arabic: segment.arabic);
+          if (g.languageFonts.enabled ||
+              variant != null && variant.data.isNotEmpty) {
+            final key = FontVariants.key(
+              segment.arabic,
+              segment.style.bold,
+              segment.style.italic,
+            );
             if (!languageFaces.containsKey(key)) {
               languageFaces[key] = _LanguageFace(
-                await languageFontBytes(g, segment.arabic, segment.style.bold),
+                await languageFontBytes(
+                  g,
+                  segment.arabic,
+                  segment.style.bold,
+                  variantData: variant?.data,
+                ),
                 scale,
               );
             }
@@ -230,7 +244,9 @@ Future<(ui.Path, List<String>)?> shapeArabicText(
                 nullptr,
               );
               final matrix = Matrix4.identity();
-              if (segment.style.italic) matrix.setEntry(0, 1, -.2);
+              if (segment.style.italic && variant?.italic != true) {
+                matrix.setEntry(0, 1, -.2);
+              }
               final path = target
                   .transform(matrix.storage)
                   .shift(
@@ -243,6 +259,8 @@ Future<(ui.Path, List<String>)?> shapeArabicText(
                 offset + info.cluster,
                 path,
                 ink.isEmpty ? g.color : ink[offset + info.cluster],
+                position.x_advance == 0,
+                segment.direction == TextDirection.rtl,
               ));
               x += position.x_advance / 64;
             }
@@ -271,6 +289,8 @@ Future<(ui.Path, List<String>)?> shapeArabicText(
               offset + segment.end,
               decoration,
               segment.style.color ?? g.color,
+              null,
+              segment.direction == TextDirection.rtl,
             ));
           } finally {
             hb.hb_buffer_destroy(buffer);
@@ -287,7 +307,7 @@ Future<(ui.Path, List<String>)?> shapeArabicText(
       lines.add((
         graphicParagraphDirection(g, text),
         x,
-        ordered.map((item) => (item.$2.$2, item.$2.$3)).toList(),
+        ordered.map((item) => item.$2).toList(),
       ));
       offset += text.length + 1;
       baseline += g.fontSize * 1.6;
@@ -299,8 +319,13 @@ Future<(ui.Path, List<String>)?> shapeArabicText(
         0,
       );
       for (final path in line.$3) {
-        output.addPath(path.$1, shift);
-        onColoredPath?.call(path.$1.shift(shift), path.$2);
+        output.addPath(path.$2, shift);
+        onColoredPath?.call(path.$2.shift(shift), path.$3);
+        if (path.$4 != null) {
+          onGlyph?.call(path.$1, path.$2.shift(shift), path.$4!);
+        } else if (onUnderline != null && !path.$2.getBounds().isEmpty) {
+          onUnderline(path.$2.getBounds().shift(shift), path.$3, path.$5);
+        }
       }
     }
     onLayoutBounds?.call(

@@ -1,7 +1,11 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import '../../../../core/document/domain/project.dart';
 import '../../../../core/rendering/artwork.dart';
+import '../../../../core/rendering/graphic_transform.dart';
+import '../../../../core/rendering/letter_strokes.dart';
+import '../../../../core/document/domain/code_text.dart';
 import '../../../editor/domain/document/editor_cubit.dart';
 
 enum TextTargetStatus { valid, stale, conflict }
@@ -107,6 +111,15 @@ class TextOperation {
     if (target.original != null && target.original!.id != graphic.id) {
       return const TextOperationResult(TextOperationStatus.conflict);
     }
+    final creating = target.original == null;
+    if (creating &&
+        !graphic.sourceJson.containsKey(writingKey) &&
+        !hasCodeTextLayout(graphic.sourceJson)) {
+      final candidate = graphic.copyWith(
+        sourceJson: {...graphic.sourceJson, writingKey: automaticGuide},
+      );
+      if (writingGuide(candidate) != null) graphic = candidate;
+    }
     final artwork = await artworks.load(graphic);
     status = target.status;
     if (status != TextTargetStatus.valid) {
@@ -116,14 +129,102 @@ class TextOperation {
             : TextOperationStatus.stale,
       );
     }
-    if (target.original == null) {
-      editor.add(graphic);
+    final state = editor.state;
+    final board = state.project.settings.size;
+    if (creating) {
+      editor.add(
+        graphic.sourceJson[writingKey] == automaticGuide
+            ? fitWritingSize(
+                graphic,
+                artwork,
+                state.scene,
+                board.height,
+                newLineWidth: graphic.width == 100 && graphic.height == 100
+                    ? board.width - graphic.x
+                    : null,
+              )
+            : graphic,
+      );
     } else {
-      editor.updateGraphic(graphic);
+      final previous = target.original!;
+      final faceChanged =
+          previous.font != graphic.font ||
+          previous.fontData != graphic.fontData ||
+          previous.fontVariants != graphic.fontVariants ||
+          !_sameValue(
+            previous.languageFonts.toJson(),
+            graphic.languageFonts.toJson(),
+          );
+      editor.updateGraphic(
+        faceChanged && previous.fontSize == graphic.fontSize
+            ? fitWritingSize(graphic, artwork, state.scene, board.height)
+            : graphic,
+      );
     }
     return TextOperationResult(
       TextOperationStatus.applied,
       List.unmodifiable(artwork.warnings),
     );
   }
+}
+
+// ArtworkPlacement fits the finished line and nib into one box. Adjust the
+// effective size on creation or a face change, keeping the nominal point size as
+// a stable reference across successive switches and save/reopen.
+Graphic fitWritingSize(
+  Graphic g,
+  Artwork art,
+  Scene scene,
+  double boardHeight, {
+  double? newLineWidth,
+}) {
+  final letter = art.letterHeight;
+  if (letter == null ||
+      art.writing == null ||
+      art.warnings.isNotEmpty ||
+      g.rotation != 0 ||
+      g.sourceJson['FlutterContentAlignment'] == 'center' ||
+      g.height <= 0 ||
+      g.width <= 0 ||
+      g.fontSize <= 0) {
+    return g;
+  }
+  final lines = '\n'.allMatches(g.text ?? '').length + 1;
+  final target = (art.size.height * g.fontSize * .95 / letter).clamp(
+    g.fontSize,
+    g.fontSize * 2 * lines,
+  );
+  // The blank editor draft has no authored box. Give the measured line its
+  // natural width instead of squeezing it into the placeholder square.
+  if (newLineWidth != null) {
+    final available = boardHeight - g.y;
+    final height = math.min(
+      target,
+      math.min(available, newLineWidth * art.size.height / art.size.width),
+    );
+    if (!height.isFinite || height <= 0) return g;
+    return g.copyWith(
+      width: art.size.width * height / art.size.height,
+      height: height,
+    );
+  }
+  final gap = g.fontSize * .25;
+  var limit = boardHeight - g.y;
+  for (final other in scene.graphics) {
+    if (other.id == g.id || !other.visible) continue;
+    final rect = graphicBounds(other);
+    if (rect.right <= g.x || rect.left >= g.rect.right || rect.bottom <= g.y) {
+      continue;
+    }
+    limit = math.min(limit, rect.top - g.y - gap);
+  }
+  // Protect intentional overlaps and avoid moving the following line.
+  if (limit < g.height) return g;
+
+  final maxHeight = math.min(limit, art.size.height * g.width / art.size.width);
+  final height = math.min(maxHeight, target);
+  if (!height.isFinite || height <= 0 || (height - g.height).abs() < .01) {
+    return g;
+  }
+  return g.copyWith(height: height);
 }

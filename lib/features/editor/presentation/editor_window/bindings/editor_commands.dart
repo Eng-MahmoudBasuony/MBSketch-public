@@ -81,6 +81,7 @@ final class EditorCommands {
           ? run(() async {
               if (await _projects.mayClose() && _window.mounted) {
                 _playback.stop();
+                unawaited(_window.connection?.stop());
                 _window.updateView(() => _window.launched = false);
               }
             })

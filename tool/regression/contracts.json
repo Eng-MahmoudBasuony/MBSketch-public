@@ -2,6 +2,31 @@
   "schemaVersion": 1,
   "contracts": [
     {
+      "id": "mcp-visual-inspection",
+      "behavior": "Visual sharing is opt-in. Project-time frames match the preview and reject stale or cancelled results. Layer pages preserve hidden graphics without returning source media.",
+      "tests": ["test/automation/visual_inspection_test.dart", "test/automation/connection_dialog_test.dart"],
+      "fixtures": ["docs/examples/flutter-pub-get/flutter-pub-get.mbsketch"],
+      "nativeTests": [],
+      "manualChecks": ["Use the Desktop probe on the public example and compare rendered frames during drawing and camera motion."]
+    },
+    {
+      "id": "mcp-editor-grant",
+      "behavior": "Only the current authenticated session reads editor metadata. Reconnecting replaces the previous session and replacing the document revokes the grant.",
+      "tests": [
+        "test/automation/editor_endpoint_test.dart",
+        "test/automation/desktop_bridge_test.dart",
+        "test/automation/duration_edit_test.dart",
+        "test/automation/drawing_style_test.dart",
+        "test/contour_ink_test.dart",
+        "test/automation/connection_dialog_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [],
+      "manualChecks": [
+        "Run the opt-in Codex probe from docs/architecture/mbsketch-mcp.md, repeat after changing selection, then verify Stop closes the port."
+      ]
+    },
+    {
       "id": "project-open-isolation",
       "behavior": "Each open owns its own destination, contents and warnings, including a cached fallback.",
       "tests": [
@@ -47,6 +72,7 @@
         "test/visual_segments_test.dart",
         "test/audio_picker_test.dart",
         "test/web_arabic_shaping_backend_test.dart",
+        "test/arabic_strokes_test.dart",
         "test/arabic_shaping_test.dart"
       ],
       "fixtures": [],
@@ -849,6 +875,7 @@
         "test/code_text_test.dart",
         "test/text_color_runs_test.dart",
         "test/source_compatibility_test.dart",
+        "test/letter_strokes_test.dart",
         "test/text_artwork_cache_identity_test.dart"
       ],
       "fixtures": [

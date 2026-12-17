@@ -146,8 +146,8 @@ void main() {
           expect(added.text, 'حزم Packages 123');
           expect(added.name, added.text);
           expect(added.fontSize, 20);
-          expect(added.width, 100);
-          expect(added.height, 100);
+          expect(added.width, greaterThan(100));
+          expect(added.height, inInclusiveRange(20, 40));
           expect(added.duration, 1);
           expect(editor.state.selection, {added.id});
           editor.undo();

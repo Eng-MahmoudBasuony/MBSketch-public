@@ -4320,7 +4320,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get importedFileSuppliesOwnFontFaceChooseBoldItalicFileAnotherStyle =>
-      'ملف الخط يحتوي على نمطه الأصلي. اختر ملف النمط العريض أو المائل لتغيير النمط.';
+      'يختار البرنامج النمط المتاح من عائلة الخط تلقائيًا. لو النمط مش متاح، أضف ملفه إلى مكتبة الخطوط.';
 
   @override
   String get unableOpenFontFile => 'تعذر فتح ملف الخط.';
@@ -5390,4 +5390,156 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fontCatalogRefreshFailed => 'تعذّر تحديث بعض قوائم الخطوط.';
+
+  @override
+  String get mcpServer => 'خادم MCP';
+
+  @override
+  String get mcpRunning => 'المشاركة مفعّلة';
+
+  @override
+  String get mcpTools => 'الأدوات • MCP';
+
+  @override
+  String get mcpStart => 'اتصل الآن';
+
+  @override
+  String get mcpDisclosure =>
+      'يمكن للتطبيقات المحلية قراءة التغييرات غير المحفوظة. قد يرسل المساعد بيانات لنموذج خارجي. ينتهي الوصول بقطع الاتصال أو إغلاق المشروع.';
+
+  @override
+  String get mcpFailed => 'تعذّر تشغيل الخادم المحلي. حاول مرة أخرى.';
+
+  @override
+  String get mcpInstructions =>
+      'الصق الأمر أولًا، ثم انسخ الرمز واضغط على Return في Terminal. امسح الحافظة بعد ذلك.';
+
+  @override
+  String get mcpCopyToken => 'نسخ الرمز السري';
+
+  @override
+  String get mcpVisualDisclosure =>
+      'تشمل أيضًا أسماء الطبقات والنصوص الظاهرة والمخفية والمواضع وتوقيتات الكاميرا والصوت وصور المشاهد.';
+
+  @override
+  String get mcpVisualStart => 'المشاهد والصور';
+
+  @override
+  String get mcpVerified =>
+      'تم التحقق من الاتصال بقراءة ملخص المشروع عبر وسيط المساعد.';
+
+  @override
+  String get mcpDesktop =>
+      'اطلب من المساعد وصف مشروع MBSketch المفتوح. لو الأدوات مش ظاهرة، أعد تشغيل تطبيق المساعد.';
+
+  @override
+  String get mcpTerminal => 'Terminal';
+
+  @override
+  String get mcpConnect => 'اختار المساعد';
+
+  @override
+  String get mcpSummary => 'ملخص المشروع';
+
+  @override
+  String get mcpSummaryDetails =>
+      'معرّفات المشاهد والعناصر المحددة والأعداد والتوقيتات وأبعاد اللوحة.';
+
+  @override
+  String get mcpChoose => 'الصلاحيات';
+
+  @override
+  String get mcpOff => 'متوقف';
+
+  @override
+  String get mcpOnline => 'جاهز';
+
+  @override
+  String get mcpStarting => 'جارٍ التشغيل…';
+
+  @override
+  String get mcpProject => 'المشروع الحالي';
+
+  @override
+  String get mcpClaude => 'Claude';
+
+  @override
+  String get mcpCursor => 'Cursor';
+
+  @override
+  String get mcpAsk => 'اسأل قبل التعديل';
+
+  @override
+  String get mcpFull => 'وصول كامل';
+
+  @override
+  String get mcpReadHint => 'عرض المشاهد والصور من غير تعديل.';
+
+  @override
+  String get mcpAskHint => 'راجع كل تعديل للتوقيت أو القلم أو الضربات أو اليد.';
+
+  @override
+  String get mcpFullHint =>
+      'تطبيق تعديلات التوقيت والقلم والضربات واليد فورًا مع إمكانية التراجع.';
+
+  @override
+  String get mcpAdvanced => 'إعدادات متقدمة';
+
+  @override
+  String get mcpReview => 'مراجعة مدة الرسم';
+
+  @override
+  String get mcpTiming => 'مدة المشروع بالثواني';
+
+  @override
+  String get mcpBefore => 'قبل';
+
+  @override
+  String get mcpAfter => 'بعد';
+
+  @override
+  String get mcpReviewHint =>
+      'المدد بالثواني. قد يتغير توقيت العناصر التالية. ينتهي الطلب بعد خمس دقائق.';
+
+  @override
+  String get mcpWriteWarning =>
+      'تقدر تطبيقات حسابك المحلية تطلب تعديلات كمان. الوصول الكامل بيطبّقها من غير تأكيد.';
+
+  @override
+  String get mcpPreviewTime => 'معاينة عند الثانية';
+
+  @override
+  String get mcpInkReview => 'مراجعة القلم والضربات';
+
+  @override
+  String get mcpHandReview => 'تغيير اليد في كل المشاهد';
+
+  @override
+  String get mcpTravel => 'انتقال القلم بين الضربات بوحدات الرسمة';
+
+  @override
+  String get mcpStrokeHint =>
+      'التغيير على الرسمة دي فقط. ينتهي الطلب بعد خمس دقائق.';
+
+  @override
+  String get mcpHandHint =>
+      'اليد الجديدة هتظهر في المشروع كله. ينتهي الطلب بعد خمس دقائق.';
+
+  @override
+  String get mcpRoute => 'ترتيب الضربات واتجاهها';
+
+  @override
+  String get mcpClient => 'Codex';
+
+  @override
+  String get mcpEndpoint => 'العنوان المحلي';
+
+  @override
+  String get mcpStop => 'قطع الاتصال';
+
+  @override
+  String get mcpReadOnly => 'للقراءة فقط';
+
+  @override
+  String get mcpCopyFailed => 'تعذّر النسخ إلى الحافظة. حاول مرة أخرى.';
 }

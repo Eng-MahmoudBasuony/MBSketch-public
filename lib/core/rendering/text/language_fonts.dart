@@ -50,7 +50,15 @@ List<bool> arabicFontPositions(String text) {
   return result.cast<bool>();
 }
 
-Future<Uint8List> languageFontBytes(Graphic g, bool arabic, bool bold) async {
+Future<Uint8List> languageFontBytes(
+  Graphic g,
+  bool arabic,
+  bool bold, {
+  String? variantData,
+}) async {
+  if (variantData != null && variantData.isNotEmpty) {
+    return base64Decode(variantData);
+  }
   final selected = arabic ? g.languageFonts.arabic : g.languageFonts.english;
   if (selected.data.isNotEmpty) return base64Decode(selected.data);
   final family = selected.automatic

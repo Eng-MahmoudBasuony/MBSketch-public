@@ -4328,7 +4328,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importedFileSuppliesOwnFontFaceChooseBoldItalicFileAnotherStyle =>
-      'The imported file supplies its own font face. Choose its bold or italic file for another style.';
+      'Matching styles from this family are selected automatically. If a style is missing, add its file to the font library.';
 
   @override
   String get unableOpenFontFile => 'Unable to open this font file.';
@@ -5397,4 +5397,157 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get fontCatalogRefreshFailed =>
       'Some font lists could not be refreshed.';
+
+  @override
+  String get mcpServer => 'MCP server';
+
+  @override
+  String get mcpRunning => 'Sharing enabled';
+
+  @override
+  String get mcpTools => 'Tools • MCP';
+
+  @override
+  String get mcpStart => 'Connect';
+
+  @override
+  String get mcpDisclosure =>
+      'Local apps can read unsaved changes. Your assistant may send data to a remote model. Disconnect or close the project to revoke access.';
+
+  @override
+  String get mcpFailed => 'Could not start the local server. Try again.';
+
+  @override
+  String get mcpInstructions =>
+      'Paste the command first. Copy the token, then press Return in Terminal. Clear the clipboard afterwards.';
+
+  @override
+  String get mcpCopyToken => 'Copy private token';
+
+  @override
+  String get mcpVisualDisclosure =>
+      'Also share layer names, hidden and visible text, layout, camera and audio timing, and rendered frames.';
+
+  @override
+  String get mcpVisualStart => 'Scenes & frames';
+
+  @override
+  String get mcpVerified =>
+      'Connection verified. The assistant bridge read the project overview.';
+
+  @override
+  String get mcpDesktop =>
+      'Ask the selected assistant to describe the open MBSketch project. Restart the assistant if the tools are missing.';
+
+  @override
+  String get mcpTerminal => 'Terminal';
+
+  @override
+  String get mcpConnect => 'Choose an assistant';
+
+  @override
+  String get mcpSummary => 'Project overview';
+
+  @override
+  String get mcpSummaryDetails =>
+      'Scene and selection IDs, counts, timing and canvas size.';
+
+  @override
+  String get mcpChoose => 'Permissions';
+
+  @override
+  String get mcpOff => 'Offline';
+
+  @override
+  String get mcpOnline => 'Ready';
+
+  @override
+  String get mcpStarting => 'Starting…';
+
+  @override
+  String get mcpProject => 'Current project';
+
+  @override
+  String get mcpClaude => 'Claude';
+
+  @override
+  String get mcpCursor => 'Cursor';
+
+  @override
+  String get mcpAsk => 'Ask before editing';
+
+  @override
+  String get mcpFull => 'Full access';
+
+  @override
+  String get mcpReadHint => 'Inspect scenes and frames without editing.';
+
+  @override
+  String get mcpAskHint =>
+      'Review each change to timing, pen, strokes or hand.';
+
+  @override
+  String get mcpFullHint =>
+      'Apply timing, pen, stroke and hand changes immediately with Undo.';
+
+  @override
+  String get mcpAdvanced => 'Advanced settings';
+
+  @override
+  String get mcpReview => 'Review drawing duration';
+
+  @override
+  String get mcpTiming => 'Project duration in seconds';
+
+  @override
+  String get mcpBefore => 'Before';
+
+  @override
+  String get mcpAfter => 'After';
+
+  @override
+  String get mcpReviewHint =>
+      'Times are in seconds. Later layers may shift. This request expires in five minutes.';
+
+  @override
+  String get mcpWriteWarning =>
+      'Local apps running as you may also request changes. Full access applies them without confirmation.';
+
+  @override
+  String get mcpPreviewTime => 'Preview at';
+
+  @override
+  String get mcpInkReview => 'Review pen and strokes';
+
+  @override
+  String get mcpHandReview => 'Change hand for all scenes';
+
+  @override
+  String get mcpTravel => 'Pen travel between strokes (artwork units)';
+
+  @override
+  String get mcpStrokeHint =>
+      'Only the selected drawing changes. The request expires in five minutes.';
+
+  @override
+  String get mcpHandHint =>
+      'The new hand applies to the whole project. The request expires in five minutes.';
+
+  @override
+  String get mcpRoute => 'Stroke order and direction';
+
+  @override
+  String get mcpClient => 'Codex';
+
+  @override
+  String get mcpEndpoint => 'Local endpoint';
+
+  @override
+  String get mcpStop => 'Disconnect';
+
+  @override
+  String get mcpReadOnly => 'Read only';
+
+  @override
+  String get mcpCopyFailed => 'Could not copy to the clipboard. Try again.';
 }

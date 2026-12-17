@@ -29,6 +29,8 @@ external JSPromise<JSString> _shapeText(
 Future<(ui.Path, List<String>)?> shapeArabicText(
   Graphic g, {
   void Function(ui.Path path, int color)? onColoredPath,
+  void Function(int cluster, ui.Path path, bool nonSpacing)? onGlyph,
+  void Function(ui.Rect bounds, int color, bool rtl)? onUnderline,
   void Function(ui.Rect bounds)? onLayoutBounds,
 }) async {
   if (!RegExp(r'[\u0600-\u08ff\ufb50-\ufdff\ufe70-\ufeff]')
@@ -51,7 +53,8 @@ Future<(ui.Path, List<String>)?> shapeArabicText(
       'The original font ${g.font} is unavailable; import its TTF/OTF file.',
   ];
   final output = ui.Path();
-  final lines = <(TextDirection, double, List<(ui.Path, int)>)>[];
+  final lines =
+      <(TextDirection, double, List<(int, ui.Path, int, bool?, bool)>)>[];
   final styles = resolveTextRuns(
     g.text ?? '',
     g.formatRuns,
@@ -77,18 +80,25 @@ Future<(ui.Path, List<String>)?> shapeArabicText(
       }
       final segments = visualSegments(g, text, offset, styles, hasColoredRuns);
 
-      final logicalPaths = <(int, ui.Path, int)>[];
+      final logicalPaths = <(int, ui.Path, int, bool?, bool)>[];
       var x = 0.0;
       for (final segment in segments) {
         final segmentText = text.substring(segment.start, segment.end);
         var selectedBytes = bytes;
         var selectedKey = fontKey;
-        if (g.languageFonts.enabled) {
-          final key = '${segment.arabic}:${segment.style.bold}';
+        final variant = g.variantFor(segment.style, arabic: segment.arabic);
+        if (g.languageFonts.enabled ||
+            variant != null && variant.data.isNotEmpty) {
+          final key = FontVariants.key(
+            segment.arabic,
+            segment.style.bold,
+            segment.style.italic,
+          );
           selectedBytes = languageFaces[key] ??= await languageFontBytes(
             g,
             segment.arabic,
             segment.style.bold,
+            variantData: variant?.data,
           );
           selectedKey = sha256.convert(selectedBytes).toString();
         }
@@ -114,7 +124,9 @@ Future<(ui.Path, List<String>)?> shapeArabicText(
           }
           final target = _pathFromCommands(glyph['commands'] as List<dynamic>);
           final matrix = Matrix4.identity();
-          if (segment.style.italic) matrix.setEntry(0, 1, -.2);
+          if (segment.style.italic && variant?.italic != true) {
+            matrix.setEntry(0, 1, -.2);
+          }
           final path = target
               .transform(matrix.storage)
               .shift(
@@ -131,6 +143,8 @@ Future<(ui.Path, List<String>)?> shapeArabicText(
                 : ink[offset +
                       segment.start +
                       (glyph['cluster'] as num).toInt()],
+            glyph['xAdvance'] == 0,
+            segment.direction == TextDirection.rtl,
           ));
           x += (glyph['xAdvance'] as num).toDouble() / 64;
         }
@@ -159,6 +173,8 @@ Future<(ui.Path, List<String>)?> shapeArabicText(
           offset + segment.end,
           decoration,
           segment.style.color ?? g.color,
+          null,
+          segment.direction == TextDirection.rtl,
         ));
       }
 
@@ -170,7 +186,7 @@ Future<(ui.Path, List<String>)?> shapeArabicText(
       lines.add((
         graphicParagraphDirection(g, text),
         x,
-        ordered.map((item) => (item.$2.$2, item.$2.$3)).toList(),
+        ordered.map((item) => item.$2).toList(),
       ));
       offset += text.length + 1;
       baseline += g.fontSize * 1.6;
@@ -186,8 +202,13 @@ Future<(ui.Path, List<String>)?> shapeArabicText(
       0,
     );
     for (final path in line.$3) {
-      output.addPath(path.$1, shift);
-      onColoredPath?.call(path.$1.shift(shift), path.$2);
+      output.addPath(path.$2, shift);
+      onColoredPath?.call(path.$2.shift(shift), path.$3);
+      if (path.$4 != null) {
+        onGlyph?.call(path.$1, path.$2.shift(shift), path.$4!);
+      } else if (onUnderline != null && !path.$2.getBounds().isEmpty) {
+        onUnderline(path.$2.getBounds().shift(shift), path.$3, path.$5);
+      }
     }
   }
   onLayoutBounds?.call(

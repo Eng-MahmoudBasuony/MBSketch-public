@@ -205,7 +205,11 @@ Existing import, preview, text, audio, output and video workflows are reused.
 path for automation clients: read a snapshot, prepare a validated proposal, then
 commit through `EditorCubit`. They borrow dependencies, preserve history and
 stale-result checks, and do not duplicate document planning or resource ownership.
-No MCP transport or plugin is introduced by this structure change.
+The [macOS MCP adapter](architecture/mbsketch-mcp.md) exposes
+`get_editor_context` by default. Visual sharing adds `get_scene` and
+`render_frame`. The latter borrows the current project plan and artwork store
+and calls the shared renderer without changing playback. The editor session owns the connection and revokes its
+document grant on replacement, close or explicit Stop. Editable grants route duration, ink, hand and stroke edits through PrepareDocumentEdit and CommitDocumentEdit. Ask requires local approval and Full access commits directly. Read only excludes write handlers.
 
 Future MCP/CLI adapters translate immutable request payloads into these existing
 operations. Read tools return a snapshot; preparation returns a reviewable
@@ -213,8 +217,7 @@ proposal; the editor uses the validated commit operation with its original
 document/scene identity. The feature operation retains eligibility, cancellation,
 stale-result handling and one-step Undo/Redo. The adapter must not evaluate
 arbitrary Dart or manipulate the project's JSON/history behind `EditorCubit`.
-Transport exposure and user-facing review are separate implementation work,
-not implied by preparing this shared command boundary.
+Editing and user-facing proposal review remain future work.
 
 ### Following a Reference Studio edit
 

@@ -310,6 +310,15 @@ class DoodleRenderer {
           Rect.fromLTWH(0, 0, art.size.width * p, art.size.height),
         );
         art.paint(canvas, usePreviewCache: usePreviewCache);
+      } else if (art.writing != null && entrance == Entrance.handDrawn) {
+        canvas.scale(s);
+        final tip = art.writing!.at(p, canvas, Color(g.color));
+        handPoint = rotatePoint(
+          Offset(g.x, g.y) + alignmentOffset + tip * s,
+          g.rect.center,
+          g.rotation,
+        );
+        referenceHandScale = .55;
       } else if (art.contourReveal != null && entrance == Entrance.handDrawn) {
         final reveal = art.contourReveal!;
         canvas.scale(s);
@@ -320,7 +329,7 @@ class DoodleRenderer {
           Paint()..blendMode = BlendMode.dstIn,
         );
         final inkProgress = (p / contourInkPhaseEnd).clamp(0.0, 1.0);
-        reveal.paintMask(
+        final tip = reveal.paintMask(
           canvas,
           inkProgress,
           fillProgress: reveal.hasInk
@@ -335,9 +344,7 @@ class DoodleRenderer {
         handPoint = p >= contourInkPhaseEnd || !reveal.hasInk
             ? null
             : rotatePoint(
-                Offset(g.x, g.y) +
-                    alignmentOffset +
-                    reveal.point(inkProgress) * s,
+                Offset(g.x, g.y) + alignmentOffset + tip * s,
                 g.rect.center,
                 g.rotation,
               );
@@ -361,7 +368,14 @@ class DoodleRenderer {
       } else if (entrance == Entrance.handDrawn) {
         double cursor = 0;
         final total = art.strokeLength;
-        for (final (index, metric) in art.metrics.indexed) {
+        for (var step = 0; step < art.metrics.length; step++) {
+          final id =
+              plan.penAlignedReveal &&
+                  art.penStrokes.length == art.metrics.length
+              ? art.penStrokes[step].id
+              : step + 1;
+          final index = id.abs() - 1;
+          final metric = art.metrics[index];
           final timingLength = art.strokeLengths[index];
           final localDuration = total > 0 ? timingLength / total : 0;
           final f = localDuration > 0
@@ -376,7 +390,7 @@ class DoodleRenderer {
             }
             canvas.drawPath(
               plan.penAlignedReveal
-                  ? revealCenterline(metric, f)
+                  ? revealCenterline(metric, f, reverse: id < 0)
                   : revealStroke(metric, timingLength, settings.strokeWidth, f),
               Paint()
                 ..style = PaintingStyle.stroke
@@ -396,7 +410,9 @@ class DoodleRenderer {
             canvas.restore();
           }
           if (p >= cursor) {
-            final tangent = metric.getTangentForOffset(metric.length * f);
+            final tangent = metric.getTangentForOffset(
+              metric.length * (id < 0 ? 1 - f : f),
+            );
             if (tangent != null) {
               handPoint = rotatePoint(
                 Offset(g.x, g.y) + alignmentOffset + tangent.position * s,

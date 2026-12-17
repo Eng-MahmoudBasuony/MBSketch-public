@@ -6,9 +6,6 @@ import '../../../../../core/document/domain/project.dart';
 import '../../../../../core/platform/file_picker_memory.dart';
 import '../../../../../core/platform/pick_bytes.dart';
 import '../../../../../l10n/app_strings.dart';
-import '../../../../design_system/presentation/buttons/app_button.dart';
-import '../../../../design_system/presentation/dialogs/app_dialog.dart';
-import '../../../../design_system/presentation/typography/app_text.dart';
 import '../../../../image_elements/domain/image_import.dart';
 import '../../../../image_elements/domain/use_cases/image_import_operation.dart';
 import '../../../../image_elements/domain/use_cases/svg_batch_import.dart';
@@ -19,6 +16,7 @@ import '../../../../library/domain/use_cases/built_in_artwork_operation.dart';
 import '../../../../text_editing/domain/use_cases/text_operation.dart';
 import '../../../../text_editing/presentation/text_editor/text_editor_dialog.dart';
 import '../editor_session.dart';
+import '../widgets/svg_batch_result_dialog.dart';
 import 'playback_actions.dart';
 
 final class MediaImportActions {
@@ -42,40 +40,11 @@ final class MediaImportActions {
     if (!_window.mounted) return;
     await showDialog<void>(
       context: _window.context,
-      builder: (ctx) => AppDialog.alert(
-        title: AppText(ctx.l10n.svgImportResults),
-        content: SizedBox(
-          width: 440,
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AppText(
-                  _window.localize(AppString.importedGraphics, {
-                    'count': result.graphics.length,
-                  }),
-                ),
-                if (result.failed.isNotEmpty) ...[
-                  const SizedBox(height: 12),
-                  AppText(ctx.l10n.couldNotImportFiles),
-                  for (final name in result.failed) AppText(name),
-                ],
-                if (result.warnings.isNotEmpty) ...[
-                  const SizedBox(height: 12),
-                  AppText(ctx.l10n.previewGraphicsBeforeExporting),
-                  for (final name in result.warnings) AppText(name),
-                ],
-              ],
-            ),
-          ),
-        ),
-        actions: [
-          AppButton.text(
-            onPressed: () => Navigator.pop(ctx),
-            child: AppText(ctx.l10n.close),
-          ),
-        ],
+      builder: (_) => SvgBatchResultDialog(
+        result: result,
+        summary: _window.localize(AppString.importedGraphics, {
+          'count': result.graphics.length,
+        }),
       ),
     );
   }
@@ -155,17 +124,11 @@ final class MediaImportActions {
       () => _window.mounted,
     );
     try {
-      final g = await showDialog<Graphic>(
-        context: _window.context,
-        builder: (_) => TextEditorDialog(
-          graphic: existing ?? Graphic(text: '', fontSize: 20),
-          editing: existing != null,
-          pickFont: () => pickBytes(
-            ['ttf', 'otf'],
-            memory: _window.pickerMemory,
-            location: PickerLocation.font,
-          ),
-        ),
+      final g = await TextEditorDialog.open(
+        _window.context,
+        existing: existing,
+        project: _window.editor.state.project,
+        memory: _window.pickerMemory,
       );
       final result = await TextOperation(
         _window.art,

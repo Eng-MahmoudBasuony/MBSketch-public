@@ -57,13 +57,20 @@ Future<TextPreview> renderTextPreview(Graphic graphic) async {
 }
 
 class TextEditorCubit extends Cubit<TextEditorState> {
-  TextEditorCubit(Graphic graphic, {TextPreviewLoader? loader})
-    : loader = loader ?? renderTextPreview,
-      super(TextEditorState(graphic: graphic));
+  TextEditorCubit(
+    Graphic graphic, {
+    TextPreviewLoader? loader,
+    this.resolveFonts,
+  }) : loader = loader ?? renderTextPreview,
+       super(TextEditorState(graphic: graphic));
   final TextPreviewLoader loader;
+  final Future<Graphic> Function(Graphic)? resolveFonts;
+  bool _matchFonts = false;
+
   Timer? _timer;
   int _revision = 0;
-  void update(Graphic graphic) {
+  void update(Graphic graphic, {bool matchFonts = false}) {
+    _matchFonts |= matchFonts;
     _timer?.cancel();
     final revision = ++_revision;
     emit(state.copyWith(graphic: graphic, busy: true, clearPreview: true));
@@ -73,9 +80,16 @@ class TextEditorCubit extends Cubit<TextEditorState> {
     }
     _timer = Timer(const Duration(milliseconds: 220), () async {
       try {
-        final preview = await loader(graphic);
+        final prepared = _matchFonts && resolveFonts != null
+            ? await resolveFonts!(graphic)
+            : graphic;
+        if (isClosed || revision != _revision) return;
+        final preview = await loader(prepared);
         if (!isClosed && revision == _revision) {
-          emit(state.copyWith(preview: preview, busy: false));
+          _matchFonts = false;
+          emit(
+            state.copyWith(graphic: prepared, preview: preview, busy: false),
+          );
         }
       } catch (_) {
         if (!isClosed && revision == _revision) {

@@ -21,58 +21,12 @@ import 'bindings/editor_bindings.dart';
 import 'controllers/editor_export_controller.dart';
 import 'editor_session.dart';
 
-/// Mounting, startup and cleanup stay together to make resource ownership
-/// explicit. Feature Cubits own document changes and their history.
-class EditorWindowState extends EditorSession {
-  late final _bindings = EditorBindings(this);
+part 'bindings/window_commands.dart';
+part 'editor_startup.dart';
 
-  @override
-  void tick(Duration elapsed) => _bindings.playback.tick(elapsed);
-
-  @override
-  void selectOnBoard(String? id, {bool additive = false}) =>
-      _bindings.selection.selectOnBoard(id, additive: additive);
-
-  // Keep window commands used by native integrations and existing callers.
-  late final editFocus = _bindings.camera.editFocus;
-  late final focusSelectedElement = _bindings.camera.focusSelectedElement;
-  late final editCameraEffect = _bindings.camera.editCameraEffect;
-  late final cameraDialog = _bindings.camera.cameraDialog;
-  late final beginDrawingOrder = _bindings.order.beginDrawingOrder;
-  late final editDrawingOrder = _bindings.order.editDrawingOrder;
-  late final cancelDrawingOrder = _bindings.order.cancelDrawingOrder;
-  late final applyDrawingOrder = _bindings.order.applyDrawingOrder;
-  late final previewDrawingOrder = _bindings.order.previewDrawingOrder;
-  late final nativeCommands = _bindings.commands.nativeCommands;
-  late final importLibrarySvgs = _bindings.media.importLibrarySvgs;
-  late final importImage = _bindings.media.importImage;
-  late final importSvg = _bindings.media.importSvg;
-  late final addAsset = _bindings.media.addAsset;
-  late final textEditor = _bindings.media.textEditor;
-  PreviewRange? get previewRange => _bindings.playback.previewRange;
-  late final stop = _bindings.playback.stop;
-  late final choosePlaybackScope = _bindings.playback.choosePlaybackScope;
-  late final startPreview = _bindings.playback.startPreview;
-  late final adjustPreviewRange = _bindings.playback.adjustPreviewRange;
-  late final togglePlay = _bindings.playback.togglePlay;
-  late final seek = _bindings.playback.seek;
-  late final mayClose = _bindings.projects.mayClose;
-  late final openProject = _bindings.projects.openProject;
-  late final save = _bindings.projects.save;
-  late final projectSettings = _bindings.scenes.projectSettings;
-  late final sceneSettings = _bindings.scenes.sceneSettings;
-  late final audioSettings = _bindings.scenes.audioSettings;
-  late final selectAllWithoutReveal =
-      _bindings.selection.selectAllWithoutReveal;
-  late final zoom = _bindings.selection.zoom;
-  late final showScriptStudio = _bindings.studio.showScriptStudio;
-  late final addTemplate = _bindings.studio.addTemplate;
-
-  int get libraryTab => _bindings.library.libraryTab;
-  set libraryTab(int value) => _bindings.library.libraryTab = value;
-  String get filter => _bindings.library.filter;
-  set filter(String value) => _bindings.library.filter = value;
-
+/// Owns the subscriptions and resource lifetime of one mounted editor.
+class EditorWindowState extends EditorSession
+    with _WindowCommands, _EditorStartup {
   @override
   final selectionDrag = SelectionDrag();
   @override
@@ -112,97 +66,6 @@ class EditorWindowState extends EditorSession {
     initialize();
   }
 
-  Future<void> initialize() async {
-    if (startup.state.status == StartupStatus.failed) {
-      await startupArtwork.retryFailed();
-    }
-    if (mounted) await startup.start();
-  }
-
-  @override
-  Future<void> prepareStartup(StartupStage stage) async {
-    switch (stage) {
-      case StartupStage.catalog:
-        await startupArtwork.load();
-        if (!mounted) return;
-        if (!startupArtwork.isReady) {
-          throw startupArtwork.error ??
-              StateError('Startup artwork unavailable');
-        }
-        if (!widget.showDemo) await precacheHomeArtwork(context);
-        if (!mounted) return;
-        catalog = await widget.readCatalog();
-      case StartupStage.hands:
-        await art.loadHands();
-      case StartupStage.library:
-        await libraryCubit.load();
-        if (!mounted) return;
-        librarySubscription ??= libraryCubit.stream.listen((_) {
-          if (mounted) setState(() {});
-        });
-      case StartupStage.recentProjects:
-        // Recent-project metadata failures retain their existing nonfatal UI.
-        await recentProjects.load();
-      case StartupStage.recovery:
-        recovery = await store.recovery();
-      case StartupStage.editor:
-        if (widget.showDemo && !launched) {
-          final project = await demo();
-          if (!mounted) return;
-          editor.load(project);
-          launched = true;
-          if (editor.state.busy) {
-            await editor.stream.firstWhere((state) => !state.busy);
-          }
-        } else {
-          if (widget.showDemo && launched) {
-            await art.discardFailedLoadsFor(
-              editor.state.project.scenes.expand((scene) => scene.graphics),
-            );
-            if (!mounted) return;
-          }
-          await editor.rebuild();
-        }
-        if (!mounted) return;
-        final current = editor.state;
-        if (current.busy ||
-            current.error != null ||
-            !identical(current.plan?.project, current.project)) {
-          throw StateError(
-            current.error ?? localize(AppString.unablePrepareDrawingSpace),
-          );
-        }
-        final reconciliation = PlaybackReconciliation(
-          current,
-          playbackScope,
-          drawing,
-          _bindings.playback.stop,
-        );
-        subscription ??= editor.stream.listen((s) {
-          layerReveal.validate(
-            s.scene.id,
-            s.selection,
-            s.scene.graphics.map((g) => g.id),
-          );
-          reconciliation.reconcile(
-            s,
-            preview: preview,
-            rangeRevision: _bindings.playback.rangeRevision,
-          );
-          if (s.error != null) message(s.error!, kind: FeedbackKind.error);
-          recoverySave.observe(s.project, launched: launched);
-        });
-        if (widget.showDemo) {
-          // Waiting for the demo plan moves its completion emission before
-          // subscription setup. Preserve the initial recovery observation.
-          recoverySave.observe(current.project, launched: launched);
-        }
-    }
-  }
-
-  Future<DoodleProject> demo() =>
-      (widget.demoProjectBuilder ?? createDefaultDemoProject)();
-
   @override
   void dispose() {
     final exportClosing = _exportController?.closeActive();
@@ -240,6 +103,7 @@ class EditorWindowState extends EditorSession {
     audio.dispose();
     unawaited(startupAudio.dispose());
     drawing.close();
+    unawaited(connection?.close());
     editor.close();
     if (exportClosing == null) {
       art.dispose();
@@ -263,71 +127,10 @@ class EditorWindowState extends EditorSession {
   }
 
   @override
-  Widget build(
-    BuildContext context,
-  ) => BlocBuilder<StartupIntroCubit, StartupIntroState>(
-    bloc: intro,
-    buildWhen: (before, after) =>
-        before.startup != after.startup ||
-        before.transitioned != after.transitioned ||
-        before.motionDone != after.motionDone,
-    builder: (context, opening) {
-      if (!opening.transitioned) {
-        return Scaffold(
-          body: StartupView(
-            artwork: startupArtwork,
-            motionDone: opening.motionDone,
-            preparationReady: opening.ready,
-            onMotion: intro.updateMotion,
-            error: opening.startup.status == StartupStatus.failed
-                ? localize(AppString.startupFailed, {
-                    'error': opening.error ?? '',
-                  })
-                : null,
-            onRetry: initialize,
-            onBegin: (reduced) =>
-                intro.beginPresentation(reduceMotion: reduced),
-            onProgress: intro.updateProgress,
-            onComplete: intro.completeMotion,
-          ),
-        );
-      }
-      if (!startupArtworkReleaseScheduled) {
-        startupArtworkReleaseScheduled = true;
-        // Images are borrowed by the outgoing painter until this frame ends.
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) intro.confirmReadyPresentation();
-          unawaited(startupArtwork.dispose());
-        });
-      }
-      return StartupReadyTransition(
-        child: _bindings.workspace.editorPresentation(),
-      );
-    },
-  );
+  Widget build(BuildContext context) => _startupContent(context);
 
   @override
   Widget timeline(EditorState s) {
     return _bindings.timeline.build(s);
   }
-
-  EditorExportController? _exportController;
-
-  @override
-  Future<void> export() {
-    if (!mounted || !ready || editor.isClosed) return Future<void>.value();
-    final controller = _exportController ??= EditorExportController(
-      editor: editor,
-      art: art,
-      renderer: renderer,
-      pickerMemory: pickerMemory,
-      stop: _bindings.playback.stop,
-      onExporting: (value) => setState(() => exporting = value),
-      message: (text, kind) => message(text, kind: kind),
-    );
-    return controller.export(context);
-  }
-
-  @override
-  Widget library() => _bindings.library.build();
 }

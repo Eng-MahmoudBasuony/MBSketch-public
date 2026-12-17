@@ -8,6 +8,8 @@ import 'package:mbsketch/core/rendering/text/language_fonts.dart';
 import 'package:mbsketch/features/script_studio/domain/sessions/studio_cubit.dart';
 import 'package:mbsketch/features/script_studio/domain/studio_document.dart';
 
+import 'package:mbsketch/features/text_editing/domain/use_cases/resolve_font_variants.dart';
+
 import 'script_studio_test.dart';
 
 Future<TextFontFace> face(String name) async {
@@ -20,6 +22,55 @@ Future<TextFontFace> face(String name) async {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test(
+    'bold faces follow each script and survive a project round trip',
+    () async {
+      final arabic = await face('Tajawal-Bold');
+      final english = await face('Inter-Bold');
+      final resolver = ResolveFontVariants((_) async* {
+        yield Uint8List(3);
+        yield base64Decode(arabic.data);
+        yield base64Decode((await face('Inter-SemiBold')).data);
+        yield base64Decode(english.data);
+      });
+      final original = Graphic(
+        text: 'بيت Flutter',
+        bold: true,
+        languageFonts: TextLanguageFonts(
+          enabled: true,
+          arabic: await face('Tajawal-Regular'),
+          english: await face('Inter-Regular'),
+        ),
+      );
+      final resolved = await resolver(original);
+      final loaded = Graphic.fromJson(
+        jsonDecode(jsonEncode(resolved.toJson())),
+      );
+      final faces = loaded.fontVariants.faces;
+      expect(faces['ar-b']?.data == arabic.data, isTrue);
+      expect(faces['en-b']?.data == english.data, isTrue);
+      expect(loaded.copyWith(clearFontData: true).fontVariants.faces, isEmpty);
+      final store = ArtworkStore();
+      addTearDown(store.dispose);
+      final before = await store.load(original);
+      final after = await store.load(loaded);
+      expect(after.warnings, isEmpty);
+      expect(identical(before, after), isFalse);
+    },
+  );
+
+  test('missing bold never substitutes a different family', () async {
+    final original = Graphic(
+      text: 'Flutter',
+      bold: true,
+      fontData: (await face('Inter-Regular')).data,
+    );
+    final resolver = ResolveFontVariants((_) async* {
+      yield base64Decode((await face('Tajawal-Bold')).data);
+    });
+    expect(await resolver(original), same(original));
+  });
+
   test('language classification preserves Arabic marks, Latin digits and emoji pairs', () {
     expect(arabicFontPositions('حُزم'), [true, true, true, true]);
     expect(arabicFontPositions('Pub 12'), everyElement(false));

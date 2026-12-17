@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../../l10n/app_strings.dart';
 import '../../../../design_system/presentation/buttons/app_button.dart';
-import '../../../../design_system/presentation/buttons/app_icon_button.dart';
+import 'saved_font_tile.dart';
 import '../../../../design_system/presentation/dialogs/app_dialog.dart';
 import '../../../../design_system/presentation/fields/app_text_field.dart';
 import '../../../../design_system/presentation/typography/app_text.dart';
@@ -88,46 +88,12 @@ class _FontPickerState extends State<TextFontPicker> {
                 for (final font in savedFonts.where(
                   (font) => font.name.toLowerCase().contains(query),
                 ))
-                  ListTile(
-                    leading: const Icon(Icons.offline_pin_outlined),
-                    title: AppText(font.name),
-                    subtitle: AppText(context.l10n.availableOffline),
-                    trailing: AppIconButton(
-                      tooltip: context.l10n.removeSavedFont,
-                      icon: const Icon(Icons.delete_outline),
-                      onPressed: () async {
-                        final remove = await showDialog<bool>(
-                          context: context,
-                          builder: (dialogContext) => AppDialog.alert(
-                            title: AppText(
-                              dialogContext.l10n.removeSavedFontConfirmation,
-                            ),
-                            content: AppText(
-                              dialogContext
-                                  .l10n
-                                  .textAlreadyUsingFontKeepsEmbeddedCopy,
-                            ),
-                            actions: [
-                              AppButton.text(
-                                onPressed: () =>
-                                    Navigator.pop(dialogContext, false),
-                                child: AppText(dialogContext.l10n.cancel),
-                              ),
-                              AppButton.primary(
-                                onPressed: () =>
-                                    Navigator.pop(dialogContext, true),
-                                child: AppText(dialogContext.l10n.remove),
-                              ),
-                            ],
-                          ),
-                        );
-                        if (remove == true) {
-                          await widget.removeSavedFont(font);
-                          if (mounted) setState(() => savedFonts.remove(font));
-                        }
-                      },
-                    ),
-                    onTap: () => Navigator.pop(context, 'saved:${font.id}'),
+                  SavedFontTile(
+                    font: font,
+                    onRemove: () async {
+                      await widget.removeSavedFont(font);
+                      if (mounted) setState(() => savedFonts.remove(font));
+                    },
                   ),
                 if ('noto sans noto sans arabic'.contains(query))
                   const FontSectionTitle('Included with MBSketch'),

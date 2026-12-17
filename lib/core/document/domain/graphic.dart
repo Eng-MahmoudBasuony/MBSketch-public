@@ -4,6 +4,8 @@ import 'dart:math' as math;
 import 'project_json_values.dart';
 import 'text_language_fonts.dart';
 import 'text_format.dart';
+import 'font_variants.dart';
+export 'font_variants.dart';
 
 part 'graphic_json_codec.dart';
 
@@ -34,6 +36,7 @@ class Graphic {
     this.strike = false,
     this.color = 0xff000000,
     this.fontData,
+    this.fontVariants = const FontVariants.empty(),
     this.languageFonts = const TextLanguageFonts(),
     List<TextFormatRun> formatRuns = const [],
   }) : sourceJson = freezeSource(sourceJson),
@@ -42,6 +45,13 @@ class Graphic {
   final Map<String, dynamic> sourceJson;
   final List<TextFormatRun> formatRuns;
   final TextLanguageFonts languageFonts;
+  final FontVariants fontVariants;
+  FontVariant? variantFor(TextFormatRun run, {bool arabic = false}) =>
+      fontVariants.faces[FontVariants.key(
+        languageFonts.enabled ? arabic : null,
+        run.bold,
+        run.italic,
+      )];
   final String id, name, font;
   final String? svg, text, groupId, fontData;
   final double x, y, width, height, rotation, delay, duration, fontSize;
@@ -78,11 +88,19 @@ class Graphic {
     bool? strike,
     int? color,
     String? fontData,
+    FontVariants? fontVariants,
     bool clearFontData = false,
     TextLanguageFonts? languageFonts,
     List<TextFormatRun>? formatRuns,
   }) => Graphic(
     formatRuns: formatRuns ?? this.formatRuns,
+    fontVariants:
+        fontVariants ??
+        (clearFontData ||
+                (fontData != null && fontData != this.fontData) ||
+                (languageFonts != null && languageFonts != this.languageFonts)
+            ? const FontVariants.empty()
+            : this.fontVariants),
     languageFonts: languageFonts ?? this.languageFonts,
     sourceJson: sourceJson ?? this.sourceJson,
     id: id ?? this.id,

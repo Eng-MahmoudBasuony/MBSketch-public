@@ -39,6 +39,7 @@ class SvgContours {
     void Function(ui.Rect geometryBounds, ui.Rect paintBounds)? onBounds,
     void Function(List<double> lengths)? onStrokeLengths,
     void Function(List<ui.Path?> clips)? onStrokeClips,
+    void Function(int count, String? color, double width)? onOutline,
     bool resolveSettledBounds = true,
     bool paintedOnly = false,
     String? settledPaintSource,
@@ -59,6 +60,7 @@ class SvgContours {
           source,
           resolveSettledBounds: false,
           paintedOnly: paintedOnly,
+          onOutline: onOutline,
           onStrokeLengths: onStrokeLengths,
           onStrokeClips: onStrokeClips,
           onBounds: (bounds, _) {
@@ -394,6 +396,15 @@ class SvgContours {
         if (world.computeMetrics().isNotEmpty) {
           paths.add(world);
           final metrics = world.computeMetrics().toList();
+          onOutline?.call(
+            metrics.length,
+            style['stroke'],
+            (double.tryParse(style['stroke-width'] ?? '1') ?? 0) *
+                math.sqrt(
+                  matrix.entry(0, 0) * matrix.entry(0, 0) +
+                      matrix.entry(1, 0) * matrix.entry(1, 0),
+                ),
+          );
           onStrokeClips?.call(List.filled(metrics.length, activeClip));
           var explicit =
               flattened?.$2 ??

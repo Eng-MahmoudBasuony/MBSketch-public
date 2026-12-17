@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mbsketch/l10n/app_strings.dart';
 import 'package:mbsketch/features/video_annotation/domain/sessions/video_document_cubit.dart';
 import 'package:mbsketch/features/video_annotation/domain/annotation_timing.dart';
 import 'package:mbsketch/features/video_annotation/presentation/timing_editor/video_timing_dialog.dart';
@@ -19,6 +20,55 @@ void main() {
     expect(AnnotationTiming.durationFromSeconds(0), Duration.zero);
     expect(AnnotationTiming.durationFromSeconds(.041), fixture.us(41000));
   });
+  testWidgets(
+    'hiding invalid Arabic exit timing restores Apply without committing',
+    (tester) async {
+      final owner = VideoDocumentCubit(fixture.document());
+      addTearDown(owner.close);
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('ar'),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          home: Builder(
+            builder: (context) => TextButton(
+              onPressed: () => showVideoTimingDialog(
+                context,
+                owner: owner,
+                annotation: owner.state.document.annotations.single,
+              ),
+              child: const Text('open'),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(Switch));
+      await tester.pumpAndSettle();
+      final exit = find.byWidgetPredicate(
+        (w) =>
+            w is NumericField &&
+            w.label == lookupAppLocalizations(const Locale('ar')).exitDurationS,
+      );
+      await tester.enterText(
+        find.descendant(of: exit, matching: find.byType(TextField)),
+        '-1',
+      );
+      await tester.pumpAndSettle();
+      FilledButton apply() =>
+          tester.widget<FilledButton>(find.byType(FilledButton));
+      expect(apply().onPressed, isNull);
+      await tester.ensureVisible(find.byType(Switch));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(Switch));
+      await tester.pumpAndSettle();
+      expect(exit, findsNothing);
+      expect(apply().onPressed, isNotNull);
+      expect(owner.state.revision, 0);
+    },
+  );
+
   for (final direction in TextDirection.values) {
     testWidgets(
       'timing dialog $direction validates buffers, cancels and commits one Undo',

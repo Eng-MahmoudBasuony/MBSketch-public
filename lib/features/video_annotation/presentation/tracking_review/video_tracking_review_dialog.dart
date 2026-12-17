@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../l10n/app_strings.dart';
-import '../../../design_system/presentation/fields/numeric_field.dart';
+import '../widgets/video_seconds_field.dart';
 import '../../domain/tracking/tracking_session_cubit.dart';
 import 'video_tracking_preview.dart';
 import '../../domain/tracking/video_tracking_review.dart';
 import '../workspace/video_workspace_session.dart';
 import '../../domain/sessions/video_playback_cubit.dart';
-import '../../domain/annotation_timing.dart';
+import '../../domain/tracking_path.dart';
 import '../../domain/tracking_region.dart';
 import '../widgets/video_ink_viewport.dart';
 import '../widgets/video_transport.dart';
@@ -20,33 +20,11 @@ import '../../../design_system/presentation/dialogs/app_dialog.dart';
 import '../../../design_system/presentation/feedback/app_progress_indicator.dart';
 import '../../../design_system/presentation/typography/app_text.dart';
 
-/// Ownership of review transfers for this dialog. The workspace, player and
-/// artwork remain borrowed. Dismissal cancels analysis and waits for preparation.
-Future<bool> showVideoTrackingReviewDialog(
-  BuildContext context, {
-  required VideoWorkspaceSession session,
-  required VideoTrackingReview review,
-}) async {
-  final preview = VideoTrackingPreview(
-    review: review,
-    artwork: session.artwork,
-  );
-  try {
-    final applied = await showDialog<bool>(
-      context: context,
-      builder: (_) =>
-          _ReviewDialog(session: session, review: review, preview: preview),
-    );
-    if (applied == true) session.editing.selectTarget(review.target.id);
-    return applied == true;
-  } finally {
-    try {
-      await review.close();
-    } finally {
-      await preview.close();
-    }
-  }
-}
+part 'widgets/tracking_viewport.dart';
+part 'tracking_review_operations.dart';
+
+part 'tracking_review_route.dart';
+part 'widgets/tracking_status.dart';
 
 class _ReviewDialog extends StatefulWidget {
   const _ReviewDialog({
@@ -61,104 +39,8 @@ class _ReviewDialog extends StatefulWidget {
   State<_ReviewDialog> createState() => _ReviewDialogState();
 }
 
-class _ReviewDialogState extends State<_ReviewDialog> {
-  late Duration start = widget.review.target.anchorTime;
-  late Duration end = widget.session.document.state.document.source.duration;
-  final invalid = <String>{};
-  bool failed = false;
-  bool stale = false;
-  bool busy = false;
-  Duration? correctionFrame;
-  int correctionScope = 0;
-
-  Future<void> correctRegion(Duration frame, TrackingRegion region) async {
-    if (busy || stale) return;
-    final playback = widget.session.media.playback.state;
-    if (playback.phase != VideoPlaybackPhase.paused ||
-        playback.frame?.presentationTime != frame) {
-      return;
-    }
-    setState(() => busy = true);
-    try {
-      widget.review.correctRegion(frame, region);
-      await widget.preview.refresh();
-      if (mounted) {
-        setState(() {
-          correctionFrame = null;
-          start = frame;
-          failed = widget.preview.ink.state.error != null;
-        });
-      }
-    } on ArgumentError {
-      if (mounted) setState(() => failed = true);
-    } on StateError {
-      if (mounted) setState(() => stale = true);
-    } finally {
-      if (mounted) setState(() => busy = false);
-    }
-  }
-
-  Future<void> analyze() async {
-    if (busy || invalid.isNotEmpty || stale) return;
-    setState(() {
-      busy = true;
-      failed = false;
-    });
-    try {
-      await widget.review.analyze(start, end);
-      if (!mounted) return;
-      if (widget.review.analysis.state.phase == TrackingAnalysisPhase.failed) {
-        setState(() => failed = true);
-      } else if (widget.review.analysis.state.path != null) {
-        await widget.preview.refresh();
-        if (mounted && widget.preview.ink.state.error != null) {
-          setState(() => failed = true);
-        }
-      }
-    } on ArgumentError {
-      if (mounted) setState(() => failed = true);
-    } on StateError {
-      if (mounted) setState(() => stale = true);
-    } finally {
-      if (mounted) setState(() => busy = false);
-    }
-  }
-
-  void apply() {
-    if (busy || stale) return;
-    try {
-      widget.review.apply();
-      Navigator.of(context).pop(true);
-    } on StateError {
-      setState(() => stale = true);
-    }
-  }
-
-  Widget secondsField(
-    String label,
-    Duration value,
-    ValueChanged<Duration> changed,
-  ) => NumericField(
-    label: label,
-    value: value.inMicroseconds / Duration.microsecondsPerSecond,
-    enabled: !busy && !stale,
-    validator: (text) =>
-        AnnotationTiming.durationFromSeconds(double.tryParse(text ?? '')) !=
-            null
-        ? null
-        : context.l10n.enterNonNegativeDuration,
-    onValidityChanged: (valid) => setState(() {
-      if (valid) {
-        invalid.remove(label);
-      } else {
-        invalid.add(label);
-      }
-    }),
-    onChanged: (seconds) {
-      final duration = AnnotationTiming.durationFromSeconds(seconds);
-      if (duration != null) changed(duration);
-    },
-  );
+class _ReviewDialogState extends State<_ReviewDialog>
+    with _TrackingReviewOperations {
   @override
   Widget build(
     BuildContext context,
@@ -174,51 +56,15 @@ class _ReviewDialogState extends State<_ReviewDialog> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                VideoDialogViewport(
-                  aspectRatio:
-                      widget.session.document.state.document.source.width /
-                      widget.session.document.state.document.source.height,
-                  child:
-                      BlocSelector<
-                        VideoPlaybackCubit,
-                        VideoPlaybackState,
-                        bool
-                      >(
-                        bloc: widget.session.media.playback,
-                        selector: (media) =>
-                            correctionFrame != null &&
-                            media.phase == VideoPlaybackPhase.paused &&
-                            media.frame?.presentationTime == correctionFrame,
-                        builder: (_, enabled) => VideoTrackingCorrectionSurface(
-                          key: ValueKey(correctionScope),
-                          source: widget.session.document.state.document.source,
-                          frame:
-                              correctionFrame ??
-                              widget.review.target.anchorTime,
-                          enabled: enabled && !busy && !stale,
-                          onRegion: (region) {
-                            final frame = correctionFrame;
-                            if (enabled && frame != null) {
-                              correctRegion(frame, region);
-                            }
-                          },
-                          child: Stack(
-                            fit: StackFit.expand,
-                            children: [
-                              VideoInkViewport(
-                                playback: widget.session.media.playback,
-                                ink: widget.preview.ink,
-                                renderer: widget.session.renderer,
-                              ),
-                              if (path != null)
-                                VideoTrackingOutline(
-                                  playback: widget.session.media.playback,
-                                  target: widget.review.target.withPath(path),
-                                ),
-                            ],
-                          ),
-                        ),
-                      ),
+                _TrackingViewport(
+                  session: widget.session,
+                  review: widget.review,
+                  preview: widget.preview,
+                  path: path,
+                  correctionFrame: correctionFrame,
+                  correctionScope: correctionScope,
+                  enabled: !busy && !stale,
+                  correctRegion: correctRegion,
                 ),
                 VideoTransport(playback: widget.session.media.playback),
                 BlocSelector<VideoPlaybackCubit, VideoPlaybackState, bool>(
@@ -226,18 +72,7 @@ class _ReviewDialogState extends State<_ReviewDialog> {
                   selector: (media) => media.phase == VideoPlaybackPhase.paused,
                   builder: (_, paused) => AppButton.secondaryIcon(
                     onPressed: paused && path != null && !busy && !stale
-                        ? () {
-                            setState(() {
-                              correctionScope++;
-                              correctionFrame = widget
-                                  .session
-                                  .media
-                                  .playback
-                                  .state
-                                  .frame!
-                                  .presentationTime;
-                            });
-                          }
+                        ? beginCorrection
                         : null,
                     icon: const Icon(Icons.edit_location_alt_outlined),
                     label: AppText(context.l10n.correctTargetOnFrame),
@@ -252,57 +87,32 @@ class _ReviewDialogState extends State<_ReviewDialog> {
                 Row(
                   children: [
                     Expanded(
-                      child: secondsField('Start (s)', start, (duration) {
-                        final source =
-                            widget.session.document.state.document.source;
-                        // Explicit source-frame snapping is shown in the numeric field;
-                        // no tracking timestamp is reconstructed from an average FPS.
-                        setState(
-                          () => start = duration < source.duration
-                              ? source.frameAt(duration)
-                              : duration,
-                        );
-                      }),
+                      child: VideoSecondsField(
+                        label: 'Start (s)',
+                        value: start,
+                        enabled: !busy && !stale,
+                        onValidityChanged: (valid) => validate('start', valid),
+                        changed: setStart,
+                      ),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
-                      child: secondsField(
-                        'End (s)',
-                        end,
-                        (duration) => setState(() => end = duration),
+                      child: VideoSecondsField(
+                        label: 'End (s)',
+                        value: end,
+                        enabled: !busy && !stale,
+                        onValidityChanged: (valid) => validate('end', valid),
+                        changed: (duration) => setState(() => end = duration),
                       ),
                     ),
                   ],
                 ),
-                AppText(
-                  context
-                      .l10n
-                      .onlyIntervalAnalysedManualCorrectionsOtherIntervalsPreserved,
+                _TrackingStatus(
+                  path: path,
+                  busy: busy,
+                  failed: failed,
+                  stale: stale,
                 ),
-                if (path != null)
-                  AppText(
-                    context.l10n.validTrackingFrames(
-                      path.validSampleCount,
-                      path.samples.length,
-                    ),
-                  ),
-                if (busy) const AppLinearProgressIndicator(),
-                if (failed)
-                  AppText(
-                    context
-                        .l10n
-                        .trackingCouldNotPreparedCheckSelectedIntervalRetry,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
-                    ),
-                  ),
-                if (stale)
-                  AppText(
-                    context.l10n.targetVideoChangedReopenTrackingReview,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
-                    ),
-                  ),
               ],
             ),
           ),
@@ -323,15 +133,7 @@ class _ReviewDialogState extends State<_ReviewDialog> {
               child: AppText(context.l10n.analyseInterval),
             ),
           AppButton.primary(
-            onPressed:
-                !busy &&
-                    !stale &&
-                    !failed &&
-                    path != null &&
-                    widget.preview.ink.state.plan != null &&
-                    widget.preview.ink.state.error == null
-                ? apply
-                : null,
+            onPressed: canApply(path) ? apply : null,
             child: AppText(context.l10n.apply),
           ),
         ],

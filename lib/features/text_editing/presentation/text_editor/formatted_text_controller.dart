@@ -23,13 +23,35 @@ class FormattedTextController extends TextEditingController {
     }
   }
 
-  void apply(String property, bool enabled) {
-    final from = selection.isValid && !selection.isCollapsed
-        ? selection.start
-        : 0;
-    final to = selection.isValid && !selection.isCollapsed
-        ? selection.end
-        : text.length;
+  bool get hasRange => selection.isValid && !selection.isCollapsed;
+
+  TextFormatRun? get selectedStyle {
+    if (!hasRange) return null;
+    return resolveTextRuns(
+          text,
+          runs,
+          bold: bold,
+          italic: italic,
+          underline: underline,
+          strike: strike,
+        )
+        .where(
+          (r) =>
+              r.start <= selection.start &&
+              selection.start < r.start + r.length,
+        )
+        .firstOrNull;
+  }
+
+  void applyColor(int color) {
+    if (hasRange) _apply('color', false, color);
+  }
+
+  void apply(String property, bool enabled) => _apply(property, enabled, null);
+
+  void _apply(String property, bool enabled, int? color) {
+    final from = hasRange ? selection.start : 0;
+    final to = hasRange ? selection.end : text.length;
     final resolved = resolveTextRuns(
       text,
       runs,
@@ -50,7 +72,7 @@ class FormattedTextController extends TextEditingController {
           italic: property == 'italic' ? enabled : r.italic,
           underline: property == 'underline' ? enabled : r.underline,
           strike: property == 'strike' ? enabled : r.strike,
-          color: r.color,
+          color: color ?? r.color,
         ),
       );
     }

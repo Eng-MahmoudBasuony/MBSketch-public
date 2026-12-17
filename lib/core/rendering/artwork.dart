@@ -1,4 +1,9 @@
+import 'contour_ink.dart';
+import 'arabic_strokes.dart';
+import 'letter_strokes.dart';
 import 'paint_reveal.dart';
+import 'stroke_route.dart';
+import 'stroke_reveal.dart';
 
 import 'package:flutter/foundation.dart' show compute;
 
@@ -31,6 +36,11 @@ export 'svg_contours.dart';
 part 'text_artwork.dart';
 part 'svg_artwork.dart';
 
+String _writingSuffix(Graphic g) {
+  final guide = writingGuide(g);
+  return guide == null ? '' : ':$guide';
+}
+
 class Artwork {
   Artwork(
     this.picture,
@@ -40,7 +50,10 @@ class Artwork {
     this.isRaster = false,
     this.revealPaint = false,
     this.contourReveal,
+    this.writing,
+    this.letterHeight,
     this.sourcePixelPaint = false,
+    this.penStrokes = const [],
     this.preview,
     List<double>? strokeLengths,
     List<ui.Path?>? strokeClips,
@@ -57,7 +70,12 @@ class Artwork {
   final bool isRaster;
   final bool revealPaint;
   final PaintReveal? contourReveal;
+  final InkMotion? writing;
+
+  /// Typical visible glyph height, excluding detached diacritics.
+  final double? letterHeight;
   final bool sourcePixelPaint;
+  final List<PenStroke> penStrokes;
   // Sample once when needed, rather than scanning every contour every frame.
   late final List<ui.Offset> paintRevealGuide = () {
     final points = <ui.Offset>[];
@@ -138,6 +156,7 @@ class Artwork {
 typedef _TextArtworkKey = ({
   String prefix,
   String fontData,
+  FontVariants variants,
   (bool, String, String, String, String) language,
   String runs,
 });
@@ -172,7 +191,7 @@ class ArtworkStore {
       })();
     }
     return g.svg ??
-        'text:${g.text}:${g.font}:${g.fontSize}:${g.bold}:${g.italic}:${g.underline}:${g.strike}:${g.color}:${g.fontData}:${jsonEncode(g.languageFonts.toJson())}:${jsonEncode(g.formatRuns.map((r) => r.toJson()).toList())}${hasCodeTextLayout(g.sourceJson) ? ':code-layout-v1' : ''}';
+        'text:${g.text}:${g.font}:${g.fontSize}:${g.bold}:${g.italic}:${g.underline}:${g.strike}:${g.color}:${g.fontData}${g.fontVariants.faces.isEmpty ? '' : jsonEncode(g.fontVariants.toJson())}:${jsonEncode(g.languageFonts.toJson())}:${jsonEncode(g.formatRuns.map((r) => r.toJson()).toList())}${_writingSuffix(g)}${hasCodeTextLayout(g.sourceJson) ? ':code-layout-v1' : ''}';
   }
 
   Object _cacheKey(Graphic g) {
@@ -180,8 +199,9 @@ class ArtworkStore {
     final language = g.languageFonts;
     final _TextArtworkKey textKey = (
       prefix:
-          'text:${g.text}:${g.font}:${g.fontSize}:${g.bold}:${g.italic}:${g.underline}:${g.strike}:${g.color}${hasCodeTextLayout(g.sourceJson) ? ':code-layout-v1' : ''}',
+          'text:${g.text}:${g.font}:${g.fontSize}:${g.bold}:${g.italic}:${g.underline}:${g.strike}:${g.color}${_writingSuffix(g)}${hasCodeTextLayout(g.sourceJson) ? ':code-layout-v1' : ''}',
       fontData: g.fontData ?? 'null',
+      variants: g.fontVariants,
       language: (
         language.enabled,
         language.arabic.name,

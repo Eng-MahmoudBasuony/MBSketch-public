@@ -12,10 +12,28 @@ Future<Artwork> _localSvg(
       faithful &&
       source.contains('data-mbsketch-color-trace="pixel-boundary-v1"');
   final lengths = <double>[], clips = <ui.Path?>[];
+  final route = vectorPaint && contour && source.contains(strokeRouteAttribute)
+      ? XmlDocument.parse(source).rootElement.getAttribute(strokeRouteAttribute)
+      : null;
+  final outlines = <(int, double)>[];
+  var supported = route != null;
   final parsed = SvgContours.parse(
     penSource,
     resolveSettledBounds: false,
     paintedOnly: vectorPaint,
+    onOutline: route == null
+        ? null
+        : (count, color, width) {
+            final fillOnly = color == null || color == 'none';
+            final rgb =
+                color != null && RegExp(r'^#[a-fA-F0-9]{6}$').hasMatch(color)
+                ? int.parse(color.substring(1), radix: 16)
+                : -1;
+            if (!fillOnly && (rgb < 0 || width <= 0 || !width.isFinite)) {
+              supported = false;
+            }
+            outlines.addAll(List.filled(count, (rgb, width)));
+          },
     onStrokeLengths: lengths.addAll,
     onStrokeClips: clips.addAll,
   );
@@ -42,39 +60,67 @@ Future<Artwork> _localSvg(
       math.max(1, (picture.size.width * scale).ceil()),
       math.max(1, (picture.size.height * scale).ceil()),
     );
+    final strokes = <PenStroke>[];
     PaintReveal? reveal;
     if (contour) {
       final raw = (await preview.toByteData(
         format: ui.ImageByteFormat.rawRgba,
       ))!;
-      final data = await compute(buildPaintReveal, {
-        ...PaintReveal.samples(
-          vectorPaint
-              ? parsed.$1
-                    .map(
-                      (path) => path.transform(
-                        Matrix4.diagonal3Values(scale, scale, 1).storage,
-                      ),
-                    )
-                    .toList()
-              : parsed.$1,
-          vectorPaint ? picture.size * scale : picture.size,
-          writing: localTraceWriting(penSource),
-        ),
-        if (vectorPaint) 'allPaintIsInk': true,
-        'pixels': raw.buffer.asUint8List(),
-        'width': preview.width,
-        'height': preview.height,
-      });
-      reveal = PaintReveal.fromData(data);
-      if (vectorPaint) {
-        final matrix = Matrix4.diagonal3Values(1 / scale, 1 / scale, 1).storage;
-        reveal = PaintReveal(
-          reveal.masks.map((path) => path.transform(matrix)).toList(),
-          reveal.points.map((point) => point / scale).toList(),
-          reveal.surface.transform(matrix),
-          reveal.hasInk,
-        );
+      final pixels = raw.buffer.asUint8List();
+      final ink =
+          supported &&
+              outlines.length <= maxRoutedStrokes &&
+              !clips.any((c) => c != null)
+          ? ContourInk(pixels, preview.width, scale)
+          : null;
+      final samples = PaintReveal.samples(
+        vectorPaint
+            ? parsed.$1
+                  .map(
+                    (path) => path.transform(
+                      Matrix4.diagonal3Values(scale, scale, 1).storage,
+                    ),
+                  )
+                  .toList()
+            : parsed.$1,
+        vectorPaint ? picture.size * scale : picture.size,
+        writing: localTraceWriting(penSource),
+        route: route,
+        onOutline: ink == null
+            ? null
+            : (id, points) {
+                final (color, width) = outlines[id - 1];
+                if (color >= 0) ink.trace(color, width, points);
+              },
+        onStroke: vectorPaint
+            ? (stroke) => strokes.add(stroke.scaled(1 / scale))
+            : null,
+      );
+      final motion = ink?.build();
+      if (motion != null) {
+        reveal = PaintReveal.outlines(motion, picture.size);
+      } else {
+        final data = await compute(buildPaintReveal, {
+          ...samples,
+          if (vectorPaint) 'allPaintIsInk': true,
+          'pixels': pixels,
+          'width': preview.width,
+          'height': preview.height,
+        });
+        reveal = PaintReveal.fromData(data);
+        if (vectorPaint) {
+          final matrix = Matrix4.diagonal3Values(
+            1 / scale,
+            1 / scale,
+            1,
+          ).storage;
+          reveal = PaintReveal(
+            reveal.masks.map((path) => path.transform(matrix)).toList(),
+            reveal.points.map((point) => point / scale).toList(),
+            reveal.surface.transform(matrix),
+            reveal.hasInk,
+          );
+        }
       }
     }
     if (vectorPaint) {
@@ -91,6 +137,7 @@ Future<Artwork> _localSvg(
       preview: vectorPaint ? null : preview,
       revealPaint: faithful,
       contourReveal: reveal,
+      penStrokes: List.unmodifiable(strokes),
       sourcePixelPaint: pixelPaint,
     );
   } catch (_) {
@@ -119,6 +166,17 @@ Future<Artwork> _buildSvgArtwork(String source) async {
       return _localSvg(source, source, vectorPaint: true);
     }
   }
+  List<PenStroke> ink(List<ui.Path> paths) {
+    if (!usesPenAlignedReveal(source)) return const [];
+    return centerlineStrokes(
+      paths.expand((p) => p.computeMetrics()).toList(),
+      source.contains(strokeRouteAttribute)
+          ? XmlDocument.parse(source).rootElement
+                .getAttribute(strokeRouteAttribute)
+          : null,
+    );
+  }
+
   final parsed = SvgContours.parse(
     source,
     settledPaintSource: settledSource,
@@ -141,6 +199,7 @@ Future<Artwork> _buildSvgArtwork(String source) async {
       picture.size,
       parsed.$1,
       warnings.toList(),
+      penStrokes: ink(parsed.$1),
       strokeLengths: strokeLengths,
       strokeClips: strokeClips,
     );
@@ -154,10 +213,12 @@ Future<Artwork> _buildSvgArtwork(String source) async {
     ..drawPicture(picture.picture);
   final normalized = recorder.endRecording();
   picture.picture.dispose();
+  final shifted = parsed.$1.map((path) => path.shift(-bounds.topLeft)).toList();
   return Artwork(
     normalized,
     bounds.size,
-    parsed.$1.map((path) => path.shift(-bounds.topLeft)).toList(),
+    shifted,
+    penStrokes: ink(shifted),
     warnings.toList(),
     strokeLengths: strokeLengths,
     strokeClips: strokeClips

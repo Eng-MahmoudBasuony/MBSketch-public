@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:mbsketch/core/rendering/letter_strokes.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
 import 'package:mbsketch/features/text_editing/domain/use_cases/text_operation.dart';
@@ -86,6 +88,67 @@ void main() {
   Future<TextOperationResult> run([Graphic? value]) =>
       TextOperation(art, editor).run(value ?? result(), target);
 
+  test('changing a guided face fits once, respects the next line and undoes in one step', () async {
+    final store = ArtworkStore();
+    final line = Graphic(
+      text: 'flutter',
+      width: 300,
+      height: 15,
+      fontSize: 28,
+      delay: .4,
+      duration: .55,
+      sourceJson: const {writingKey: latinGuide},
+    );
+    final scene = Scene(
+      graphics: [
+        line,
+        Graphic(text: 'below', y: 32),
+      ],
+    );
+    final owner = EditorCubit(store, project: DoodleProject(scenes: [scene]));
+    final edit = TextOperationTarget(owner, line, () => true);
+    addTearDown(() async {
+      await edit.dispose();
+      await owner.close();
+      await store.dispose();
+    });
+    final bytes = await rootBundle.load('assets/fonts/Kalam-Bold.ttf');
+    final changed = line.copyWith(
+      font: 'Kalam',
+      fontData: base64Encode(
+        bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes),
+      ),
+    );
+    final result = await TextOperation(store, owner).run(changed, edit);
+    expect(result.status, TextOperationStatus.applied);
+    final fitted = owner.state.scene.graphics.first;
+    expect(fitted.height, 25);
+    expect(fitted.width, line.width);
+    expect(fitted.delay, line.delay);
+    expect(fitted.duration, line.duration);
+    final art = await store.load(fitted);
+    expect(fitWritingSize(fitted, art, scene, 540), same(fitted));
+    expect(fitWritingSize(changed, art, scene, 18).height, 18);
+    final plain = changed.copyWith(sourceJson: {});
+    expect(
+      fitWritingSize(plain, await store.load(plain), scene, 540),
+      same(plain),
+    );
+    owner.undo();
+    expect(owner.state.scene.graphics.first.height, line.height);
+    expect(owner.state.scene.graphics.first.fontData, isNull);
+    owner.redo();
+    expect(owner.state.scene.graphics.first.height, 25);
+    expect(
+      DoodleProject.decode(owner.state.project.encode())
+          .scenes
+          .single
+          .graphics
+          .first
+          .height,
+      25,
+    );
+  });
   test(
     'large embedded font and rich runs retain values without payload copies',
     () async {
@@ -192,21 +255,76 @@ void main() {
       expect(editor.state.scene.graphics.first, same(submitted));
     },
   );
-  test(
-    'create preserves submitted dimensions, selects and records one step',
-    () async {
+  test('new text gets measured bounds, selection and one undo step', () async {
+    setup(editing: false);
+    final before = editor.state.project;
+    final submitted = Graphic(text: 'New جديد', fontSize: 20);
+    expect((await run(submitted)).status, TextOperationStatus.applied);
+    final added = editor.state.scene.graphics.last;
+    expect(added.id, submitted.id);
+    expect(added.sourceJson[writingKey], automaticGuide);
+    expect(added.height, inInclusiveRange(20, 40));
+    expect(added.width, isNot(100));
+    expect(editor.state.selection, {submitted.id});
+    editor.undo();
+    expect(editor.state.project, same(before));
+    editor.redo();
+    expect(editor.state.scene.graphics.last, same(added));
+  });
+
+  for (final value in [
+    'Flutter 3.0!',
+    'أهلاً بالعالم',
+    'حزم Packages 123',
+    'سعر ١٢٣',
+    'Flutter\nاختبار',
+    'Hello, world!',
+    'office',
+    'off and offline',
+    'إزّاي Flutter بيقرأ ملفّ pubspec.yaml؟',
+  ]) {
+    test('new writing survives reopen: $value', () async {
       setup(editing: false);
-      final before = editor.state.project;
-      final submitted = Graphic(text: 'New جديد', fontSize: 20);
-      expect((await run(submitted)).status, TextOperationStatus.applied);
-      expect(editor.state.scene.graphics.last, same(submitted));
-      expect(editor.state.selection, {submitted.id});
-      editor.undo();
-      expect(editor.state.project, same(before));
-      editor.redo();
-      expect(editor.state.scene.graphics.last, same(submitted));
-    },
-  );
+      final draft = Graphic(
+        text: value,
+        fontSize: 20,
+        delay: .15,
+        duration: .55,
+      );
+      await run(draft);
+      final saved = DoodleProject.decode(editor.state.project.encode())
+          .scenes
+          .first
+          .graphics
+          .last;
+      final compiled = await art.load(saved);
+      expect(compiled.warnings, isEmpty);
+      expect(compiled.writing, isNotNull);
+      expect(saved.width, lessThanOrEqualTo(960.001));
+      expect(saved.duration, draft.duration);
+      expect(saved.delay, draft.delay);
+      expect((await art.load(draft)).writing, isNull);
+      expect(compiled.size, (await art.load(draft)).size);
+      expect(
+        saved.width / saved.height,
+        closeTo(compiled.size.aspectRatio, .001),
+      );
+    });
+  }
+  test('editing an unmarked layer never enables the new guide', () async {
+    setup();
+    await run(original.copyWith(text: 'New text', rotation: 0));
+    final legacy = editor.state.scene.graphics.first;
+    expect(legacy.sourceJson.containsKey(writingKey), isFalse);
+    expect((await art.load(legacy)).writing, isNull);
+    expect(legacy.rect, original.rect);
+  });
+  test('unsupported formatting keeps original artwork and box', () async {
+    setup(editing: false);
+    final draft = Graphic(text: 'Text', strike: true);
+    await run(draft);
+    expect(editor.state.scene.graphics.last, same(draft));
+  });
   test('cancel does not compile or change project/history', () async {
     setup();
     final before = editor.state.project;

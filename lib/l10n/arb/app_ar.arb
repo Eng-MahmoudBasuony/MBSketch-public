@@ -7308,7 +7308,7 @@
     "x-legacyDictionary": true,
     "x-legacyBridge": true
   },
-  "importedFileSuppliesOwnFontFaceChooseBoldItalicFileAnotherStyle": "ملف الخط يحتوي على نمطه الأصلي. اختر ملف النمط العريض أو المائل لتغيير النمط.",
+  "importedFileSuppliesOwnFontFaceChooseBoldItalicFileAnotherStyle": "يختار البرنامج النمط المتاح من عائلة الخط تلقائيًا. لو النمط مش متاح، أضف ملفه إلى مكتبة الخطوط.",
   "@importedFileSuppliesOwnFontFaceChooseBoldItalicFileAnotherStyle": {
     "x-legacyKey": "The imported file supplies its own font face. Choose its bold or italic file for another style.",
     "x-legacyDictionary": true,
@@ -9283,6 +9283,225 @@
   "@fontCatalogRefreshFailed": {
     "description": "Font picker warning when device or saved font discovery fails.",
     "x-legacyKey": "Some font lists could not be refreshed.",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpServer": "خادم MCP",
+  "@mcpServer": {
+    "description": "Local read-only MCP connection controls and setup.",
+    "x-legacyKey": "MCP server",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpRunning": "المشاركة مفعّلة",
+  "@mcpRunning": {
+    "description": "Local read-only MCP connection controls and setup.",
+    "x-legacyKey": "MCP server running",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpTools": "الأدوات • MCP",
+  "@mcpTools": {
+    "description": "Local read-only MCP connection controls and setup.",
+    "x-legacyKey": "Tools • MCP",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpStart": "اتصل الآن",
+  "@mcpStart": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Start server",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpDisclosure": "يمكن للتطبيقات المحلية قراءة التغييرات غير المحفوظة. قد يرسل المساعد بيانات لنموذج خارجي. ينتهي الوصول بقطع الاتصال أو إغلاق المشروع.",
+  "@mcpDisclosure": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Anyone with the token can read unsaved changes and may send data to a remote model. Access ends when you stop the server or switch or close the project.",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpFailed": "تعذّر تشغيل الخادم المحلي. حاول مرة أخرى.",
+  "@mcpFailed": {
+    "description": "Local read-only MCP connection controls and setup.",
+    "x-legacyKey": "Could not start the local server. Try again.",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpInstructions": "الصق الأمر أولًا، ثم انسخ الرمز واضغط على Return في Terminal. امسح الحافظة بعد ذلك.",
+  "@mcpInstructions": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Paste the command first. Copy the token, then press Return in Terminal. Clear the clipboard afterwards.",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpCopyToken": "نسخ الرمز السري",
+  "@mcpCopyToken": {
+    "description": "Local read-only MCP connection controls and setup.",
+    "x-legacyKey": "Copy private token",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpVisualDisclosure": "تشمل أيضًا أسماء الطبقات والنصوص الظاهرة والمخفية والمواضع وتوقيتات الكاميرا والصوت وصور المشاهد.",
+  "@mcpVisualDisclosure": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Also share layer names, hidden and visible text, layout, camera and audio timing, and rendered frames.",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpVisualStart": "المشاهد والصور",
+  "@mcpVisualStart": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Scenes & frames",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpVerified": "تم التحقق من الاتصال بقراءة ملخص المشروع عبر وسيط المساعد.",
+  "@mcpVerified": {"x-legacyKey":"Codex connection verified","x-legacyBridge":false,"x-legacyDictionary":false,"description": "First successful read through the local Codex bridge."},
+  "mcpDesktop": "اطلب من المساعد وصف مشروع MBSketch المفتوح. لو الأدوات مش ظاهرة، أعد تشغيل تطبيق المساعد.",
+  "@mcpDesktop": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Copy the token, then ask Codex in this repository to inspect the project on the port above. Keep the token out of chat and clear your clipboard afterwards.",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpTerminal": "Terminal",
+  "@mcpTerminal": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Terminal",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpConnect": "اختار المساعد",
+  "@mcpConnect": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Connect to Codex",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpSummary": "ملخص المشروع",
+  "@mcpSummary": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Project overview",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpSummaryDetails": "معرّفات المشاهد والعناصر المحددة والأعداد والتوقيتات وأبعاد اللوحة.",
+  "@mcpSummaryDetails": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Scene and selection IDs, counts, timing and canvas size.",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpChoose": "الصلاحيات",
+  "@mcpChoose": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Choose what Codex can read. It can’t edit your project.",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpOff": "متوقف",
+  "@mcpOff": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Offline",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpOnline": "جاهز",
+  "@mcpOnline": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Running",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpStarting": "جارٍ التشغيل…",
+  "@mcpStarting": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Starting…",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpProject": "المشروع الحالي",
+  "@mcpProject": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Current project",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpClaude": "Claude",
+  "@mcpClaude": {"description": "Desktop MCP client name", "x-legacyKey": "Claude MCP client", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpCursor": "Cursor",
+  "@mcpCursor": {"description": "Desktop MCP client name", "x-legacyKey": "Cursor MCP client", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpAsk": "اسأل قبل التعديل",
+  "@mcpAsk": {"description": "MCP access and local edit review", "x-legacyKey": "MCP Ask", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpFull": "وصول كامل",
+  "@mcpFull": {"description": "MCP access and local edit review", "x-legacyKey": "MCP Full", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpReadHint": "عرض المشاهد والصور من غير تعديل.",
+  "@mcpReadHint": {"description": "MCP access and local edit review", "x-legacyKey": "MCP ReadHint", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpAskHint": "راجع كل تعديل للتوقيت أو القلم أو الضربات أو اليد.",
+  "@mcpAskHint": {"description": "MCP access and local edit review", "x-legacyKey": "MCP AskHint", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpFullHint": "تطبيق تعديلات التوقيت والقلم والضربات واليد فورًا مع إمكانية التراجع.",
+  "@mcpFullHint": {"description": "MCP access and local edit review", "x-legacyKey": "MCP FullHint", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpAdvanced": "إعدادات متقدمة",
+  "@mcpAdvanced": {"description": "MCP access and local edit review", "x-legacyKey": "MCP Advanced", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpReview": "مراجعة مدة الرسم",
+  "@mcpReview": {"description": "MCP access and local edit review", "x-legacyKey": "MCP Review", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpTiming": "مدة المشروع بالثواني",
+  "@mcpTiming": {"description": "MCP access and local edit review", "x-legacyKey": "MCP Timing", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpBefore": "قبل",
+  "@mcpBefore": {"description": "MCP access and local edit review", "x-legacyKey": "MCP Before", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpAfter": "بعد",
+  "@mcpAfter": {"description": "MCP access and local edit review", "x-legacyKey": "MCP After", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpReviewHint": "المدد بالثواني. قد يتغير توقيت العناصر التالية. ينتهي الطلب بعد خمس دقائق.",
+  "@mcpReviewHint": {"description": "MCP access and local edit review", "x-legacyKey": "MCP ReviewHint", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpWriteWarning": "تقدر تطبيقات حسابك المحلية تطلب تعديلات كمان. الوصول الكامل بيطبّقها من غير تأكيد.",
+  "@mcpWriteWarning": {"description": "MCP access and local edit review", "x-legacyKey": "MCP WriteWarning", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpPreviewTime": "معاينة عند الثانية",
+  "@mcpPreviewTime": {"description": "MCP access and local edit review", "x-legacyKey": "MCP PreviewTime", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpInkReview": "مراجعة القلم والضربات",
+  "@mcpInkReview": {"description": "MCP stroke review", "x-legacyKey": "MCP InkReview", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpHandReview": "تغيير اليد في كل المشاهد",
+  "@mcpHandReview": {"description": "MCP stroke review", "x-legacyKey": "MCP HandReview", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpTravel": "انتقال القلم بين الضربات بوحدات الرسمة",
+  "@mcpTravel": {"description": "MCP stroke review", "x-legacyKey": "MCP Travel", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpStrokeHint": "التغيير على الرسمة دي فقط. ينتهي الطلب بعد خمس دقائق.",
+  "@mcpStrokeHint": {"description": "MCP stroke review", "x-legacyKey": "MCP StrokeHint", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpHandHint": "اليد الجديدة هتظهر في المشروع كله. ينتهي الطلب بعد خمس دقائق.",
+  "@mcpHandHint": {"description": "MCP stroke review", "x-legacyKey": "MCP HandHint", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpRoute": "ترتيب الضربات واتجاهها",
+  "@mcpRoute": {"description": "MCP stroke review", "x-legacyKey": "MCP Route", "x-legacyDictionary": false, "x-legacyBridge": false},
+  "mcpClient": "Codex",
+  "@mcpClient": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Codex Desktop",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpEndpoint": "العنوان المحلي",
+  "@mcpEndpoint": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Local endpoint",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpStop": "قطع الاتصال",
+  "@mcpStop": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Stop server",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpReadOnly": "للقراءة فقط",
+  "@mcpReadOnly": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Read only",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "mcpCopyFailed": "تعذّر النسخ إلى الحافظة. حاول مرة أخرى.",
+  "@mcpCopyFailed": {
+    "description": "MCP connection panel in the editor.",
+    "x-legacyKey": "Could not copy to the clipboard. Try again.",
     "x-legacyDictionary": false,
     "x-legacyBridge": false
   }

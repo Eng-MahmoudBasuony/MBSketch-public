@@ -68,3 +68,25 @@ Future<String?> _requestDrawingChange(BuildContext context) {
     ),
   );
 }
+
+Future<bool?> _confirmPlanReplacement(BuildContext context) => showDialog<bool>(
+  context: context,
+  builder: (context) => AppDialog.alert(
+    title: AppText(context.l10n.replaceDraftPlan),
+    content: AppText(
+      context
+          .l10n
+          .newPlanReplacesDraftScenesAfterSuccessfulGenerationApprovedLibraryDrawingsProject,
+    ),
+    actions: [
+      AppButton.text(
+        onPressed: () => Navigator.pop(context, false),
+        child: AppText(context.l10n.cancel),
+      ),
+      AppButton.primary(
+        onPressed: () => Navigator.pop(context, true),
+        child: AppText(context.l10n.createNewPlan),
+      ),
+    ],
+  ),
+);

@@ -7522,7 +7522,7 @@ abstract class AppLocalizations {
   /// Preserved legacy interface message.
   ///
   /// In en, this message translates to:
-  /// **'The imported file supplies its own font face. Choose its bold or italic file for another style.'**
+  /// **'Matching styles from this family are selected automatically. If a style is missing, add its file to the font library.'**
   String get importedFileSuppliesOwnFontFaceChooseBoldItalicFileAnotherStyle;
 
   /// Preserved legacy interface message.
@@ -9501,6 +9501,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Some font lists could not be refreshed.'**
   String get fontCatalogRefreshFailed;
+
+  /// Local read-only MCP connection controls and setup.
+  ///
+  /// In en, this message translates to:
+  /// **'MCP server'**
+  String get mcpServer;
+
+  /// Local read-only MCP connection controls and setup.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing enabled'**
+  String get mcpRunning;
+
+  /// Local read-only MCP connection controls and setup.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools • MCP'**
+  String get mcpTools;
+
+  /// MCP connection panel in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get mcpStart;
+
+  /// MCP connection panel in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Local apps can read unsaved changes. Your assistant may send data to a remote model. Disconnect or close the project to revoke access.'**
+  String get mcpDisclosure;
+
+  /// Local read-only MCP connection controls and setup.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start the local server. Try again.'**
+  String get mcpFailed;
+
+  /// MCP connection panel in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the command first. Copy the token, then press Return in Terminal. Clear the clipboard afterwards.'**
+  String get mcpInstructions;
+
+  /// Local read-only MCP connection controls and setup.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy private token'**
+  String get mcpCopyToken;
+
+  /// MCP connection panel in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Also share layer names, hidden and visible text, layout, camera and audio timing, and rendered frames.'**
+  String get mcpVisualDisclosure;
+
+  /// MCP connection panel in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Scenes & frames'**
+  String get mcpVisualStart;
+
+  /// First successful read through the local Codex bridge.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection verified. The assistant bridge read the project overview.'**
+  String get mcpVerified;
+
+  /// MCP connection panel in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the selected assistant to describe the open MBSketch project. Restart the assistant if the tools are missing.'**
+  String get mcpDesktop;
+
+  /// MCP connection panel in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Terminal'**
+  String get mcpTerminal;
+
+  /// MCP connection panel in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an assistant'**
+  String get mcpConnect;
+
+  /// MCP connection panel in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Project overview'**
+  String get mcpSummary;
+
+  /// MCP connection panel in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Scene and selection IDs, counts, timing and canvas size.'**
+  String get mcpSummaryDetails;
+
+  /// MCP connection panel in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Permissions'**
+  String get mcpChoose;
+
+  /// MCP connection panel in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get mcpOff;
+
+  /// MCP connection panel in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get mcpOnline;
+
+  /// MCP connection panel in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting…'**
+  String get mcpStarting;
+
+  /// MCP connection panel in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Current project'**
+  String get mcpProject;
+
+  /// Desktop MCP client name
+  ///
+  /// In en, this message translates to:
+  /// **'Claude'**
+  String get mcpClaude;
+
+  /// Desktop MCP client name
+  ///
+  /// In en, this message translates to:
+  /// **'Cursor'**
+  String get mcpCursor;
+
+  /// MCP access and local edit review
+  ///
+  /// In en, this message translates to:
+  /// **'Ask before editing'**
+  String get mcpAsk;
+
+  /// MCP access and local edit review
+  ///
+  /// In en, this message translates to:
+  /// **'Full access'**
+  String get mcpFull;
+
+  /// MCP access and local edit review
+  ///
+  /// In en, this message translates to:
+  /// **'Inspect scenes and frames without editing.'**
+  String get mcpReadHint;
+
+  /// MCP access and local edit review
+  ///
+  /// In en, this message translates to:
+  /// **'Review each change to timing, pen, strokes or hand.'**
+  String get mcpAskHint;
+
+  /// MCP access and local edit review
+  ///
+  /// In en, this message translates to:
+  /// **'Apply timing, pen, stroke and hand changes immediately with Undo.'**
+  String get mcpFullHint;
+
+  /// MCP access and local edit review
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced settings'**
+  String get mcpAdvanced;
+
+  /// MCP access and local edit review
+  ///
+  /// In en, this message translates to:
+  /// **'Review drawing duration'**
+  String get mcpReview;
+
+  /// MCP access and local edit review
+  ///
+  /// In en, this message translates to:
+  /// **'Project duration in seconds'**
+  String get mcpTiming;
+
+  /// MCP access and local edit review
+  ///
+  /// In en, this message translates to:
+  /// **'Before'**
+  String get mcpBefore;
+
+  /// MCP access and local edit review
+  ///
+  /// In en, this message translates to:
+  /// **'After'**
+  String get mcpAfter;
+
+  /// MCP access and local edit review
+  ///
+  /// In en, this message translates to:
+  /// **'Times are in seconds. Later layers may shift. This request expires in five minutes.'**
+  String get mcpReviewHint;
+
+  /// MCP access and local edit review
+  ///
+  /// In en, this message translates to:
+  /// **'Local apps running as you may also request changes. Full access applies them without confirmation.'**
+  String get mcpWriteWarning;
+
+  /// MCP access and local edit review
+  ///
+  /// In en, this message translates to:
+  /// **'Preview at'**
+  String get mcpPreviewTime;
+
+  /// MCP stroke review
+  ///
+  /// In en, this message translates to:
+  /// **'Review pen and strokes'**
+  String get mcpInkReview;
+
+  /// MCP stroke review
+  ///
+  /// In en, this message translates to:
+  /// **'Change hand for all scenes'**
+  String get mcpHandReview;
+
+  /// MCP stroke review
+  ///
+  /// In en, this message translates to:
+  /// **'Pen travel between strokes (artwork units)'**
+  String get mcpTravel;
+
+  /// MCP stroke review
+  ///
+  /// In en, this message translates to:
+  /// **'Only the selected drawing changes. The request expires in five minutes.'**
+  String get mcpStrokeHint;
+
+  /// MCP stroke review
+  ///
+  /// In en, this message translates to:
+  /// **'The new hand applies to the whole project. The request expires in five minutes.'**
+  String get mcpHandHint;
+
+  /// MCP stroke review
+  ///
+  /// In en, this message translates to:
+  /// **'Stroke order and direction'**
+  String get mcpRoute;
+
+  /// MCP connection panel in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Codex'**
+  String get mcpClient;
+
+  /// MCP connection panel in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Local endpoint'**
+  String get mcpEndpoint;
+
+  /// MCP connection panel in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get mcpStop;
+
+  /// MCP connection panel in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Read only'**
+  String get mcpReadOnly;
+
+  /// MCP connection panel in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not copy to the clipboard. Try again.'**
+  String get mcpCopyFailed;
 }
 
 class _AppLocalizationsDelegate

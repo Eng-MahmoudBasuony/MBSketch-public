@@ -2,14 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../l10n/app_strings.dart';
-import '../../../design_system/presentation/fields/numeric_field.dart';
 import '../../domain/sessions/video_document_cubit.dart';
 import 'video_timing_draft_cubit.dart';
-import '../../domain/annotation_timing.dart';
+import '../widgets/video_seconds_field.dart';
 import '../../domain/video_annotation_document.dart';
-import '../../../design_system/presentation/buttons/app_button.dart';
-import '../../../design_system/presentation/dialogs/app_dialog.dart';
 import '../../../design_system/presentation/typography/app_text.dart';
+import '../widgets/video_properties_dialog.dart';
 
 /// The dialog owns only its draft and numeric editing buffers. The document
 /// controller is borrowed; cancelling never changes playback or Undo history.
@@ -25,6 +23,8 @@ Future<void> showVideoTimingDialog(
   );
 }
 
+enum _TimingInput { start, draw, hold, exit }
+
 class _VideoTimingDialog extends StatefulWidget {
   const _VideoTimingDialog({required this.owner, required this.annotation});
   final VideoDocumentCubit owner;
@@ -38,7 +38,7 @@ class _VideoTimingDialogState extends State<_VideoTimingDialog> {
     owner: widget.owner,
     annotation: widget.annotation,
   );
-  final invalid = <String>{};
+  final invalid = <_TimingInput>{};
   bool stale = false;
 
   @override
@@ -55,40 +55,13 @@ class _VideoTimingDialogState extends State<_VideoTimingDialog> {
     }
   }
 
-  Widget secondsField({
-    required String label,
-    required Duration value,
-    required ValueChanged<Duration> changed,
-    bool positive = false,
-  }) => NumericField(
-    label: label,
-    value: value.inMicroseconds / Duration.microsecondsPerSecond,
-    validator: (text) =>
-        AnnotationTiming.durationFromSeconds(
-              double.tryParse(text ?? ''),
-              positive: positive,
-            ) !=
-            null
-        ? null
-        : (positive
-              ? context.l10n.enterPositiveDrawingDuration
-              : context.l10n.enterNonNegativeDuration),
-    onValidityChanged: (valid) => setState(() {
-      if (valid) {
-        invalid.remove(label);
-      } else {
-        invalid.add(label);
-      }
-    }),
-    onChanged: (seconds) {
-      final duration = AnnotationTiming.durationFromSeconds(
-        seconds,
-        positive: positive,
-      );
-      if (duration != null) changed(duration);
-    },
-  );
-
+  void _validity(_TimingInput field, bool valid) => setState(() {
+    if (valid) {
+      invalid.remove(field);
+    } else {
+      invalid.add(field);
+    }
+  });
   void apply() {
     if (invalid.isNotEmpty || stale) return;
     try {
@@ -106,85 +79,59 @@ class _VideoTimingDialogState extends State<_VideoTimingDialog> {
     bloc: draft,
     builder: (context, state) {
       final timing = state.timing;
-      return AppDialog.alert(
-        title: AppText(context.l10n.annotationTiming),
-        content: SizedBox(
-          width: 460,
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                AppText(widget.annotation.graphic.name),
-                secondsField(
-                  label: context.l10n.startS,
-                  value: timing.start,
-                  changed: (value) => edit(() => draft.edit(start: value)),
-                ),
-                secondsField(
-                  label: context.l10n.drawingDurationS,
-                  value: timing.drawDuration,
-                  positive: true,
-                  changed: (value) =>
-                      edit(() => draft.edit(drawDuration: value)),
-                ),
-                SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: AppText(context.l10n.disappearAfterDrawing),
-                  value: timing.hold != null,
-                  onChanged: (enabled) {
-                    // Newly shown optional fields start at zero, with no hidden
-                    // exit duration retained when the user chooses Keep visible.
-                    invalid.remove('Keep visible after drawing (s)');
-                    invalid.remove('Exit duration (s)');
-                    edit(() => draft.edit(disappear: enabled));
-                  },
-                ),
-                if (timing.hold != null) ...[
-                  secondsField(
-                    label: context.l10n.keepVisibleAfterDrawingS,
-                    value: timing.hold!,
-                    changed: (value) => edit(() => draft.edit(hold: value)),
-                  ),
-                  secondsField(
-                    label: context.l10n.exitDurationS,
-                    value: timing.exitDuration,
-                    changed: (value) =>
-                        edit(() => draft.edit(exitDuration: value)),
-                  ),
-                ],
-                if (state.conflicts.isNotEmpty)
-                  AppText(
-                    context.l10n.reviewAnnotationTimingConflictsBeforeExporting,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
-                    ),
-                  ),
-                if (stale)
-                  AppText(
-                    context.l10n.annotationVideoChangedReopenProperties,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
-                    ),
-                  ),
-                AppText(
-                  context
-                      .l10n
-                      .timingChangesAppliedTogetherCancelKeepsDocumentUnchanged,
-                ),
-              ],
-            ),
-          ),
+      return VideoPropertiesDialog(
+        title: context.l10n.annotationTiming,
+        stale: stale,
+        onApply: invalid.isEmpty ? apply : null,
+        footer: AppText(
+          context.l10n.timingChangesAppliedTogetherCancelKeepsDocumentUnchanged,
         ),
-        actions: [
-          AppButton.text(
-            onPressed: () => Navigator.of(context).pop(),
-            child: AppText(context.l10n.cancel),
+        children: [
+          AppText(widget.annotation.graphic.name),
+          VideoSecondsField(
+            label: context.l10n.startS,
+            onValidityChanged: (valid) => _validity(_TimingInput.start, valid),
+            value: timing.start,
+            changed: (value) => edit(() => draft.edit(start: value)),
           ),
-          AppButton.primary(
-            onPressed: invalid.isEmpty && !stale ? apply : null,
-            child: AppText(context.l10n.apply),
+          VideoSecondsField(
+            label: context.l10n.drawingDurationS,
+            onValidityChanged: (valid) => _validity(_TimingInput.draw, valid),
+            value: timing.drawDuration,
+            positive: true,
+            changed: (value) => edit(() => draft.edit(drawDuration: value)),
           ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: AppText(context.l10n.disappearAfterDrawing),
+            value: timing.hold != null,
+            onChanged: (enabled) {
+              // Newly shown optional fields start at zero, with no hidden
+              // exit duration retained when the user chooses Keep visible.
+              invalid.remove(_TimingInput.hold);
+              invalid.remove(_TimingInput.exit);
+              edit(() => draft.edit(disappear: enabled));
+            },
+          ),
+          if (timing.hold != null) ...[
+            VideoSecondsField(
+              label: context.l10n.keepVisibleAfterDrawingS,
+              onValidityChanged: (valid) => _validity(_TimingInput.hold, valid),
+              value: timing.hold!,
+              changed: (value) => edit(() => draft.edit(hold: value)),
+            ),
+            VideoSecondsField(
+              label: context.l10n.exitDurationS,
+              onValidityChanged: (valid) => _validity(_TimingInput.exit, valid),
+              value: timing.exitDuration,
+              changed: (value) => edit(() => draft.edit(exitDuration: value)),
+            ),
+          ],
+          if (state.conflicts.isNotEmpty)
+            AppText(
+              context.l10n.reviewAnnotationTimingConflictsBeforeExporting,
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
         ],
       );
     },

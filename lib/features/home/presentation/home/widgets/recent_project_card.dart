@@ -7,6 +7,8 @@ import '../../../../design_system/presentation/typography/app_text.dart';
 import '../project_preview_service.dart';
 import 'project_preview.dart';
 
+part 'recent_project_menu.dart';
+
 class RecentProjectCard extends StatelessWidget {
   const RecentProjectCard({
     super.key,
@@ -31,22 +33,6 @@ class RecentProjectCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    PopupMenuItem<String> item(
-      String value,
-      String text,
-      IconData icon, {
-      bool enabled = true,
-    }) => PopupMenuItem(
-      value: value,
-      enabled: enabled,
-      child: Row(
-        children: [
-          Icon(icon, size: 19),
-          const SizedBox(width: 12),
-          Expanded(child: AppText(text)),
-        ],
-      ),
-    );
     final tile = ListTile(
       contentPadding: const EdgeInsetsDirectional.fromSTEB(16, 6, 8, 6),
       leading: const Icon(Icons.description_outlined),
@@ -91,44 +77,12 @@ class RecentProjectCard extends StatelessWidget {
               ),
             ),
           if (!busy)
-            AppMenuButton<String>(
-              tooltip: context.l10n.projectActions,
-              icon: const Icon(Icons.more_horiz),
-              onSelected: onAction,
-              itemBuilder: (_) => [
-                item('open', context.l10n.openProject, Icons.folder_open),
-                item(
-                  'reveal',
-                  context.l10n.showFinder,
-                  Icons.folder_outlined,
-                  enabled: canReveal && path != null,
-                ),
-                item(
-                  'copy',
-                  context.l10n.copyFilePath,
-                  Icons.copy,
-                  enabled: path != null,
-                ),
-                const PopupMenuDivider(),
-                item(
-                  'up',
-                  context.l10n.moveUp,
-                  Icons.arrow_upward,
-                  enabled: index > 0,
-                ),
-                item(
-                  'down',
-                  context.l10n.moveDown,
-                  Icons.arrow_downward,
-                  enabled: index < count - 1,
-                ),
-                const PopupMenuDivider(),
-                item(
-                  'remove',
-                  context.l10n.removeRecents,
-                  Icons.remove_circle_outline,
-                ),
-              ],
+            _RecentProjectMenu(
+              index: index,
+              count: count,
+              hasPath: path != null,
+              canReveal: canReveal,
+              onAction: onAction,
             ),
         ],
       ),

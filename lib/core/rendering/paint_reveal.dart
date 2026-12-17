@@ -2,13 +2,23 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui';
 
+import 'contour_ink.dart';
 import 'paint_writing.dart';
+import 'stroke_route.dart';
 
 /// Bounded, source-resolution reveal masks. Every painted pixel belongs to one
 /// step, so original fills/texture are revealed rather than replaced by outlines.
 /// The pen follows the same contour samples that seed the reveal regions.
 class PaintReveal {
-  PaintReveal(this.masks, this.points, this.surface, this.hasInk);
+  PaintReveal(this.masks, this.points, this.surface, this.hasInk)
+    : motion = null;
+  PaintReveal.outlines(InkMotion ink, Size size)
+    : motion = ink,
+      masks = const [],
+      points = const [],
+      surface = Path()..addRect(Offset.zero & size),
+      hasInk = true;
+  final InkMotion? motion;
   final Path surface;
   final bool hasInk;
   final List<Path> masks;
@@ -19,6 +29,9 @@ class PaintReveal {
     List<Path> paths,
     Size size, {
     List<PaintWritingLine> writing = const [],
+    String? route,
+    void Function(PenStroke)? onStroke,
+    void Function(int id, List<Offset> points)? onOutline,
   }) {
     final metrics = paths.expand((p) => p.computeMetrics()).toList();
     // Trace output order is implementation dependent. Keep neighbouring
@@ -38,24 +51,31 @@ class PaintReveal {
     int row(Rect b) =>
         bands.indexWhere((r) => b.top <= r.bottom && b.bottom >= r.top);
     final spatial =
-        [for (var i = 0; i < metrics.length; i++) (metrics[i], bounds[i])]
-          ..sort((a, b) {
-            final band = row(a.$2).compareTo(row(b.$2));
-            return band == 0 ? a.$2.left.compareTo(b.$2.left) : band;
-          });
+        [
+          for (var i = 0; i < metrics.length; i++)
+            (metrics[i], bounds[i], i + 1),
+        ]..sort((a, b) {
+          final band = row(a.$2).compareTo(row(b.$2));
+          return band == 0 ? a.$2.left.compareTo(b.$2.left) : band;
+        });
     final writingOrder = orderPaintWriting(
       [for (final item in spatial) item.$2],
       size,
       writing,
     );
-    final ordered = [
-      for (final index in writingOrder.order)
-        (
-          spatial[index].$1,
-          spatial[index].$2,
-          writingOrder.rtl.contains(index),
-        ),
-    ];
+    final custom = writing.isEmpty
+        ? readStrokeRoute(route, metrics.length)
+        : null;
+    final ordered = custom != null
+        ? [for (final id in custom) (metrics[id.abs() - 1], false, id)]
+        : [
+            for (final index in writingOrder.order)
+              (
+                spatial[index].$1,
+                writingOrder.rtl.contains(index),
+                spatial[index].$3,
+              ),
+          ];
     final total = ordered.fold(0.0, (v, m) => v + m.$1.length);
     final seeds = <double>[];
     final points = List<Offset>.filled(steps, size.center(Offset.zero));
@@ -63,7 +83,7 @@ class PaintReveal {
     for (final item in ordered) {
       final m = item.$1;
       final count = math.max(1, (m.length / 2).ceil());
-      final rtl = item.$3;
+      final rtl = item.$2;
       var origin = 0.0, edge = rtl ? double.negativeInfinity : double.infinity;
       if (m.isClosed) {
         for (var i = 0; i < count; i++) {
@@ -75,17 +95,32 @@ class PaintReveal {
           }
         }
       }
-      double distance(double offset) =>
-          m.isClosed && m.length > 0 ? (origin + offset) % m.length : offset;
+      double distance(double offset) {
+        if (item.$3 < 0) offset = m.length - offset;
+        return m.isClosed && m.length > 0
+            ? (origin + offset) % m.length
+            : offset;
+      }
+
+      if (onStroke != null && metrics.length <= maxRoutedStrokes) {
+        final start = m.getTangentForOffset(distance(0))?.position;
+        final end = m.getTangentForOffset(distance(m.length))?.position;
+        if (start != null && end != null) {
+          onStroke(PenStroke(item.$3, start, end, m.length, m.isClosed));
+        }
+      }
+      final outline = custom != null && onOutline != null ? <Offset>[] : null;
       for (var i = 0; i <= count; i++) {
         final offset = m.length * i / count;
         final point = m.getTangentForOffset(distance(offset))?.position;
         if (point == null) continue;
+        outline?.add(point);
         final step = total == 0
             ? 0
             : ((cursor + offset) / total * steps).floor().clamp(0, steps - 1);
         seeds.addAll([point.dx, point.dy, step.toDouble()]);
       }
+      if (outline != null) onOutline!(item.$3.abs(), outline);
       for (var step = 0; step < steps; step++) {
         final position = total * step / (steps - 1) - cursor;
         if (position >= 0 && position <= m.length) {
@@ -127,9 +162,10 @@ class PaintReveal {
   }
 
   Offset point(double progress) =>
+      motion?.at(progress) ??
       points[(progress * (steps - 1)).round().clamp(0, steps - 1)];
 
-  void paintMask(Canvas canvas, double progress, {double fillProgress = 0}) {
+  Offset paintMask(Canvas canvas, double progress, {double fillProgress = 0}) {
     final paint = Paint()..isAntiAlias = false;
     if (fillProgress > 0) {
       canvas.drawPath(
@@ -139,10 +175,12 @@ class PaintReveal {
           ..color = Color.fromRGBO(0, 0, 0, fillProgress),
       );
     }
+    if (motion != null) return motion!.at(progress, canvas);
     final count = (progress * steps).ceil().clamp(0, steps);
     for (var i = 0; i < count; i++) {
       canvas.drawPath(masks[i], paint);
     }
+    return point(progress);
   }
 }
 

@@ -42,9 +42,15 @@ final _legacyCanvasStroke = RegExp(
 );
 
 /// Reveal exactly up to the hand's distance, independent of pen thickness.
-Path revealCenterline(PathMetric metric, double progress) {
+Path revealCenterline(
+  PathMetric metric,
+  double progress, {
+  bool reverse = false,
+}) {
   final p = progress.clamp(0.0, 1.0);
-  final path = metric.extractPath(0, metric.length * p);
+  final path = reverse
+      ? metric.extractPath(metric.length * (1 - p), metric.length)
+      : metric.extractPath(0, metric.length * p);
   if (p == 1 && metric.isClosed) path.close();
   return path;
 }

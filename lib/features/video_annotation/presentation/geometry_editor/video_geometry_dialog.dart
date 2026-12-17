@@ -8,9 +8,8 @@ import '../../../design_system/presentation/fields/numeric_field.dart';
 import '../../domain/sessions/video_document_cubit.dart';
 import '../workspace/video_geometry_draft_cubit.dart';
 import '../../domain/video_annotation_document.dart';
-import '../../../design_system/presentation/buttons/app_button.dart';
-import '../../../design_system/presentation/dialogs/app_dialog.dart';
 import '../../../design_system/presentation/typography/app_text.dart';
+import '../widgets/video_properties_dialog.dart';
 
 Future<void> showVideoGeometryDialog(
   BuildContext context, {
@@ -95,79 +94,51 @@ class _VideoGeometryDialogState extends State<_VideoGeometryDialog> {
     bloc: draft,
     builder: (context, annotation) {
       final graphic = annotation.graphic;
-      return AppDialog.alert(
-        title: AppText(context.l10n.annotationPositionSize),
-        content: SizedBox(
-          width: 460,
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                AppText(graphic.name),
-                AppText(
-                  (annotation.targetId == null
-                      ? context.l10n.positionMeasuredSourceVideoPixels
-                      : context
-                            .l10n
-                            .positionMeasuredTrackingTargetAnchorItFollowsSavedTrackingPath),
-                ),
-                Row(
-                  children: [
-                    Expanded(
-                      child: field('X', graphic.x, (v) => draft.edit(x: v)),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: field('Y', graphic.y, (v) => draft.edit(y: v)),
-                    ),
-                  ],
-                ),
-                Row(
-                  children: [
-                    Expanded(
-                      child: field(
-                        'Width',
-                        graphic.width,
-                        (v) => draft.edit(width: v),
-                        positive: true,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: field(
-                        'Height',
-                        graphic.height,
-                        (v) => draft.edit(height: v),
-                        positive: true,
-                      ),
-                    ),
-                  ],
-                ),
-                field(
-                  'Rotation (°)',
-                  graphic.rotation / math.pi * 180,
-                  (v) => draft.edit(rotation: v / 180 * math.pi),
-                ),
-                if (stale)
-                  AppText(
-                    context.l10n.annotationVideoChangedReopenProperties,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
-                    ),
-                  ),
-              ],
-            ),
+      return VideoPropertiesDialog(
+        title: context.l10n.annotationPositionSize,
+        stale: stale,
+        onApply: invalid.isEmpty ? apply : null,
+        children: [
+          AppText(graphic.name),
+          AppText(
+            (annotation.targetId == null
+                ? context.l10n.positionMeasuredSourceVideoPixels
+                : context
+                      .l10n
+                      .positionMeasuredTrackingTargetAnchorItFollowsSavedTrackingPath),
           ),
-        ),
-        actions: [
-          AppButton.text(
-            onPressed: () => Navigator.of(context).pop(),
-            child: AppText(context.l10n.cancel),
+          Row(
+            children: [
+              Expanded(child: field('X', graphic.x, (v) => draft.edit(x: v))),
+              const SizedBox(width: 8),
+              Expanded(child: field('Y', graphic.y, (v) => draft.edit(y: v))),
+            ],
           ),
-          AppButton.primary(
-            onPressed: !stale && invalid.isEmpty ? apply : null,
-            child: AppText(context.l10n.apply),
+          Row(
+            children: [
+              Expanded(
+                child: field(
+                  'Width',
+                  graphic.width,
+                  (v) => draft.edit(width: v),
+                  positive: true,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: field(
+                  'Height',
+                  graphic.height,
+                  (v) => draft.edit(height: v),
+                  positive: true,
+                ),
+              ),
+            ],
+          ),
+          field(
+            'Rotation (°)',
+            graphic.rotation / math.pi * 180,
+            (v) => draft.edit(rotation: v / 180 * math.pi),
           ),
         ],
       );

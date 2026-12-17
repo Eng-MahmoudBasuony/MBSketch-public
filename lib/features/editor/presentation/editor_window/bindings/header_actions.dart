@@ -5,6 +5,8 @@ import 'package:flutter_bloc/flutter_bloc.dart' hide Transition;
 
 import '../../../../app_info/presentation/app_info/app_info_route.dart';
 import '../../../../appearance/presentation/language/language_cubit.dart';
+import '../../../../automation/presentation/connection_cubit.dart';
+import '../../../../automation/presentation/connection_dialog.dart';
 import '../../../../design_system/presentation/theme/header_menu_tokens.dart';
 import '../../../../drawing_order/presentation/order_editor/drawing_order_cubit.dart';
 import '../../../domain/document/editor_cubit.dart';
@@ -76,6 +78,13 @@ final class HeaderActions {
         );
       case 'studio':
         _window.guarded(_studio.showScriptStudio);
+      case 'mcp':
+        final connection = _window.connection;
+        if (connection != null && _window.launched) {
+          _window.guarded(
+            () => showEditorConnection(_window.context, connection),
+          );
+        }
       case 'director':
         _window.guarded(_studio.showVideoDirector);
       case 'snap':
@@ -100,9 +109,19 @@ final class HeaderActions {
     required bool compact,
     required double width,
   }) {
+    final connection = _window.connection;
     final dense = width < HeaderMenuTokens.compactBreakpoint;
     bool enabled(String command) =>
         _commands.nativeCommands(s)[command] != null;
+    EditorToolsMenu tools([bool? running]) => EditorToolsMenu(
+      mcpRunning: running,
+      compact: compact,
+      onSelected: _selectTool,
+      enabled: enabled,
+      snapping: () => _window.snap,
+      editingCamera: () => _window.cameraDraft != null,
+      language: _language,
+    );
     return [
       if (!_window.launched)
         EditorLanguageMenu(code: _language, onSelected: _selectTool),
@@ -124,6 +143,7 @@ final class HeaderActions {
             case 'close':
               if (await _projects.mayClose() && _window.mounted) {
                 _playback.stop();
+                unawaited(_window.connection?.stop());
                 _window.updateView(() => _window.launched = false);
               }
           }
@@ -151,14 +171,13 @@ final class HeaderActions {
       if (_window.launched && !compact)
         EditorSceneMenu(enabled: enabled, onSelected: _selectTool),
       if (_window.launched)
-        EditorToolsMenu(
-          compact: compact,
-          onSelected: _selectTool,
-          enabled: enabled,
-          snapping: () => _window.snap,
-          editingCamera: () => _window.cameraDraft != null,
-          language: _language,
-        ),
+        if (connection == null)
+          tools()
+        else
+          BlocBuilder<ConnectionCubit, ConnectionPhase>(
+            bloc: connection,
+            builder: (_, phase) => tools(phase == ConnectionPhase.running),
+          ),
       if (!_window.launched || !compact)
         EditorHelpMenu(
           compact: !_window.launched || compact,

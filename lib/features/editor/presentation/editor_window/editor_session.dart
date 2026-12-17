@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
+import '../../../../app/di/automation_dependencies.dart';
 import '../../../../app/di/editor_dependencies.dart';
 import '../../../../app/di/startup_dependencies.dart';
 import '../../../../app/lifecycle/app_exit_review.dart';
@@ -60,6 +61,7 @@ abstract class EditorSession extends State<EditorWindow>
 
   // Document and rendering
   late final EditorCubit editor = EditorCubit(art);
+  late final connection = createEditorConnection(editor);
   late final DrawingCubit drawing = createEditorDrawing();
   late final renderer = DoodleRenderer(art);
   final waveforms = WaveformRepository();

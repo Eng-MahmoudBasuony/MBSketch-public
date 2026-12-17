@@ -3,7 +3,10 @@ part of 'graphic.dart';
 /// The established portable format; unknown fields remain in sourceJson.
 abstract final class _GraphicJsonCodec {
   static Map<String, dynamic> encode(Graphic graphic) => {
-    ...graphic.sourceJson,
+    for (final entry in graphic.sourceJson.entries)
+      if (entry.key != 'FlutterFontVariants') entry.key: entry.value,
+    if (graphic.fontVariants.faces.isNotEmpty)
+      'FlutterFontVariants': graphic.fontVariants.toJson(),
     '\$type': graphic.text == null ? 'drawing' : 'text',
     'FlutterId': graphic.id,
     'Name': graphic.name,
@@ -56,6 +59,7 @@ abstract final class _GraphicJsonCodec {
     strike: j['IsStrikethrough'] == true,
     color: parseColor(j['SelectedColorHex']),
     fontData: j['FlutterFontData'],
+    fontVariants: FontVariants.fromJson(j['FlutterFontVariants']),
     languageFonts: TextLanguageFonts.fromJson(j['FlutterLanguageFonts']),
     formatRuns: (j['FormatRuns'] as List? ?? [])
         .map((r) => TextFormatRun.fromJson(Map<String, dynamic>.from(r)))
