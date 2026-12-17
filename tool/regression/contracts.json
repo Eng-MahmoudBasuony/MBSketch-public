@@ -2,6 +2,19 @@
   "schemaVersion": 1,
   "contracts": [
     {
+      "id": "mcp-tool-compatibility",
+      "behavior": "The desktop adapter advertises 15 tools. The editor exposes only permitted tools with matching definitions and generated access levels. Rejected edits preserve history and each full-access edit is reversible in one step.",
+      "tests": [
+        "test/automation/contracts/catalog_test.dart",
+        "test/automation/contracts/generated_catalog_test.dart",
+        "test/automation/contracts/installer_test.dart",
+        "test/automation/contracts/tool_calls_test.dart"
+      ],
+      "fixtures": ["tool/mcp/mbsketch.py", "tool/mcp/editor_transport.py", "tool/mcp/installer_clients.py", "tool/mcp/Setup.swift", "tool/mcp/catalog.dart", "tool/mcp/export_catalog.dart", "tool/mcp/tools.json", "tool/mcp/build_setup.sh", "tool/mcp/setup.py", "docs/examples/flutter-pub-get/flutter-pub-get.mbsketch"],
+      "nativeTests": [],
+      "manualChecks": ["Run the opt-in Desktop probe against the public example on macOS."]
+    },
+    {
       "id": "mcp-visual-inspection",
       "behavior": "Visual sharing is opt-in. Project-time frames match the preview and reject stale or cancelled results. Layer pages preserve hidden graphics without returning source media.",
       "tests": ["test/automation/visual_inspection_test.dart", "test/automation/connection_dialog_test.dart"],
@@ -14,6 +27,8 @@
       "behavior": "Only the current authenticated session reads editor metadata. Reconnecting replaces the previous session and replacing the document revokes the grant.",
       "tests": [
         "test/automation/editor_endpoint_test.dart",
+        "test/automation/transport_test.dart",
+        "test/automation/grant_session_test.dart",
         "test/automation/desktop_bridge_test.dart",
         "test/automation/duration_edit_test.dart",
         "test/automation/drawing_style_test.dart",
@@ -1567,6 +1582,16 @@
         "test/support/export_probe.dart",
         "test/support/ui_golden_profile.dart",
         "test/goldens/ui_render_profiles.json",
+        "test/goldens/macos27_3/svg-import-ar.png",
+        "test/goldens/macos27_3/svg-import-en.png",
+        "test/goldens/macos27_3/text-create-ar-dark.png",
+        "test/goldens/macos27_3/text-create-ar-light.png",
+        "test/goldens/macos27_3/text-create-en-dark.png",
+        "test/goldens/macos27_3/text-create-en-light.png",
+        "test/goldens/macos27_3/text-edit-ar-dark.png",
+        "test/goldens/macos27_3/text-edit-ar-light.png",
+        "test/goldens/macos27_3/text-edit-en-dark.png",
+        "test/goldens/macos27_3/text-edit-en-light.png",
         "test/goldens/layer-move-ar-dark.png",
         "test/goldens/layer-move-en-dark.png",
         "test/goldens/layers-ar-dark.png",

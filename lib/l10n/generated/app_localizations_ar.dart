@@ -5430,7 +5430,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mcpDesktop =>
-      'اطلب من المساعد وصف مشروع MBSketch المفتوح. لو الأدوات مش ظاهرة، أعد تشغيل تطبيق المساعد.';
+      'اسأل المساعد «إيه محتوى مشروع MBSketch المفتوح؟» لو الأدوات مش ظاهرة، افتح MBSketch MCP Setup واختار نفس المساعد، وبعدها أعد تشغيل المساعد.';
 
   @override
   String get mcpTerminal => 'Terminal';

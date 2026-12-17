@@ -9358,7 +9358,7 @@
   },
   "mcpVerified": "تم التحقق من الاتصال بقراءة ملخص المشروع عبر وسيط المساعد.",
   "@mcpVerified": {"x-legacyKey":"Codex connection verified","x-legacyBridge":false,"x-legacyDictionary":false,"description": "First successful read through the local Codex bridge."},
-  "mcpDesktop": "اطلب من المساعد وصف مشروع MBSketch المفتوح. لو الأدوات مش ظاهرة، أعد تشغيل تطبيق المساعد.",
+  "mcpDesktop": "اسأل المساعد «إيه محتوى مشروع MBSketch المفتوح؟» لو الأدوات مش ظاهرة، افتح MBSketch MCP Setup واختار نفس المساعد، وبعدها أعد تشغيل المساعد.",
   "@mcpDesktop": {
     "description": "MCP connection panel in the editor.",
     "x-legacyKey": "Copy the token, then ask Codex in this repository to inspect the project on the port above. Keep the token out of chat and clear your clipboard afterwards.",

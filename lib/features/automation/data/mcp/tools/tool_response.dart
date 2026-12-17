@@ -1,16 +1,12 @@
+import 'dart:convert';
+
 import 'package:mcp_dart/mcp_dart.dart';
 
-import '../domain/editor_grant.dart';
+import '../../../domain/editor_grant.dart';
 
-JsonObject resultSchema(Map<String, JsonSchema> fields) => JsonSchema.object(
-  properties: fields,
-  required: fields.keys.where((key) => key != 'nextCursor').toList(),
-  additionalProperties: false,
-);
+CallToolResult invalidArguments() => toolError('INVALID_ARGUMENTS');
 
-CallToolResult invalidArguments() => _error('INVALID_ARGUMENTS');
-
-CallToolResult readError(ReadFailure reason) => _error(switch (reason) {
+CallToolResult readError(ReadFailure reason) => toolError(switch (reason) {
   ReadFailure.busy => 'BUSY: retry once the editor is ready',
   ReadFailure.revoked => 'REVOKED: reconnect in MBSketch',
   ReadFailure.staleCursor =>
@@ -22,5 +18,14 @@ CallToolResult readError(ReadFailure reason) => _error(switch (reason) {
   ReadFailure.renderFailed => 'RENDER_FAILED: check the preview in the editor',
 });
 
-CallToolResult _error(String message) =>
+CallToolResult toolError(String message) =>
     CallToolResult(isError: true, content: [TextContent(text: message)]);
+
+CallToolResult pngResponse(Map<String, dynamic> info, List<int> png) =>
+    CallToolResult(
+      structuredContent: info,
+      content: [
+        TextContent(text: jsonEncode(info)),
+        ImageContent(data: base64Encode(png), mimeType: 'image/png'),
+      ],
+    );

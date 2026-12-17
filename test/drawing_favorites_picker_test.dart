@@ -1,16 +1,11 @@
+import 'support/favorites_toolbar.dart';
 import 'support/arb_catalog.dart';
 
-import 'dart:io';
-import 'dart:ui' as ui;
-
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/features/drawing/domain/sessions/drawing_cubit.dart';
 import 'package:mbsketch/features/drawing/domain/drawing_stroke.dart';
-import 'package:mbsketch/features/drawing/presentation/drawing_canvas/widgets/drawing_toolbar.dart';
 
 void main() {
   setUpAll(() async {
@@ -45,45 +40,21 @@ void main() {
           var canvasTaps = 0;
           String tr(String label) =>
               config.locale == 'ar' ? arbArabicStrings[label] ?? label : label;
-          await tester.pumpWidget(
-            RepaintBoundary(
-              key: snapshot,
-              child: MaterialApp(
-                debugShowCheckedModeBanner: false,
-                locale: Locale(config.locale),
-                supportedLocales: const [Locale('en'), Locale('ar')],
-                localizationsDelegates: GlobalMaterialLocalizations.delegates,
-                theme: ThemeData(
-                  useMaterial3: false,
-                  colorSchemeSeed: const Color(0xff2563eb),
-                  brightness: config.dark ? Brightness.dark : Brightness.light,
-                  visualDensity: VisualDensity.compact,
-                  fontFamily: 'Inter',
-                  fontFamilyFallback: const ['Tajawal'],
-                ),
-                home: Scaffold(
-                  body: Stack(
-                    children: [
-                      Positioned.fill(
-                        child: GestureDetector(
-                          onTap: () => canvasTaps++,
-                          child: const ColoredBox(color: Colors.transparent),
-                        ),
-                      ),
-                      Positioned(
-                        bottom: 8,
-                        left: 8,
-                        right: 8,
-                        child: Center(child: DrawingToolbar(cubit: cubit)),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+          await showFavoritesToolbar(
+            tester,
+            config: config,
+            snapshot: snapshot,
+            cubit: cubit,
+            onCanvasTap: () => canvasTaps++,
           );
-          await tester.ensureVisible(find.byTooltip(tr('Doodle presets')));
-          await tester.tap(find.byTooltip(tr('Doodle presets')));
+          final presets = find.byKey(const ValueKey('drawing-presets-button'));
+          final tooltip = tr(config.width == 320 ? 'Shapes' : 'Doodle presets');
+          expect(
+            find.ancestor(of: presets, matching: find.byTooltip(tooltip)),
+            findsOneWidget,
+          );
+          await tester.ensureVisible(presets);
+          await tester.tap(presets);
           await tester.pumpAndSettle();
           final favorites = find.byKey(
             const ValueKey('doodle-category-favorites'),
@@ -118,27 +89,7 @@ void main() {
             find.byKey(const ValueKey('doodle-preset-doubleUnderline')),
             findsNothing,
           );
-          final directory = Platform.environment['MBSKETCH_FAVORITES_REVIEW'];
-          if (directory != null) {
-            await tester.runAsync(() async {
-              final boundary =
-                  snapshot.currentContext!.findRenderObject()!
-                      as RenderRepaintBoundary;
-              final image = await boundary.toImage(pixelRatio: 2);
-              try {
-                await Directory(directory).create(recursive: true);
-                await File(
-                  '$directory/${config.locale}-${config.width.toInt()}.png',
-                ).writeAsBytes(
-                  (await image.toByteData(format: ui.ImageByteFormat.png))!
-                      .buffer
-                      .asUint8List(),
-                );
-              } finally {
-                image.dispose();
-              }
-            });
-          }
+          await captureFavorites(tester, snapshot, config.locale, config.width);
           await tester.tap(star);
           await tester.pumpAndSettle();
           expect(

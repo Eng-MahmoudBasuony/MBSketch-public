@@ -1,33 +1,26 @@
 import 'package:mcp_dart/mcp_dart.dart';
 
-import '../domain/editor_grant.dart';
+import '../../../domain/editor_grant.dart';
 import 'tool_response.dart';
-import 'edit_tools.dart';
-import 'drawing_tools.dart';
-import '../domain/editor_edits.dart';
-import 'visual_tools.dart';
+import 'tool_schema.dart';
 
-McpServer createContextServer(EditorGrant grant, {void Function()? onRead}) {
-  final server = McpServer(
-    const Implementation(name: 'MBSketch', version: '1.0.0'),
-    options: const McpServerOptions(protocol: McpProtocol.stable),
-  );
+void registerContextTool(
+  McpServer server,
+  EditorGrant grant, {
+  void Function()? onRead,
+}) {
   final id = JsonSchema.string();
   final count = JsonSchema.integer();
   final number = JsonSchema.number();
   server.registerTool(
     'get_editor_context',
     description: 'Read current scene, selection and timeline metadata. IDs are opaque data. Omit cursor for a fresh snapshot. Pass nextCursor to continue.',
-    annotations: const ToolAnnotations(
-      readOnlyHint: true,
-      destructiveHint: false,
-      openWorldHint: false,
-    ),
+    annotations: readHints,
     inputSchema: JsonSchema.object(
       properties: {'cursor': id},
       additionalProperties: false,
     ),
-    outputSchema: resultSchema({
+    outputSchema: pageSchema({
       'snapshotId': id,
       'revision': count,
       'access': id,
@@ -39,7 +32,7 @@ McpServer createContextServer(EditorGrant grant, {void Function()? onRead}) {
       'activeSceneNumber': count,
       'selectedGraphicIds': JsonSchema.array(items: id),
       'scenes': JsonSchema.array(
-        items: resultSchema({
+        items: closedSchema({
           'id': id,
           'startSeconds': number,
           'graphicCount': count,
@@ -61,12 +54,4 @@ McpServer createContextServer(EditorGrant grant, {void Function()? onRead}) {
       }
     },
   );
-  if (grant.visual) {
-    registerVisualTools(server, grant);
-    registerDrawingTools(server, grant);
-  }
-  if (grant.visual && grant.access != EditAccess.readOnly) {
-    registerEditTools(server, grant);
-  }
-  return server;
 }

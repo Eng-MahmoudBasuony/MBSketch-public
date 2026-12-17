@@ -2,6 +2,12 @@
 
 The macOS implementation supports inspection, drawing duration, pen and stroke edits. Export is future work.
 
+## Desktop tool catalog
+
+Register tools in Dart under `lib/features/automation/data/mcp/`. Run `flutter test tool/mcp/export_catalog.dart` and commit the generated `tool/mcp/tools.json` with the change. The generator queries the registry in memory using the desktop protocol and derives access levels from the tools each grant exposes. The editor still enforces access at call time.
+
+The setup build regenerates the catalog. Setup packages the catalog and Python adapter in one executable Python archive at the existing `mbsketch.py` path. Setup checks each registration. Choose Install or Update for one assistant, or Update all for multiple outdated registrations. Restart only changed assistants. Up-to-date adapters remain untouched. Conflicting entries require review.
+
 ## Use Codex Desktop, Claude Desktop or Cursor
 
 1. Open **MBSketch MCP Setup.app** once per assistant and select Codex, Claude or Cursor. This local macOS development build requires Python 3 from Apple developer tools. Build with `sh tool/mcp/build_setup.sh` into `build/macos`. Codex uses its bundled executable and Codex home. Claude Desktop and Cursor use separate adapter copies under Application Support/MBSketch MCP and their respective user-level JSON settings. Setup preserves existing entries and refuses conflicts. Restart the chosen client after setup. Remove the mbsketch entry in its settings to unregister.

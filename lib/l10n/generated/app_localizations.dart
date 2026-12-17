@@ -9571,7 +9571,7 @@ abstract class AppLocalizations {
   /// MCP connection panel in the editor.
   ///
   /// In en, this message translates to:
-  /// **'Ask the selected assistant to describe the open MBSketch project. Restart the assistant if the tools are missing.'**
+  /// **'Ask “Describe my open MBSketch project.” If tools are missing, open MBSketch MCP Setup, select this assistant and restart it.'**
   String get mcpDesktop;
 
   /// MCP connection panel in the editor.

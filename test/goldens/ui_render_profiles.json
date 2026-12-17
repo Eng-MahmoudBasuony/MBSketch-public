@@ -324,6 +324,112 @@
           "sha256": "2483ac0e534a2b6e00c0be5191f44fdfcbd524e3c4da33d60427a9dcdf89a8d8"
         }
       }
+    },
+    {
+      "id": "macos-27.3-arm64",
+      "environment": {
+        "operatingSystem": "macos",
+        "osVersion": "27.3",
+        "architecture": "arm64"
+      },
+      "references": {
+        "layer-move-ar-dark.png": {
+          "path": "layer-move-ar-dark.png",
+          "sha256": "6608ab01a379a237a700e1d28084af88616566190144e82cf9893442cef673d2"
+        },
+        "layer-move-en-dark.png": {
+          "path": "layer-move-en-dark.png",
+          "sha256": "c4172378040dd63803b315a9edc6aa832078ee45d59ef60f9272aa5ea2ea43d8"
+        },
+        "layers-ar-dark.png": {
+          "path": "layers-ar-dark.png",
+          "sha256": "2a44b224980a674cfd589f6eb9c5541d41c06153caf66fcb20bb78f375eca95d"
+        },
+        "layers-en-dark.png": {
+          "path": "layers-en-dark.png",
+          "sha256": "192d9ac1adddb941021b840bae7297546bce825afc9c08a370a030a5ea9e891b"
+        },
+        "project-settings-ar-dark.png": {
+          "path": "project-settings-ar-dark.png",
+          "sha256": "7473700660b895f1c429f35d8dd3eb76a94fea8a01d5f1fd5c64fbaf8ee81aa1"
+        },
+        "project-settings-en-dark.png": {
+          "path": "project-settings-en-dark.png",
+          "sha256": "65e3da53b526e4551ddae84f2bb2c2b45498cc5800267b64c13c7ec44a907543"
+        },
+        "startup-ar-dark-1000.png": {
+          "path": "startup-ar-dark-1000.png",
+          "sha256": "48eb4512c7fd1b24ae0381d48db22530cd86773110dda19267c9a2144f051429"
+        },
+        "startup-ar-dark-360.png": {
+          "path": "startup-ar-dark-360.png",
+          "sha256": "6da1b3f705f89d159c5faae04057b7e8a818cd6e5b90772955bf3c1720afbba9"
+        },
+        "startup-ar-light-1000.png": {
+          "path": "startup-ar-light-1000.png",
+          "sha256": "48eb4512c7fd1b24ae0381d48db22530cd86773110dda19267c9a2144f051429"
+        },
+        "startup-ar-light-360.png": {
+          "path": "startup-ar-light-360.png",
+          "sha256": "6da1b3f705f89d159c5faae04057b7e8a818cd6e5b90772955bf3c1720afbba9"
+        },
+        "startup-en-dark-1000.png": {
+          "path": "startup-en-dark-1000.png",
+          "sha256": "e43b3a28cd18b284ffb904c61b98185c37245c7d23541507355600025d41a083"
+        },
+        "startup-en-dark-360.png": {
+          "path": "startup-en-dark-360.png",
+          "sha256": "18a3b417f664a603b8da06d94496fb39fc94c9de561f6700e6a8d4fff174299f"
+        },
+        "startup-en-light-1000.png": {
+          "path": "startup-en-light-1000.png",
+          "sha256": "e43b3a28cd18b284ffb904c61b98185c37245c7d23541507355600025d41a083"
+        },
+        "startup-en-light-360.png": {
+          "path": "startup-en-light-360.png",
+          "sha256": "18a3b417f664a603b8da06d94496fb39fc94c9de561f6700e6a8d4fff174299f"
+        },
+        "svg-import-ar.png": {
+          "path": "macos27_3/svg-import-ar.png",
+          "sha256": "69d822aaafabf1900955187becb82475c3766d0dc788184a8f1b49cb9edd8b5d"
+        },
+        "svg-import-en.png": {
+          "path": "macos27_3/svg-import-en.png",
+          "sha256": "55cf510f2054d4e8fbd47f8b4a90fe84cf61940011b1949e86021395a084e0a7"
+        },
+        "text-create-ar-dark.png": {
+          "path": "macos27_3/text-create-ar-dark.png",
+          "sha256": "cef84ef113498f8ab507f7af6db9b6afaf286697a0d9ad5fa5a9ffc7ba702713"
+        },
+        "text-create-ar-light.png": {
+          "path": "macos27_3/text-create-ar-light.png",
+          "sha256": "65be459d8c3817776cdbde91b503fbe9957461d1c9c402b9cdb01a255ec6b632"
+        },
+        "text-create-en-dark.png": {
+          "path": "macos27_3/text-create-en-dark.png",
+          "sha256": "5614db73382b237c2f771ab30a582705790865a0a48361d1a5ddd16d96976133"
+        },
+        "text-create-en-light.png": {
+          "path": "macos27_3/text-create-en-light.png",
+          "sha256": "06a9b9e2bfdd415631a7be82d2b0381c21e18f1739dd535434dc7d8fe9df9da2"
+        },
+        "text-edit-ar-dark.png": {
+          "path": "macos27_3/text-edit-ar-dark.png",
+          "sha256": "c291d3ff624dae1290e9b170b1891470c011af353684508f812e644c1181d950"
+        },
+        "text-edit-ar-light.png": {
+          "path": "macos27_3/text-edit-ar-light.png",
+          "sha256": "600171543c484e052784130baeb877c9927a1703434127f8c7c2d1fabb453c47"
+        },
+        "text-edit-en-dark.png": {
+          "path": "macos27_3/text-edit-en-dark.png",
+          "sha256": "7e9c3d60863d6ce2dc428815b2684f930f35d3ee6de21d611d197b2a9f9e58d9"
+        },
+        "text-edit-en-light.png": {
+          "path": "macos27_3/text-edit-en-light.png",
+          "sha256": "9c978f44fadaf10b52eaf779e480e0d14caf7cfd9980c8b25fb1be4fe878f968"
+        }
+      }
     }
   ],
   "provenance": {
@@ -331,7 +437,8 @@
     "productLibTree": "b6023daca657f72c8e42fa1ecba3c228e2ae3e25",
     "observedBuilds": {
       "macos-15.8.2-arm64": "24H232",
-      "macos-27.2.1-arm64": "26B131"
+      "macos-27.2.1-arm64": "26B131",
+      "macos-27.3-arm64": "26C62"
     },
     "hostedCaptureRuns": [
       46650501458,
@@ -357,6 +464,13 @@
     "primarySources": [
       "https://github.com/flutter/flutter/issues/184182",
       "https://api.flutter.dev/flutter/flutter_test/matchesGoldenFile.html"
-    ]
+    ],
+    "macos-27.3-arm64": {
+      "baseCommit": "491968ff2a50765beffdcaf65d3cf6cd0e36f4d9",
+      "libTree": "a6e80830b1c9547e7e352b70a8b133a67ea20fea",
+      "capture": "Independent renders of the base commit and the working tree on 26C62. Ten identical PNG and RGBA pairs. Fourteen other images use original masters.",
+      "review": "Timeline rows and labels in ten editor backgrounds, compact title in Arabic SVG import and English edit preview text. These differences predate the MCP refactor. No dialog or canvas masks.",
+      "evidence": "artifacts/phase6/ui/comparison.json"
+    }
   }
 }

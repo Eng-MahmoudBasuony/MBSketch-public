@@ -1,82 +1,73 @@
-"""Install the local stdio bridge for a selected desktop client."""
+"""Inspect, install or update the selected assistant's local MCP bridge."""
+import io
 import json
-import os
 from pathlib import Path
 import subprocess
-import tempfile
 import sys
+import zipfile
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from installer_clients import CONFIGS, Conflict, client_for, read_file, replace_file
 
 
-def install(home, binary):
-    def codex(*args):
-        return subprocess.check_output([binary, "mcp", *args], cwd=home, text=True,
-                                       stderr=subprocess.DEVNULL, timeout=15)
-
-    root = home / "mbsketch"
-    if root.is_symlink():
-        raise ValueError("Unexpected installation directory")
-    target = root / "mbsketch.py"
-    args = ["-I", str(target)]
-    servers = json.loads(codex("list", "--json"))
-    existing = next((s for s in servers if s["name"] == "mbsketch"), None)
-    if existing:
-        transport = existing["transport"]
-        if (not existing["enabled"] or transport.get("command") != "/usr/bin/python3"
-                or transport.get("args") != args):
-            raise ValueError("Another mbsketch entry exists")
-    root.mkdir(mode=0o700, exist_ok=True)
-    content = Path(__file__).with_name("mbsketch.py").read_bytes()
-    if target.is_symlink() or (not existing and target.exists() and target.read_bytes() != content):
-        raise ValueError("Unexpected installation file")
-    with tempfile.NamedTemporaryFile(dir=root, delete=False) as temp:
-        temp.write(content)
-    os.replace(temp.name, target)
-    if not existing:
-        codex("add", "mbsketch", "--", "/usr/bin/python3", *args)
+def adapter_bytes():
+    """Stable archive bytes make a repeated install a no-op."""
+    bundle = io.BytesIO()
+    with zipfile.ZipFile(bundle, "w") as archive:
+        for source in ("mbsketch.py", "editor_transport.py", "tools.json"):
+            target = "__main__.py" if source == "mbsketch.py" else source
+            archive.writestr(zipfile.ZipInfo(target), Path(__file__).with_name(source).read_bytes())
+    return bundle.getvalue()
 
 
-def install_json(home, client):
-    relative = {"claude": "Library/Application Support/Claude/claude_desktop_config.json",
-                "cursor": ".cursor/mcp.json"}[client]
-    path = home / relative
-    if path.is_symlink():
-        raise ValueError("Refusing to replace a linked config")
-    original = path.read_bytes() if path.exists() else None
-    config = json.loads(original) if original is not None else {}
-    servers = config.setdefault("mcpServers", {})
-    root = home / "Library/Application Support/MBSketch MCP" / client
-    target = root / "mbsketch.py"
-    entry = {"command": "/usr/bin/python3", "args": ["-I", str(target), client]}
-    if "mbsketch" in servers and servers["mbsketch"] != entry:
-        raise ValueError("Conflicting mbsketch entry")
-    if root.is_symlink() or target.is_symlink():
-        raise ValueError("Unexpected adapter location")
-    root.mkdir(parents=True, mode=0o700, exist_ok=True)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    content = Path(__file__).with_name("mbsketch.py").read_bytes()
-    if target.exists() and "mbsketch" not in servers and target.read_bytes() != content:
-        raise ValueError("Unrecognized adapter")
-    with tempfile.NamedTemporaryFile(dir=root, delete=False) as temp:
-        temp.write(content)
-    os.replace(temp.name, target)
-    if "mbsketch" in servers:
-        return
-    servers["mbsketch"] = entry
-    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as temp:
-        temp.write((json.dumps(config, indent=2, ensure_ascii=False) + "\n").encode())
-    if (path.read_bytes() if path.exists() else None) != original:
-        os.unlink(temp.name)
-        raise ValueError("Config changed during setup")
-    os.replace(temp.name, path)
+def configure(client, bundle, apply, update_only):
+    if client.root.is_symlink():
+        raise Conflict()
+    target = client.root / "mbsketch.py"
+    previous = read_file(target)
+    registered = client.registered()
+    if update_only and not registered:
+        raise Conflict()
+    if not registered and previous not in (None, bundle):
+        raise Conflict()
+    if registered and previous == bundle:
+        return "ready"
+    action = "update" if registered else "install"
+    if not apply:
+        return action
+    client.root.mkdir(parents=True, mode=0o700, exist_ok=True)
+    if previous != bundle:
+        replace_file(target, bundle, previous)
+    if not registered:
+        try:
+            client.register()
+        except Exception:
+            if previous is None and read_file(target) == bundle:
+                target.unlink()
+            raise
+    return "updated" if registered else "installed"
+
+
+def run(name, bundle, apply=False, update_only=False):
+    try:
+        return configure(client_for(name), bundle, apply, update_only)
+    except (Conflict, ValueError, KeyError, TypeError):
+        return "conflict"
+    except (subprocess.SubprocessError, OSError):
+        return "unavailable"
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] and sys.argv[1:] != ["codex"]:
-        install_json(Path.home(), sys.argv[1])
-        sys.exit(0)
-    candidates = ["/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-                  "/Applications/Codex.app/Contents/Resources/codex"]
-    binary = next(path for path in candidates if os.access(path, os.X_OK))
-    home = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex"))
-    home.mkdir(mode=0o700, exist_ok=True)
-    install(home, binary)
+    clients = ("codex", *CONFIGS)
+    args = sys.argv[1:] or ["codex"]
+    package = adapter_bytes()
+    name = args[0].removeprefix("--update-")
+    if args == ["--status"]:
+        print(json.dumps({name: run(name, package) for name in clients}))
+    elif len(args) == 1 and name in clients:
+        result = run(name, package, apply=True, update_only=name != args[0])
+        print(result)
+        sys.exit(0 if result in ("ready", "updated", "installed") else 1)
+    else:
+        sys.exit("Unsupported client")
