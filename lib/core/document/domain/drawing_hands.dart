@@ -1,6 +1,8 @@
 import 'dart:ui';
 import 'dart:math' as math;
 
+const legacyHandAssets = ['Light-Skin', 'Dark-Skin', 'Cartoon', 'ScrapBook'];
+
 /// Nib coordinates in each asset's original pixel dimensions. Existing IDs
 /// retain their placement and persistence semantics.
 class DrawingHand {

@@ -9783,6 +9783,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not copy to the clipboard. Try again.'**
   String get mcpCopyFailed;
+
+  /// Retained ink controls in project drawing settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Pen style'**
+  String get penInkStyle;
+
+  /// Retained ink controls in project drawing settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Pressure strength'**
+  String get penInkStrength;
+
+  /// Retained ink controls in project drawing settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get penInkClassic;
+
+  /// Retained ink controls in project drawing settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Pencil'**
+  String get penInkPencil;
+
+  /// Retained ink controls in project drawing settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Marker'**
+  String get penInkMarker;
+
+  /// Retained ink controls in project drawing settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Ballpoint'**
+  String get penInkBallpoint;
+
+  /// Retained ink controls in project drawing settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Brush'**
+  String get penInkBrush;
+
+  /// Project drawing settings for retaining pressure ink.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep pen pressure after drawing'**
+  String get retainPressureInk;
+
+  /// Project drawing settings for retaining pressure ink.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep variations in line width and ink opacity in guided writing and pen strokes.'**
+  String get retainPressureInkHint;
 }
 
 class _AppLocalizationsDelegate

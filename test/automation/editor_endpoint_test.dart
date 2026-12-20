@@ -4,160 +4,74 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/core/document/domain/project.dart';
-import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/features/automation/data/endpoint_io.dart';
 import 'package:mbsketch/features/automation/domain/editor_grant.dart';
 import 'package:mbsketch/features/automation/presentation/connection_cubit.dart';
-import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
+
+import 'endpoint_fixture.dart';
 
 void main() {
-  late EditorCubit editor;
-  late ArtworkStore store;
-  late ConnectionCubit connection;
-  late HttpClient http;
-  String? session;
-  int sequence = 0;
-
-  Future<({int status, Map body})> post(
-    String method, {
-    Map? params,
-    String? origin,
-    String? token,
-    String? host,
-    bool notification = false,
-  }) async {
-    final endpoint = connection.endpoint!;
-    final request = await http.postUrl(endpoint.url);
-    final headers = request.headers;
-    headers.contentType = ContentType.json;
-    headers.set('Accept', 'application/json, text/event-stream');
-    if (token != '') {
-      headers.set('Authorization', 'Bearer ${token ?? endpoint.token}');
-    }
-    if (host != null) headers.set('Host', host);
-    if (origin != null) headers.set('Origin', origin);
-    if (session != null) headers.set('Mcp-Session-Id', session!);
-    request.write(
-      jsonEncode({
-        'jsonrpc': '2.0',
-        if (!notification) 'id': ++sequence,
-        'method': method,
-        'params': ?params,
-      }),
-    );
-    final response = await request.close().timeout(const Duration(seconds: 5));
-    session ??= response.headers.value('mcp-session-id');
-    final data = await utf8.decoder.bind(response).join();
-    return (
-      status: response.statusCode,
-      body: data.isEmpty ? <String, dynamic>{} : jsonDecode(data) as Map,
-    );
-  }
-
-  Future<void> initialize() async {
-    final init = await post(
-      'initialize',
-      params: {
-        'protocolVersion': '2025-11-25',
-        'capabilities': {},
-        'clientInfo': {'name': 'test', 'version': '1'},
-      },
-    );
-    expect(init.status, 200, reason: init.body.toString());
-    expect(session, isNotNull);
-    expect(
-      (await post('notifications/initialized', notification: true)).status,
-      202,
-    );
-  }
-
+  late EndpointFixture fixture;
+  setUp(() async {
+    fixture = EndpointFixture();
+    await fixture.open();
+  });
+  tearDown(() => fixture.close());
   test(
     'reconnect replaces the old session and reads the new selection',
     () async {
-      await connection.start();
-      await initialize();
-      final old = session;
-      session = null;
-      editor.selectScene(1);
-      await initialize();
-      expect(session != old, isTrue);
-      final result = await post(
+      await fixture.connection.start();
+      await fixture.initialize();
+      final old = fixture.session;
+      fixture.session = null;
+      fixture.editor.selectScene(1);
+      await fixture.initialize();
+      expect(fixture.session != old, isTrue);
+      final result = await fixture.post(
         'tools/call',
         params: {'name': 'get_editor_context', 'arguments': {}},
       );
-      expect(
-        result.body['result']['structuredContent']['activeSceneId'],
-        'two',
-      );
-      session = old;
-      expect((await post('tools/list')).status, 404);
+      final context = result.body['result']['structuredContent'];
+      expect(context['activeSceneId'], 'two');
+      fixture.session = old;
+      expect((await fixture.post('tools/list')).status, 404);
     },
   );
-
-  setUp(() async {
-    session = null;
-    http = HttpClient();
-    store = ArtworkStore();
-    editor = EditorCubit(
-      store,
-      project: DoodleProject(
-        title: 'Private',
-        scenes: [
-          Scene(id: 'one'),
-          Scene(
-            id: 'two',
-            graphics: [
-              Graphic(
-                id: 'g1',
-                svg: '<svg width="8" height="8"><rect width="8" height="8"/></svg>',
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-    await editor.rebuild();
-    connection = ConnectionCubit(editor, LocalEditorEndpoint.bind);
-  });
-  tearDown(() async {
-    http.close(force: true);
-    await connection.close();
-    await editor.close();
-    store.dispose();
-  });
 
   test(
     'default off, rejects untrusted requests and releases the port',
     () async {
-      expect(connection.endpoint, isNull);
-      await connection.start();
-      final server = connection.endpoint!;
+      expect(fixture.connection.endpoint, isNull);
+      await fixture.connection.start();
+      final server = fixture.connection.endpoint!;
       expect(server.url.host, '127.0.0.1');
-      expect((await post('ping', token: '')).status, 401);
-      expect((await post('ping', token: 'invalid')).status, 401);
-      expect((await post('ping', host: 'example.org')).status, 403);
-      expect((await post('ping', origin: 'https://example.org')).status, 403);
-      expect((await post('ping', params: {'x': 'x' * 65537})).status, 413);
-      await connection.stop();
-      final probe = await HttpServer.bind(
-        InternetAddress.loopbackIPv4,
-        server.url.port,
+      expect((await fixture.post('ping', token: '')).status, 401);
+      expect((await fixture.post('ping', token: 'invalid')).status, 401);
+      expect((await fixture.post('ping', host: 'example.org')).status, 403);
+      expect(
+        (await fixture.post('ping', origin: 'https://example.org')).status,
+        403,
       );
+      expect(
+        (await fixture.post('ping', params: {'x': 'x' * 65537})).status,
+        413,
+      );
+      await fixture.connection.stop();
+      final port = server.url.port;
+      final probe = await HttpServer.bind(InternetAddress.loopbackIPv4, port);
       await probe.close(force: true);
-      await connection.start();
-      expect(connection.endpoint!.token != server.token, isTrue);
+      await fixture.connection.start();
+      expect(fixture.connection.endpoint!.token != server.token, isTrue);
     },
   );
 
   test(
     'MCP discovery and reads reflect live selection without editing',
     () async {
-      await connection.start();
-      await initialize();
-      final tools = (await post('tools/list')).body['result']['tools'] as List;
-      expect(tools.single['name'], 'get_editor_context');
-      expect(tools.single['annotations']['readOnlyHint'], true);
-      Future<Map> read(Map args) async => (await post(
+      await fixture.connection.start();
+      await fixture.initialize();
+      await fixture.expectMetadataTools();
+      Future<Map> read(Map args) async => (await fixture.post(
         'tools/call',
         params: {'name': 'get_editor_context', 'arguments': args},
       )).body;
@@ -165,9 +79,9 @@ void main() {
         (await read({}))['result']['structuredContent']['activeSceneId'],
         'one',
       );
-      editor.selectScene(1);
-      editor.select('g1');
-      final before = editor.state;
+      fixture.editor.selectScene(1);
+      fixture.editor.select('g1');
+      final before = fixture.editor.state;
       final result = (await read({}))['result']['structuredContent'];
       expect(result['selectedGraphicIds'], ['g1']);
       expect(result['sceneCount'], 2);
@@ -179,23 +93,23 @@ void main() {
         invalid['error'] != null || invalid['result']['isError'] == true,
         isTrue,
       );
-      expect(editor.state, same(before));
-      expect(editor.canUndo, false);
+      expect(fixture.editor.state, same(before));
+      expect(fixture.editor.canUndo, false);
     },
   );
 
   test('reload invalidates immediately even if document IDs match', () async {
-    final grant = EditorGrant(editor);
-    await connection.start();
-    editor.load(editor.state.project);
+    final grant = EditorGrant(fixture.editor);
+    await fixture.connection.start();
+    fixture.editor.load(fixture.editor.state.project);
     expect(grant.read, throwsA(ReadFailure.revoked));
     await Future<void>.delayed(Duration.zero);
-    expect(connection.endpoint, isNull);
+    expect(fixture.connection.endpoint, isNull);
   });
 
   test('stop during bind cannot publish a late server', () async {
     final gate = Completer<void>();
-    final delayed = ConnectionCubit(editor, (grant) async {
+    final delayed = ConnectionCubit(fixture.editor, (grant) async {
       await gate.future;
       return LocalEditorEndpoint.bind(grant);
     });
@@ -208,18 +122,18 @@ void main() {
   });
 
   test('pages expire after a scene change', () async {
-    editor.load(
+    fixture.editor.load(
       DoodleProject(scenes: List.generate(33, (i) => Scene(id: 's$i'))),
     );
-    await editor.rebuild();
-    final grant = EditorGrant(editor);
+    await fixture.editor.rebuild();
+    final grant = EditorGrant(fixture.editor);
     final page = grant.read();
     expect(page['scenes'], hasLength(32));
     final last = grant.read(cursor: page['nextCursor']);
     expect(last['snapshotId'], page['snapshotId']);
     expect(last['scenes'], hasLength(1));
     final cursor = grant.read()['nextCursor'];
-    editor.selectScene(1);
+    fixture.editor.selectScene(1);
     expect(() => grant.read(cursor: cursor), throwsA(ReadFailure.staleCursor));
   });
 }

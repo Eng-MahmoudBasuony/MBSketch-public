@@ -10,6 +10,7 @@ class _ConnectionControls extends StatelessWidget {
     required this.onStart,
     required this.onAccess,
     required this.onVisual,
+    required this.sync,
     required this.onClient,
   });
   final ConnectionCubit connection;
@@ -20,6 +21,7 @@ class _ConnectionControls extends StatelessWidget {
   final VoidCallback onStart;
   final ValueChanged<EditAccess> onAccess;
   final ValueChanged<bool> onVisual;
+  final (bool, ValueChanged<bool>) sync;
   final ValueChanged<DesktopClient> onClient;
   @override
   Widget build(BuildContext context) {
@@ -80,6 +82,7 @@ class _ConnectionControls extends StatelessWidget {
             starting: starting,
             onAccess: onAccess,
             onVisual: onVisual,
+            sync: sync,
           ),
           if (phase == ConnectionPhase.failed)
             AppText(strings.mcpFailed, style: TextStyle(color: colors.error)),

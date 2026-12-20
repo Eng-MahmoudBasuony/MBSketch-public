@@ -1,4 +1,11 @@
 import 'dart:convert';
+
+import 'package:mbsketch/features/automation/domain/tracing/trace_part.dart';
+
+import 'package:mbsketch/features/automation/domain/narration/narration_services.dart';
+
+import 'package:mbsketch/features/scene_sync/domain/contracts/speech_engine.dart';
+
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -31,6 +38,9 @@ class DesktopSession {
     bool visual = true,
     DoodleProject? project,
     Directory? socketDirectory,
+    SpeechTimingEngine Function()? speech,
+    VisualMatcher? match,
+    SeparateObjects? separate,
   }) async {
     final folder = socketDirectory ?? await Directory('/tmp').createTemp('mbs');
     if (socketDirectory == null) {
@@ -43,6 +53,11 @@ class DesktopSession {
     final grant = EditorGrant(
       editor,
       client: client,
+      narration: NarrationServices(
+        speech: speech,
+        match: match,
+        separate: separate,
+      ),
       visual: visual,
       access: access,
       onReview: (_) {},

@@ -15,6 +15,7 @@ class MainFlutterWindow: NSWindow {
     VideoMediaAccessPlugin.register(with: flutterViewController.registrar(forPlugin: "VideoMediaAccessPlugin"))
     VideoDocumentAccessPlugin.register(with: flutterViewController.registrar(forPlugin: "VideoDocumentAccessPlugin"))
     VideoExportFilesPlugin.register(with: flutterViewController.registrar(forPlugin: "VideoExportFilesPlugin"))
+    HandLandmarksPlugin.register(with: flutterViewController.registrar(forPlugin: "HandLandmarksPlugin"))
     ReferenceWritingPlugin.register(with: flutterViewController.registrar(forPlugin: "ReferenceWritingPlugin"))
     startupPencil = StartupPencilAudio(messenger: flutterViewController.engine.binaryMessenger)
 

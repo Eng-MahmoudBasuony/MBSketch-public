@@ -2,9 +2,10 @@
 set -eu
 cd "$(dirname "$0")"
 (cd ../.. && flutter test tool/mcp/export_catalog.dart --reporter expanded)
+sh build_apps.sh
 app="../../build/macos/MBSketch MCP Setup.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
-cp mbsketch.py editor_transport.py tools.json setup.py installer_clients.py "$app/Contents/Resources/"
+cp file_manager.py reveal_export.py resource_registry.py ../../mcp_apps/dist/*.html mbsketch.py editor_transport.py tools.json setup.py codex_revision.py installer_clients.py "$app/Contents/Resources/"
 cat > "$app/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>

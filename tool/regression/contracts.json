@@ -2,15 +2,90 @@
   "schemaVersion": 1,
   "contracts": [
     {
+      "id": "pressure-ink-reveal",
+      "behavior": "Guided writing and paced vector reveals vary fresh ink width and opacity with contact while retaining glyph counters, source color, tip position, timing and settled artwork.",
+      "tests": ["test/pressure_ink_test.dart", "test/hand_pressure_scene_test.dart", "test/stroke_pressure_test.dart"],
+      "fixtures": [],
+      "nativeTests": [],
+      "manualChecks": ["Compare a partial letter, a reversed curve and an Arabic word in preview and export. Verify final artwork and the narration timeline after reopening."]
+    },
+    {
+      "id": "stroke-contact-pressure",
+      "behavior": "Pressure follows the board direction and the ink clock. Short taps contribute across samples, lifted travel releases the grip and standalone writing respects speech pauses.",
+      "tests": ["test/stroke_pressure_test.dart", "test/hand_pressure_scene_test.dart", "test/hand_mechanics_test.dart"],
+      "fixtures": [],
+      "nativeTests": [],
+      "manualChecks": ["Compare lettering, illustration and Arabic dots on a narrated project. Check the pen tip and final artwork at the same timestamps."]
+    },
+    {
+      "id": "narrated-hand-mechanics",
+      "behavior": "Explicit narration sync enables pressure and speed response without moving the pen contact or changing the voice clock. Earlier wrist tracks preserve their motion.",
+      "tests": ["test/hand_mechanics_test.dart", "test/wrist_motion_test.dart", "test/hand_joints_test.dart"],
+      "fixtures": [],
+      "nativeTests": [],
+      "manualChecks": ["Compare a brush pass and a pen transfer at matching preview and export timestamps. Seek across a speech pause."]
+    },
+    {
+      "id": "occluded-hand-contact",
+      "behavior": "Partial finger observations preserve the shaft, keep grip triangles ordered and reopen older hand placements without recalibrating.",
+      "tests": ["test/hand_landmarks_test.dart", "test/hand_joints_test.dart", "test/custom_hand_calibration_test.dart"],
+      "fixtures": ["assets/hands/ink-pen-wheat-right-v1.png", "assets/hands/marker-dark-right-v1.png", "assets/hands/hand-writing-marker.png"],
+      "nativeTests": [],
+      "manualChecks": ["Import a transparent hand on macOS and compare finger motion, pen contact and the narration clock in preview and export."]
+    },
+    {
       "id": "mcp-tool-compatibility",
-      "behavior": "The desktop adapter advertises 15 tools. The editor exposes only permitted tools with matching definitions and generated access levels. Rejected edits preserve history and each full-access edit is reversible in one step.",
+      "behavior": "The desktop adapter advertises 28 tools. Only export_video can start a job. Status, result and cancellation require the same unchanged full grant. Narrated creation validates lines and layer coverage, synthesizes local clips and commits in one edit. Only full access can export the unchanged applied video. Repeated polling reuses the same files. Scene narration sync preserves voice clips and pauses drawing across silence. Pen timing follows placed length, stroke count and lifted travel with reversible edits. Bundled style previews leave the project unchanged and a style applies only to a new storyboard. Creation intake uses only categories and never changes the editor. The editor exposes only permitted tools with matching definitions and generated access levels. Rejected edits preserve history and each full-access edit is reversible in one step.",
       "tests": [
         "test/automation/contracts/catalog_test.dart",
         "test/automation/contracts/generated_catalog_test.dart",
         "test/automation/contracts/installer_test.dart",
-        "test/automation/contracts/tool_calls_test.dart"
+        "test/automation/contracts/tool_calls_test.dart",
+        "test/automation/contracts/video_creation_test.dart",
+        "test/automation/contracts/video_pen_test.dart",
+        "test/automation/contracts/storyboard_illustrations_test.dart",
+        "test/automation/contracts/storyboard_sketch_test.dart",
+        "test/automation/contracts/board_direction_test.dart",
+        "test/automation/contracts/board_continuity_test.dart",
+        "test/automation/contracts/transfer_layout_test.dart",
+        "test/automation/contracts/diagram_layout_test.dart",
+        "test/automation/contracts/speech_diagram_test.dart",
+        "test/automation/contracts/composition_score_test.dart",
+        "test/automation/contracts/cinematic_camera_test.dart",
+        "test/automation/contracts/intelligent_story_test.dart",
+        "test/automation/contracts/video_review_test.dart",
+        "test/automation/contracts/visual_review_test.dart",
+        "test/automation/contracts/visual_review_variants_test.dart",
+        "test/automation/contracts/repair_engine_test.dart",
+        "test/automation/contracts/export_verification_test.dart",
+        "test/automation/contracts/detail_frame_test.dart",
+        "test/automation/contracts/grip_track_test.dart",
+        "test/automation/contracts/pixel_grip_test.dart",
+        "test/automation/contracts/hand_contact_test.dart",
+        "test/automation/contracts/hand_silhouette_test.dart",
+        "test/automation/contracts/predictive_grip_test.dart",
+        "test/automation/contracts/natural_hand_test.dart",
+        "test/automation/contracts/stroke_lift_test.dart",
+        "test/automation/contracts/finished_letter_test.dart",
+        "test/automation/contracts/narrated_video_test.dart",
+        "test/automation/contracts/export_dashboard_test.dart",
+        "test/automation/contracts/narration_failure_test.dart",
+        "test/automation/contracts/creation_workflow_test.dart",
+        "test/automation/contracts/style_gallery_test.dart",
+        "test/automation/contracts/brand_style_test.dart",
+        "test/automation/contracts/trace_image_test.dart",
+        "test/automation/contracts/separate_artwork_test.dart",
+        "test/automation/contracts/visual_cue_times_test.dart",
+        "test/automation/contracts/pen_pacing_test.dart",
+        "test/automation/contracts/trace_timing_test.dart",
+        "test/automation/contracts/narration_sync_test.dart",
+        "test/automation/contracts/word_alignment_test.dart",
+        "test/automation/contracts/word_stroke_test.dart",
+        "test/automation/contracts/visual_narration_test.dart",
+        "test/automation/contracts/narration_order_test.dart",
+        "test/automation/contracts/narration_bridge_test.dart"
       ],
-      "fixtures": ["tool/mcp/mbsketch.py", "tool/mcp/editor_transport.py", "tool/mcp/installer_clients.py", "tool/mcp/Setup.swift", "tool/mcp/catalog.dart", "tool/mcp/export_catalog.dart", "tool/mcp/tools.json", "tool/mcp/build_setup.sh", "tool/mcp/setup.py", "docs/examples/flutter-pub-get/flutter-pub-get.mbsketch"],
+      "fixtures": ["mcp_apps/src/core/bridge/reinspect.ts", "mcp_apps/tests/reinspect.test.ts", "mcp_apps/src/quality.tsx", "mcp_apps/tests/quality-host.mjs", "tool/mcp/resource_registry.py", "mcp_apps/tests/review_link_test.py", "mcp_apps/src/gallery.tsx", "mcp_apps/scripts/previews.mjs", "mcp_apps/tests/gallery-host.mjs", "mcp_apps/tests/gallery.test.ts", "mcp_apps/tests/bridge.py", "tool/mcp/export_styles.dart", "tool/mcp/style_reference.dart", "assets/automation/styles/gallery.png", "tool/mcp/mbsketch.py", "tool/mcp/editor_transport.py", "tool/mcp/installer_clients.py", "tool/mcp/codex_revision.py", "mcp_apps/tests/codex_revision_test.py", "tool/mcp/Setup.swift", "tool/mcp/catalog.dart", "tool/mcp/export_catalog.dart", "tool/mcp/tools.json", "tool/mcp/build_setup.sh", "tool/mcp/setup.py", "docs/examples/flutter-pub-get/flutter-pub-get.mbsketch"],
       "nativeTests": [],
       "manualChecks": ["Run the opt-in Desktop probe against the public example on macOS."]
     },
@@ -1768,6 +1843,22 @@
       "nativeTests": [],
       "manualChecks": [
         "Hot restart an isolated native app and verify representative workflow, both locales/themes and enlarged narrow layout. Distinguish automated behavior checks from physical input, audio listening and performance measurements."
+      ]
+    },
+    {
+      "id": "retained-pressure-ink",
+      "behavior": "Retained pen width and opacity are opt-in per project. Editing, preview and export agree at rest. Disabling restores original artwork and removes the preference.",
+      "tests": [
+        "test/retained_ink_test.dart",
+        "test/retained_ink_cache_test.dart",
+        "test/pen_ink_test.dart",
+        "test/pressure_ink_test.dart",
+        "test/hand_pressure_scene_test.dart"
+      ],
+      "fixtures": [],
+      "nativeTests": [],
+      "manualChecks": [
+        "Compare guided writing and paced lines with retention off and on after reopening. Check hand position, speech timing and final strokes against the original export. Switch between pencil, marker, ballpoint and brush at 0, 50 and 100 percent, including after undo and redo. Compare preview and export pixels through a backward seek, at zoom and after changing pen strength."
       ]
     }
   ]

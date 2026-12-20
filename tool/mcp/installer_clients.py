@@ -5,6 +5,8 @@ from pathlib import Path
 import subprocess
 import tempfile
 
+import codex_revision
+
 CODEX_BINARIES = (
     "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
     "/Applications/Codex.app/Contents/Resources/codex",
@@ -39,6 +41,8 @@ def replace_file(path, data, original):
 
 
 class JsonClient:
+    needs_refresh = False
+
     def __init__(self, home, name):
         self.path = home / CONFIGS[name]
         self.root = home / "Library/Application Support/MBSketch MCP" / name
@@ -67,7 +71,9 @@ class JsonClient:
 
 
 class CodexClient:
-    def __init__(self, home):
+    def __init__(self, home, revision):
+        self.revision = revision
+        self.needs_refresh = False
         self.home = home
         self.root = home / "mbsketch"
         self.args = ["-I", str(self.root / "mbsketch.py")]
@@ -92,13 +98,19 @@ class CodexClient:
         if (not existing["enabled"] or transport.get("command") != "/usr/bin/python3"
                 or transport.get("args") != self.args):
             raise Conflict()
+        env = transport.get("env") or {}
+        self.needs_refresh = env.get(codex_revision.KEY) != self.revision
         return True
 
     def register(self):
-        self._run("add", "mbsketch", "--", "/usr/bin/python3", *self.args)
+        if self.needs_refresh:
+            codex_revision.refresh(self.binary, self.home, self.args, self.revision)
+            return
+        self._run("add", "mbsketch", "--env", f"{codex_revision.KEY}={self.revision}",
+                  "--", "/usr/bin/python3", *self.args)
 
 
-def client_for(name):
+def client_for(name, revision):
     if name == "codex":
-        return CodexClient(Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")))
+        return CodexClient(Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")), revision)
     return JsonClient(Path.home(), name)

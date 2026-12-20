@@ -1,0 +1,52 @@
+.spec {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 13px;
+  gap: 12px;
+}
+[dir='rtl'] .spec {
+  justify-content: flex-end;
+}
+.spec b {
+  font-size: 11px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+time {
+  border-inline-start: 1px solid var(--edge);
+  padding-inline-start: 12px;
+}
+.state {
+  margin: 24px 0 8px;
+}
+output {
+  font-size: 24px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+[role='progressbar'] {
+  height: 9px;
+  border-radius: 10px;
+  background: var(--edge);
+  overflow: hidden;
+}
+[role='progressbar'] div {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [role='progressbar'] div {
+    transition: width 0.42s ease-out;
+  }
+}
+footer {
+  justify-content: end;
+  margin-top: 20px;
+}
+.file {
+  margin-top: 16px;
+}

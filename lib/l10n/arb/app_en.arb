@@ -17651,5 +17651,68 @@
     "x-legacyKey": "Could not copy to the clipboard. Try again.",
     "x-legacyDictionary": false,
     "x-legacyBridge": false
+  },
+  "penInkStyle": "Pen style",
+  "@penInkStyle": {
+    "description": "Retained ink controls in project drawing settings.",
+    "x-legacyKey": "Pen style",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "penInkStrength": "Pressure strength",
+  "@penInkStrength": {
+    "description": "Retained ink controls in project drawing settings.",
+    "x-legacyKey": "Pressure strength",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "penInkClassic": "Classic",
+  "@penInkClassic": {
+    "description": "Retained ink controls in project drawing settings.",
+    "x-legacyKey": "Classic",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "penInkPencil": "Pencil",
+  "@penInkPencil": {
+    "description": "Retained ink controls in project drawing settings.",
+    "x-legacyKey": "Pencil",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "penInkMarker": "Marker",
+  "@penInkMarker": {
+    "description": "Retained ink controls in project drawing settings.",
+    "x-legacyKey": "Marker",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "penInkBallpoint": "Ballpoint",
+  "@penInkBallpoint": {
+    "description": "Retained ink controls in project drawing settings.",
+    "x-legacyKey": "Ballpoint",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "penInkBrush": "Brush",
+  "@penInkBrush": {
+    "description": "Retained ink controls in project drawing settings.",
+    "x-legacyKey": "Brush",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "retainPressureInk": "Keep pen pressure after drawing",
+  "@retainPressureInk": {
+    "description": "Project drawing settings for retaining pressure ink.",
+    "x-legacyKey": "Keep pen pressure after drawing",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "retainPressureInkHint": "Keep variations in line width and ink opacity in guided writing and pen strokes.",
+  "@retainPressureInkHint": {
+    "description": "Project drawing settings for retaining pressure ink.",
+    "x-legacyKey": "Keep variations in line width and ink opacity in guided writing and pen strokes.",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
   }
 }

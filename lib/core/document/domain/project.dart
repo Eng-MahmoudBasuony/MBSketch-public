@@ -1,3 +1,5 @@
+import 'pen_ink.dart';
+export 'pen_ink.dart';
 import 'graphic.dart';
 export 'graphic.dart';
 import 'project_json_values.dart';
@@ -25,6 +27,7 @@ part 'camera_move.dart';
 part 'audio_clip.dart';
 part 'scene.dart';
 part 'project_settings.dart';
+part 'project_settings_json.dart';
 
 enum Entrance { handDrawn, fadeIn, popIn }
 

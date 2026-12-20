@@ -1,0 +1,5 @@
+node_modules/
+dist/
+/src/core/contracts/generated.ts
+/src/core/contracts/previews.ts
+/src/core/contracts/upload.ts

@@ -5542,4 +5542,32 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mcpCopyFailed => 'تعذّر النسخ إلى الحافظة. حاول مرة أخرى.';
+
+  @override
+  String get penInkStyle => 'نوع القلم';
+
+  @override
+  String get penInkStrength => 'قوة الضغط';
+
+  @override
+  String get penInkClassic => 'كلاسيكي';
+
+  @override
+  String get penInkPencil => 'رصاص';
+
+  @override
+  String get penInkMarker => 'ماركر';
+
+  @override
+  String get penInkBallpoint => 'حبر جاف';
+
+  @override
+  String get penInkBrush => 'فرشاة';
+
+  @override
+  String get retainPressureInk => 'الاحتفاظ بأثر ضغط القلم بعد الرسم';
+
+  @override
+  String get retainPressureInkHint =>
+      'يظل اختلاف سُمك الخط وكثافة الحبر ظاهرًا في الكتابة ومسارات القلم بعد اكتمال الرسم.';
 }

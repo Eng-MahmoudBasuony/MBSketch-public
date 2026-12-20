@@ -12,14 +12,21 @@ enum ReadFailure {
 
 /// Bound to one editor document, even when the same editor opens another file.
 final class _GrantSession {
-  _GrantSession(this.editor, this.visual, this.access, this.onReview)
-    : _epoch = editor.documentEpoch;
+  _GrantSession(
+    this.editor,
+    this.visual,
+    this.access,
+    void Function(EditorEdits)? onReview,
+    NarrationServices? narration,
+  ) : _epoch = editor.documentEpoch {
+    edits = EditorEdits(editor, access, () => active, onReview, narration);
+  }
 
+  final images = StyleImages();
   final EditorCubit editor;
   final bool visual;
   final EditAccess access;
-  final void Function(EditorEdits)? onReview;
-  late final edits = EditorEdits(editor, access, () => active, onReview);
+  late final EditorEdits edits;
   final int _epoch;
   final _age = Stopwatch();
   bool _revoked = false;
@@ -33,6 +40,7 @@ final class _GrantSession {
   void revoke() {
     if (_revoked) return;
     _revoked = true;
+    images.close();
     edits.dispose();
     _age.stop();
     _snapshot = null;

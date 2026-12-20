@@ -2,85 +2,16 @@ import 'package:flutter/material.dart';
 
 import '../../../../../core/document/domain/project.dart';
 import '../../../../../l10n/app_strings.dart';
-import '../../../../design_system/presentation/settings/settings_widgets.dart';
-import '../../../../hand_settings/presentation/hand_picker/widgets/hand_selection_card.dart';
-import 'brand_controls.dart';
-import '../../../../design_system/presentation/fields/numeric_field.dart';
-import '../project_settings_cubit.dart';
-import '../../../../design_system/presentation/settings/settings_inline_menu.dart';
 import '../../../../design_system/presentation/buttons/app_button.dart';
 import '../../../../design_system/presentation/fields/app_text_field.dart';
+import '../../../../design_system/presentation/fields/numeric_field.dart';
+import '../../../../design_system/presentation/settings/settings_inline_menu.dart';
+import '../../../../design_system/presentation/settings/settings_widgets.dart';
 import '../../../../design_system/presentation/typography/app_text.dart';
+import '../project_settings_cubit.dart';
+import 'brand_controls.dart';
 
-class ProjectDrawingForm extends StatelessWidget {
-  const ProjectDrawingForm({
-    super.key,
-    required this.cubit,
-    required this.onPickHand,
-    required this.onPickCustomHand,
-    required this.inkColors,
-  });
-  final ProjectSettingsCubit cubit;
-  final VoidCallback onPickHand, onPickCustomHand;
-  final Widget inkColors;
-  @override
-  Widget build(BuildContext context) {
-    final settings = cubit.state.settings;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SettingsInlineMenu<Entrance>(
-          label: context.l10n.entranceStyle,
-          value: settings.entrance,
-          items: [
-            for (final (i, label) in [
-              'Hand Drawn',
-              'Fade In',
-              'Pop In',
-            ].indexed)
-              DropdownMenuItem(
-                value: Entrance.values[i],
-                child: AppText(context.localizeMessage(label)),
-              ),
-          ],
-          onChanged: (v) => cubit.settings(settings.copyWith(entrance: v)),
-        ),
-        const SizedBox(height: 16),
-        SwitchListTile.adaptive(
-          contentPadding: EdgeInsets.zero,
-          title: AppText(context.l10n.animateReferenceImages),
-          subtitle: AppText(
-            context.l10n.offShowEachImageImmediatelyOnUseSelectedEntranceStyle,
-          ),
-          value: settings.revealRasterImages,
-          onChanged: (v) =>
-              cubit.settings(settings.copyWith(revealRasterImages: v)),
-        ),
-        HandSelectionCard(
-          hand: settings.hand,
-          customHand: settings.customHand,
-          onTap: onPickHand,
-        ),
-        if (settings.hand == 5)
-          AppButton.text(
-            onPressed: onPickCustomHand,
-            child: AppText(
-              settings.customHand == null
-                  ? context.l10n.choosePngHand
-                  : context.l10n.changePngHand,
-            ),
-          ),
-        const SizedBox(height: 16),
-        StrokeWidthField(
-          value: settings.strokeWidth,
-          onChanged: (v) => cubit.settings(settings.copyWith(strokeWidth: v)),
-        ),
-        const SizedBox(height: 16),
-        inkColors,
-      ],
-    );
-  }
-}
+export 'project_drawing_form.dart';
 
 class ProjectEditingForm extends StatelessWidget {
   const ProjectEditingForm({

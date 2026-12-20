@@ -9504,5 +9504,68 @@
     "x-legacyKey": "Could not copy to the clipboard. Try again.",
     "x-legacyDictionary": false,
     "x-legacyBridge": false
+  },
+  "penInkStyle": "نوع القلم",
+  "@penInkStyle": {
+    "description": "Retained ink controls in project drawing settings.",
+    "x-legacyKey": "Pen style",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "penInkStrength": "قوة الضغط",
+  "@penInkStrength": {
+    "description": "Retained ink controls in project drawing settings.",
+    "x-legacyKey": "Pressure strength",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "penInkClassic": "كلاسيكي",
+  "@penInkClassic": {
+    "description": "Retained ink controls in project drawing settings.",
+    "x-legacyKey": "Classic",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "penInkPencil": "رصاص",
+  "@penInkPencil": {
+    "description": "Retained ink controls in project drawing settings.",
+    "x-legacyKey": "Pencil",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "penInkMarker": "ماركر",
+  "@penInkMarker": {
+    "description": "Retained ink controls in project drawing settings.",
+    "x-legacyKey": "Marker",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "penInkBallpoint": "حبر جاف",
+  "@penInkBallpoint": {
+    "description": "Retained ink controls in project drawing settings.",
+    "x-legacyKey": "Ballpoint",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "penInkBrush": "فرشاة",
+  "@penInkBrush": {
+    "description": "Retained ink controls in project drawing settings.",
+    "x-legacyKey": "Brush",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "retainPressureInk": "الاحتفاظ بأثر ضغط القلم بعد الرسم",
+  "@retainPressureInk": {
+    "description": "Project drawing settings for retaining pressure ink.",
+    "x-legacyKey": "Keep pen pressure after drawing",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
+  },
+  "retainPressureInkHint": "يظل اختلاف سُمك الخط وكثافة الحبر ظاهرًا في الكتابة ومسارات القلم بعد اكتمال الرسم.",
+  "@retainPressureInkHint": {
+    "description": "Project drawing settings for retaining pressure ink.",
+    "x-legacyKey": "Keep variations in line width and ink opacity in guided writing and pen strokes.",
+    "x-legacyDictionary": false,
+    "x-legacyBridge": false
   }
 }

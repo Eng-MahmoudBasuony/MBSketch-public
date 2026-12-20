@@ -1598,7 +1598,16 @@ enum AppString {
   mcpEndpoint,
   mcpStop,
   mcpReadOnly,
-  mcpCopyFailed;
+  mcpCopyFailed,
+  penInkStyle,
+  penInkStrength,
+  penInkClassic,
+  penInkPencil,
+  penInkMarker,
+  penInkBallpoint,
+  penInkBrush,
+  retainPressureInk,
+  retainPressureInkHint;
 
   String resolve(
     AppLocalizations localizations, [
@@ -4162,6 +4171,15 @@ enum AppString {
     AppString.mcpStop => localizations.mcpStop,
     AppString.mcpReadOnly => localizations.mcpReadOnly,
     AppString.mcpCopyFailed => localizations.mcpCopyFailed,
+    AppString.penInkStyle => localizations.penInkStyle,
+    AppString.penInkStrength => localizations.penInkStrength,
+    AppString.penInkClassic => localizations.penInkClassic,
+    AppString.penInkPencil => localizations.penInkPencil,
+    AppString.penInkMarker => localizations.penInkMarker,
+    AppString.penInkBallpoint => localizations.penInkBallpoint,
+    AppString.penInkBrush => localizations.penInkBrush,
+    AppString.retainPressureInk => localizations.retainPressureInk,
+    AppString.retainPressureInkHint => localizations.retainPressureInkHint,
   };
 }
 

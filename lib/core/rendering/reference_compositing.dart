@@ -2,12 +2,15 @@ import 'dart:ui';
 
 import '../document/domain/project.dart';
 import 'artwork.dart';
+import 'narration_paint_order.dart';
 import 'artwork_placement.dart';
 
 /// A reference panel is underpainting for its contained reference details,
 /// even when the narration draws its border later. Resolve once per scene;
 /// never rewrite the user's drawing order, timing or source artwork.
 List<int> referencePaintOrder(List<Graphic> graphics, List<Artwork> artworks) {
+  final saved = narrationPaintOrder(graphics);
+  if (saved != null) return saved;
   bool reference(int i) =>
       graphics[i].sourceJson['FlutterReferenceSource'] is Map &&
       graphics[i].sourceJson['FlutterReferenceCompositing'] != 'layerOrder' &&

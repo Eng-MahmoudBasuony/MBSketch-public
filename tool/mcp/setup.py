@@ -1,4 +1,5 @@
 """Inspect, install or update the selected assistant's local MCP bridge."""
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -15,7 +16,14 @@ def adapter_bytes():
     """Stable archive bytes make a repeated install a no-op."""
     bundle = io.BytesIO()
     with zipfile.ZipFile(bundle, "w") as archive:
-        for source in ("mbsketch.py", "editor_transport.py", "tools.json"):
+        sources = ["mbsketch.py", "editor_transport.py", "resource_registry.py", "file_manager.py", "reveal_export.py", "tools.json"]
+        catalog = json.loads(Path(__file__).with_name("tools.json").read_text())
+        for entry in catalog:
+            if "ui" in entry:
+                page = entry["ui"]["resourceUri"].rsplit("/", 1)[-1]
+                if Path(__file__).with_name(page).is_file() and page not in sources:
+                    sources.append(page)
+        for source in sources:
             target = "__main__.py" if source == "mbsketch.py" else source
             archive.writestr(zipfile.ZipInfo(target), Path(__file__).with_name(source).read_bytes())
     return bundle.getvalue()
@@ -31,7 +39,7 @@ def configure(client, bundle, apply, update_only):
         raise Conflict()
     if not registered and previous not in (None, bundle):
         raise Conflict()
-    if registered and previous == bundle:
+    if registered and previous == bundle and not client.needs_refresh:
         return "ready"
     action = "update" if registered else "install"
     if not apply:
@@ -39,19 +47,21 @@ def configure(client, bundle, apply, update_only):
     client.root.mkdir(parents=True, mode=0o700, exist_ok=True)
     if previous != bundle:
         replace_file(target, bundle, previous)
-    if not registered:
+    if not registered or client.needs_refresh:
         try:
             client.register()
         except Exception:
             if previous is None and read_file(target) == bundle:
                 target.unlink()
+            elif previous is not None and previous != bundle:
+                replace_file(target, previous, bundle)
             raise
     return "updated" if registered else "installed"
 
 
 def run(name, bundle, apply=False, update_only=False):
     try:
-        return configure(client_for(name), bundle, apply, update_only)
+        return configure(client_for(name, hashlib.sha256(bundle).hexdigest()), bundle, apply, update_only)
     except (Conflict, ValueError, KeyError, TypeError):
         return "conflict"
     except (subprocess.SubprocessError, OSError):

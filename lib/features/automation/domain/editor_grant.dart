@@ -1,12 +1,17 @@
 import 'dart:convert';
 import 'dart:math';
 
+import '../../../core/document/domain/pen_ink.dart';
 import '../../../core/rendering/renderer.dart';
 import '../../../core/rendering/timeline.dart';
 import '../../editor/domain/document/editor_cubit.dart';
 import '../../editor/domain/editor_context.dart';
 import '../../editor/domain/use_cases/read_editor_context.dart';
+import 'narration/narrate_storyboard.dart';
+import 'narration/narration_services.dart';
 import 'editor_edits.dart';
+import 'brand_style.dart';
+import 'style_images.dart';
 import 'drawing_style.dart';
 import 'preview_frame.dart';
 import 'scene_inspection.dart';
@@ -14,6 +19,7 @@ import 'scene_inspection.dart';
 part 'grant_pages.dart';
 part 'grant_previews.dart';
 part 'grant_session.dart';
+part 'grant_video.dart';
 
 String newGrantSecret() {
   final random = Random.secure();
@@ -40,7 +46,8 @@ final class EditorGrant {
     this.client = DesktopClient.codex,
     EditAccess access = EditAccess.readOnly,
     this.onReview,
-  }) : _session = _GrantSession(editor, visual, access, onReview);
+    NarrationServices? narration,
+  }) : _session = _GrantSession(editor, visual, access, onReview, narration);
 
   static const snapshotLifetime = Duration(minutes: 2);
   static const defaultEdge = 960;

@@ -5,8 +5,15 @@ import 'package:mbsketch/features/automation/domain/editor_edits.dart';
 
 import 'desktop_session.dart';
 
-const reads = {
+const metadata = {
+  'get_creation_workflow',
   'get_editor_context',
+  'list_drawing_styles',
+  'preview_drawing_style',
+};
+const reads = {
+  ...metadata,
+  'get_brand_style',
   'get_scene',
   'render_frame',
   'get_drawing_style',
@@ -15,6 +22,16 @@ const reads = {
   'preview_drawing',
 };
 const writes = {
+  'submit_visual_review',
+  'prepare_video_fixes',
+  'apply_video_fixes',
+  'sync_scene_narration',
+  'auto_time_drawing',
+  'trace_image',
+  'stage_style_image',
+  'create_video',
+  'export_video',
+  'cancel_export',
   'set_graphic_duration',
   'set_drawing_style',
   'set_pen_style',
@@ -23,7 +40,17 @@ const writes = {
   'reverse_stroke',
   'optimize_strokes',
 };
-const allTools = {...reads, ...writes, 'get_edit_status'};
+const allTools = {
+  'get_review_frames',
+  'get_quality_report',
+  'compare_video_fixes',
+  'verify_video_export',
+  ...reads,
+  ...writes,
+  'get_edit_status',
+  'get_export_status',
+  'get_export_result',
+};
 
 Map<String, Map> indexTools(List tools, Set<String> expected) {
   expect(tools.map((t) => t['name']), unorderedEquals(expected));
@@ -33,7 +60,7 @@ Map<String, Map> indexTools(List tools, Set<String> expected) {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   for (final mode in [
-    (EditAccess.readOnly, false, const {'get_editor_context'}),
+    (EditAccess.readOnly, false, metadata),
     (EditAccess.readOnly, true, reads),
     (EditAccess.ask, true, allTools),
     (EditAccess.full, true, allTools),

@@ -4,6 +4,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../editor/domain/document/editor_cubit.dart';
+import '../../scene_sync/data/speech_engine.dart';
+import '../../script_studio/data/studio_ai.dart';
+import '../domain/narration/narration_services.dart';
+import '../data/visual_narration.dart';
+import '../data/visual_separation.dart';
 import '../domain/editor_grant.dart';
 import '../domain/editor_edits.dart';
 
@@ -29,17 +34,26 @@ final class ConnectionCubit extends Cubit<ConnectionPhase> {
 
   Future<void> start({
     bool visual = false,
+    bool visualSync = false,
     EditAccess access = EditAccess.readOnly,
     void Function(EditorEdits)? onReview,
     DesktopClient client = DesktopClient.codex,
   }) async {
     if (isClosed || _editor.isClosed || _grant != null) return;
     _client = client;
+    final allowStudio = visualSync && access != EditAccess.readOnly;
     final grant = _grant = EditorGrant(
       _editor,
       visual: visual || access != EditAccess.readOnly,
       client: client,
       access: access,
+      narration: NarrationServices(
+        speech: createSpeechTimingEngine,
+        separate: allowStudio
+            ? VisualSeparation(createStudioAi).separate
+            : null,
+        match: allowStudio ? VisualNarration(createStudioAi).match : null,
+      ),
       onReview: onReview,
     );
     emit(ConnectionPhase.starting);

@@ -32,6 +32,36 @@ void registerDrawingReads(DrawingToolRegistrar registrar) {
 void registerDrawingEdits(DrawingToolRegistrar registrar) {
   final id = JsonSchema.string();
   registrar.register(
+    'auto_time_drawing',
+    'Set natural timing on one editable centerline SVG. Measures placed path length, stroke count and pen lifts. Later layers shift. Camera and audio cues stay fixed. Reapply after resizing or rerouting. Undo once.',
+    write: true,
+  );
+  registrar.register(
+    'trace_image',
+    'For automatic separation of raster or complex SVG into individually editable pen layers use separate=local for contours, or separate=visual for semantic objects via Script Studio (requires Advanced visual sync permission and sends a rendered image). Omit guide. Original artwork fades in at the end unless keepColor=false. Without separate, trace a plain raster in the active scene into editable SVG pen outlines. Requires hand-drawn entrance and at least 0.25s. Use a contrasting color. By default a separate original color layer fades over the lines during the final fifth. Set keepColor=false for lines only. Set autoTiming=true to calculate pen duration independently, shifting later layers. Default preserves timing. Automatic detail scales with duration. For complex illustrations optionally provide guide, an ordered list of strokes in a 960-wide local viewport with proportional height. Each starts with one M followed by L Q C and optional final Z, absolute unsigned coordinates and whitespace-separated tokens. Undo once.',
+    write: true,
+    fields: {
+      'color': JsonSchema.string(pattern: r'^#[0-9a-fA-F]{6}$'),
+      'separate': JsonSchema.string(enumValues: ['local', 'visual']),
+      'maxStrokes': JsonSchema.integer(minimum: 1, maximum: 96),
+      'autoTiming': JsonSchema.boolean(),
+      'keepColor': JsonSchema.boolean(),
+      'guide': JsonSchema.array(
+        items: JsonSchema.string(maxLength: 1200),
+        minItems: 1,
+        maxItems: 96,
+      ),
+    },
+    optional: [
+      'separate',
+      'color',
+      'maxStrokes',
+      'keepColor',
+      'guide',
+      'autoTiming',
+    ],
+  );
+  registrar.register(
     'set_drawing_style',
     'Apply a solid outline preset to one layer, preserving fills. Optionally optimize travel.',
     write: true,

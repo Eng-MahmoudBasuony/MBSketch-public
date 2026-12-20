@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
+import '../../../core/document/domain/project.dart';
 import '../../../core/rendering/renderer.dart';
 import '../../../core/rendering/timeline.dart';
 import '../../editor/domain/document/editor_cubit.dart';
@@ -9,21 +10,38 @@ import '../../editor/domain/prepared_document_edit.dart';
 import '../../editor/domain/use_cases/commit_document_edit.dart';
 import '../../editor/domain/use_cases/prepare_document_edit.dart';
 import '../../editor/domain/use_cases/read_editor_context.dart';
+import 'narration/narrate_storyboard.dart';
+import 'narration/narration_services.dart';
+import 'narration/sync_narration.dart';
+import 'tracing/trace_image.dart';
+import 'direction/video_production.dart';
+import 'tracing/separate_artwork.dart';
+import 'tracing/time_drawing.dart';
 import 'preview_frame.dart';
+import 'quality/video_review.dart';
+import 'video_storyboard.dart';
+import 'video_style.dart';
+import 'brand_style.dart';
 import 'drawing_style.dart';
 export 'drawing_style.dart' show EditFailure;
+part 'edit_candidate.dart';
+part 'trace_edit.dart';
+part 'scene_edits.dart';
+part 'prepare_proposal.dart';
+part 'commit_repair.dart';
 
 enum EditAccess { readOnly, ask, full }
 
-typedef EditPreview = ({
-  double seconds,
-  PreviewFrame before,
-  PreviewFrame after,
-});
-
 /// Holds one proposal. Only the local review UI receives a decision callback.
 final class EditorEdits {
-  EditorEdits(this.editor, this.access, this.active, this.onReview);
+  EditorEdits(
+    this.editor,
+    this.access,
+    this.active,
+    this.onReview, [
+    this.narration,
+  ]);
+  final NarrationServices? narration;
   final EditorCubit editor;
   final EditAccess access;
   final bool Function() active;
@@ -39,12 +57,6 @@ final class EditorEdits {
   final _finished = StreamController<void>.broadcast();
   Stream<void> get finished => _finished.stream;
 
-  bool _current(EditorContext source) =>
-      active() &&
-      !editor.state.busy &&
-      ReadEditorContext(editor)
-          .isCurrent(source, scope: DocumentEditScope.selection);
-
   Future<Map<String, dynamic>> request({
     required EditorContext source,
     required ProjectPlan plan,
@@ -55,107 +67,27 @@ final class EditorEdits {
     Map<String, dynamic> args = const {},
     required bool Function() current,
   }) async {
-    if (access == EditAccess.readOnly || !active()) {
-      throw const EditFailure('READ_ONLY');
-    }
-    if (_preparing || _pending != null) throw const EditFailure('REVIEW_BUSY');
-    if (tool == 'set_graphic_duration' &&
-        (seconds == null ||
-            !seconds.isFinite ||
-            seconds < .05 ||
-            seconds > 60)) {
-      throw const EditFailure('INVALID_DURATION');
-    }
-    final index = editor.state.sceneIndex;
-    final scene = source.project.scenes[index];
-    final graphics = [...scene.graphics];
-    final matches = graphics.indexed
-        .where((e) => e.$2.id == graphicId)
-        .toList();
-    if (matches.length != 1 ||
-        (source.selection.isNotEmpty &&
-            (source.selection.length != 1 ||
-                !source.selection.contains(graphicId)))) {
-      throw const EditFailure('INVALID_TARGET');
-    }
-    final (i, graphic) = matches.single;
-    if (graphic.locked ||
-        !graphic.visible ||
-        graphic.groupId != null ||
-        graphic.isGeneratedSpeechEmphasis) {
-      throw const EditFailure('PROTECTED_LAYER');
-    }
-    final segment = plan.segments[index];
-    final layer =
-        segment.plan.graphics[graphics.take(i).where((g) => g.visible).length];
-    final change = tool == 'set_graphic_duration'
-        ? null
-        : DrawingStyle(layer, source.project.settings).change(tool, args);
-    if (change == null
-        ? graphic.duration == seconds
-        : identical(change.graphic, graphic) &&
-              identical(change.settings, source.project.settings)) {
-      return {'status': 'unchanged', 'revision': source.revision};
-    }
+    _requireAvailable();
     bool valid() => current() && _current(source);
     _preparing = true;
     try {
-      graphics[i] = change?.graphic ?? graphic.copyWith(duration: seconds);
-      final scenes = [...source.project.scenes]
-        ..[index] = scene.copyWith(graphics: graphics);
-      final edit = await PrepareDocumentEdit(editor)(
-        source: source,
-        candidate: source.project.copyWith(
-          scenes: tool == "set_hand_style" ? null : scenes,
-          settings: change?.settings,
-        ),
-        isCurrent: valid,
+      final candidate = await _EditCandidate.prepare(
+        editor,
+        source,
+        plan,
+        tool,
+        graphicId,
+        seconds,
+        args,
+        valid,
+        narration,
       );
-      if (edit == null || !valid()) throw const EditFailure('STALE_CONTEXT');
-      final next = edit.plan!;
-      if (access == EditAccess.ask) {
-        if (onReview == null) throw const EditFailure('REVIEW_UNAVAILABLE');
-        final time = min(
-          min(plan.duration, next.duration),
-          segment.contentStart +
-              layer.start +
-              layer.duration * (change == null ? 0.75 : 0.48),
-        );
-        final renderer = DoodleRenderer(editor.artworks);
-        final before = await previewFrame(renderer, plan, time, 400);
-        if (!valid()) throw const EditFailure('STALE_CONTEXT');
-        final after = await previewFrame(renderer, next, time, 400);
-        if (!valid()) throw const EditFailure('STALE_CONTEXT');
-        preview = (seconds: time, before: before, after: after);
+      if (identical(candidate.project, source.project)) {
+        return {'status': 'unchanged', 'revision': source.revision};
       }
-      _result = {
-        'proposalId': id,
-        'status': 'pending',
-        'graphicId': graphicId,
-        'sceneNumber': index + 1,
-        'beforeSeconds': graphic.duration,
-        'afterSeconds': graphics[i].duration,
-        ...?change?.details,
-        'projectBeforeSeconds': plan.duration,
-        'projectAfterSeconds': next.duration,
-        'revision': source.revision,
-      };
-      label = String.fromCharCodes(graphic.name.runes.take(100));
-      _pending = edit;
-      _age
-        ..reset()
-        ..start();
-      if (access == EditAccess.full) {
-        decide(id, true);
-      } else {
-        _expiry = Timer(lifetime, () => _finish('expired'));
-        try {
-          onReview!(this);
-        } catch (_) {
-          _finish('rejected');
-          rethrow;
-        }
-      }
+      final draft = await _prepare(source, plan, candidate, valid);
+      if (!valid()) throw const EditFailure('STALE_CONTEXT');
+      _stage(id, draft.edit, plan, candidate, draft.frames);
       return status(id);
     } finally {
       _preparing = false;
@@ -171,10 +103,9 @@ final class EditorEdits {
   }
 
   ProjectPlan previewPlan(String id) {
-    if (status(id)['status'] != 'pending' || _pending == null) {
-      throw const EditFailure('NO_PENDING_EDIT');
-    }
-    return _pending!.plan!;
+    final plan = status(id)['status'] == 'pending' ? _pending?.plan : null;
+    if (plan == null) throw const EditFailure('NO_PENDING_EDIT');
+    return plan;
   }
 
   String get proposalId => _result['proposalId'] as String;

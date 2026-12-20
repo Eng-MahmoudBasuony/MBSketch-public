@@ -30,6 +30,18 @@ This MBSketch export shows how Pub reads dependency constraints, resolves compat
 
 ![The same Pub project open in the MBSketch editor](docs/examples/flutter-pub-get/editor.png)
 
+### How the hand follows the pen
+
+![Two views of the same hand. On the left the turquoise line crosses the pen. On the right it follows the bend of the index finger. The yellow circle marks the same pen tip in both views.](docs/examples/hand-motion/index-joint.png)
+
+Look at the turquoise line. On the left, the earlier calibration cuts across the pen barrel. On the right, MBSketch estimates one more joint from the visible part of the index finger and follows its bend. The yellow circle marks the pen tip in both views.
+
+[View the full hand and wrist](docs/examples/hand-motion/grip.png) · [Watch the slow-motion comparison](docs/examples/hand-motion/grip-motion.mp4?raw=true)
+
+The clip holds the pen tip still to show the grip at quarter speed. Watch the right-hand example (Phase 23) as the fingers respond to pressure and drawing speed, and the wrist follows changes in direction.
+
+For best results, import a transparent PNG with a clearly visible pen tip. On macOS, joint detection runs locally. If the finger is too obscured, MBSketch keeps the simpler grip.
+
 ## Key Features
 
 - **Editable scenes and layers.** Arrange SVG artwork and text in scenes, then save the project as a `.mbsketch` file for later editing.
@@ -112,6 +124,22 @@ For a clean pen animation, start with an SVG that contains real vector paths. An
 | PNG ZIP | Lossless image sequence with transparency |
 
 See the [export settings](docs/VIDEO_FORMATS.md) for resolutions, frame rates, and codec options.
+
+### Review a video with an MCP assistant
+
+In the FTP example, a close-up hid parts of the laptop and server. The technical checks passed, but a vision-capable assistant spotted the crop in three scenes. MBSketch proposed wider shots and showed each pair at the same instant. All 12 narration clips kept their original timing.
+
+[Watch the 56-second comparison with Arabic narration](docs/examples/mcp-review/ftp-comparison.mp4?raw=true) · [See the checks and remaining issue](docs/quality/mcp-visual-review.md)
+
+![Arabic review card showing three framing changes. The original is on the right and the proposed wider shot is on the left.](docs/examples/mcp-review/ftp-review.png)
+
+On macOS, [connect your assistant](docs/architecture/mbsketch-mcp.md#use-codex-desktop-claude-desktop-or-cursor) with visual sharing and Full access. Frames and narration may reach your assistant’s model. Try this request after creating a video through MCP.
+
+> Review the drawing and camera moves. Show me each proposed fix before applying it. After I approve, check the revised scenes and verify the exported MP4.
+
+In Codex Desktop, the card shows one comparison at a time. Open all three before deciding. **Keep original** leaves the project untouched. **Apply and request review** asks the assistant to check the revised frames when the host supports follow-up messages. You can undo the batch in one step.
+
+If a conversation still lists the old tools after updating MBSketch MCP, try a new conversation in the same project. Keep the editor connection active. Hosts without MCP Apps support can request the comparison images and report through chat.
 
 ## Development
 

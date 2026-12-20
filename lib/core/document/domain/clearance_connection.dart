@@ -44,27 +44,6 @@ Graphic _clearanceConnection(
     );
   }
 
-  // Recompute reservations in sequence; saved ports are never treated as
-  // current geometry after a move, import or Undo/Redo.
-  final unavailablePorts = <Offset>[];
-  for (final prior in resolved) {
-    final connection = prior.sourceJson['FlutterConnection'];
-    if (connection is! Map ||
-        !isClearanceConnectionRouting(connection['routing']) ||
-        connection['routeValid'] != true) {
-      continue;
-    }
-    for (final key in ['resolvedFromPort', 'resolvedToPort']) {
-      final value = connection[key];
-      if (value is List &&
-          value.length == 2 &&
-          value.every((v) => v is num && v.isFinite)) {
-        unavailablePorts.add(
-          Offset((value[0] as num).toDouble(), (value[1] as num).toDouble()),
-        );
-      }
-    }
-  }
   int portsPerSide(String id) {
     final degree = graphics.where((g) {
       final connection = g.sourceJson['FlutterConnection'];
@@ -77,45 +56,7 @@ Graphic _clearanceConnection(
         : (degree / 4).ceil().clamp(1, maxClearancePortsPerSide);
   }
 
-  final reservedStrokes = <Rect>[];
-  if (link['routing'] == separatedConnectionRouting) {
-    for (final prior in resolved) {
-      final previous = prior.sourceJson['FlutterConnection'];
-      final raw = previous is Map ? previous['resolvedPath'] : null;
-      final legacyPath = RegExp(r'<path d="([^"]+)"')
-          .firstMatch(prior.svg ?? '')?[1]
-          ?.split(' M')
-          .first;
-      final legacyPoints = legacyPath == null
-          ? <List<double>>[]
-          : [
-              for (final match in RegExp(
-                r'[ML]([-\d.e+]+) ([-\d.e+]+)',
-              ).allMatches(legacyPath))
-                [double.parse(match[1]!), double.parse(match[2]!)],
-            ];
-      final saved = raw is List ? raw : legacyPoints;
-      if (saved.length < 2) continue;
-      final points = [
-        for (final p in saved)
-          Offset((p[0] as num).toDouble(), (p[1] as num).toDouble()),
-      ];
-      final priorWidth = (previous['strokeWidth'] as num).toDouble();
-      for (var i = 1; i < points.length; i++) {
-        reservedStrokes.add(
-          Rect.fromPoints(points[i - 1], points[i]).inflate(priorWidth / 2),
-        );
-      }
-      // Reserve the whole arrow head as well as its centerline.
-      reservedStrokes.add(
-        Rect.fromCenter(
-          center: points.last,
-          width: priorWidth * clearanceHeadLengthInStrokes * 2,
-          height: priorWidth * clearanceHeadLengthInStrokes * 2,
-        ),
-      );
-    }
-  }
+  final reservations = _reservations(resolved, link);
   final obstacles = [
     for (final g in graphics)
       if (g.visible &&
@@ -152,8 +93,8 @@ Graphic _clearanceConnection(
     ).deflate(strokeWidth.toDouble() * clearanceEndpointRunInStrokes),
     clearance: gap.toDouble(),
     endpointRun: strokeWidth.toDouble() * clearanceEndpointRunInStrokes,
-    unavailablePorts: unavailablePorts,
-    reservedStrokes: reservedStrokes,
+    unavailablePorts: reservations.ports,
+    reservedStrokes: reservations.strokes,
     alternative: alternative,
     portSpacing: strokeWidth.toDouble() * clearancePortSeparationInStrokes,
     fromPortsPerSide: allPorts
@@ -169,54 +110,5 @@ Graphic _clearanceConnection(
     points = route(allPorts: true);
   }
   if (points == null) return rejected();
-  final tip = points.last, before = points[points.length - 2];
-  final direction = (tip - before) / (tip - before).distance;
-  final normal = Offset(-direction.dy, direction.dx);
-  final wings = [
-    tip -
-        direction * strokeWidth.toDouble() * clearanceHeadLengthInStrokes +
-        normal * strokeWidth.toDouble() * clearanceHeadHalfWidthInStrokes,
-    tip -
-        direction * strokeWidth.toDouble() * clearanceHeadLengthInStrokes -
-        normal * strokeWidth.toDouble() * clearanceHeadHalfWidthInStrokes,
-  ];
-  final allPoints = [...points, if (link['arrow'] == true) ...wings];
-  final bounds = _connectionBounds(allPoints)
-      .inflate(strokeWidth.toDouble() / 2);
-  final path = StringBuffer('M${points.first.dx} ${points.first.dy}');
-  for (final point in points.skip(1)) {
-    path.write(' L${point.dx} ${point.dy}');
-  }
-  if (link['arrow'] == true) {
-    path.write(
-      ' M${wings[0].dx} ${wings[0].dy} L${tip.dx} ${tip.dy} L${wings[1].dx} ${wings[1].dy}',
-    );
-  }
-  final rawStroke = link['stroke'];
-  final stroke =
-      rawStroke is String && RegExp(r'^#[0-9a-fA-F]{6}$').hasMatch(rawStroke)
-      ? rawStroke
-      : '#222222';
-  return graphic.copyWith(
-    svg:
-        '<svg xmlns="http://www.w3.org/2000/svg" width="${bounds.width}" height="${bounds.height}" viewBox="${bounds.left} ${bounds.top} ${bounds.width} ${bounds.height}"><path d="$path" stroke="$stroke" stroke-width="$strokeWidth" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
-    x: bounds.left,
-    y: bounds.top,
-    width: bounds.width,
-    height: bounds.height,
-    rotation: 0,
-    sourceJson: {
-      ...graphic.sourceJson,
-      'FlutterConnection': {
-        ...link,
-        'routeValid': true,
-        if (link['routing'] == separatedConnectionRouting)
-          'resolvedPath': [
-            for (final p in points) [p.dx, p.dy],
-          ],
-        'resolvedFromPort': [points.first.dx, points.first.dy],
-        'resolvedToPort': [points.last.dx, points.last.dy],
-      },
-    },
-  );
+  return _connectionInk(graphic, link, points, strokeWidth);
 }

@@ -5550,4 +5550,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mcpCopyFailed => 'Could not copy to the clipboard. Try again.';
+
+  @override
+  String get penInkStyle => 'Pen style';
+
+  @override
+  String get penInkStrength => 'Pressure strength';
+
+  @override
+  String get penInkClassic => 'Classic';
+
+  @override
+  String get penInkPencil => 'Pencil';
+
+  @override
+  String get penInkMarker => 'Marker';
+
+  @override
+  String get penInkBallpoint => 'Ballpoint';
+
+  @override
+  String get penInkBrush => 'Brush';
+
+  @override
+  String get retainPressureInk => 'Keep pen pressure after drawing';
+
+  @override
+  String get retainPressureInkHint =>
+      'Keep variations in line width and ink opacity in guided writing and pen strokes.';
 }

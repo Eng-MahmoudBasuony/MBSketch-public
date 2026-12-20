@@ -34,12 +34,14 @@ class _ConnectionDialog extends StatefulWidget {
 
 class _ConnectionDialogState extends State<_ConnectionDialog> {
   bool _visual = true;
+  bool _visualSync = false;
   EditAccess _access = EditAccess.readOnly;
   void _start() {
     final navigator = Navigator.of(context, rootNavigator: true);
     final client = _client.label(context);
     widget.connection.start(
       visual: _visual,
+      visualSync: _visualSync,
       client: _client,
       access: _access,
       onReview: (request) => showEditReview(navigator, request, client),
@@ -67,6 +69,7 @@ class _ConnectionDialogState extends State<_ConnectionDialog> {
           if (phase == ConnectionPhase.off) {
             _access = EditAccess.readOnly;
             _visual = true;
+            _visualSync = false;
           }
         },
         builder: (context, phase) => LayoutBuilder(
@@ -88,8 +91,10 @@ class _ConnectionDialogState extends State<_ConnectionDialog> {
               visual: _visual,
               onStart: _start,
               onClient: (client) => setState(() => _client = client),
+              sync: (_visualSync, (bool v) => setState(() => _visualSync = v)),
               onVisual: (v) => setState(() => _visual = v),
               onAccess: (mode) => setState(() {
+                if (mode == EditAccess.readOnly) _visualSync = false;
                 _access = mode;
                 if (mode != EditAccess.readOnly) _visual = true;
               }),

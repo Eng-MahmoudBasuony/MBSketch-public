@@ -3,10 +3,17 @@ import 'dart:convert';
 
 import 'package:mbsketch/core/rendering/artwork.dart';
 import 'package:mbsketch/features/automation/data/mcp/tool_registry.dart';
+import 'package:mbsketch/features/automation/data/mcp/tools/style_gallery.dart';
 import 'package:mbsketch/features/automation/domain/editor_edits.dart';
 import 'package:mbsketch/features/automation/domain/editor_grant.dart';
 import 'package:mbsketch/features/editor/domain/document/editor_cubit.dart';
 import 'package:mcp_dart/mcp_dart.dart';
+
+const _views = {
+  'export_video': 'export-dashboard',
+  'get_quality_report': 'quality-review',
+  'list_drawing_styles': 'style-gallery',
+};
 
 /// Discover the public wire contract without opening a port or reading a project.
 Future<List<Tool>> _discover(
@@ -58,7 +65,14 @@ Future<String> generateCatalog() async {
     }
     final lines = [
       for (final tool in all)
-        jsonEncode({'access': levels[tool.name], 'tool': tool.toJson()}),
+        jsonEncode({
+          'access': levels[tool.name],
+          'tool': tool.toJson(),
+          if (tool.name == 'list_drawing_styles')
+            'publicGallery': publicStyleGallery(),
+          if (_views[tool.name] case final view?)
+            'ui': {'resourceUri': 'ui://mbsketch/$view.html'},
+        }),
     ];
     return '[\n  ${lines.join(',\n  ')}\n]\n';
   } finally {

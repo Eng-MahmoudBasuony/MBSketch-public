@@ -99,6 +99,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/design_profiles/default/
+    - assets/automation/styles/
     - assets/platforms/
     - assets/backgrounds/
     - assets/branding/

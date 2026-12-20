@@ -22,6 +22,8 @@
 
 /* Begin PBXBuildFile section */
 		E551A811B97A02585BBE413E /* ReferenceWritingRecognition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AF693CAA4C1ECE35B0F20FF /* ReferenceWritingRecognition.swift */; };
+		EDF360528CF640AE89EFE366 /* HandLandmarks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15538A58528440958413C3FB /* HandLandmarks.swift */; };
+		914ED17C82AB47329E62F6C2 /* HandLandmarksPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7D9F23EA17F40D393BB2139 /* HandLandmarksPlugin.swift */; };
 		A83169AD384642669A59CE01 /* VideoExportFilesPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A83169AD384642669A59CE02 /* VideoExportFilesPlugin.swift */; };
 		D7DA837A1F0B445BA912DC13 /* VideoPlaybackPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7DA837A1F0B445BA912DC14 /* VideoPlaybackPlugin.swift */; };
 		12629F5D9FF458688D92139A /* VideoFilePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F85973E756555A98F91CDF0 /* VideoFilePanel.swift */; };
@@ -69,6 +71,8 @@
 
 /* Begin PBXFileReference section */
 		1AF693CAA4C1ECE35B0F20FF /* ReferenceWritingRecognition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../lib/features/reference_studio/data/native/ReferenceWritingRecognition.swift"; sourceTree = SOURCE_ROOT; };
+		15538A58528440958413C3FB /* HandLandmarks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../lib/features/hand_settings/data/native/HandLandmarks.swift"; sourceTree = SOURCE_ROOT; };
+		A7D9F23EA17F40D393BB2139 /* HandLandmarksPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../lib/features/hand_settings/data/native/HandLandmarksPlugin.swift"; sourceTree = SOURCE_ROOT; };
 		A83169AD384642669A59CE02 /* VideoExportFilesPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../lib/features/video_annotation/data/native/VideoExportFilesPlugin.swift"; sourceTree = SOURCE_ROOT; };
 		D7DA837A1F0B445BA912DC14 /* VideoPlaybackPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../lib/features/video_annotation/data/native/VideoPlaybackPlugin.swift"; sourceTree = SOURCE_ROOT; };
 		0F85973E756555A98F91CDF0 /* VideoFilePanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../lib/features/video_annotation/data/native/VideoFilePanel.swift"; sourceTree = SOURCE_ROOT; };
@@ -188,6 +192,8 @@
 				17EA0A3475C8578F8660C9E5 /* VideoDocumentAccessPlugin.swift */,
 				A83169AD384642669A59CE02 /* VideoExportFilesPlugin.swift */,
 				1AF693CAA4C1ECE35B0F20FF /* ReferenceWritingRecognition.swift */,
+				15538A58528440958413C3FB /* HandLandmarks.swift */,
+				A7D9F23EA17F40D393BB2139 /* HandLandmarksPlugin.swift */,
 				D7DA837A1F0B445BA912DC12 /* VideoFrameClock.swift */,
 				33E51913231747F40026EE4D /* DebugProfile.entitlements */,
 				33E51914231749380026EE4D /* Release.entitlements */,
@@ -394,6 +400,8 @@
 				1582A2F44A9254E1A8D5FAB8 /* VideoDocumentAccessPlugin.swift in Sources */,
 				A83169AD384642669A59CE01 /* VideoExportFilesPlugin.swift in Sources */,
 				E551A811B97A02585BBE413E /* ReferenceWritingRecognition.swift in Sources */,
+				EDF360528CF640AE89EFE366 /* HandLandmarks.swift in Sources */,
+				914ED17C82AB47329E62F6C2 /* HandLandmarksPlugin.swift in Sources */,
 				D7DA837A1F0B445BA912DC11 /* VideoFrameClock.swift in Sources */,
 				33CC10F12044A3C60003C045 /* AppDelegate.swift in Sources */,
 				335BBD1B22A9A15E00E9071D /* GeneratedPluginRegistrant.swift in Sources */,

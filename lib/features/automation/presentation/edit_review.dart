@@ -9,6 +9,9 @@ import '../domain/editor_edits.dart';
 import '../../design_system/presentation/dialogs/app_dialog.dart';
 import 'connection_setup.dart';
 import 'widgets/review_frame.dart';
+import 'widgets/review_timing.dart';
+import 'widgets/storyboard_review.dart';
+import 'widgets/review_travel.dart';
 
 void showEditReview(
   NavigatorState navigator,
@@ -22,6 +25,8 @@ void showEditReview(
   }
   final info = request.status(id);
   final drawing = info.containsKey('operation');
+  final narration = info['operation'] == 'sync_scene_narration';
+  final video = info['operation'] == 'create_video';
   final hand = info['operation'] == 'set_hand_style';
   final frames = request.preview;
   if (frames == null) return;
@@ -35,7 +40,11 @@ void showEditReview(
       String seconds(String key) => (info[key] as num).toStringAsFixed(2);
       return AppDialog.alert(
         title: AppText(
-          hand
+          narration
+              ? s.voiceover
+              : video
+              ? "${s.scenes} · ${info['sceneCount']}"
+              : hand
               ? s.mcpHandReview
               : drawing
               ? s.mcpInkReview
@@ -53,66 +62,58 @@ void showEditReview(
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
+              if (info['brandName'] case final String brand)
+                AppText(
+                  '${s.designProfiles} · $brand',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               const SizedBox(height: 14),
-              AppText(
-                '${s.mcpPreviewTime} ${frames.seconds.toStringAsFixed(2)}',
-              ),
-              const SizedBox(height: 6),
-              Row(
-                textDirection: TextDirection.ltr,
-                children: [
-                  Expanded(
-                    child: ReviewFrame(
-                      png: frames.before.png,
-                      label: s.mcpBefore,
-                      seconds: drawing ? null : seconds('beforeSeconds'),
+              if (video)
+                StoryboardReview(scenes: frames.scenes)
+              else ...[
+                AppText(
+                  '${s.mcpPreviewTime} ${frames.seconds.toStringAsFixed(2)}',
+                ),
+                const SizedBox(height: 6),
+                Row(
+                  textDirection: TextDirection.ltr,
+                  children: [
+                    Expanded(
+                      child: ReviewFrame(
+                        png: frames.before.png,
+                        label: s.mcpBefore,
+                        seconds: drawing ? null : seconds('beforeSeconds'),
+                      ),
                     ),
-                  ),
-                  Expanded(
-                    child: ReviewFrame(
-                      png: frames.after.png,
-                      label: s.mcpAfter,
-                      seconds: drawing ? null : seconds('afterSeconds'),
+                    Expanded(
+                      child: ReviewFrame(
+                        png: frames.after.png,
+                        label: s.mcpAfter,
+                        seconds: drawing ? null : seconds('afterSeconds'),
+                      ),
                     ),
-                  ),
-                ],
-              ),
+                  ],
+                ),
+              ],
               const SizedBox(height: 12),
               if (info.containsKey('beforeInk'))
                 Directionality(
                   textDirection: TextDirection.ltr,
                   child: AppText('${info["beforeInk"]} → ${info["afterInk"]}'),
                 ),
-              if (info.containsKey('order')) ...[
-                AppText(s.mcpTravel),
-                Directionality(
-                  textDirection: TextDirection.ltr,
-                  child: AppText(
-                    '${seconds("beforeTravel")} → ${seconds("afterTravel")}',
-                  ),
-                ),
-                AppText(s.mcpRoute),
-                Directionality(
-                  textDirection: TextDirection.ltr,
-                  child: AppText(
-                    (info['order'] as List).join(' · '),
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-              ],
-              if (!drawing) ...[
-                AppText(s.mcpTiming),
-                Directionality(
-                  textDirection: TextDirection.ltr,
-                  child: AppText(
-                    '${seconds("projectBeforeSeconds")} → ${seconds("projectAfterSeconds")}',
-                  ),
-                ),
-              ],
+              if (info.containsKey('order')) ReviewTravel(info: info),
+              if (!drawing ||
+                  video ||
+                  info.containsKey('partCount') ||
+                  info.containsKey('penSeconds') ||
+                  info.containsKey('spokenSeconds'))
+                ReviewTiming(info: info),
               const SizedBox(height: 12),
               AppText(
-                hand
+                video || narration
+                    ? s.mcpReviewHint
+                    : hand
                     ? s.mcpHandHint
                     : drawing
                     ? s.mcpStrokeHint

@@ -1,0 +1,84 @@
+.qa {
+  overflow-wrap: anywhere;
+}
+.qa h1 + p,
+.qa small,
+.qa-counts {
+  color: var(--muted);
+  font-size: 13px;
+}
+.qa-counts,
+.qa-pair {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-block: 16px;
+}
+.qa-counts div {
+  background: var(--edge);
+  text-align: center;
+  border-radius: 12px;
+  padding: 8px 2px;
+}
+.qa-counts b {
+  display: block;
+  color: var(--ink);
+  font-size: 20px;
+}
+.qa-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.qa figure {
+  margin: 0;
+}
+.qa figure img {
+  width: 100%;
+  border-radius: 10px;
+  display: block;
+  margin-top: 6px;
+}
+.qa summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.qa ul {
+  padding: 0;
+  list-style: none;
+  max-height: 210px;
+  overflow: auto;
+}
+.qa li {
+  border-top: 1px solid var(--edge);
+  padding-block: 7px;
+}
+.qa-accept {
+  background: var(--accent);
+  color: var(--panel);
+  font-weight: 600;
+}
+.qa-accept:hover {
+  background: var(--accent);
+  filter: brightness(0.94);
+}
+.qa button:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+@media (max-width: 460px) {
+  .qa-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.qa section button {
+  margin-block: 3px;
+  text-align: start;
+}
+.qa section button:disabled {
+  cursor: default;
+  opacity: 1;
+}
+.qa section button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}

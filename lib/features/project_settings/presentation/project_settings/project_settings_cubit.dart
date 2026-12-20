@@ -3,8 +3,9 @@ import 'dart:typed_data';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../editor/domain/document/editor_cubit.dart';
 import '../../../../core/document/domain/project.dart';
+import '../../../editor/domain/document/editor_cubit.dart';
+import '../../../hand_settings/data/custom_hand_calibration.dart';
 import '../../domain/project_settings_draft.dart';
 
 /// Borrows the document controller; owns only a temporary immutable session.
@@ -35,17 +36,24 @@ class ProjectSettingsCubit extends Cubit<ProjectSettingsDraft> {
       return;
     }
     _selectingCustomHand = true;
-    final originalHand = state.settings.customHand;
+    final original = state.settings;
     try {
       final bytes = await select();
-      if (bytes == null ||
-          isClosed ||
+      if (bytes == null || isClosed) return;
+      final placement = await CustomHandCalibration.detect(bytes);
+      if (isClosed ||
           editor.isClosed ||
           epoch != editor.documentEpoch ||
-          state.settings.customHand != originalHand) {
+          state.settings.customHand != original.customHand ||
+          state.settings.customHandPlacement != original.customHandPlacement) {
         return;
       }
-      settings(state.settings.copyWith(customHand: base64Encode(bytes)));
+      settings(
+        state.settings.copyWith(
+          customHand: base64Encode(bytes),
+          customHandPlacement: placement,
+        ),
+      );
     } finally {
       _selectingCustomHand = false;
     }

@@ -1,13 +1,32 @@
-part of 'renderer.dart';
+import 'dart:ui';
+
+import '../document/domain/drawing_hands.dart';
+import '../document/domain/project.dart';
+import 'artwork.dart';
+import 'hand_rig.dart';
+import 'joint_painter.dart';
+import 'wrist_motion.dart';
 
 /// Endpoint resolved while revealing the same paths that painted the ink.
 class InkHandPose {
-  const InkHandPose(this.point, this.scale);
+  const InkHandPose(
+    this.point,
+    this.scale, [
+    this.wrist = restingWrist,
+    this.joints,
+  ]);
+  InkHandPose.animated(
+    Offset point,
+    double scale,
+    ({WristPose wrist, JointPose? joints}) motion,
+  ) : this(point, scale, motion.wrist, motion.joints);
+  final JointPose? joints;
+  final WristPose wrist;
   final Offset point;
   final double scale;
 }
 
-void _paintInkHand(
+void paintInkHand(
   Canvas canvas,
   ArtworkStore store,
   ProjectSettings settings,
@@ -44,12 +63,31 @@ void _paintInkHand(
   } else {
     target = pose.point & (logical * pose.scale);
   }
+  final wrist = pose.wrist;
+  final moving = wrist != restingWrist;
+  if (moving) {
+    canvas.save();
+    canvas.translate(pose.point.dx, pose.point.dy);
+    canvas.rotate(wrist.angle);
+    canvas.scale(1 + wrist.tilt, 1 - wrist.tilt);
+    canvas.translate(-pose.point.dx, -pose.point.dy);
+  }
   if (rotated) {
     canvas.save();
     canvas.translate(pose.point.dx, pose.point.dy);
     canvas.rotate(hand.rotation);
   }
   try {
+    final joints = pose.joints;
+    final rig = joints == null
+        ? null
+        : custom
+        ? HandRig.imported(settings.customHandPlacement, source)
+        : HandRig.resolve(settings.hand, source);
+    if (rig != null && joints != null) {
+      paintJoints(canvas, image, target, joints, rig);
+      return;
+    }
     canvas.drawImageRect(
       image,
       Offset.zero & source,
@@ -59,5 +97,6 @@ void _paintInkHand(
     );
   } finally {
     if (rotated) canvas.restore();
+    if (moving) canvas.restore();
   }
 }
