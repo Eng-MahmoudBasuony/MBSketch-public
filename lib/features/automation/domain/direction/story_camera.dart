@@ -10,6 +10,7 @@ List<CameraMove> _planShots(
   List<ScriptLine> lines,
   int index,
   List<Map<String, Object>> plan,
+  SemanticSceneGraph graph,
 ) {
   final drawingEnd = scene.graphics
       .where((g) => g.visible)
@@ -17,16 +18,22 @@ List<CameraMove> _planShots(
   final candidates = <_Shot>[];
   final beats = storyBeats(scene, lines).toList();
   for (final beat in beats) {
-    final cue = beat.cue;
+    final cue = _relationshipCue(beat.cue, scene, lines, graph, size);
     if (cue.priority == 0) continue;
     var bounds = detailFrame(scene, lines, cue);
     final clip = scene.audioClips[cue.line];
     List<CameraMove> frame() =>
         focusMoves(size, bounds, cue, clip, drawingEnd: drawingEnd);
-    var moves = frame();
-    // Keep earlier captions either fully visible or outside the held shot.
-    // Each retry adds at least one caption to the protected rectangle.
+
     final prior = lines.take(cue.line).fold<int>(0, (n, l) => n + l.layers);
+    bounds = graph.protect(
+      bounds,
+      scene.graphics,
+      prior,
+      prior + lines[cue.line].layers,
+    );
+    var moves = frame();
+    // Each retry adds a clipped caption to the protected rectangle.
     final captions = scene.graphics
         .take(prior)
         .where((g) => g.visible && g.text != null)
@@ -94,4 +101,38 @@ List<CameraMove> _planShots(
     if (moves != null) output.addAll(moves);
   }
   return output;
+}
+
+/// An explanatory plot or a vertical progression can benefit from a gentle
+/// overview. Existing focus beats retain their higher priority.
+FocusCue _relationshipCue(
+  FocusCue cue,
+  Scene scene,
+  List<ScriptLine> lines,
+  SemanticSceneGraph graph,
+  Size size,
+) {
+  if (cue.priority != 0 || scene.audioClips[cue.line].duration < 4) return cue;
+  final start = lines.take(cue.line).fold<int>(0, (n, l) => n + l.layers);
+  final group = scene.graphics.skip(start).take(lines[cue.line].layers);
+  // Wide plots need the renderer’s automatic hand clearance at the edges.
+  final margin = size.shortestSide * .1;
+  if (group.any(
+    (g) => g.rect.left < margin || g.rect.right > size.width - margin,
+  )) {
+    return cue;
+  }
+  final ids = group.map((g) => g.id).toSet();
+  final edge = graph.edges
+      .where(
+        (e) =>
+            ids.contains(e.from) &&
+            ids.contains(e.to) &&
+            (e.kind == ObjectRelation.measures ||
+                e.kind == ObjectRelation.fallsTo),
+      )
+      .firstOrNull;
+  if (edge == null) return cue;
+  final subject = group.firstWhere((g) => g.id == edge.to);
+  return (line: cue.line, target: subject.rect.center, priority: 1);
 }

@@ -6,6 +6,7 @@ extension _LayerPainter on DoodleRenderer {
     ProjectSettings settings,
     Iterable<GraphicPlan> graphics,
     double time, {
+    ExplanationTrack? explanation,
     bool editing = false,
     bool completedArtwork = false,
     bool showHand = true,
@@ -35,6 +36,9 @@ extension _LayerPainter on DoodleRenderer {
           ? 1.0
           : guideProgress(plan, graphics, inkTime);
       if (early && p <= 0) continue;
+      if (playing && p >= 1 && explanation?.paint(canvas, plan, time) == true) {
+        continue;
+      }
       final entrance = g.sourceJson[traceFinishKey] == true
           ? Entrance.fadeIn
           : imageStyle?.entranceStyle ?? settings.entrance;

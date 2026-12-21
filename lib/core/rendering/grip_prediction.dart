@@ -102,3 +102,26 @@ final class _GripSampler {
     return [for (final cost in costs) cost * 6 / weight];
   }
 }
+
+List<double> _probeCosts(
+  ScenePlan scene,
+  Size size,
+  GripShape shape,
+  GraphicPlan active,
+  double time,
+  bool pixelAware,
+) {
+  final motion = active.motion;
+  final tip = motion == null
+      ? active.graphic.rect.center
+      : boardTip(active, motion.at(active.progress(time)));
+  final viewport = gripViewport(scene, size, time);
+  final handScale = active.handScale(active.artwork.writing == null ? 1 : .55);
+  final scale = handScale * gripScale * viewport.width / size.width;
+  final boxes = visibleObstacles(scene.graphics, time, viewport);
+  final wrist = pixelAware ? scene.graphics.handAt(time).wrist.angle : 0.0;
+  return [
+    for (final angle in _angles)
+      gripConflict(shape, tip, angle + wrist, scale, boxes),
+  ];
+}

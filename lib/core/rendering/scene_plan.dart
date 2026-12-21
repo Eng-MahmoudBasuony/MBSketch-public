@@ -122,6 +122,7 @@ class ScenePlan {
     prepareTransfers(
       graphics,
       settings,
+      contact: scene.sourceJson[handContactKey] == true,
       natural: scene.sourceJson[naturalHandKey] == true,
     );
     if (scene.sourceJson[pixelGripKey] == true) {

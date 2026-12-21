@@ -54,6 +54,13 @@ Iterable<Scene> placeLabel(
       .toList();
   double distance(Offset p) => (p - box.topLeft).distance;
   points.sort((a, b) => distance(a).compareTo(distance(b)));
+  if (code == 'textOutsideBoard') {
+    final aligned = _alignWithSubject(scene, box, points.first, gap);
+    if (aligned != null &&
+        safe.intersect(aligned & box.size) == (aligned & box.size)) {
+      points.insert(0, aligned);
+    }
+  }
   for (final p in points) {
     if (distance(p) < .001) continue;
     final target = p & box.size;
@@ -72,4 +79,27 @@ Iterable<Scene> placeLabel(
       ],
     );
   }
+}
+
+// Only snap a horizontally clipped caption when a single nearby illustration
+// sits directly above the recovered label. Collision checks still apply.
+Offset? _alignWithSubject(Scene scene, Rect box, Offset recovered, double gap) {
+  if (recovered.dy != box.top || recovered.dx == box.left) return null;
+  final center = recovered.dx + box.width / 2;
+  double? match;
+  for (final item in scene.graphics) {
+    if (!item.visible || item.text != null || item.rotation != 0) continue;
+    final subject = graphicBounds(item);
+    final separation = box.top - subject.bottom;
+    if (separation < gap ||
+        separation > box.height * 1.5 ||
+        subject.width > box.width * 2 ||
+        subject.width < box.width * .5 ||
+        (subject.center.dx - center).abs() > box.width * .35) {
+      continue;
+    }
+    if (match != null) return null;
+    match = subject.center.dx;
+  }
+  return match == null ? null : Offset(match - box.width / 2, box.top);
 }

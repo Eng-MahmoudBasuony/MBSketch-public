@@ -13,6 +13,7 @@ class GraphicPlan {
     this.start,
     this.duration, {
     this.strokeLift = false,
+    this.contactInk,
     this.penAlignedReveal = false,
     this.centerlineInk,
     this.exit,
@@ -23,29 +24,34 @@ class GraphicPlan {
     this.wrist,
   });
   final bool strokeLift;
+  final InkMotion? contactInk;
   InkMotion? get motion {
-    final ink = artwork.writing ?? pacing?.motion;
+    final ink = contactInk ?? artwork.writing ?? pacing?.motion;
     return strokeLift ? ink?.lifted : ink;
   }
 
   final PenTransfer? transfer;
   final WristMotion? wrist;
-  GraphicPlan withMotion({PenTransfer? flight, WristMotion? wrist}) =>
-      GraphicPlan(
-        graphic,
-        artwork,
-        start,
-        duration,
-        strokeLift: strokeLift,
-        penAlignedReveal: penAlignedReveal,
-        centerlineInk: centerlineInk,
-        exit: exit,
-        pacing: pacing,
-        voiceClock: voiceClock,
-        objectColor: objectColor,
-        transfer: flight ?? transfer,
-        wrist: wrist ?? this.wrist,
-      );
+  GraphicPlan withMotion({
+    PenTransfer? flight,
+    WristMotion? wrist,
+    InkMotion? contactInk,
+  }) => GraphicPlan(
+    graphic,
+    artwork,
+    start,
+    duration,
+    strokeLift: strokeLift,
+    contactInk: contactInk ?? this.contactInk,
+    penAlignedReveal: penAlignedReveal,
+    centerlineInk: centerlineInk,
+    exit: exit,
+    pacing: pacing,
+    voiceClock: voiceClock,
+    objectColor: objectColor,
+    transfer: flight ?? transfer,
+    wrist: wrist ?? this.wrist,
+  );
 
   final ObjectColor? objectColor;
   final VoiceClock? voiceClock;
@@ -87,5 +93,23 @@ extension TransferLookup on Iterable<GraphicPlan> {
       }
     }
     return null;
+  }
+}
+
+extension WritingTransfer on List<GraphicPlan> {
+  double writingWeight(double t) {
+    for (var i = 0; i < length; i++) {
+      final layer = this[i];
+      if (t < layer.start || t >= layer.start + layer.duration) continue;
+      final from = layer.artwork.writing == null ? 0.0 : 1.0;
+      final flight = layer.transfer;
+      if (flight == null || t < flight.lift || i + 1 == length) {
+        return from;
+      }
+      final to = this[i + 1].artwork.writing == null ? 0.0 : 1.0;
+      final phase = (t - flight.lift) / (flight.end - flight.lift);
+      return from + (to - from) * transferProgress(phase);
+    }
+    return 0;
   }
 }

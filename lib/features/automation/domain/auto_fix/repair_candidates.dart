@@ -6,6 +6,7 @@ import '../../../../core/rendering/graphic_transform.dart';
 import '../../../../core/rendering/grip_track.dart';
 import '../../../../core/rendering/timeline.dart';
 import 'arrow_route.dart';
+import 'diagram_grip.dart';
 import 'label_placement.dart';
 import 'occlusion_check.dart';
 import 'wider_camera.dart';
@@ -65,9 +66,8 @@ final class RepairTarget {
           yield (scene: candidate, action: 'moveLabel');
         }
       case 'occlusion':
-        final protected = protectInk(scene);
-        if (protected != null) {
-          yield (scene: protected, action: 'protectInk');
+        for (final option in [diagramGrip(scene), protectInk(scene)]) {
+          if (option != null) yield (scene: option, action: 'protectInk');
         }
       case 'arrow':
         for (final candidate in routeArrow(scene, g, size)) {
@@ -81,7 +81,20 @@ final class RepairTarget {
         if (scene.sourceJson[predictiveGripKey] != true) return;
         if (code == 'framing' && _visible(plan, size)) return;
         if (!g.carried && time + .001 < plan.graphics[layer].start) return;
-        for (final candidate in widenFocus(scene, time, size)) {
+        final captions = [
+          if (code == 'croppedCaption')
+            for (final item in plan.graphics)
+              if (item.graphic.text != null &&
+                  item.playbackEnd <= time + .001 &&
+                  item.graphic.rotation == 0)
+                item.graphic.rect,
+        ];
+        for (final candidate in widenFocus(
+          scene,
+          time,
+          size,
+          captions: captions,
+        )) {
           yield (scene: candidate, action: 'widenFocus');
         }
     }

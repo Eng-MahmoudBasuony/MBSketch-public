@@ -1,7 +1,9 @@
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsketch/core/rendering/hand_contact.dart';
+import 'package:mbsketch/core/rendering/writing_clearance.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -14,7 +16,6 @@ void main() {
     Color ink = red,
     double scale = 1,
     double? wristEnd,
-    bool roundNib = false,
   }) async {
     final recorder = PictureRecorder();
     final canvas = Canvas(recorder)..scale(scale);
@@ -22,21 +23,13 @@ void main() {
     canvas.saveLayer(bounds, Paint());
     canvas.drawRect(const Rect.fromLTWH(0, 8, 28, 16), Paint()..color = ink);
     final count = canvas.getSaveCount();
-    compositeContact(
-      canvas,
-      bounds,
-      const Offset(7, 10),
-      1,
-      (c) {
-        final hand = Path()
-          ..fillType = PathFillType.evenOdd
-          ..addRect(const Rect.fromLTWH(3, 2, 20, 28))
-          ..addRect(const Rect.fromLTWH(12, 4, 5, 16));
-        c.drawPath(hand, Paint()..color = blue);
-      },
-      wristEnd: wristEnd,
-      roundNib: roundNib,
-    );
+    compositeContact(canvas, bounds, const Offset(7, 10), (c) {
+      final hand = Path()
+        ..fillType = PathFillType.evenOdd
+        ..addRect(const Rect.fromLTWH(3, 2, 20, 28))
+        ..addRect(const Rect.fromLTWH(12, 4, 5, 16));
+      c.drawPath(hand, Paint()..color = blue);
+    }, wristEnd: wristEnd);
     expect(canvas.getSaveCount(), count);
     canvas.restore();
     final picture = recorder.endRecording();
@@ -57,49 +50,48 @@ void main() {
   }
 
   for (final zoom in [1.0, 2.0]) {
-    test('only contact changes the hand at scale $zoom', () async {
+    test('opaque hand covers ink, gaps reveal it at scale $zoom', () async {
       final pixel = await render(scale: zoom);
       expect(pixel(4, 3), blue);
       expect(pixel(14, 5), black);
-      expect(pixel(4, 15), red);
+      expect(pixel(4, 15), blue);
       expect(pixel(7, 10), blue);
       expect(pixel(14, 15), red);
       expect(pixel(25, 15), red);
       expect(pixel(29, 15), black);
     });
   }
-  test(
-    'partial coverage attenuates only the corresponding hand pixel',
-    () async {
-      final pixel = await render(ink: const Color(0x80ff0000));
-      final contact = pixel(4, 15);
-      expect(contact.r, closeTo(.5, .01));
-      expect(contact.b, closeTo(.5, .01));
-      expect(pixel(7, 10), blue);
-      expect(pixel(4, 3), blue);
-    },
-  );
+  test('partial ink cannot tint the fingers', () async {
+    final pixel = await render(ink: const Color(0x80ff0000));
+    expect(pixel(4, 15), blue);
+    expect(pixel(14, 15).r, closeTo(.5, .01));
+    expect(pixel(7, 10), blue);
+    expect(pixel(4, 3), blue);
+  });
   test('transparent ink does not fade the silhouette', () async {
     final pixel = await render(ink: const Color(0x00ff0000));
     expect(pixel(4, 15), blue);
     expect(pixel(14, 15), black);
   });
   test(
-    'cropped forearm softens without fading the nib or covering ink',
+    'cropped forearm softens without fading the nib or erasing ink',
     () async {
       final pixel = await render(wristEnd: 18);
       expect(pixel(7, 10), blue);
-      expect(pixel(4, 15), red);
+      expect(pixel(4, 15), blue);
       expect(pixel(7, 26).b, inExclusiveRange(0.0, 1.0));
       expect(pixel(7, 29), black);
     },
   );
-  test(
-    'rotating nib preserves the contact center and exposes corner ink',
-    () async {
-      final pixels = await render(scale: 4, roundNib: true);
-      expect(pixels(7, 10), blue);
-      expect(pixels(6, 9), red);
-    },
-  );
+  test('writing favors the open side of a rotated baseline', () {
+    const palm = Offset(1, 0);
+    double cost(double angle, TextDirection direction, [double baseline = 0]) =>
+        writingClearanceCost(palm, angle, baseline, direction);
+    const rtl = TextDirection.rtl, ltr = TextDirection.ltr;
+    expect(cost(0, ltr), greaterThan(0));
+    expect(cost(math.pi / 2, ltr), 0);
+    expect(cost(0, rtl, math.pi / 2), 0);
+    expect(cost(math.pi / 3, ltr), lessThan(cost(math.pi / 3, rtl)));
+    expect(cost(2 * math.pi / 3, rtl), lessThan(cost(2 * math.pi / 3, ltr)));
+  });
 }

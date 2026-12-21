@@ -30,11 +30,15 @@ base class HandProfile {
     this.arm = const Offset(0, 1),
     this.distal,
     this.gain = .78,
+    this.writingTip = Offset.zero,
   });
   final Size size;
   final FingerRegion index, thumb, middle;
   final FingerRegion? distal;
   final Offset wrist, arm, cap;
+
+  /// Offset to the opaque pencil point after the fine writing grip is applied.
+  final Offset writingTip;
   final double clearance, gain;
 
   bool get mirrored => false;

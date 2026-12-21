@@ -4,6 +4,7 @@ import 'dart:ui' show Offset;
 import '../document/domain/board_action.dart';
 import '../document/domain/project.dart';
 import 'pen_transfer.dart';
+import 'contour_ink.dart';
 import 'timeline.dart';
 import 'scene_wrist.dart';
 import 'trace_finish.dart' show traceOwnerKey;
@@ -19,6 +20,7 @@ void prepareTransfers(
   List<GraphicPlan> layers,
   ProjectSettings settings, {
   bool natural = false,
+  bool contact = false,
 }) {
   if (settings.entrance != Entrance.handDrawn) return;
   final finishes = <String, GraphicPlan>{
@@ -27,7 +29,7 @@ void prepareTransfers(
           layer.graphic.sourceJson[penTransferKey] == true)
         layer.graphic.id: layer,
   };
-  if (finishes.isEmpty) {
+  if (finishes.isEmpty && !contact) {
     prepareWrists(layers, finishes, natural: natural);
     return;
   }
@@ -36,7 +38,7 @@ void prepareTransfers(
   bool linked(GraphicPlan g) =>
       owner(g) != null || finishes.containsKey(g.graphic.id);
 
-  PenContact? contact(GraphicPlan g, bool last) {
+  PenContact? endpoint(GraphicPlan g, bool last) {
     final p = last ? 1.0 : 0.0;
     final finish = owner(g);
     final route = finish?.objectColor;
@@ -61,6 +63,14 @@ void prepareTransfers(
   for (var i = 0; i + 1 < layers.length; i++) {
     final current = layers[i], next = layers[i + 1];
     final clock = current.voiceClock;
+    final guided =
+        contact &&
+        current.motion != null &&
+        next.motion != null &&
+        current.graphic.route == null &&
+        next.graphic.route == null &&
+        !current.artwork.isRaster &&
+        !next.artwork.isRaster;
     if (current.graphic.preDrawn ||
         next.graphic.preDrawn ||
         clock == null ||
@@ -68,13 +78,14 @@ void prepareTransfers(
         current.exit != null ||
         next.exit != null ||
         (next.start - current.playbackEnd).abs() > 1e-8 ||
-        !(linked(current) ||
+        !(guided ||
+            linked(current) ||
             linked(next) ||
             (current.artwork.writing != null &&
                 next.artwork.writing != null))) {
       continue;
     }
-    final from = contact(current, true), to = contact(next, false);
+    final from = endpoint(current, true), to = endpoint(next, false);
     if (from == null || to == null) continue;
     final tail = clock.active * (1 - (clock.knots.lastOrNull?.time ?? 0));
     final contiguous = current.duration - clock.spans.last.start;
@@ -91,9 +102,28 @@ void prepareTransfers(
       current.playbackEnd,
       settings.size.width,
       settings.videoRate.fps,
-      natural: natural,
+      natural: natural || guided,
     );
     if (flight != null) layers[i] = current.withMotion(flight: flight);
+  }
+  if (contact) {
+    for (var i = 0; i < layers.length; i++) {
+      final layer = layers[i];
+      final writing = layer.artwork.writing;
+      final clock = layer.voiceClock;
+      if (writing == null ||
+          !writing.hasTaps ||
+          clock == null ||
+          clock.spans.length != 1 ||
+          clock.knots.isNotEmpty ||
+          layer.graphic.preDrawn ||
+          layer.exit != null) {
+        continue;
+      }
+      final end = layer.transfer?.lift ?? layer.playbackEnd;
+      final frames = (end - layer.start) * settings.videoRate.fps;
+      layers[i] = layer.withMotion(contactInk: writing.holdTaps(frames));
+    }
   }
   prepareWrists(layers, finishes, natural: natural);
 }

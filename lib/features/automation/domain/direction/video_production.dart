@@ -1,4 +1,8 @@
+import 'explanation_plan.dart';
+import 'visual_story.dart';
+import 'semantic_scene_graph.dart';
 import 'story_order.dart';
+import 'scene_readability.dart';
 import '../../../../core/document/domain/project.dart';
 import '../../../../core/rendering/artwork.dart';
 import '../tracing/storyboard_illustrations.dart';
@@ -48,9 +52,36 @@ Future<(DoodleProject, List<Map<String, Object>>?)> produceBoard(
   final timed = narration == null
       ? board
       : await narration.build(board, store, current);
-  final framed = direction != null && narration != null
-      ? directCamera(timed, narration.script, direction.plan)
-      : timed;
+  final graphs = <int, SemanticSceneGraph>{};
+  final composed = direction == null
+      ? timed
+      : await composeReadableScenes(
+          timed,
+          store,
+          direction.plan,
+          current,
+          script: narration?.script,
+          rows: scenes,
+          graphs: graphs,
+        );
+  var framed = composed;
+  if (direction != null && narration != null) {
+    final story = directVisualStory(
+      composed,
+      scenes,
+      narration.script,
+      graphs,
+      direction.plan,
+    );
+    scenes = story.rows;
+    framed = directCamera(
+      story.project,
+      story.script,
+      direction.plan,
+      graphs: graphs,
+    );
+    framed = planExplanations(framed, story.script, graphs, direction.plan);
+  }
   final video = await drawIllustrations(framed, scenes, store, current);
   return (video, direction?.plan);
 }

@@ -9,6 +9,7 @@ import 'graphic_transform.dart';
 import 'stroke_reveal.dart';
 
 part 'ink_motion.dart';
+part 'tap_timing.dart';
 part 'finished_letter_cache.dart';
 part 'stroke_lift.dart';
 part 'ink_motion_builder.dart';

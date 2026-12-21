@@ -21,6 +21,7 @@ const pencilProfiles = <String, HandProfile>{
   'Cartoon': HandProfile(
     size: _portrait,
     cap: Offset(461, 674),
+    writingTip: Offset(8, 6),
     clearance: 66,
     index: FingerRegion(Offset(242, 158), Offset(170, 60), Offset(154, 148)),
     thumb: FingerRegion(Offset(126, 323), Offset(66, 223), Offset(115, 160)),

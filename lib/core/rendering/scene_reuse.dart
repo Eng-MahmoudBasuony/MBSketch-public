@@ -32,3 +32,20 @@ class PlanBuildCancelled implements Exception {
 void _checkBuild(bool Function()? isCurrent) {
   if (isCurrent != null && !isCurrent()) throw const PlanBuildCancelled();
 }
+
+bool _sameHand(ProjectSettings? prior, ProjectSettings current) =>
+    prior?.hand == current.hand &&
+    prior?.customHand == current.customHand &&
+    prior?.customHandPlacement == current.customHandPlacement;
+
+bool _canReuse(
+  ProjectPlan? prior,
+  ArtworkStore store,
+  ProjectSettings current,
+) {
+  if (prior == null || !identical(prior._store, store)) return false;
+  final settings = prior.project.settings;
+  return settings.entrance == current.entrance &&
+      settings.videoRate == current.videoRate &&
+      settings.size == current.size;
+}

@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 
 import 'grip_obstacles.dart';
+import 'natural_lift.dart';
+import 'hand_contact.dart' show handContactKey;
 import 'contour_ink.dart';
 import 'hand_silhouette.dart';
 import 'pen_transfer.dart';
@@ -50,16 +52,10 @@ class ProjectPlan {
       await ParchmentBackground.ensureLoaded();
     }
     final segments = <SceneSegment>[];
-    final reusable =
-        identical(previous?._store, store) &&
-            previous!.project.settings.entrance == project.settings.entrance
+    final reusable = _canReuse(previous, store, project.settings)
         ? previous
         : null;
-    final prior = reusable?.project.settings;
-    final sameHand =
-        prior?.hand == project.settings.hand &&
-        prior?.customHand == project.settings.customHand &&
-        prior?.customHandPlacement == project.settings.customHandPlacement;
+    final sameHand = _sameHand(reusable?.project.settings, project.settings);
     final byScene = {
       for (final s in reusable?.segments ?? <SceneSegment>[])
         if (sameHand || s.plan.scene.sourceJson[silhouetteKey] != true)

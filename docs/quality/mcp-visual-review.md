@@ -40,3 +40,5 @@ flutter test --no-pub --dart-define=NATIVE_EXPORT_TEST=true \
   --dart-define=VERIFY_NARRATED_EXPORT=/absolute/path/to/export.json \
   test/automation/contracts/export_verification_test.dart
 ```
+
+For additional topics see the [blind video validation protocol](blind-video-validation.md).

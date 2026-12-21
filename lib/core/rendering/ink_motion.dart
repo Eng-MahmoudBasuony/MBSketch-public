@@ -7,6 +7,7 @@ typedef _Run = ({
   PathMetric line,
   double width,
   bool reverse,
+  bool tap,
   double duration,
   double start,
   double end,
@@ -20,6 +21,15 @@ class InkMotion {
       : InkMotion._(_runs, _length, true);
   final List<_Run> _runs;
   final double _length;
+
+  late final bool hasTaps = _runs.any((run) => run.tap);
+
+  /// Includes the approach and departure, even if a tap falls between frames.
+  bool nearTap(double progress) {
+    final t = progress.clamp(0.0, 1.0) * _length;
+    final i = _firstEndingAt(t);
+    return _runs[i].tap || (i > 0 && t < _runs[i].start && _runs[i - 1].tap);
+  }
 
   double? strokeStart(int number) => number > 0 && number <= _runs.length
       ? _runs[number - 1].start / _length

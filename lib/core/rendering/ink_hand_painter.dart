@@ -14,12 +14,15 @@ class InkHandPose {
     this.scale, [
     this.wrist = restingWrist,
     this.joints,
+    this.grip = 0,
   ]);
   InkHandPose.animated(
     Offset point,
     double scale,
     ({WristPose wrist, JointPose? joints}) motion,
   ) : this(point, scale, motion.wrist, motion.joints);
+  final double grip;
+  bool get writing => grip > 0;
   final JointPose? joints;
   final WristPose wrist;
   final Offset point;
@@ -79,13 +82,21 @@ void paintInkHand(
   }
   try {
     final joints = pose.joints;
-    final rig = joints == null
+    final writing = pose.writing && settings.hand < 4;
+    final rig = joints == null && !writing
         ? null
         : custom
         ? HandRig.imported(settings.customHandPlacement, source)
         : HandRig.resolve(settings.hand, source);
-    if (rig != null && joints != null) {
-      paintJoints(canvas, image, target, joints, rig);
+    if (rig != null) {
+      paintJoints(
+        canvas,
+        image,
+        target,
+        joints,
+        rig,
+        grip: writing ? pose.grip : 0,
+      );
       return;
     }
     canvas.drawImageRect(

@@ -12,6 +12,8 @@ import '../../../../core/rendering/grip_track.dart';
 import '../../../../core/rendering/contour_ink.dart' show strokeLiftKey;
 import '../../../../core/rendering/wrist_motion.dart' show naturalHandKey;
 
+import 'semantic_scene_graph.dart';
+
 part 'story_camera.dart';
 
 /// Constrain the peak to the intersection of valid canvas and content
@@ -83,8 +85,9 @@ List<CameraMove> focusMoves(
 DoodleProject directCamera(
   DoodleProject board,
   VideoScript script,
-  List<Map<String, Object>> plan,
-) {
+  List<Map<String, Object>> plan, {
+  Map<int, SemanticSceneGraph> graphs = const {},
+}) {
   final scenes = [...board.scenes];
   for (final (i, scene) in scenes.indexed) {
     final lines = script.scenes[i];
@@ -106,7 +109,14 @@ DoodleProject directCamera(
         strokeLiftKey: true,
       },
     );
-    final moves = _planShots(board.settings.size, scene, lines, i, plan);
+    final moves = _planShots(
+      board.settings.size,
+      scene,
+      lines,
+      i,
+      plan,
+      graphs[i] ?? SemanticSceneGraph.connected(scene.graphics),
+    );
     if (moves.isNotEmpty) scenes[i] = scenes[i].copyWith(cameras: moves);
   }
   return board.copyWith(scenes: scenes);

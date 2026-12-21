@@ -13,6 +13,7 @@ class InkMotionBuilder {
     Path? glyph,
     int? color,
     bool reverse = false,
+    bool tap = false,
     double? seconds,
     double? transferSeconds,
   }) {
@@ -30,6 +31,7 @@ class InkMotionBuilder {
       start: _clock,
       end: _clock + duration,
       reverse: reverse,
+      tap: tap,
       duration: duration,
       glyph: glyph,
       color: color,

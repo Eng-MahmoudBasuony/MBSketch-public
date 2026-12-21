@@ -8,6 +8,8 @@ import 'board_motion.dart';
 import 'ink_hand_painter.dart';
 import 'hand_clearance.dart';
 import 'hand_contact.dart';
+import 'hand_passage.dart';
+import 'hand_framing.dart';
 import 'grip_track.dart';
 import 'grip_footprint.dart';
 import '../document/domain/image_element.dart';
@@ -18,6 +20,7 @@ import 'board_background_painter.dart';
 import 'color_painter.dart';
 import 'contour_ink.dart' show pressureInkKey;
 import 'export_timeline.dart';
+import 'explanation/explanation_track.dart';
 import 'graphic_transform.dart';
 import 'stroke_reveal.dart';
 import 'timeline.dart';
@@ -96,6 +99,7 @@ class DoodleRenderer {
     ProjectSettings settings,
     Iterable<GraphicPlan> graphics,
     double time, {
+    ExplanationTrack? explanation,
     bool editing = false,
     bool completedArtwork = false,
     bool showHand = true,
@@ -106,6 +110,7 @@ class DoodleRenderer {
       settings,
       graphics,
       time,
+      explanation: explanation,
       editing: editing,
       completedArtwork: completedArtwork,
       showHand: showHand,

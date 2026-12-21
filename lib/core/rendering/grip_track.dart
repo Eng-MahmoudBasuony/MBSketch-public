@@ -9,6 +9,8 @@ import 'grip_obstacles.dart';
 export 'grip_obstacles.dart' show visibleObstacles, pixelGripKey;
 import 'scene_wrist.dart';
 import 'timeline.dart';
+import 'text/text_direction.dart';
+import 'writing_clearance.dart';
 import 'stroke_forecast.dart';
 
 part 'grip_prediction.dart';
@@ -42,7 +44,23 @@ final class GripTrack {
     this.pixelAware,
     this.usesSilhouette,
     this.predictive,
+    this._layers,
   );
+  final List<GraphicPlan> _layers;
+  late final bool supportsFraming =
+      _layers.isNotEmpty &&
+      _layers.every(
+        (layer) =>
+            layer.motion != null &&
+            layer.duration > 0 &&
+            !layer.graphic.preDrawn &&
+            layer.graphic.route == null &&
+            !layer.artwork.isRaster &&
+            layer.exit == null,
+      );
+
+  double writingWeight(double t) => _layers.writingWeight(t);
+
   final bool pixelAware, usesSilhouette, predictive;
   final GripShape shape;
   final Size size;
@@ -65,6 +83,7 @@ final class GripTrack {
         ? null
         : _GripSampler(scene, hand, size, step, forecast);
     final costs = <List<double>>[];
+    final directions = <GraphicPlan, TextDirection>{};
     for (var i = 0; i <= (scene.duration / step).ceil(); i++) {
       final time = step * i;
       final active = scene.graphics
@@ -84,25 +103,26 @@ final class GripTrack {
         );
         continue;
       }
-      if (sampler != null) {
-        costs.add(sampler.costsAt(i, active));
-        continue;
+      final row =
+          sampler?.costsAt(i, active) ??
+          _probeCosts(scene, size, shape, active, time, pixelAware);
+      if (active.graphic.text != null) {
+        final direction = directions.putIfAbsent(
+          active,
+          () => graphicParagraphDirection(active.graphic),
+        );
+        final angles = forecast == null ? _angles : _fineAngles;
+        final wrist = scene.graphics.handAt(time).wrist.angle;
+        for (final (k, angle) in angles.indexed) {
+          row[k] += writingClearanceCost(
+            shape.palm,
+            angle + wrist,
+            active.graphic.rotation,
+            direction,
+          );
+        }
       }
-      final motion = active.motion;
-      final tip = motion == null
-          ? active.graphic.rect.center
-          : boardTip(active, motion.at(active.progress(time)));
-      final viewport = gripViewport(scene, size, time);
-      final handScale = active.handScale(
-        active.artwork.writing == null ? 1 : .55,
-      );
-      final scale = handScale * gripScale * viewport.width / size.width;
-      final boxes = visibleObstacles(scene.graphics, time, viewport);
-      final wrist = pixelAware ? scene.graphics.handAt(time).wrist.angle : 0.0;
-      costs.add([
-        for (final angle in _angles)
-          gripConflict(shape, tip, angle + wrist, scale, boxes),
-      ]);
+      costs.add(row);
     }
     final controls = solveGripTrack(costs, bias: forecast?.biases(costs));
     return _tracks[scene] = GripTrack._(
@@ -113,6 +133,7 @@ final class GripTrack {
       pixelAware,
       hand != null,
       forecast != null,
+      scene.graphics,
     );
   }
 
