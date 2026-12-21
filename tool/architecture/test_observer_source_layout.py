@@ -77,6 +77,14 @@ def sources(root, legacy):
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes((ROOT / pair[0]).read_bytes())
         paths[name] = destination
+    store = (ROOT / 'lib/core/rendering/artwork_store.dart').read_text()
+    if legacy:
+        entry = paths['artwork']
+        body = store.removeprefix("part of 'artwork.dart';")
+        entry.write_text(entry.read_text().replace("part 'artwork_store.dart';", body))
+    else:
+        paths['artwork'] = paths['artwork'].with_name('artwork_store.dart')
+        paths['artwork'].write_text(store)
     state = (ROOT / CURRENT_EDITOR_STATE).read_text()
     if legacy:
         # Exercise the old single-library boundaries with the same disposal
@@ -128,6 +136,7 @@ class ComparativeObserverLayoutsTest(unittest.TestCase):
                     with tempfile.TemporaryDirectory() as folder:
                         root = Path(folder)
                         paths = sources(root, legacy)
+                        original_store = paths['artwork'].read_text()
                         original = paths['editor'].read_text()
                         installer(root)
                         observed = paths['editor'].read_text()
@@ -143,7 +152,7 @@ class ComparativeObserverLayoutsTest(unittest.TestCase):
                             artwork = paths['artwork'].read_text()
                             document = paths['document'].read_text()
                             self.assertEqual(artwork.replace(artwork_retention_observer.ARTWORK + '\n', '', 1),
-                                             (ROOT / SOURCE_PAIRS['artwork'][0]).read_text())
+                                             original_store)
                             self.assertEqual(document.replace(artwork_retention_observer.EDITOR + '\n', '', 1),
                                              (ROOT / SOURCE_PAIRS['document'][0]).read_text())
                         elif installer == text_cache_observer.install:
@@ -214,6 +223,16 @@ class ComparativeObserverLayoutsTest(unittest.TestCase):
                         if legacy and template.startswith('range_'):
                             self.assertIn('const OpenDoodlerApp(', generated)
                             self.assertNotIn('app/bootstrap/mbsketch_app.dart', generated)
+
+    def test_missing_store_part_does_not_modify_the_checkout(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            sources(root, False)['artwork'].unlink()
+            before = snapshot(root)
+            for install in (text_cache_observer.install, artwork_retention_observer.install):
+                with self.assertRaises(ValueError):
+                    install(root)
+                self.assertEqual(snapshot(root), before)
 
     def test_ambiguous_layout_is_rejected_before_the_first_source_is_modified(self):
         installers = [

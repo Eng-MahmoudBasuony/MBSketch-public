@@ -75,6 +75,18 @@ def resolve_source_file(root, current_relative, legacy_relative):
     return found[0]
 
 
+def resolve_artwork_owner(root):
+    """Find ArtworkStore in a single library or its declared Dart part."""
+    entry = resolve_source_file(root, 'lib/core/rendering/artwork.dart',
+                                'lib/engine/artwork.dart')
+    part = entry.with_name('artwork_store.dart')
+    declared = "part 'artwork_store.dart';" in entry.read_text().splitlines()
+    if declared != part.is_file() or (declared and
+            "part of 'artwork.dart';" not in part.read_text().splitlines()):
+        raise ValueError('Incomplete or ambiguous artwork store layout')
+    return part if declared else entry
+
+
 def resolve_editor_owner(root):
     """Find the lifecycle owner, while keeping the widget import path stable."""
     root = Path(root)

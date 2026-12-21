@@ -2,7 +2,7 @@
 from pathlib import Path
 import preview_cleanup_observer
 
-from qa_source_layout import resolve_source_file
+from qa_source_layout import resolve_artwork_owner, resolve_source_file
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -97,17 +97,18 @@ def install(checkout):
     checkout = Path(checkout).resolve()
     if checkout == ROOT or ROOT in checkout.parents:
         raise ValueError('Observation requires a separate QA checkout')
-    for current, relative, anchor, addition in [
-        ('lib/core/rendering/artwork.dart', 'lib/engine/artwork.dart', '  Future<void> dispose() => _disposal ??= _dispose();', ARTWORK),
-        ('lib/features/editor/domain/document/editor_cubit.dart', 'lib/application/editor_cubit.dart', '  void saved([DoodleProject? snapshot])', EDITOR),
+    document = resolve_source_file(checkout, 'lib/features/editor/domain/document/editor_cubit.dart',
+                                   'lib/application/editor_cubit.dart')
+    for path, anchor, addition in [
+        (resolve_artwork_owner(checkout), '  Future<void> dispose() => _disposal ??= _dispose();', ARTWORK),
+        (document, '  void saved([DoodleProject? snapshot])', EDITOR),
     ]:
-        path = resolve_source_file(checkout, current, relative)
         source = path.read_text()
         if addition == EDITOR and 'final _history = _ProjectHistory();' not in source:
             addition = EDITOR.replace('_history.', '')
         if addition == ARTWORK and 'typedef _TextArtworkKey' not in source:
             addition = LEGACY_ARTWORK
         if source.count(anchor) != 1 or 'auditSnapshot' in source or 'auditUses()' in source:
-            raise ValueError(f'Unexpected/already observed source: {relative}')
+            raise ValueError(f'Unexpected/already observed source: {path}')
         path.write_text(source.replace(anchor, addition + '\n' + anchor, 1))
     preview_cleanup_observer.install(checkout)
